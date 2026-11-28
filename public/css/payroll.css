@@ -588,7 +588,7 @@
 /* Áreas de Clic en Todos los Inputs y Selects de Sueldos */
 #view-payroll .form-control,
 #view-payroll .form-select,
-#view-payroll .btn,
+#view-payroll .btn:not(.btn-sm):not(.btn-icon),
 #view-payroll .page-link {
   min-height: 44px !important;
   box-sizing: border-box;
@@ -1828,94 +1828,8 @@
 
 
 /* ============================================================================
-   PROP-05: PLANILLA ÁGIL MULTICONCEPTO & ESTADOS DE CELDA
+   PROP-05: PLANILLA ÁGIL & ESTADOS DE CELDA
    ============================================================================ */
-
-.nov-matrix-table-wrap {
-  max-height: 58vh;
-  overflow: auto;
-  position: relative;
-  border-top: 1px solid #e2e8f0;
-}
-
-#nov-matrix-table {
-  border-collapse: separate;
-  border-spacing: 0;
-  width: 100%;
-}
-
-#nov-matrix-table thead th {
-  position: sticky;
-  top: 0;
-  z-index: 4;
-  background-color: #f8fafc;
-  border-bottom: 2px solid #cbd5e1;
-  vertical-align: middle;
-  padding: 0.5rem 0.55rem;
-}
-
-#nov-matrix-table tfoot td,
-#nov-matrix-table tfoot th {
-  position: sticky;
-  bottom: 0;
-  z-index: 4;
-  background-color: #f1f5f9;
-  border-top: 2px solid #cbd5e1;
-  font-weight: 700;
-  padding: 0.5rem 0.55rem;
-}
-
-#nov-matrix-table .nov-matrix-sticky-legajo {
-  position: sticky;
-  left: 0;
-  width: 88px;
-  min-width: 88px;
-  max-width: 88px;
-  z-index: 3;
-  background-color: #ffffff;
-  border-right: 1px solid #e2e8f0;
-}
-
-#nov-matrix-table .nov-matrix-sticky-emp {
-  position: sticky;
-  left: 88px;
-  min-width: 220px;
-  max-width: 260px;
-  z-index: 3;
-  background-color: #ffffff;
-  border-right: 1px solid #cbd5e1;
-  box-shadow: 2px 0 6px -2px rgba(15, 23, 42, 0.12);
-}
-
-#nov-matrix-table tbody tr:hover .nov-matrix-sticky-legajo,
-#nov-matrix-table tbody tr:hover .nov-matrix-sticky-emp {
-  background-color: #f8fafc;
-}
-
-#nov-matrix-table thead th.nov-matrix-sticky-legajo,
-#nov-matrix-table thead th.nov-matrix-sticky-emp {
-  z-index: 6;
-  background-color: #f8fafc;
-}
-
-#nov-matrix-table tfoot td.nov-matrix-sticky-legajo,
-#nov-matrix-table tfoot td.nov-matrix-sticky-emp,
-#nov-matrix-table tfoot th.nov-matrix-sticky-legajo,
-#nov-matrix-table tfoot th.nov-matrix-sticky-emp {
-  z-index: 6;
-  background-color: #f1f5f9;
-}
-
-.nov-matrix-col-header {
-  min-width: 158px;
-  max-width: 190px;
-}
-
-.nov-matrix-cell-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
 
 .matrix-cell-input,
 .batch-sheet-val {
@@ -1964,14 +1878,19 @@
   animation: novMatrixPasteFlash 0.9s ease-out;
 }
 
-.nov-action-icon-group .btn-icon {
-  width: 32px;
-  height: 32px;
-  padding: 0;
+.nov-action-icon-group .btn-icon,
+#view-payroll .btn-payroll.btn-sm.btn-icon,
+#view-payroll .btn-outline-payroll.btn-sm.btn-icon {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  gap: 0 !important;
   flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
 /* Modal Asistente de Retroactivos Paritarios (PROP-07) */
@@ -1988,4 +1907,42 @@
 }
 #modal-retroactive-settlement .btn-close {
   filter: invert(1) grayscale(100%) brightness(200%) !important;
+}
+
+/* Tabla de Tipos de Liquidación Configurables */
+.settlement-types-table th,
+.settlement-types-table td {
+  padding: 0.45rem 0.45rem;
+  font-size: 0.8rem;
+}
+
+.settlement-types-table .settlement-types-actions-col {
+  position: sticky;
+  right: 0;
+  background-color: #ffffff;
+  z-index: 2;
+  box-shadow: -2px 0 6px -3px rgba(15, 23, 42, 0.12);
+}
+
+.settlement-types-table thead th.settlement-types-actions-col {
+  background-color: #f8fafc !important;
+  z-index: 4;
+}
+
+.settlement-types-table tbody tr:hover td.settlement-types-actions-col {
+  background-color: #f8fafc;
+}
+
+/* Encabezado compacto de Períodos y Liquidaciones */
+#view-payroll .payroll-compact-header .form-control-sm,
+#view-payroll .payroll-compact-header .form-select-sm {
+  min-height: 32px !important;
+  height: 32px !important;
+  padding-top: 0.2rem !important;
+  padding-bottom: 0.2rem !important;
+  font-size: 0.8125rem;
+}
+
+#view-payroll .payroll-compact-header .input-icon-addon {
+  height: 32px;
 }

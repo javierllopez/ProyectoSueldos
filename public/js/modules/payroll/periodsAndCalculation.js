@@ -97,9 +97,6 @@ class MixinMethods {
     } else if (cleanId === '#pane-nov-nopers-con') {
       this.syncPayrollPeriodSelectors();
       this.loadNovNoPersCon();
-    } else if (cleanId === '#pane-nov-nopers-matrix') {
-      this.syncPayrollPeriodSelectors();
-      this.loadNovNoPersMatrix();
     } else if (cleanId === '#pane-payroll-settlement') {
       this.syncPayrollPeriodSelectors();
       this.loadSettlementView();
@@ -388,8 +385,7 @@ class MixinMethods {
     this.setupNoveltyNoPersistentHandlers();
     this.setupSettlementHandlers();
     this.setupBatchSheetHandlers();
-    this.setupNoveltyMatrixHandlers();
-    this.setupExcelImportHandlers();
+    this.setupNoveltiesSharedModalHandlers();
     this.setupSimulatePayslipHandlers();
 
     // --- Slips & Settlement Back Navigation Handlers ---
@@ -1429,7 +1425,6 @@ class MixinMethods {
     const dropdownSelectors = [
       'nov-nopers-emp-period-select',
       'nov-nopers-con-period-select',
-      'nov-matrix-period-select',
       'novedades-period-select',
     ];
     dropdownSelectors.forEach((selId) => {
@@ -2582,7 +2577,18 @@ class MixinMethods {
       });
     }
 
-    // Concept select change inside modal
+    // Concept select change inside modal: al elegir concepto pasa el foco directo al valor
+    const modalEmpSelect = document.getElementById('period-novelty-employee-select');
+    if (modalEmpSelect) {
+      modalEmpSelect.addEventListener('change', () => {
+        const hasConStatic = !document.getElementById('period-novelty-concept-static')?.classList.contains('d-none');
+        const hasConVal = Boolean(document.getElementById('period-novelty-concept-select')?.value);
+        if (modalEmpSelect.value && (hasConStatic || hasConVal)) {
+          this.focusPeriodNoveltyField({ preferValue: true });
+        }
+      });
+    }
+
     const modalConSelect = document.getElementById('period-novelty-concept-select');
     if (modalConSelect) {
       modalConSelect.addEventListener('change', async () => {
@@ -2592,10 +2598,18 @@ class MixinMethods {
         const c = concepts.find((x) => x.id === modalConSelect.value);
         if (c) {
           this.updatePeriodNoveltyModalHint(c);
+          this.focusPeriodNoveltyField({ preferValue: true });
         } else {
           document.getElementById('period-novelty-concept-hint')?.classList.add('d-none');
           renderDynamicNoveltyControl('period-novelty-dynamic-container', null, {});
         }
+      });
+    }
+
+    const modalNoveltyEl = document.getElementById('modal-period-novelty-form');
+    if (modalNoveltyEl) {
+      modalNoveltyEl.addEventListener('shown.bs.modal', () => {
+        this.focusPeriodNoveltyField();
       });
     }
 
@@ -2608,8 +2622,14 @@ class MixinMethods {
         if (alertBox) alertBox.classList.add('d-none');
 
         const periodId = document.getElementById('period-novelty-period-id').value;
-        const empId = document.getElementById('period-novelty-employee-static').dataset.empId || document.getElementById('period-novelty-employee-select').value;
-        const conId = document.getElementById('period-novelty-concept-static').dataset.conceptId || document.getElementById('period-novelty-concept-select').value;
+        const empStaticEl = document.getElementById('period-novelty-employee-static');
+        const conStaticEl = document.getElementById('period-novelty-concept-static');
+        const empId = !empStaticEl?.classList.contains('d-none') && empStaticEl?.dataset.empId
+          ? empStaticEl.dataset.empId
+          : document.getElementById('period-novelty-employee-select').value;
+        const conId = !conStaticEl?.classList.contains('d-none') && conStaticEl?.dataset.conceptId
+          ? conStaticEl.dataset.conceptId
+          : document.getElementById('period-novelty-concept-select').value;
         const notes = document.getElementById('period-novelty-notes').value.trim() || null;
 
         if (!periodId || !empId || !conId) {
@@ -2665,17 +2685,6 @@ class MixinMethods {
   }
 
   setupBatchSheetHandlers() {
-    const btnOpenMatrix = document.getElementById('btn-nov-nopers-con-open-matrix');
-    if (btnOpenMatrix) {
-      btnOpenMatrix.addEventListener('click', () => {
-        const periodId = document.getElementById('nov-nopers-con-period-select')?.value || this.activePayrollPeriodId;
-        const conceptId = document.getElementById('nov-nopers-con-select')?.value;
-        this._pendingMatrixPeriodId = periodId || null;
-        this._pendingMatrixPreselectConceptIds = conceptId ? [conceptId] : null;
-        this.switchPayrollPane('#pane-nov-nopers-matrix');
-      });
-    }
-
     const btnOpen = document.getElementById('btn-nov-nopers-con-batch-sheet');
     if (btnOpen) {
       btnOpen.addEventListener('click', () => this.openBatchSheetModal());
@@ -2725,28 +2734,6 @@ class MixinMethods {
     const btnSave = document.getElementById('btn-save-batch-sheet');
     if (btnSave) {
       btnSave.addEventListener('click', () => this.saveBatchSheet());
-    }
-  }
-
-  setupExcelImportHandlers() {
-    const btnOpen = document.getElementById('btn-nov-nopers-con-import-excel');
-    if (btnOpen) {
-      btnOpen.addEventListener('click', () => this.openExcelImportModal());
-    }
-
-    const btnDownload = document.getElementById('btn-download-novelty-template');
-    if (btnDownload) {
-      btnDownload.addEventListener('click', () => this.downloadNoveltyTemplateCsv());
-    }
-
-    const fileInput = document.getElementById('novelties-file-input');
-    if (fileInput) {
-      fileInput.addEventListener('change', (e) => this.handleNoveltiesFileSelect(e));
-    }
-
-    const btnConfirm = document.getElementById('btn-confirm-import-novelties');
-    if (btnConfirm) {
-      btnConfirm.addEventListener('click', () => this.confirmImportNovelties());
     }
   }
 

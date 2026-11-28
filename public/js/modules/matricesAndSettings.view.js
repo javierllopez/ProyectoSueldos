@@ -1221,6 +1221,17 @@ class MatricesAndSettingsMethods {
         )
       : list;
 
+    const pageSize = Number(this.settlementTypesPageSize || 10);
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    if (!this.settlementTypesPage || this.settlementTypesPage < 1) {
+      this.settlementTypesPage = 1;
+    } else if (this.settlementTypesPage > totalPages) {
+      this.settlementTypesPage = totalPages;
+    }
+    const page = this.settlementTypesPage;
+    const pageItems = filtered.slice((page - 1) * pageSize, page * pageSize);
+
     const summaryBadge = document.getElementById('settlement-types-summary-badge');
     if (summaryBadge) {
       summaryBadge.textContent = query
@@ -1234,6 +1245,7 @@ class MatricesAndSettingsMethods {
           <td colspan="10" class="text-center py-4 text-muted">No hay tipos de liquidación configurados.</td>
         </tr>
       `;
+      this.renderSettlementTypesPagination({ total: 0, page: 1, totalPages: 1, visibleCount: 0 });
       return;
     }
 
@@ -1243,27 +1255,30 @@ class MatricesAndSettingsMethods {
           <td colspan="10" class="text-center py-4 text-muted">No se encontraron tipos de liquidación que coincidan con "${escapeHtml(query)}".</td>
         </tr>
       `;
+      this.renderSettlementTypesPagination({ total: 0, page: 1, totalPages: 1, visibleCount: 0 });
       return;
     }
 
     const arcaTypeNames = { M: 'Mensual', Q: 'Quincenal', D: 'Días', H: 'Horas' };
 
-    tbody.innerHTML = filtered.map((t) => {
+    tbody.innerHTML = pageItems.map((t) => {
       const safeId = escapeHtml(t.id);
+      const arcaLabel = arcaTypeNames[t.arcaLsdType] || 'Mensual';
+      const lsdTitle = t.includeInLsd ? `Sí (${t.arcaLsdType || 'M'} - ${arcaLabel})` : 'No incluida en LSD';
       const lsdBadge = t.includeInLsd
-        ? `<span class="badge bg-success-lt text-success"><i class="ti ti-check me-1"></i>Sí (${escapeHtml(t.arcaLsdType || 'M')} - ${arcaTypeNames[t.arcaLsdType] || 'Mensual'})</span>`
-        : '<span class="badge bg-secondary-lt text-muted">No incluida</span>';
+        ? `<span class="badge bg-success-lt text-success" title="${escapeHtml(lsdTitle)}"><i class="ti ti-check me-1"></i>${escapeHtml(t.arcaLsdType || 'M')}</span>`
+        : '<span class="badge bg-secondary-lt text-muted" title="No incluida en LSD">No</span>';
 
       const statutoryBadge = t.appliesStatutoryDeductions !== false
-        ? '<span class="badge bg-blue-lt">Sí</span>'
-        : '<span class="badge bg-warning-lt text-warning">No (Neto directo)</span>';
+        ? '<span class="badge bg-blue-lt" title="Aplica aportes y Ganancias">Sí</span>'
+        : '<span class="badge bg-warning-lt text-warning" title="Neto directo sin aportes">No</span>';
 
       const retroBadge = t.allowsRetroactives === true
-        ? '<span class="badge bg-purple-lt text-purple"><i class="ti ti-history me-1"></i>Sí</span>'
+        ? '<span class="badge bg-purple-lt text-purple" title="Habilitada para liquidar retroactivos"><i class="ti ti-history me-1"></i>Sí</span>'
         : '<span class="text-muted small">No</span>';
 
       const terminationBadge = t.triggersEmployeeTermination
-        ? '<span class="badge bg-danger-lt text-danger">Sí (Baja)</span>'
+        ? '<span class="badge bg-danger-lt text-danger" title="Dispara baja automática de legajo">Baja</span>'
         : '<span class="text-muted small">No</span>';
 
       const statusBadge = t.isActive !== false
@@ -1271,20 +1286,20 @@ class MatricesAndSettingsMethods {
         : '<span class="badge bg-secondary">Inactivo</span>';
 
       const noArcaAlert = !t.includeInLsd && Number(t.conceptsWithoutArcaCount || 0) > 0
-        ? `<span class="badge bg-yellow-lt text-yellow ms-1" title="Conceptos sin código ARCA vinculado">${Number(t.conceptsWithoutArcaCount)} sin ARCA</span>`
+        ? `<span class="badge bg-yellow-lt text-yellow ms-1" title="Conceptos sin código ARCA vinculado">${Number(t.conceptsWithoutArcaCount)}</span>`
         : '';
 
       const usageHtml = `
         <div class="small text-nowrap">
-          <span class="badge bg-purple-lt" title="Conceptos asociados">${Number(t.conceptsCount || 0)} conc.</span>
-          <span class="badge bg-azure-lt ms-1" title="Liquidaciones registradas">${Number(t.periodsCount || 0)} liq.</span>
+          <span class="badge bg-purple-lt" title="Conceptos asociados">${Number(t.conceptsCount || 0)}c</span>
+          <span class="badge bg-azure-lt ms-1" title="Liquidaciones registradas">${Number(t.periodsCount || 0)}l</span>
           ${noArcaAlert}
         </div>
       `;
 
       const systemTag = t.isSystem
-        ? '<span class="badge bg-indigo-lt ms-1" title="Tipo nativo del sistema">Sistema</span>'
-        : '<span class="badge bg-cyan-lt ms-1">Personalizado</span>';
+        ? '<span class="badge bg-indigo-lt ms-1" title="Tipo nativo del sistema">Sist.</span>'
+        : '<span class="badge bg-cyan-lt ms-1" title="Tipo personalizado">Pers.</span>';
 
       const canDelete = !t.isSystem && Number(t.conceptsCount || 0) === 0 && Number(t.periodsCount || 0) === 0;
       const deleteTitle = t.isSystem
@@ -1292,17 +1307,17 @@ class MatricesAndSettingsMethods {
         : (canDelete ? 'Eliminar tipo de liquidación' : 'Tiene conceptos o liquidaciones asociadas (puede desactivarlo)');
 
       return `
-        <tr>
+        <tr data-settlement-type-id="${safeId}">
           <td>
             <div class="fw-bold d-flex align-items-center flex-wrap gap-1">
               <span>${escapeHtml(t.name)}</span>
               ${systemTag}
             </div>
             <div class="text-muted small font-monospace">${escapeHtml(t.code)}</div>
-            ${t.description ? `<div class="text-muted small text-truncate" style="max-width: 300px;" title="${escapeHtml(t.description)}">${escapeHtml(t.description)}</div>` : ''}
+            ${t.description ? `<div class="text-muted small text-truncate" style="max-width: 210px;" title="${escapeHtml(t.description)}">${escapeHtml(t.description)}</div>` : ''}
           </td>
           <td class="text-center">
-            <span class="badge bg-dark text-white font-monospace fs-4 px-2">${escapeHtml(t.conceptPrefix)}</span>
+            <span class="badge bg-dark text-white font-monospace fs-5 px-2">${escapeHtml(t.conceptPrefix)}</span>
           </td>
           <td class="text-center">${lsdBadge}</td>
           <td class="text-center font-monospace fw-bold">${Number(t.defaultWorkedDays ?? 30)}</td>
@@ -1311,11 +1326,11 @@ class MatricesAndSettingsMethods {
           <td class="text-center">${terminationBadge}</td>
           <td class="text-center">${usageHtml}</td>
           <td class="text-center">${statusBadge}</td>
-          <td class="text-end text-nowrap">
-            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-settlement-type" data-id="${safeId}" title="Editar Tipo de Liquidación">
+          <td class="text-end text-nowrap settlement-types-actions-col">
+            <button type="button" class="btn btn-sm btn-icon btn-outline-primary btn-edit-settlement-type" data-id="${safeId}" title="Editar Tipo de Liquidación" aria-label="Editar">
               <i class="ti ti-edit"></i>
             </button>
-            <button type="button" class="btn btn-sm btn-outline-danger ms-1 btn-delete-settlement-type" data-id="${safeId}" title="${escapeHtml(deleteTitle)}" ${canDelete ? '' : 'disabled'}>
+            <button type="button" class="btn btn-sm btn-icon btn-outline-danger ms-1 btn-delete-settlement-type" data-id="${safeId}" title="${escapeHtml(deleteTitle)}" aria-label="Eliminar" ${canDelete ? '' : 'disabled'}>
               <i class="ti ti-trash"></i>
             </button>
           </td>
@@ -1329,18 +1344,93 @@ class MatricesAndSettingsMethods {
     tbody.querySelectorAll('.btn-delete-settlement-type').forEach((btn) => {
       btn.addEventListener('click', () => this.deletePayrollSettlementType(btn.dataset.id));
     });
+
+    this.renderSettlementTypesPagination({
+      total,
+      page,
+      totalPages,
+      visibleCount: pageItems.length,
+    });
+  }
+
+  renderSettlementTypesPagination({ total, page, totalPages, visibleCount }) {
+    const listEl = document.getElementById('settlement-types-pagination-list');
+    const infoEl = document.getElementById('settlement-types-pagination-info');
+    if (!listEl || !infoEl) return;
+
+    if (!total) {
+      infoEl.textContent = 'Mostrando 0 tipos de liquidación';
+      listEl.innerHTML = '';
+      return;
+    }
+
+    infoEl.textContent = `Mostrando ${visibleCount} de ${total} tipos de liquidación`;
+
+    let html = `
+      <li class="page-item ${page === 1 ? 'disabled' : ''}">
+        <a class="page-link" href="#" data-page="${page - 1}" tabindex="-1" aria-disabled="${page === 1}">
+          <i class="ti ti-chevron-left"></i>
+        </a>
+      </li>
+    `;
+
+    for (let p = 1; p <= totalPages; p++) {
+      if (p === 1 || p === totalPages || (p >= page - 1 && p <= page + 1)) {
+        html += `
+          <li class="page-item ${p === page ? 'active' : ''}">
+            <a class="page-link" href="#" data-page="${p}">${p}</a>
+          </li>
+        `;
+      } else if (p === page - 2 || p === page + 2) {
+        html += '<li class="page-item disabled"><span class="page-link">...</span></li>';
+      }
+    }
+
+    html += `
+      <li class="page-item ${page === totalPages ? 'disabled' : ''}">
+        <a class="page-link" href="#" data-page="${page + 1}" aria-disabled="${page === totalPages}">
+          <i class="ti ti-chevron-right"></i>
+        </a>
+      </li>
+    `;
+
+    listEl.innerHTML = html;
+
+    listEl.querySelectorAll('.page-link').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const nextPage = Number(link.dataset.page);
+        if (nextPage >= 1 && nextPage <= totalPages && nextPage !== this.settlementTypesPage) {
+          this.settlementTypesPage = nextPage;
+          this.renderPayrollSettlementTypesTable();
+        }
+      });
+    });
   }
 
   setupSettlementTypeModalListeners() {
     if (this._settlementTypeListenersAttached) return;
     this._settlementTypeListenersAttached = true;
 
+    const pageSizeSelect = document.getElementById('settlement-types-page-size-select');
+    if (pageSizeSelect) {
+      pageSizeSelect.value = String(this.settlementTypesPageSize || 10);
+      pageSizeSelect.addEventListener('change', () => {
+        this.settlementTypesPageSize = Number(pageSizeSelect.value) || 10;
+        this.settlementTypesPage = 1;
+        this.renderPayrollSettlementTypesTable();
+      });
+    }
+
     const searchInput = document.getElementById('settlement-types-search');
     if (searchInput) {
       let searchDebounce = null;
       searchInput.addEventListener('input', () => {
         clearTimeout(searchDebounce);
-        searchDebounce = setTimeout(() => this.renderPayrollSettlementTypesTable(), 200);
+        searchDebounce = setTimeout(() => {
+          this.settlementTypesPage = 1;
+          this.renderPayrollSettlementTypesTable();
+        }, 200);
       });
     }
 

@@ -201,11 +201,6 @@
                             <i class="ti ti-list-numbers"></i>
                             <span class="flex-fill">Empleados por concepto</span>
                           </a>
-                          <a href="#pane-nov-nopers-matrix" class="payroll-nav-subitem" id="side-nov-nopers-matrix"
-                            data-bs-target="#pane-nov-nopers-matrix">
-                            <i class="ti ti-table-shortcut text-indigo"></i>
-                            <span class="flex-fill">Planilla Ágil Multiconcepto</span>
-                          </a>
                         </div>
                       </div>
                     </div>
@@ -296,37 +291,44 @@
                     <div class="card shadow-xs mb-3 card-payroll-accent">
                       <div class="card-body py-3">
                         <div class="row g-2 align-items-center">
-                          <div class="col-lg-4 col-md-12">
+                          <div class="col-lg-5 col-md-12">
                             <div class="input-icon">
                               <span class="input-icon-addon"><i class="ti ti-search text-primary"></i></span>
                               <input type="text" id="payroll-scale-search" class="form-control"
                                 placeholder="Buscar por nómina, código, CCT o descripción..." />
                             </div>
                           </div>
-                          <div class="col-lg-3 col-md-6">
+                          <div class="col-lg-3 col-md-5">
                             <select id="payroll-scale-cct-filter" class="form-select"
                               aria-label="Filtrar por convenio laboral">
                               <option value="ALL">Todos los Convenios</option>
                             </select>
                           </div>
-                          <div class="col-lg-2 col-md-6">
+                          <div class="col-lg-2 col-md-4">
                             <label class="form-check form-switch mb-0 d-flex align-items-center gap-2 cursor-pointer"
                               title="Agrupar los ítems de nómina por su Convenio Colectivo de Trabajo">
                               <input class="form-check-input m-0" type="checkbox" id="payroll-scale-group-by-cct" />
                               <span class="form-check-label small fw-bold text-dark text-nowrap">Agrupar por CCT</span>
                             </label>
                           </div>
-                          <div class="col-lg-3 col-md-12 d-flex flex-wrap justify-content-lg-end gap-2">
-                            <button type="button" class="btn btn-outline-purple text-nowrap"
-                              id="btn-open-retroactive-wizard" title="Liquidar Retroactivos Paritarios sobre Períodos Cerrados (PROP-07)">
-                              <i class="ti ti-history me-1"></i> Retroactivos Paritarios
+                          <div class="col-lg-2 col-md-3 d-flex flex-nowrap justify-content-end align-items-center gap-1 nov-action-icon-group">
+                            <button type="button" class="btn btn-outline-purple btn-sm btn-icon"
+                              id="btn-open-retroactive-wizard"
+                              title="Liquidar Retroactivos Paritarios sobre Períodos Cerrados (PROP-07)"
+                              aria-label="Retroactivos Paritarios">
+                              <i class="ti ti-history"></i>
                             </button>
-                            <button type="button" class="btn btn-outline-teal text-nowrap"
-                              id="btn-open-mass-scale-increase" title="Actualización Masiva de Sueldos Básicos">
-                              <i class="ti ti-trending-up me-1"></i> Actualización Masiva
+                            <button type="button" class="btn btn-outline-teal btn-sm btn-icon"
+                              id="btn-open-mass-scale-increase"
+                              title="Actualización Masiva de Sueldos Básicos"
+                              aria-label="Actualización Masiva">
+                              <i class="ti ti-trending-up"></i>
                             </button>
-                            <button type="button" class="btn btn-payroll text-nowrap" id="btn-open-new-scale-modal">
-                              <i class="ti ti-plus me-1"></i> Nueva Nómina
+                            <button type="button" class="btn btn-payroll btn-sm btn-icon"
+                              id="btn-open-new-scale-modal"
+                              title="Nueva Nómina de Sueldo Básico"
+                              aria-label="Nueva Nómina">
+                              <i class="ti ti-plus"></i>
                             </button>
                           </div>
                         </div>
@@ -380,55 +382,56 @@
 
                   <!-- PANE 1: PERÍODOS Y LIQUIDACIONES -->
                   <div class="tab-pane fade show active" id="pane-payroll-periods" role="tabpanel">
-                    <!-- Tarjeta de Período Habilitado -->
-                    <div class="card shadow-xs mb-3 card-payroll-accent border-start border-4 border-success">
-                      <div class="card-body py-3">
-                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                          <div>
-                            <div class="d-flex align-items-center gap-2 mb-1">
-                              <span class="badge bg-success-lt text-success fw-bold px-2 py-1 fs-6">
-                                <i class="ti ti-lock-open me-1"></i> PERÍODO HABILITADO
-                              </span>
-                              <h3 class="mb-0 fw-bold text-dark" id="active-fiscal-period-title">Septiembre 2026</h3>
-                            </div>
-                            <div class="text-muted small" id="active-fiscal-period-subtitle">
-                              <i class="ti ti-info-circle me-1"></i> Período abierto para modificaciones, altas y
-                              liquidación.
-                            </div>
+                    <!-- Encabezado Compacto Unificado: Período Habilitado + Acciones + Filtros -->
+                    <div class="card shadow-xs mb-2 card-payroll-accent border-start border-4 border-success payroll-compact-header">
+                      <div class="card-body py-2 px-3">
+                        <div class="d-flex align-items-center justify-content-between gap-2 flex-nowrap">
+                          <div class="d-flex align-items-center gap-2 min-w-0 flex-fill">
+                            <span class="badge bg-success-lt text-success fw-bold px-2 py-1 text-nowrap flex-shrink-0" style="font-size: 0.7rem;">
+                              <i class="ti ti-lock-open me-1"></i>PERÍODO HABILITADO
+                            </span>
+                            <h4 class="mb-0 fw-bold text-dark text-nowrap fs-4" id="active-fiscal-period-title">Septiembre 2026</h4>
+                            <span class="text-muted small text-truncate d-none d-xl-inline" id="active-fiscal-period-subtitle">
+                              <i class="ti ti-info-circle me-1"></i> Período abierto para modificaciones, altas y liquidación.
+                            </span>
                           </div>
-                          <div class="d-flex flex-wrap gap-2 align-items-center">
-                            <button type="button" class="btn btn-outline-secondary text-nowrap d-none"
-                              id="btn-new-fiscal-period">
-                              <i class="ti ti-calendar-plus me-1"></i> Nuevo Período
+                          <div class="d-flex align-items-center gap-1 flex-nowrap nov-action-icon-group flex-shrink-0">
+                            <button type="button" class="btn btn-outline-secondary btn-sm btn-icon d-none"
+                              id="btn-new-fiscal-period"
+                              title="Abrir Nuevo Período Fiscal"
+                              aria-label="Nuevo Período">
+                              <i class="ti ti-calendar-plus"></i>
                             </button>
-                            <button type="button" class="btn btn-outline-danger text-nowrap d-none"
-                              id="btn-close-fiscal-period" title="Cerrar período fiscal activo (bloquea recibos, depura novedades y aplica bajas de liquidaciones finales)">
-                              <i class="ti ti-lock-check me-1"></i> Cerrar Período
+                            <button type="button" class="btn btn-outline-danger btn-sm btn-icon d-none"
+                              id="btn-close-fiscal-period"
+                              title="Cerrar período fiscal activo (bloquea recibos, depura novedades y aplica bajas de liquidaciones finales)"
+                              aria-label="Cerrar Período">
+                              <i class="ti ti-lock-check"></i>
                             </button>
-                            <button type="button" class="btn btn-outline-info text-nowrap"
-                              id="btn-open-closing-audits" title="Consultar historial de actas de cierre de períodos">
-                              <i class="ti ti-shield-check me-1"></i> Actas de Cierre
+                            <button type="button" class="btn btn-outline-info btn-sm btn-icon"
+                              id="btn-open-closing-audits"
+                              title="Consultar historial de actas de cierre de períodos"
+                              aria-label="Actas de Cierre">
+                              <i class="ti ti-shield-check"></i>
                             </button>
-                            <button type="button" class="btn btn-payroll text-nowrap" id="btn-new-period-header">
-                              <i class="ti ti-plus me-1"></i> Nueva Liquidación
+                            <button type="button" class="btn btn-payroll btn-sm btn-icon"
+                              id="btn-new-period-header"
+                              title="Nueva Liquidación de Sueldos"
+                              aria-label="Nueva Liquidación">
+                              <i class="ti ti-plus"></i>
                             </button>
                           </div>
                         </div>
-                      </div>
-                    </div>
 
-                    <!-- Filtros de Liquidaciones -->
-                    <div class="card shadow-xs mb-2 screen-fixed-header payroll-filter-bar">
-                      <div class="card-body py-2 px-3">
-                        <div class="row g-2 align-items-center">
-                          <div class="col-md-4">
+                        <div class="row g-2 align-items-center border-top pt-2 mt-2">
+                          <div class="col-lg-5 col-md-5">
                             <div class="input-icon">
                               <span class="input-icon-addon"><i class="ti ti-search text-primary"></i></span>
                               <input type="text" id="payroll-period-search" class="form-control form-control-sm"
                                 placeholder="Buscar liquidación por denominación o tipo..." />
                             </div>
                           </div>
-                          <div class="col-md-3">
+                          <div class="col-lg-3 col-md-3">
                             <select id="payroll-period-type-filter" class="form-select form-select-sm">
                               <option value="ALL">Todos los Tipos</option>
                               <option value="MONTHLY">Mensual</option>
@@ -440,15 +443,15 @@
                               <option value="FINAL">Liquidación Final</option>
                             </select>
                           </div>
-                          <div class="col-md-3">
+                          <div class="col-lg-2 col-md-2">
                             <select id="payroll-period-status-filter" class="form-select form-select-sm">
                               <option value="ALL">Todos los Estados</option>
                               <option value="OPEN" selected>En Curso / Abiertas</option>
                               <option value="CLOSED">Histórico Cerradas</option>
                             </select>
                           </div>
-                          <div class="col-md-2 text-end">
-                            <span class="badge bg-purple-lt" id="payroll-active-settlements-badge">0
+                          <div class="col-lg-2 col-md-2 text-end">
+                            <span class="badge bg-purple-lt text-nowrap" id="payroll-active-settlements-badge">0
                               liquidación(es)</span>
                           </div>
                         </div>
@@ -514,32 +517,40 @@
                   <!-- PANE: NOVEDADES PERSISTENTES - CONCEPTOS POR EMPLEADO -->
                   <div class="tab-pane fade" id="pane-nov-pers-emp" role="tabpanel">
                     <div class="card shadow-xs mb-3 card-payroll-accent">
-                      <div class="card-body py-3">
-                        <div class="row g-3 align-items-center">
+                      <div class="card-body py-2 px-3">
+                        <div class="row g-2 align-items-end">
                           <div class="col-md-5">
-                            <label class="form-label small fw-bold mb-1">
-                              <i class="ti ti-user me-1 text-primary"></i> Seleccionar Colaborador:
+                            <label class="form-label small fw-bold mb-1" for="nov-pers-emp-select">
+                              <i class="ti ti-user me-1 text-primary"></i> Colaborador:
                             </label>
                             <select id="nov-pers-emp-select" class="form-select">
                               <option value="">Seleccione un colaborador...</option>
                             </select>
                           </div>
-                          <div class="col-md-7">
+                          <div class="col-md-5">
                             <div id="nov-pers-emp-card"
-                              class="d-none bg-light p-2 rounded border d-flex justify-content-between align-items-center flex-wrap gap-2">
-                              <div>
-                                <span class="fw-bold fs-4 text-dark" id="nov-pers-emp-name">-</span>
-                                <div class="text-muted small">
-                                  Legajo: <strong id="nov-pers-emp-file">-</strong> | CUIL: <span
+                              class="d-none bg-light px-2 py-1 rounded border d-flex justify-content-between align-items-center gap-2">
+                              <div class="min-w-0">
+                                <div class="fw-bold small text-dark text-truncate" id="nov-pers-emp-name">-</div>
+                                <div class="text-muted text-truncate" style="font-size: 0.72rem;">
+                                  Leg: <strong id="nov-pers-emp-file">-</strong> | CUIL: <span
                                     id="nov-pers-emp-cuil">-</span>
                                 </div>
                               </div>
-                              <div class="text-end">
+                              <div class="text-end flex-shrink-0">
                                 <span class="badge bg-purple-lt fw-bold" id="nov-pers-emp-dept">-</span>
-                                <div class="text-muted small mt-1">Básico: <strong class="text-success"
+                                <div class="text-muted" style="font-size: 0.72rem;">Básico: <strong class="text-success"
                                     id="nov-pers-emp-basic">-</strong></div>
                               </div>
                             </div>
+                          </div>
+                          <div class="col-md-2 d-flex flex-nowrap gap-1 justify-content-end align-items-end nov-action-icon-group">
+                            <button type="button" class="btn btn-payroll btn-sm btn-icon"
+                              id="btn-nov-pers-emp-add" disabled
+                              title="Asignar concepto persistente"
+                              aria-label="Asignar Concepto">
+                              <i class="ti ti-plus"></i>
+                            </button>
                           </div>
                         </div>
                       </div>
@@ -553,18 +564,10 @@
                       </div>
                       <div
                         class="card-header bg-light py-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
-                        <div class="d-flex align-items-center gap-2">
-                          <h4 class="card-title mb-0 fs-4">
-                            <i class="ti ti-pin me-1 text-indigo"></i> Conceptos Fijos y Recurrentes Asignados
-                          </h4>
-                          <span class="badge bg-indigo-lt text-nowrap fw-bold" id="nov-pers-emp-count">0
-                            conceptos</span>
-                        </div>
-                        <div>
-                          <button type="button" class="btn btn-payroll btn-sm" id="btn-nov-pers-emp-add" disabled>
-                            <i class="ti ti-plus me-1"></i> Asignar Concepto
-                          </button>
-                        </div>
+                        <h4 class="card-title mb-0 fs-4">
+                          <i class="ti ti-pin me-1 text-indigo"></i> Conceptos Fijos y Recurrentes Asignados
+                        </h4>
+                        <span class="badge bg-indigo-lt text-nowrap fw-bold" id="nov-pers-emp-count">0 conceptos</span>
                       </div>
                       <div class="table-responsive">
                         <table class="table table-vcenter card-table table-hover table-striped mb-0">
@@ -593,32 +596,51 @@
                   <!-- PANE: NOVEDADES PERSISTENTES - EMPLEADOS POR CONCEPTO -->
                   <div class="tab-pane fade" id="pane-nov-pers-con" role="tabpanel">
                     <div class="card shadow-xs mb-3 card-payroll-accent">
-                      <div class="card-body py-3">
-                        <div class="row g-3 align-items-center">
+                      <div class="card-body py-2 px-3">
+                        <div class="row g-2 align-items-end">
                           <div class="col-md-5">
-                            <label class="form-label small fw-bold mb-1">
-                              <i class="ti ti-variable me-1 text-primary"></i> Seleccionar Concepto Individual
-                              Persistente:
+                            <label class="form-label small fw-bold mb-1" for="nov-pers-con-select">
+                              <i class="ti ti-variable me-1 text-primary"></i> Concepto Persistente:
                             </label>
                             <select id="nov-pers-con-select" class="form-select">
                               <option value="">Seleccione un concepto...</option>
                             </select>
                           </div>
-                          <div class="col-md-7">
+                          <div class="col-md-5">
                             <div id="nov-pers-con-card"
-                              class="d-none bg-light p-2 rounded border d-flex justify-content-between align-items-center flex-wrap gap-2">
-                              <div>
-                                <span class="fw-bold fs-4 text-dark" id="nov-pers-con-title">-</span>
-                                <div class="text-muted small">
-                                  Tipo: <span class="badge bg-blue-lt" id="nov-pers-con-type">-</span> | Entrada:
+                              class="d-none bg-light px-2 py-1 rounded border d-flex justify-content-between align-items-center gap-2">
+                              <div class="min-w-0">
+                                <div class="fw-bold small text-dark text-truncate" id="nov-pers-con-title">-</div>
+                                <div class="text-muted text-truncate" style="font-size: 0.72rem;">
+                                  <span class="badge bg-blue-lt" id="nov-pers-con-type">-</span> | Entrada:
                                   <strong id="nov-pers-con-datatype">-</strong>
                                 </div>
                               </div>
-                              <div class="text-end">
+                              <div class="text-end flex-shrink-0">
                                 <span class="badge bg-azure-lt fw-bold" id="nov-pers-con-calctype">-</span>
-                                <div class="text-muted small mt-1 font-monospace" id="nov-pers-con-formula">-</div>
+                                <div class="text-muted font-monospace text-truncate" style="font-size: 0.72rem; max-width: 150px;" id="nov-pers-con-formula">-</div>
                               </div>
                             </div>
+                          </div>
+                          <div class="col-md-2 d-flex flex-nowrap gap-1 justify-content-end align-items-end nov-action-icon-group">
+                            <button type="button" class="btn btn-outline-success btn-sm btn-icon"
+                              id="btn-nov-pers-con-excel" disabled
+                              title="Importar novedades desde archivo Excel"
+                              aria-label="Importar Excel">
+                              <i class="ti ti-file-spreadsheet"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-primary btn-sm btn-icon"
+                              id="btn-nov-pers-con-cct" disabled
+                              title="Asignar concepto a todo un Convenio Colectivo"
+                              aria-label="Asignar por CCT">
+                              <i class="ti ti-certificate"></i>
+                            </button>
+                            <button type="button" class="btn btn-payroll btn-sm btn-icon"
+                              id="btn-nov-pers-con-add" disabled
+                              title="Asignar a colaborador(es) específico(s)"
+                              aria-label="Asignar Colaborador(es)">
+                              <i class="ti ti-user-plus"></i>
+                            </button>
                           </div>
                         </div>
                       </div>
@@ -632,27 +654,10 @@
                       </div>
                       <div
                         class="card-header bg-light py-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
-                        <div class="d-flex align-items-center gap-2">
-                          <h4 class="card-title mb-0 fs-4">
-                            <i class="ti ti-users-group me-1 text-indigo"></i> Colaboradores con este Concepto Asignado
-                          </h4>
-                          <span class="badge bg-indigo-lt text-nowrap fw-bold" id="nov-pers-con-count">0
-                            colaboradores</span>
-                        </div>
-                        <div class="d-flex align-items-center gap-1 flex-wrap">
-                          <button type="button" class="btn btn-outline-success btn-sm py-1 px-2 text-nowrap"
-                            id="btn-nov-pers-con-excel" disabled title="Importar novedades desde archivo Excel">
-                            <i class="ti ti-file-spreadsheet me-1"></i> Importar Excel
-                          </button>
-                          <button type="button" class="btn btn-outline-primary btn-sm py-1 px-2 text-nowrap"
-                            id="btn-nov-pers-con-cct" disabled title="Asignar concepto a todo un Convenio Colectivo">
-                            <i class="ti ti-certificate me-1"></i> Asignar por CCT
-                          </button>
-                          <button type="button" class="btn btn-payroll btn-sm py-1 px-2 text-nowrap"
-                            id="btn-nov-pers-con-add" disabled title="Asignar a colaborador(es) específico(s)">
-                            <i class="ti ti-user-plus me-1"></i> Asignar Colaborador(es)
-                          </button>
-                        </div>
+                        <h4 class="card-title mb-0 fs-4">
+                          <i class="ti ti-users-group me-1 text-indigo"></i> Colaboradores con este Concepto Asignado
+                        </h4>
+                        <span class="badge bg-indigo-lt text-nowrap fw-bold" id="nov-pers-con-count">0 colaboradores</span>
                       </div>
                       <div class="table-responsive">
                         <table class="table table-vcenter card-table table-hover table-striped mb-0">
@@ -681,8 +686,7 @@
                   <!-- PANE: NOVEDADES PERSISTENTES - EMBARGOS DE HABERES -->
                   <div class="tab-pane fade" id="pane-payroll-embargoes" role="tabpanel">
                     <!-- Tarjetas de Métricas Resumen -->
-                    <!-- Tarjetas de Métricas Resumen -->
-                    <div class="row g-2 mb-3">
+                    <div class="row g-2 mb-2">
                       <div class="col-sm-6 col-lg-3">
                         <div class="card card-sm shadow-xs border-0 border-start border-primary border-3">
                           <div class="card-body py-2 px-3">
@@ -759,28 +763,29 @@
                       </div>
 
                       <div
-                        class="card-header bg-light py-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        class="card-header bg-light py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
                         <div class="d-flex align-items-center gap-2">
                           <h4 class="card-title mb-0 fs-4 text-dark fw-bold">
                             <i class="ti ti-scale text-primary me-1"></i> Órdenes Judiciales y Retenciones de Haberes
                           </h4>
                           <span class="badge bg-primary-lt fw-bold" id="embargoes-badge-total">0 registros</span>
                         </div>
-                        <div class="d-flex align-items-center gap-2 flex-wrap">
-                          <div class="input-icon" style="min-width: 220px;">
+                        <div class="d-flex align-items-center gap-1 flex-nowrap nov-action-icon-group">
+                          <div class="input-icon" style="width: 210px;">
                             <span class="input-icon-addon"><i class="ti ti-search text-muted"></i></span>
                             <input type="text" class="form-control form-control-sm" id="embargoes-search-input"
-                              placeholder="Buscar por autos, juzgado, legajo..." />
+                              placeholder="Autos, juzgado, legajo..." />
                           </div>
-                          <select class="form-select form-select-sm" id="embargoes-filter-status" style="width: 140px;">
+                          <select class="form-select form-select-sm" id="embargoes-filter-status" style="width: 135px;">
                             <option value="ALL">Todos los Estados</option>
                             <option value="ACTIVE" selected>Activos</option>
                             <option value="COMPLETED">Completados</option>
                             <option value="SUSPENDED">Suspendidos</option>
                             <option value="CANCELLED">Cancelados</option>
                           </select>
-                          <button type="button" class="btn btn-primary btn-sm" id="btn-new-embargo">
-                            <i class="ti ti-plus me-1"></i> Registrar Embargo
+                          <button type="button" class="btn btn-payroll btn-sm btn-icon" id="btn-new-embargo"
+                            title="Registrar Embargo Judicial" aria-label="Registrar Embargo">
+                            <i class="ti ti-plus"></i>
                           </button>
                         </div>
                       </div>
@@ -915,23 +920,11 @@
                             </select>
                           </div>
                           <div class="col-md-3 d-flex flex-nowrap gap-1 justify-content-end align-items-end nov-action-icon-group">
-                            <button type="button" class="btn btn-outline-indigo btn-sm btn-icon"
-                              id="btn-nov-nopers-con-open-matrix" disabled
-                              title="Abrir Planilla Ágil Multiconcepto y arrastre de período anterior"
-                              aria-label="Abrir Grilla Multiconcepto">
-                              <i class="ti ti-layout-grid"></i>
-                            </button>
                             <button type="button" class="btn btn-outline-success btn-sm btn-icon"
                               id="btn-nov-nopers-con-import-matrix-excel" disabled
                               title="Importar Excel Multiconcepto (Columna 1 = Legajo, encabezados = Códigos de Concepto)"
                               aria-label="Importar Excel Multiconcepto">
                               <i class="ti ti-file-import"></i>
-                            </button>
-                            <button type="button" class="btn btn-outline-secondary btn-sm btn-icon"
-                              id="btn-nov-nopers-con-import-excel" disabled
-                              title="Importar novedades desde Excel/CSV para el concepto seleccionado"
-                              aria-label="Importar Excel del concepto">
-                              <i class="ti ti-file-spreadsheet text-success"></i>
                             </button>
                             <button type="button" class="btn btn-outline-primary btn-sm btn-icon"
                               id="btn-nov-nopers-con-batch-sheet" disabled
@@ -991,166 +984,6 @@
                             </tr>
                           </tbody>
                         </table>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- PANE: PLANILLA ÁGIL MULTICONCEPTO (MATRIZ EMPLEADO x CONCEPTOS + EXCEL + ARRASTRE) -->
-                  <div class="tab-pane fade" id="pane-nov-nopers-matrix" role="tabpanel">
-                    <div class="card shadow-xs mb-3 card-payroll-accent">
-                      <div class="card-body py-3">
-                        <div class="row g-2 align-items-end">
-                          <div class="col-lg-5 col-md-5">
-                            <label class="form-label small fw-bold mb-1" for="nov-matrix-period-select">
-                              <i class="ti ti-calendar-time me-1 text-primary"></i> Liquidación / Período Destino:
-                            </label>
-                            <select id="nov-matrix-period-select" class="form-select">
-                              <option value="">Seleccione una liquidación...</option>
-                            </select>
-                          </div>
-                          <div class="col-lg-5 col-md-5">
-                            <label class="form-label small fw-bold mb-1" for="nov-matrix-concept-picker">
-                              <i class="ti ti-columns-3 me-1 text-indigo"></i> Agregar Concepto como Columna:
-                            </label>
-                            <select id="nov-matrix-concept-picker" class="form-select">
-                              <option value="">Seleccione un concepto para agregar...</option>
-                            </select>
-                          </div>
-                          <div class="col-lg-2 col-md-2 d-flex flex-nowrap gap-1 justify-content-end align-items-end nov-action-icon-group">
-                            <button type="button" class="btn btn-outline-secondary btn-sm btn-icon"
-                              id="btn-nov-matrix-load-current-concepts"
-                              title="Cargar como columnas los conceptos que ya poseen novedades en este período"
-                              aria-label="Con datos actuales">
-                              <i class="ti ti-list-check"></i>
-                            </button>
-                            <button type="button" class="btn btn-outline-indigo btn-sm btn-icon"
-                              id="btn-nov-matrix-open-carryover"
-                              title="Copiar legajos o clonar novedades desde una liquidación anterior"
-                              aria-label="Copiar de período anterior">
-                              <i class="ti ti-copy"></i>
-                            </button>
-                            <button type="button" class="btn btn-outline-success btn-sm btn-icon"
-                              id="btn-nov-matrix-import-excel"
-                              title="Importar novedades desde archivo Excel Multiconcepto"
-                              aria-label="Importar Excel Multiconcepto">
-                              <i class="ti ti-file-spreadsheet"></i>
-                            </button>
-                            <button type="button" class="btn btn-outline-danger btn-sm btn-icon"
-                              id="btn-nov-matrix-clear-cols"
-                              title="Ocultar todas las columnas seleccionadas"
-                              aria-label="Limpiar columnas">
-                              <i class="ti ti-layout-off"></i>
-                            </button>
-                          </div>
-                        </div>
-
-                        <div class="mt-2 pt-2 border-top d-flex align-items-center gap-2 flex-wrap">
-                          <span class="text-muted small fw-semibold"><i class="ti ti-columns me-1"></i>Columnas activas:</span>
-                          <div id="nov-matrix-selected-chips" class="d-flex align-items-center gap-1 flex-wrap">
-                            <span class="text-muted small fst-italic">Ninguna columna seleccionada</span>
-                          </div>
-                        </div>
-
-                        <div id="nov-matrix-readonly-alert" class="alert alert-warning py-2 small mb-0 mt-2 d-none">
-                          <i class="ti ti-lock me-1"></i> <strong>Período Cerrado:</strong> Esta liquidación está cerrada; la grilla funciona en modo de solo lectura y no admite guardar cambios.
-                        </div>
-
-                        <div id="nov-matrix-carryover-banner" class="alert alert-info py-2 small mb-0 mt-2 d-none d-flex align-items-center justify-content-between gap-2">
-                          <div id="nov-matrix-carryover-banner-text"></div>
-                          <button type="button" class="btn-close flex-shrink-0" id="btn-nov-matrix-dismiss-carryover-banner" aria-label="Cerrar"></button>
-                        </div>
-
-                        <div id="nov-matrix-legal-alert" class="alert alert-warning py-2 small mb-0 mt-2 d-none"></div>
-                      </div>
-                    </div>
-
-                    <div class="card shadow-xs position-relative">
-                      <div id="nov-matrix-spinner"
-                        class="position-absolute top-50 start-50 translate-middle d-none z-index-10">
-                        <div class="spinner-border text-primary" role="status"></div>
-                      </div>
-
-                      <div class="card-header bg-light py-2 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
-                        <div class="d-flex align-items-center gap-2 flex-wrap">
-                          <div class="input-icon" style="width: 230px;">
-                            <span class="input-icon-addon"><i class="ti ti-search text-muted"></i></span>
-                            <input type="text" id="nov-matrix-search" class="form-control form-control-sm"
-                              placeholder="Legajo, colaborador o CUIL..." />
-                          </div>
-                          <select id="nov-matrix-dept-filter" class="form-select form-select-sm" style="width: 170px;">
-                            <option value="">Todos los sectores</option>
-                          </select>
-                          <select id="nov-matrix-view-filter" class="form-select form-select-sm" style="width: 195px;">
-                            <option value="ALL">Todos los legajos</option>
-                            <option value="WITH_DATA">Solo con valores</option>
-                            <option value="MODIFIED">Solo modificados</option>
-                            <option value="CARRIED">Solo arrastre período ant.</option>
-                            <option value="INVALID">Solo con error</option>
-                          </select>
-                        </div>
-
-                        <div class="d-flex align-items-center gap-1 flex-nowrap nov-action-icon-group">
-                          <button type="button" class="btn btn-outline-primary btn-sm btn-icon"
-                            id="btn-nov-matrix-smart-paste" disabled
-                            title="Pegar tabla desde Excel emparejando por Legajo o CUIL en columna 1"
-                            aria-label="Pegar por Legajo o CUIL">
-                            <i class="ti ti-clipboard-list"></i>
-                          </button>
-                          <button type="button" class="btn btn-outline-secondary btn-sm btn-icon"
-                            id="btn-nov-matrix-undo" disabled
-                            title="Deshacer el último pegado o arrastre en borrador"
-                            aria-label="Deshacer">
-                            <i class="ti ti-arrow-back-up"></i>
-                          </button>
-                          <span class="badge bg-secondary-lt fw-semibold text-nowrap" id="nov-matrix-pending-badge">
-                            Sin cambios pendientes
-                          </span>
-                          <button type="button" class="btn btn-primary btn-sm btn-icon"
-                            id="btn-nov-matrix-save" disabled
-                            title="Guardar cambios pendientes en el período"
-                            aria-label="Guardar Cambios">
-                            <i class="ti ti-device-floppy"></i>
-                          </button>
-                        </div>
-                      </div>
-
-                      <div id="nov-matrix-empty-state" class="card-body text-center py-5 text-muted">
-                        <div class="mb-2">
-                          <i class="ti ti-table-plus fs-1 text-indigo"></i>
-                        </div>
-                        <h4 class="mb-1">Planilla Ágil Multiconcepto</h4>
-                        <p class="small text-muted mb-3">
-                          Agregá uno o más conceptos no persistentes arriba, cargá los conceptos ya utilizados o arrastrá la nómina del período anterior.<br>
-                          Soporta navegación con <kbd>Enter</kbd> / <kbd>Tab</kbd> / <kbd>Flechas</kbd> y pegado directo <kbd>Ctrl+V</kbd> desde Excel o Google Sheets.
-                        </p>
-                        <div class="d-flex justify-content-center gap-2 flex-wrap">
-                          <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-nov-matrix-empty-load-current">
-                            <i class="ti ti-list-check me-1"></i> Cargar conceptos con datos actuales
-                          </button>
-                          <button type="button" class="btn btn-indigo btn-sm" id="btn-nov-matrix-empty-carryover">
-                            <i class="ti ti-copy me-1"></i> Copiar del período anterior
-                          </button>
-                          <button type="button" class="btn btn-outline-success btn-sm" id="btn-nov-matrix-empty-import-excel">
-                            <i class="ti ti-file-spreadsheet me-1"></i> Importar Excel Multiconcepto
-                          </button>
-                        </div>
-                      </div>
-
-                      <div class="card-body p-0 d-none" id="nov-matrix-table-card-body">
-                        <div class="table-responsive nov-matrix-table-wrap" id="nov-matrix-table-wrap">
-                          <table class="table table-sm table-vcenter table-hover mb-0" id="nov-matrix-table">
-                            <thead id="nov-matrix-thead"></thead>
-                            <tbody id="nov-matrix-tbody"></tbody>
-                            <tfoot id="nov-matrix-tfoot"></tfoot>
-                          </table>
-                        </div>
-                        <div class="px-3 py-2 bg-light border-top d-flex justify-content-between align-items-center flex-wrap gap-2 small text-muted">
-                          <div>
-                            <i class="ti ti-keyboard me-1"></i>
-                            Tip Excel: pegá un rango <kbd>Ctrl+V</kbd> directamente sobre cualquier celda (acepta <code>1.250,50</code>, <code>$</code>, <code>%</code> y horas <code>HH:MM</code>). Usá <kbd>Enter</kbd>/<kbd>↓</kbd> vertical y <kbd>Tab</kbd>/<kbd>Alt+→</kbd> horizontal.
-                          </div>
-                          <span id="nov-matrix-visible-count">0 legajos visibles</span>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -1874,66 +1707,77 @@
 
                   <!-- PANE 6b: ABM TIPOS DE LIQUIDACIÓN -->
                   <div class="tab-pane fade" id="pane-payroll-settlement-types" role="tabpanel">
-                    <div class="card shadow-xs card-payroll-accent d-flex flex-column" style="min-height: 0;">
-                      <div class="card-header bg-light py-2 px-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
-                        <div class="d-flex align-items-center gap-2">
-                          <span class="avatar avatar-sm bg-indigo-lt text-indigo rounded">
-                            <i class="ti ti-category fs-2"></i>
-                          </span>
-                          <div>
-                            <h3 class="card-title mb-0" style="font-size: 0.98rem;">Tipos de Liquidación Configurables</h3>
-                            <div class="text-muted small" style="font-size: 0.72rem;">
-                              Defina los tipos de liquidación (Mensual, Anticipos, Bonos, Retroactivos), su prefijo de conceptos y alcance ARCA LSD
+                    <div class="card shadow-xs mb-3 card-payroll-accent">
+                      <div class="card-body py-2 px-3">
+                        <div class="row g-2 align-items-center">
+                          <div class="col-lg-5 col-md-12 d-flex align-items-center gap-2">
+                            <span class="avatar avatar-sm bg-indigo-lt text-indigo rounded flex-shrink-0">
+                              <i class="ti ti-category fs-2"></i>
+                            </span>
+                            <div class="min-w-0">
+                              <h3 class="card-title mb-0" style="font-size: 0.98rem;">Tipos de Liquidación Configurables</h3>
+                              <div class="text-muted small text-truncate" style="font-size: 0.72rem;"
+                                title="Si incluye en LSD ARCA, los conceptos liquidables requieren código ARCA (los auxiliares quedan exceptuados)">
+                                Prefijos, reglas ARCA LSD y habilitación para retroactivos (requiere código ARCA si incluye en LSD)
+                              </div>
                             </div>
                           </div>
-                        </div>
-                        <div class="d-flex align-items-center gap-2 flex-wrap">
-                          <div class="input-icon" style="width: 240px;">
-                            <span class="input-icon-addon"><i class="ti ti-search"></i></span>
-                            <input type="text" class="form-control form-control-sm" id="settlement-types-search" placeholder="Buscar denominación, código o prefijo...">
+                          <div class="col-lg-3 col-md-5">
+                            <div class="input-icon">
+                              <span class="input-icon-addon"><i class="ti ti-search text-primary"></i></span>
+                              <input type="text" class="form-control form-control-sm" id="settlement-types-search"
+                                placeholder="Buscar nombre, código o prefijo...">
+                            </div>
                           </div>
-                          <span class="badge bg-indigo-lt" id="settlement-types-summary-badge">0 tipos</span>
-                          <button type="button" class="btn btn-primary btn-sm" id="btn-open-new-settlement-type">
-                            <i class="ti ti-plus me-1"></i> Nuevo Tipo de Liquidación
-                          </button>
+                          <div class="col-lg-4 col-md-7 d-flex align-items-center justify-content-md-end gap-2 flex-nowrap">
+                            <span class="badge bg-indigo-lt text-nowrap" id="settlement-types-summary-badge">0 tipos</span>
+                            <button type="button" class="btn btn-primary btn-sm text-nowrap" id="btn-open-new-settlement-type">
+                              <i class="ti ti-plus me-1"></i> Nuevo Tipo de Liquidación
+                            </button>
+                          </div>
                         </div>
                       </div>
+                    </div>
 
-                      <div class="card-body p-2">
-                        <div class="alert alert-info py-2 px-3 mb-2 d-flex align-items-center gap-2 small">
-                          <i class="ti ti-info-circle fs-3 flex-shrink-0"></i>
-                          <div>
-                            Si un tipo tiene <strong>Incluye en Libro de Sueldos Digital = Sí</strong>, todo concepto liquidable (Remunerativo, No Remunerativo o Deducción) creado para ese tipo deberá vincularse obligatoriamente a un código de <strong>Concepto ARCA</strong>. Las variables de tipo <em>Auxiliar de Cálculo</em> quedan exceptuadas.
-                          </div>
+                    <div class="card shadow-xs position-relative">
+                      <div class="table-responsive">
+                        <table class="table table-sm table-vcenter card-table table-hover mb-0 settlement-types-table">
+                          <thead>
+                            <tr>
+                              <th>Denominación y Código</th>
+                              <th class="text-center text-nowrap">Prefijo</th>
+                              <th class="text-center text-nowrap">LSD ARCA</th>
+                              <th class="text-center text-nowrap">Días</th>
+                              <th class="text-center text-nowrap">Aportes</th>
+                              <th class="text-center text-nowrap">Retro.</th>
+                              <th class="text-center text-nowrap">Baja</th>
+                              <th class="text-center text-nowrap">Uso</th>
+                              <th class="text-center text-nowrap">Estado</th>
+                              <th class="w-1 text-end text-nowrap settlement-types-actions-col">Acciones</th>
+                            </tr>
+                          </thead>
+                          <tbody id="settlement-types-table-body">
+                            <tr>
+                              <td colspan="10" class="text-center py-4 text-muted">Cargando tipos de liquidación...</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="card-footer d-flex align-items-center justify-content-between py-2 border-top"
+                        id="settlement-types-pagination-container">
+                        <div class="d-flex align-items-center gap-2">
+                          <span class="text-muted small">Mostrar:</span>
+                          <select id="settlement-types-page-size-select" class="form-select form-select-sm"
+                            style="width: 70px;">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                          </select>
+                          <span class="text-muted small ms-1" id="settlement-types-pagination-info">Mostrando 0 tipos de liquidación</span>
                         </div>
-
-                        <div class="card border mb-0">
-                          <div class="card-body p-0">
-                            <div class="table-responsive" style="max-height: 480px; overflow: auto;">
-                              <table class="table table-sm table-vcenter table-hover mb-0">
-                                <thead class="table-light" style="position: sticky; top: 0; z-index: 2;">
-                                  <tr>
-                                    <th>Denominación y Código</th>
-                                    <th class="text-center">Prefijo</th>
-                                    <th class="text-center">LSD ARCA</th>
-                                    <th class="text-center">Días Base</th>
-                                    <th class="text-center">Aportes / Ganancias</th>
-                                    <th class="text-center">Retroactivos</th>
-                                    <th class="text-center">Baja Legajo</th>
-                                    <th class="text-center">Uso</th>
-                                    <th class="text-center">Estado</th>
-                                    <th class="text-end">Acciones</th>
-                                  </tr>
-                                </thead>
-                                <tbody id="settlement-types-table-body">
-                                  <tr>
-                                    <td colspan="10" class="text-center py-4 text-muted">Cargando tipos de liquidación...</td>
-                                  </tr>
-                                </tbody>
-                              </table>
-                            </div>
-                          </div>
-                        </div>
+                        <ul class="pagination pagination-sm m-0 ms-auto" id="settlement-types-pagination-list">
+                          <!-- Dinámico vía matricesAndSettings.view.js -->
+                        </ul>
                       </div>
                     </div>
                   </div>

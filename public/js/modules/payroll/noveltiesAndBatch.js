@@ -30,7 +30,16 @@ import {
   isOvertimeHoursConcept,
   isSensitiveDeductionOrAdvance,
   isConceptCompatibleWithPeriodType,
+  parseMultiConceptExcelMatrix,
 } from '../../utils/clipboardMatrixParser.js?v=payroll-5.3';
+
+function getInputTypeUnitLabel(inputType) {
+  if (inputType === 'HOURS') return 'hs';
+  if (inputType === 'AMOUNT') return '$';
+  if (inputType === 'PERCENTAGE') return '%';
+  if (inputType === 'NONE') return 'Asig.';
+  return 'Cant.';
+}
 
 class MixinMethods {
   async fetchActiveEmployees() {
@@ -1068,17 +1077,13 @@ class MixinMethods {
   clearNovNoPersConView() {
     const periodId = document.getElementById('nov-nopers-con-period-select')?.value;
     const isClosed = periodId ? this.isPeriodClosed(periodId) : true;
-    const matrixBtn = document.getElementById('btn-nov-nopers-con-open-matrix');
     const matrixExcelBtn = document.getElementById('btn-nov-nopers-con-import-matrix-excel');
-    if (matrixBtn) matrixBtn.disabled = !periodId;
     if (matrixExcelBtn) matrixExcelBtn.disabled = !periodId || isClosed;
 
     const addBtn = document.getElementById('btn-nov-nopers-con-add');
     const batchBtn = document.getElementById('btn-nov-nopers-con-batch-sheet');
-    const importBtn = document.getElementById('btn-nov-nopers-con-import-excel');
     if (addBtn) addBtn.disabled = true;
     if (batchBtn) batchBtn.disabled = true;
-    if (importBtn) importBtn.disabled = true;
 
     const tbody = document.getElementById('nov-nopers-con-table-body');
     if (tbody) {
@@ -1095,16 +1100,12 @@ class MixinMethods {
     }
 
     const isClosed = this.isPeriodClosed(periodId);
-    const matrixBtn = document.getElementById('btn-nov-nopers-con-open-matrix');
     const matrixExcelBtn = document.getElementById('btn-nov-nopers-con-import-matrix-excel');
     const addBtn = document.getElementById('btn-nov-nopers-con-add');
     const batchBtn = document.getElementById('btn-nov-nopers-con-batch-sheet');
-    const importBtn = document.getElementById('btn-nov-nopers-con-import-excel');
-    if (matrixBtn) matrixBtn.disabled = !periodId;
     if (matrixExcelBtn) matrixExcelBtn.disabled = isClosed;
     if (addBtn) addBtn.disabled = isClosed;
     if (batchBtn) batchBtn.disabled = isClosed;
-    if (importBtn) importBtn.disabled = isClosed;
 
     const spinner = document.getElementById('nov-nopers-con-spinner');
     if (spinner) spinner.classList.remove('d-none');
@@ -1224,10 +1225,10 @@ class MixinMethods {
         : 'Novedad individual no persistente';
     }
 
-    // Manejo de Colaborador
+    // Manejo de Colaborador (solo fijar si viene explícito por parámetro o edición, nunca desde la otra pestaña)
     const empSelect = document.getElementById('period-novelty-employee-select');
     const empStatic = document.getElementById('period-novelty-employee-static');
-    const targetEmpId = employeeId || novelty?.employeeId || document.getElementById('nov-nopers-emp-select')?.value;
+    const targetEmpId = employeeId || novelty?.employeeId || null;
     const employees = await this.fetchActiveEmployees();
 
     if (targetEmpId) {
@@ -1238,6 +1239,8 @@ class MixinMethods {
       empStatic.textContent = emp ? `${emp.fileNumber} - ${emp.lastName}, ${emp.firstName}` : targetEmpId;
       empStatic.dataset.empId = targetEmpId;
     } else {
+      delete empStatic.dataset.empId;
+      empStatic.textContent = '';
       empStatic.classList.add('d-none');
       showSelect(empSelect);
       empSelect.required = true;
@@ -1246,10 +1249,10 @@ class MixinMethods {
       updateSearchableSelect(empSelect, empOpts, '');
     }
 
-    // Manejo de Concepto
+    // Manejo de Concepto (solo fijar si viene explícito por parámetro o edición, nunca desde la otra pestaña)
     const conSelect = document.getElementById('period-novelty-concept-select');
     const conStatic = document.getElementById('period-novelty-concept-static');
-    const targetConId = conceptId || novelty?.conceptId || document.getElementById('nov-nopers-con-select')?.value;
+    const targetConId = conceptId || novelty?.conceptId || null;
     const targetPeriodType = periodObj?.periodType || 'MONTHLY';
     const nonPersConcepts = await this.fetchIndividualConcepts(false, targetPeriodType);
 
@@ -1263,6 +1266,8 @@ class MixinMethods {
       this.updatePeriodNoveltyModalHint(con);
       renderDynamicNoveltyControl('period-novelty-dynamic-container', con, novelty || {});
     } else {
+      delete conStatic.dataset.conceptId;
+      conStatic.textContent = '';
       conStatic.classList.add('d-none');
       showSelect(conSelect);
       conSelect.required = true;
@@ -1283,6 +1288,57 @@ class MixinMethods {
     }
 
     getBootstrapModal(document.getElementById('modal-period-novelty-form'))?.show();
+  }
+
+  focusPeriodNoveltyField({ preferValue = false } = {}) {
+    const applyFocus = () => {
+      const empSelect = document.getElementById('period-novelty-employee-select');
+      const conSelect = document.getElementById('period-novelty-concept-select');
+      const valInput = document.getElementById('period-novelty-val-input');
+
+      const empReady =
+        !document.getElementById('period-novelty-employee-static')?.classList.contains('d-none') ||
+        Boolean(empSelect?.value);
+      const conReady =
+        !document.getElementById('period-novelty-concept-static')?.classList.contains('d-none') ||
+        Boolean(conSelect?.value);
+
+      if (valInput && valInput.type !== 'hidden' && !valInput.disabled && (preferValue || (empReady && conReady))) {
+        conSelect?.tomselect?.close?.();
+        conSelect?.tomselect?.blur?.();
+        empSelect?.tomselect?.close?.();
+        empSelect?.tomselect?.blur?.();
+        valInput.focus();
+        if (typeof valInput.select === 'function') {
+          valInput.select();
+        }
+        return;
+      }
+
+      if (!conReady && conSelect) {
+        if (conSelect.tomselect?.focus) {
+          conSelect.tomselect.focus();
+        } else {
+          conSelect.focus();
+        }
+        return;
+      }
+
+      if (!empReady && empSelect) {
+        if (empSelect.tomselect?.focus) {
+          empSelect.tomselect.focus();
+        } else {
+          empSelect.focus();
+        }
+        return;
+      }
+
+      if (valInput && valInput.type === 'hidden') {
+        document.getElementById('period-novelty-notes')?.focus();
+      }
+    };
+
+    requestAnimationFrame(() => setTimeout(applyFocus, 25));
   }
 
   updatePeriodNoveltyModalHint(concept) {
@@ -1799,191 +1855,584 @@ class MixinMethods {
   }
 
   // -------------------------------------------------------------------------
-  // 6. IMPORTADOR DE NOVEDADES DESDE EXCEL / CSV (#modal-novelties-import-excel)
+  // 6. ARRASTRE DE PERÍODO ANTERIOR Y EXCEL MULTICONCEPTO COMPARTIDOS
   // -------------------------------------------------------------------------
 
-  async openExcelImportModal() {
-    const periodId = document.getElementById('nov-nopers-con-period-select')?.value;
-    const conceptId = document.getElementById('nov-nopers-con-select')?.value;
-    if (!periodId || !conceptId) {
-      showToast('Seleccione una liquidación y un concepto para importar novedades', 'warning');
+  setupNoveltiesSharedModalHandlers() {
+    if (this._novSharedModalHandlersBound) return;
+    this._novSharedModalHandlersBound = true;
+
+    document.getElementById('btn-nov-nopers-con-import-matrix-excel')?.addEventListener('click', () => {
+      const targetPeriodId =
+        document.getElementById('nov-nopers-con-period-select')?.value || this.activePayrollPeriodId;
+      if (!targetPeriodId) {
+        showToast('Seleccione una liquidación destino primero', 'warning');
+        return;
+      }
+      this.openMatrixExcelImportModal({ periodId: targetPeriodId });
+    });
+
+    document.getElementById('btn-download-matrix-excel-template')?.addEventListener('click', () => this.downloadMatrixExcelTemplate());
+    document.getElementById('nov-matrix-excel-file-input')?.addEventListener('change', (e) => this.handleMatrixExcelFileChange(e));
+    document.getElementById('nov-matrix-excel-skip-errors')?.addEventListener('change', () => this.updateMatrixExcelActionButtons());
+    document.getElementById('btn-confirm-matrix-excel-import')?.addEventListener('click', () => this.confirmMatrixExcelDirectImport());
+
+    document.getElementById('nov-carryover-source-period')?.addEventListener('change', (e) => {
+      this.loadCarryoverPreview(e.target.value || null);
+    });
+    document.querySelectorAll('input[name="nov-carryover-mode"]').forEach((radio) => {
+      radio.addEventListener('change', () => this.refreshCarryoverLegalWarning());
+    });
+    document.getElementById('btn-apply-nov-carryover')?.addEventListener('click', () => this.applyCarryoverToTarget());
+  }
+
+  async openCarryoverModal({ targetMode = 'SINGLE', periodId, conceptIds = [] } = {}) {
+    if (!periodId) {
+      showToast('Seleccione una liquidación primero', 'warning');
       return;
     }
 
-    const period = this.payrollPeriods.find((p) => p.id === periodId);
-    const concepts = await this.fetchIndividualConcepts(false, period?.periodType);
-    const concept = concepts.find((c) => c.id === conceptId);
+    this._carryoverModalCfg = {
+      targetMode,
+      periodId,
+      fixedConceptIds: conceptIds,
+      previewData: null,
+    };
 
-    this.excelImportConcept = concept;
-    this.excelImportPeriod = period;
-    this.excelImportValidRows = [];
+    const modeZero = document.getElementById('nov-carryover-mode-zero');
+    if (modeZero) modeZero.checked = true;
+    const conflictEmpty = document.getElementById('nov-carryover-conflict-empty');
+    if (conflictEmpty) conflictEmpty.checked = true;
+    const incNotes = document.getElementById('nov-carryover-include-notes');
+    if (incNotes) incNotes.checked = true;
 
-    document.getElementById('modal-import-excel-subtitle').textContent = `Período: ${period ? period.settlementName : ''} | Concepto: [${concept?.code}] ${concept?.name}`;
-    document.getElementById('novelties-file-input').value = '';
-    document.getElementById('novelties-import-alert')?.classList.add('d-none');
-    document.getElementById('novelties-import-preview-section')?.classList.add('d-none');
-    document.getElementById('btn-confirm-import-novelties').disabled = true;
+    const legalWarn = document.getElementById('nov-carryover-legal-warning');
+    if (legalWarn) legalWarn.classList.add('d-none');
 
-    getBootstrapModal(document.getElementById('modal-novelties-import-excel'))?.show();
+    const srcSelect = document.getElementById('nov-carryover-source-period');
+    if (srcSelect) {
+      srcSelect.innerHTML = '<option value="">Buscando liquidaciones anteriores...</option>';
+      srcSelect.disabled = true;
+    }
+
+    const applyBtn = document.getElementById('btn-apply-nov-carryover');
+    if (applyBtn) applyBtn.disabled = true;
+
+    getBootstrapModal(document.getElementById('modal-nov-carryover'))?.show();
+    await this.loadCarryoverPreview(null, true);
   }
 
-  downloadNoveltyTemplateCsv() {
-    if (!this.excelImportConcept) return;
+  async loadCarryoverPreview(sourcePeriodId = null, populatePeriods = false) {
+    const cfg = this._carryoverModalCfg;
+    if (!cfg) return;
 
-    const employees = this.batchSheetEmployees || [];
-    let csvContent = 'Legajo;CUIL;Valor;Observaciones\r\n';
+    const infoEl = document.getElementById('nov-carryover-origin-info');
+    const applyBtn = document.getElementById('btn-apply-nov-carryover');
+    const srcSelect = document.getElementById('nov-carryover-source-period');
 
-    employees.forEach((e) => {
-      csvContent += `"${e.fileNumber}";"${e.cuil}";0;""\r\n`;
-    });
-
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.setAttribute('href', url);
-    link.setAttribute('download', `plantilla_novedades_${this.excelImportConcept.code}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  }
-
-  async handleNoveltiesFileSelect(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    const alertBox = document.getElementById('novelties-import-alert');
-    if (alertBox) alertBox.classList.add('d-none');
+    if (infoEl) {
+      infoEl.className = 'alert alert-info py-2 px-3 small mb-3';
+      infoEl.textContent = 'Consultando liquidación origen...';
+    }
+    if (applyBtn) applyBtn.disabled = true;
 
     try {
-      const data = await file.arrayBuffer();
-      const workbook = window.XLSX.read(data, { type: 'array' });
-      const sheetName = workbook.SheetNames[0];
-      const sheet = workbook.Sheets[sheetName];
-      const json = window.XLSX.utils.sheet_to_json(sheet, { defval: '' });
+      const qs = new URLSearchParams();
+      if (sourcePeriodId) qs.set('sourcePeriodId', sourcePeriodId);
+      if (cfg.fixedConceptIds && cfg.fixedConceptIds.length > 0) {
+        qs.set('conceptIds', cfg.fixedConceptIds.join(','));
+      }
+      const url = `/payroll/periods/${cfg.periodId}/novelties/carryover-source${qs.toString() ? `?${qs.toString()}` : ''}`;
+      const res = await apiRequest(url);
+      const data = res.data || {};
+      cfg.previewData = data;
 
-      if (!json || json.length === 0) {
-        throw new Error('El archivo seleccionado no contiene filas de datos.');
+      if (populatePeriods && srcSelect) {
+        const list = data.availableSourcePeriods || [];
+        if (list.length === 0) {
+          srcSelect.innerHTML = '<option value="">No existen otras liquidaciones previas en la empresa</option>';
+          srcSelect.disabled = true;
+        } else {
+          const selectedId = data.sourcePeriod?.id || '';
+          srcSelect.innerHTML = list
+            .map(
+              (p) =>
+                `<option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>${String(p.month).padStart(2, '0')}/${p.year} - ${escapeHtml(p.settlementName)} (${p.status})${p.samePeriodType ? '' : ' [Otro tipo]'}</option>`
+            )
+            .join('');
+          srcSelect.disabled = false;
+        }
       }
 
-      await this.processImportedNoveltyRows(json);
+      if (!data.sourcePeriod || (data.items || []).length === 0) {
+        if (infoEl) {
+          infoEl.className = 'alert alert-warning py-2 px-3 small mb-3';
+          infoEl.innerHTML = data.sourcePeriod
+            ? `No se encontraron novedades compatibles en <strong>${escapeHtml(data.sourcePeriod.settlementName)}</strong>.`
+            : 'No se encontró una liquidación anterior compatible.';
+        }
+        if (applyBtn) applyBtn.disabled = true;
+        this.refreshCarryoverLegalWarning();
+        return;
+      }
+
+      const originDesc =
+        data.sourceOrigin === 'CLOSED_PAYSLIPS'
+          ? 'Recibos liquidados en período cerrado (reconstrucción inmutable desde <code>pay_slip_items</code>)'
+          : 'Novedades cargadas en período abierto (<code>period_novelties</code>)';
+
+      const uniqueEmpCount = new Set((data.items || []).map((i) => i.employeeId)).size;
+      const formulaWarnCount = (data.items || []).filter((i) => i.formulaAmountWarning).length;
+
+      let extraHtml = '';
+      if (data.skippedInactiveCount > 0) {
+        extraHtml += `<br><span class="text-warning fw-semibold">Se excluyeron ${data.skippedInactiveCount} colaborador(es) dado(s) de baja/inactivos.</span>`;
+      }
+      if (formulaWarnCount > 0) {
+        extraHtml += `<br><span class="text-warning fw-semibold">${formulaWarnCount} registro(s) de tipo Importe con fórmula reconstruyeron el monto resultante del recibo cerrado (verificalos antes de liquidar).</span>`;
+      }
+
+      if (infoEl) {
+        infoEl.className = 'alert alert-info py-2 px-3 small mb-3';
+        infoEl.innerHTML = `
+          <strong>Origen de datos:</strong> ${originDesc}<br>
+          <strong>Resumen:</strong> ${uniqueEmpCount} colaborador(es) activos en ${(data.concepts || []).length} concepto(s) (${(data.items || []).length} registros totales).
+          ${extraHtml}
+        `;
+      }
+
+      if (applyBtn) applyBtn.disabled = false;
+      this.refreshCarryoverLegalWarning();
     } catch (err) {
-      if (alertBox) {
-        alertBox.textContent = `Error al procesar archivo: ${err.message}`;
-        alertBox.classList.remove('d-none');
+      if (infoEl) {
+        infoEl.className = 'alert alert-danger py-2 px-3 small mb-3';
+        infoEl.textContent = err.message || 'Error al consultar liquidación origen';
       }
     }
   }
 
-  async processImportedNoveltyRows(rows) {
-    const employees = await this.fetchActiveEmployees();
-    const empByFile = new Map();
-    const empByCuil = new Map();
-    employees.forEach((e) => {
-      if (e.fileNumber) empByFile.set(String(e.fileNumber).trim().toLowerCase(), e);
-      if (e.cuil) {
-        const cleanCuil = String(e.cuil).replace(/[^0-9]/g, '');
-        empByCuil.set(cleanCuil, e);
+  refreshCarryoverLegalWarning() {
+    const cfg = this._carryoverModalCfg;
+    const warnEl = document.getElementById('nov-carryover-legal-warning');
+    if (!warnEl || !cfg?.previewData) return;
+
+    const isClone = document.getElementById('nov-carryover-mode-clone')?.checked === true;
+    const concepts = cfg.previewData.concepts || [];
+    const sensitive = concepts.filter((c) => isSensitiveDeductionOrAdvance(c));
+
+    if (isClone && sensitive.length > 0) {
+      const names = sensitive.map((c) => `[${escapeHtml(c.code)}] ${escapeHtml(c.name)}`).join(', ');
+      warnEl.innerHTML = `<i class="ti ti-scale me-1"></i> <strong>Control LCT (Arts. 130, 131 y 133):</strong> Estás por clonar importes sobre conceptos de deducción/anticipo (${names}). Verificá que cuenten con autorización vigente y respeten el tope del 50% en adelantos y 20% en deducciones generales.`;
+      warnEl.classList.remove('d-none');
+    } else {
+      warnEl.classList.add('d-none');
+    }
+  }
+
+  async applyCarryoverToTarget() {
+    const cfg = this._carryoverModalCfg;
+    if (!cfg?.previewData) return;
+
+    const mode = document.getElementById('nov-carryover-mode-clone')?.checked ? 'CLONE_VALUES' : 'ZERO_TEMPLATE';
+    const overwrite = document.getElementById('nov-carryover-conflict-overwrite')?.checked === true;
+    const includeNotes = document.getElementById('nov-carryover-include-notes')?.checked !== false;
+
+    this.applyCarryoverToSingleBatchModal(cfg.previewData, { mode, overwrite, includeNotes });
+    getBootstrapModal(document.getElementById('modal-nov-carryover'))?.hide();
+  }
+
+  // -------------------------------------------------------------------------
+  // IMPORTADOR EXCEL MULTICONCEPTO (#modal-novelties-import-matrix-excel)
+  // -------------------------------------------------------------------------
+
+  async openMatrixExcelImportModal({ periodId } = {}) {
+    const resolvedPeriodId = periodId || this.activePayrollPeriodId;
+    if (!resolvedPeriodId) {
+      showToast('Seleccione una liquidación abierta antes de importar desde Excel', 'warning');
+      return;
+    }
+
+    const periodObj = (this.payrollPeriods || []).find((p) => p.id === resolvedPeriodId) || null;
+    if (periodObj?.status === 'CLOSED') {
+      showToast('No se pueden importar novedades sobre una liquidación cerrada', 'warning');
+      return;
+    }
+
+    this._matrixExcelState = {
+      periodId: resolvedPeriodId,
+      periodObj,
+      allEmployees: [],
+      allConcepts: [],
+      parsedResult: null,
+    };
+
+    const pBadge = document.getElementById('nov-matrix-excel-period-badge');
+    if (pBadge) {
+      pBadge.textContent = periodObj
+        ? `${String(periodObj.month).padStart(2, '0')}/${periodObj.year} - ${periodObj.settlementName}`
+        : resolvedPeriodId;
+    }
+    const tBadge = document.getElementById('nov-matrix-excel-type-badge');
+    if (tBadge) {
+      tBadge.textContent = `Tipo: ${periodObj?.periodType || 'MONTHLY'}`;
+    }
+
+    const fileInput = document.getElementById('nov-matrix-excel-file-input');
+    if (fileInput) fileInput.value = '';
+    document.getElementById('nov-matrix-excel-error-alert')?.classList.add('d-none');
+    document.getElementById('nov-matrix-excel-legal-alert')?.classList.add('d-none');
+    document.getElementById('nov-matrix-excel-preview-section')?.classList.add('d-none');
+    document.getElementById('nov-matrix-excel-invalid-cols-box')?.classList.add('d-none');
+    document.getElementById('nov-matrix-excel-skip-errors-wrap')?.classList.add('d-none');
+
+    const skipChk = document.getElementById('nov-matrix-excel-skip-errors');
+    if (skipChk) skipChk.checked = false;
+
+    const btnImport = document.getElementById('btn-confirm-matrix-excel-import');
+    if (btnImport) btnImport.disabled = true;
+
+    getBootstrapModal(document.getElementById('modal-novelties-import-matrix-excel'))?.show();
+
+    try {
+      const [allEmployees, allConcepts] = await Promise.all([
+        this.fetchAllEmployeesForValidation(),
+        this.fetchAllConceptsCatalog(),
+      ]);
+      if (this._matrixExcelState && this._matrixExcelState.periodId === resolvedPeriodId) {
+        this._matrixExcelState.allEmployees = allEmployees;
+        this._matrixExcelState.allConcepts = allConcepts;
       }
-    });
+    } catch (err) {
+      const errEl = document.getElementById('nov-matrix-excel-error-alert');
+      if (errEl) {
+        errEl.textContent = err.message || 'Error al cargar catálogo de conceptos o legajos para validación';
+        errEl.classList.remove('d-none');
+      }
+    }
+  }
 
-    const validRows = [];
-    let errorCount = 0;
-    const previewTbody = document.getElementById('novelties-import-preview-body');
-    if (!previewTbody) return;
+  async ensureMatrixExcelCatalogsLoaded() {
+    const st = this._matrixExcelState;
+    if (!st) return null;
+    if (st.allEmployees.length === 0 || st.allConcepts.length === 0) {
+      const [allEmployees, allConcepts] = await Promise.all([
+        this.fetchAllEmployeesForValidation(),
+        this.fetchAllConceptsCatalog(),
+      ]);
+      st.allEmployees = allEmployees;
+      st.allConcepts = allConcepts;
+    }
+    return st;
+  }
 
-    const previewHtml = rows
+  async downloadMatrixExcelTemplate() {
+    const st = await this.ensureMatrixExcelCatalogsLoaded();
+    if (!st) return;
+
+    const targetType = st.periodObj?.periodType || 'MONTHLY';
+    const compatibleConcepts = (st.allConcepts || [])
+      .filter(
+        (c) =>
+          !c.deletedAt &&
+          String(c.scope || '').toUpperCase() === 'INDIVIDUAL' &&
+          !c.isPersistent &&
+          String(c.noveltyDataType || '').toUpperCase() !== 'CALCULADO' &&
+          isConceptCompatibleWithPeriodType(c, targetType)
+      )
+      .sort((a, b) => String(a.code).localeCompare(String(b.code)));
+
+    if (compatibleConcepts.length === 0) {
+      showToast(`No existen conceptos no persistentes individuales habilitados para el tipo ${targetType}`, 'warning');
+      return;
+    }
+
+    const activeEmployees = (st.allEmployees || [])
+      .filter((e) => !e.deletedAt && String(e.status || '').toUpperCase() === 'ACTIVE')
+      .sort((a, b) =>
+        String(a.fileNumber || '').localeCompare(String(b.fileNumber || ''), 'es', { numeric: true })
+      );
+
+    const headers = ['Legajo', ...compatibleConcepts.map((c) => c.code)];
+    const aoa = [headers, ...activeEmployees.map((e) => [String(e.fileNumber || ''), ...compatibleConcepts.map(() => '')])];
+
+    if (window.XLSX?.utils?.aoa_to_sheet) {
+      const wb = window.XLSX.utils.book_new();
+      const ws = window.XLSX.utils.aoa_to_sheet(aoa);
+      window.XLSX.utils.book_append_sheet(wb, ws, 'Novedades');
+      window.XLSX.writeFile(wb, `plantilla_novedades_${String(targetType).toLowerCase()}.xlsx`);
+      return;
+    }
+
+    showToast('La librería XLSX no está disponible en el navegador', 'danger');
+  }
+
+  async handleMatrixExcelFileChange(e) {
+    const file = e.target?.files?.[0];
+    if (!file) return;
+
+    const st = await this.ensureMatrixExcelCatalogsLoaded();
+    if (!st) return;
+
+    const errBox = document.getElementById('nov-matrix-excel-error-alert');
+    const legalBox = document.getElementById('nov-matrix-excel-legal-alert');
+    const previewSec = document.getElementById('nov-matrix-excel-preview-section');
+    const invalidColsBox = document.getElementById('nov-matrix-excel-invalid-cols-box');
+    const skipWrap = document.getElementById('nov-matrix-excel-skip-errors-wrap');
+    const skipChk = document.getElementById('nov-matrix-excel-skip-errors');
+
+    if (errBox) errBox.classList.add('d-none');
+    if (legalBox) legalBox.classList.add('d-none');
+    if (invalidColsBox) invalidColsBox.classList.add('d-none');
+    if (skipWrap) skipWrap.classList.add('d-none');
+    if (skipChk) skipChk.checked = false;
+
+    try {
+      if (!window.XLSX) {
+        throw new Error('No se encontró la librería de lectura Excel (XLSX).');
+      }
+      const buffer = await file.arrayBuffer();
+      const workbook = window.XLSX.read(buffer, { type: 'array' });
+      const sheetName = workbook.SheetNames[0];
+      const sheet = workbook.Sheets[sheetName];
+      const rawRows = window.XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
+
+      const targetType = st.periodObj?.periodType || 'MONTHLY';
+      const parsed = parseMultiConceptExcelMatrix(rawRows, {
+        employees: st.allEmployees,
+        allConcepts: st.allConcepts,
+        targetPeriodType: targetType,
+      });
+      st.parsedResult = parsed;
+
+      if (parsed.fatalError) {
+        if (previewSec) previewSec.classList.add('d-none');
+        if (errBox) {
+          errBox.textContent = parsed.fatalError;
+          errBox.classList.remove('d-none');
+        }
+        this.updateMatrixExcelActionButtons();
+        return;
+      }
+
+      if (previewSec) previewSec.classList.remove('d-none');
+
+      const cValidBadge = document.getElementById('nov-matrix-excel-cols-valid-badge');
+      const cInvBadge = document.getElementById('nov-matrix-excel-cols-invalid-badge');
+      const rActBadge = document.getElementById('nov-matrix-excel-rows-active-badge');
+      const rInvBadge = document.getElementById('nov-matrix-excel-rows-invalid-badge');
+      const itemsBadge = document.getElementById('nov-matrix-excel-items-badge');
+
+      const rowErrorTotal = parsed.inactiveRowsCount + parsed.notFoundRowsCount + parsed.duplicateRowsCount;
+
+      if (cValidBadge) cValidBadge.textContent = `${parsed.validColumns.length} col. válidas`;
+      if (cInvBadge) {
+        cInvBadge.textContent = `${parsed.invalidColumns.length} col. rechazadas`;
+        cInvBadge.classList.toggle('d-none', parsed.invalidColumns.length === 0);
+      }
+      if (rActBadge) rActBadge.textContent = `${parsed.activeRowsCount} legajos activos`;
+      if (rInvBadge) {
+        rInvBadge.textContent = `${rowErrorTotal} legajos c/error · ${parsed.invalidCellsCount} celdas`;
+        rInvBadge.classList.toggle('d-none', rowErrorTotal === 0 && parsed.invalidCellsCount === 0);
+      }
+      if (itemsBadge) itemsBadge.textContent = `${parsed.validItems.length} novedades listas`;
+
+      if (parsed.invalidColumns.length > 0 && invalidColsBox) {
+        invalidColsBox.innerHTML =
+          '<strong>Columnas rechazadas (encabezados):</strong><ul class="mb-0 mt-1 ps-3">' +
+          parsed.invalidColumns
+            .map((ic) => `<li><code>${escapeHtml(ic.header)}</code>: ${escapeHtml(ic.reason)}</li>`)
+            .join('') +
+          '</ul>';
+        invalidColsBox.classList.remove('d-none');
+      }
+
+      if (parsed.hasFatalHeaderErrors && errBox) {
+        errBox.innerHTML =
+          '<strong>Importación bloqueada:</strong> Todas las columnas de conceptos del archivo deben ser válidas y pertenecer al tipo de liquidación <code>' +
+          escapeHtml(targetType) +
+          '</code>. Corregí el archivo y volvé a seleccionarlo.';
+        errBox.classList.remove('d-none');
+      } else if ((rowErrorTotal > 0 || parsed.invalidCellsCount > 0) && errBox) {
+        const msgParts = [];
+        if (parsed.inactiveRowsCount > 0) msgParts.push(`${parsed.inactiveRowsCount} legajo(s) sin relación laboral activa`);
+        if (parsed.notFoundRowsCount > 0) msgParts.push(`${parsed.notFoundRowsCount} legajo(s) inexistente(s)`);
+        if (parsed.duplicateRowsCount > 0) msgParts.push(`${parsed.duplicateRowsCount} legajo(s) duplicado(s)`);
+        if (parsed.invalidCellsCount > 0) msgParts.push(`${parsed.invalidCellsCount} celda(s) con formato inválido`);
+
+        errBox.innerHTML = `<strong>Observaciones detectadas (Art. 52 / 140 LCT):</strong> ${msgParts.join(' · ')}.`;
+        errBox.classList.remove('d-none');
+
+        if (parsed.validItems.length > 0 && skipWrap) {
+          skipWrap.classList.remove('d-none');
+        }
+      }
+
+      if (legalBox) {
+        const legalNotices = [];
+        if (parsed.hasSensitiveDeductions) {
+          legalNotices.push(
+            '<strong>Control LCT (Arts. 130, 131 y 133):</strong> El archivo incluye conceptos de deducción o anticipo. Verificá los topes legales aplicables antes de liquidar.'
+          );
+        }
+        if (parsed.overtimeWarningsCount > 0) {
+          legalNotices.push(
+            `<strong>Alerta orientativa Horas Extras (Dec. 484/2000 / Art. 201 LCT / Ley 27.802):</strong> ${parsed.overtimeWarningsCount} celda(s) superan 30 hs extras mensuales (verificá autorizaciones o banco de horas; las horas trabajadas deben abonarse).`
+          );
+        }
+        if (legalNotices.length > 0) {
+          legalBox.innerHTML = `<i class="ti ti-scale me-1"></i> ${legalNotices.join('<br>')}`;
+          legalBox.classList.remove('d-none');
+        }
+      }
+
+      this.renderMatrixExcelPreviewTable(parsed);
+      this.updateMatrixExcelActionButtons();
+    } catch (err) {
+      if (previewSec) previewSec.classList.add('d-none');
+      if (errBox) {
+        errBox.textContent = `Error al leer el archivo Excel: ${err.message}`;
+        errBox.classList.remove('d-none');
+      }
+      st.parsedResult = null;
+      this.updateMatrixExcelActionButtons();
+    }
+  }
+
+  renderMatrixExcelPreviewTable(parsed) {
+    const thead = document.getElementById('nov-matrix-excel-preview-thead');
+    const tbody = document.getElementById('nov-matrix-excel-preview-tbody');
+    if (!thead || !tbody) return;
+
+    thead.innerHTML = `
+      <tr>
+        <th style="width: 55px;">Fila</th>
+        <th style="width: 90px;">Legajo</th>
+        <th style="min-width: 210px;">Colaborador / Relación Laboral</th>
+        <th style="width: 150px;">Validación</th>
+        ${parsed.validColumns
+          .map(
+            (col) =>
+              `<th class="text-end text-nowrap" title="${escapeHtml(col.concept.name)}">
+                <span class="font-monospace text-primary">${escapeHtml(col.code)}</span>
+                <div class="text-muted fw-normal" style="font-size: 0.7rem;">${escapeHtml(getInputTypeUnitLabel(col.inputType))}</div>
+              </th>`
+          )
+          .join('')}
+      </tr>
+    `;
+
+    if (parsed.rowsPreview.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="${4 + parsed.validColumns.length}" class="text-center py-3 text-muted small">El archivo no contiene filas de datos.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = parsed.rowsPreview
       .map((row) => {
-        // Encontrar columnas dinámicas
-        let legajoVal = '';
-        let cuilVal = '';
-        let numVal = 0;
-        let notesVal = '';
+        const isRowInvalid = row.status === 'INACTIVE' || row.status === 'NOT_FOUND' || row.status === 'DUPLICATE';
+        const badgeHtml =
+          row.status === 'OK'
+            ? '<span class="badge bg-success-lt">Válido</span>'
+            : row.status === 'CELL_ERROR'
+            ? '<span class="badge bg-warning-lt text-warning">Error celda</span>'
+            : `<span class="badge bg-danger-lt">${escapeHtml(row.statusLabel)}</span>`;
 
-        for (const [key, val] of Object.entries(row)) {
-          const k = key.trim().toLowerCase();
-          if (k.includes('legajo') || k === 'file') legajoVal = String(val).trim();
-          else if (k.includes('cuil') || k.includes('cuit')) cuilVal = String(val).trim();
-          else if (k.includes('valor') || k.includes('importe') || k.includes('horas') || k.includes('cant')) numVal = Number(val) || 0;
-          else if (k.includes('obs') || k.includes('nota') || k.includes('aclar')) notesVal = String(val).trim();
-        }
-
-        // Emparejar empleado
-        let matchedEmp = null;
-        if (legajoVal && empByFile.has(legajoVal.toLowerCase())) {
-          matchedEmp = empByFile.get(legajoVal.toLowerCase());
-        } else if (cuilVal) {
-          const clean = cuilVal.replace(/[^0-9]/g, '');
-          if (empByCuil.has(clean)) matchedEmp = empByCuil.get(clean);
-        }
-
-        const isValid = matchedEmp && (numVal > 0 || notesVal !== '');
-        if (isValid) {
-          const isAmtImport = getConceptInputType(this.excelImportConcept) === 'AMOUNT';
-          validRows.push({
-            employeeId: matchedEmp.id,
-            conceptId: this.excelImportConcept.id,
-            units: isAmtImport ? 1 : numVal,
-            amount: isAmtImport ? numVal : null,
-            notes: notesVal || null,
-          });
-        } else {
-          errorCount++;
-        }
-
-        const statusBadge = matchedEmp
-          ? (isValid ? '<span class="badge bg-success-lt">Válido</span>' : '<span class="badge bg-warning-lt">Sin Valor</span>')
-          : '<span class="badge bg-danger-lt">No Encontrado</span>';
+        const empDesc = row.employee
+          ? `${escapeHtml(row.employee.lastName)}, ${escapeHtml(row.employee.firstName)}`
+          : '<em class="text-danger">No registrado en nómina</em>';
 
         return `
-          <tr>
-            <td><strong>${escapeHtml(legajoVal || '-')}</strong></td>
-            <td>${matchedEmp ? `${escapeHtml(matchedEmp.lastName)}, ${escapeHtml(matchedEmp.firstName)}` : '<em class="text-danger">Colaborador no existe</em>'}</td>
-            <td class="text-end font-monospace">${formatNumber(numVal)}</td>
-            <td><small class="text-muted">${escapeHtml(notesVal || '-')}</small></td>
-            <td class="text-center">${statusBadge}</td>
+          <tr class="${isRowInvalid ? 'table-danger' : ''}">
+            <td class="text-muted font-monospace small">${row.rowNumber}</td>
+            <td class="font-monospace fw-bold">${escapeHtml(row.rawLegajo)}</td>
+            <td class="small">${empDesc}</td>
+            <td>${badgeHtml}</td>
+            ${row.cells
+              .map((cell) => {
+                if (cell.invalid) {
+                  return `<td class="text-end text-danger small fw-bold" title="${escapeHtml(cell.error || '')}">${escapeHtml(cell.raw)} <i class="ti ti-alert-circle"></i></td>`;
+                }
+                if (cell.empty) {
+                  return '<td class="text-end text-muted small">—</td>';
+                }
+                const cls = cell.overtimeWarn ? 'text-warning fw-bold' : 'font-monospace';
+                return `<td class="text-end small ${cls}">${escapeHtml(formatCellValueForInput(cell.value, cell.inputType || 'UNITS'))}</td>`;
+              })
+              .join('')}
           </tr>
         `;
       })
       .join('');
-
-    previewTbody.innerHTML = previewHtml;
-    this.excelImportValidRows = validRows;
-
-    document.getElementById('import-preview-valid-count').textContent = `${validRows.length} válidos`;
-    document.getElementById('import-preview-error-count').textContent = `${errorCount} con error o sin valor`;
-    document.getElementById('novelties-import-preview-section')?.classList.remove('d-none');
-
-    const confirmBtn = document.getElementById('btn-confirm-import-novelties');
-    if (confirmBtn) confirmBtn.disabled = validRows.length === 0;
   }
 
-  async confirmImportNovelties() {
-    if (!this.excelImportPeriod || !this.excelImportConcept || this.excelImportValidRows.length === 0) return;
+  updateMatrixExcelActionButtons() {
+    const st = this._matrixExcelState;
+    const res = st?.parsedResult;
+    const btnImport = document.getElementById('btn-confirm-matrix-excel-import');
 
-    const confirmBtn = document.getElementById('btn-confirm-import-novelties');
-    if (confirmBtn) {
-      confirmBtn.disabled = true;
-      confirmBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Importando...';
+    if (!res || res.fatalError || res.hasFatalHeaderErrors || res.validItems.length === 0) {
+      if (btnImport) btnImport.disabled = true;
+      return;
+    }
+
+    const hasRowOrCellErrors =
+      res.inactiveRowsCount > 0 ||
+      res.notFoundRowsCount > 0 ||
+      res.duplicateRowsCount > 0 ||
+      res.invalidCellsCount > 0;
+    const skipChecked = document.getElementById('nov-matrix-excel-skip-errors')?.checked === true;
+    const canProceed = !hasRowOrCellErrors || skipChecked;
+
+    if (btnImport) btnImport.disabled = !canProceed;
+  }
+
+  async confirmMatrixExcelDirectImport() {
+    const st = this._matrixExcelState;
+    const res = st?.parsedResult;
+    if (!st || !res || res.hasFatalHeaderErrors || res.validItems.length === 0) return;
+
+    const btnImport = document.getElementById('btn-confirm-matrix-excel-import');
+    if (btnImport) {
+      btnImport.disabled = true;
+      btnImport.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Importando...';
     }
 
     try {
-      const res = await apiRequest(`/payroll/periods/${this.excelImportPeriod.id}/novelties/batch`, {
+      const apiRes = await apiRequest(`/payroll/periods/${st.periodId}/novelties/batch`, {
         method: 'POST',
-        body: JSON.stringify({ items: this.excelImportValidRows }),
+        body: JSON.stringify({
+          items: res.validItems,
+          returnData: false,
+          requireActiveEmployees: true,
+        }),
       });
 
-      const processedCount = res?.data?.processedCount ?? res?.processedCount ?? this.excelImportValidRows.length;
-      showToast(`¡Importación completada! Se registraron ${processedCount} novedades`);
-      getBootstrapModal(document.getElementById('modal-novelties-import-excel'))?.hide();
-      await this.refreshNovNoPersConTable(this.excelImportPeriod.id, this.excelImportConcept.id);
-    } catch (err) {
-      showToast(err.message || 'Error al importar archivo de novedades', 'danger');
-    } finally {
-      if (confirmBtn) {
-        confirmBtn.disabled = false;
-        confirmBtn.innerHTML = '<i class="ti ti-upload me-1"></i> Importar Novedades al Período';
+      const savedCount = apiRes?.data?.savedCount ?? apiRes?.savedCount ?? res.validItems.length;
+      showToast(`Importación Excel completada: ${savedCount} novedad(es) registrada(s)`);
+      getBootstrapModal(document.getElementById('modal-novelties-import-matrix-excel'))?.hide();
+
+      const conPeriodId = document.getElementById('nov-nopers-con-period-select')?.value;
+      const conSelectId = document.getElementById('nov-nopers-con-select')?.value;
+      if (document.getElementById('pane-nov-nopers-con')?.classList.contains('active') && conPeriodId === st.periodId && conSelectId) {
+        await this.refreshNovNoPersConTable(conPeriodId, conSelectId);
       }
+
+      const empPeriodId = document.getElementById('nov-nopers-emp-period-select')?.value;
+      const empSelectId = document.getElementById('nov-nopers-emp-select')?.value;
+      if (document.getElementById('pane-nov-nopers-emp')?.classList.contains('active') && empPeriodId === st.periodId && empSelectId) {
+        await this.refreshNovNoPersEmpTable(empPeriodId, empSelectId);
+      }
+    } catch (err) {
+      const errBox = document.getElementById('nov-matrix-excel-error-alert');
+      if (errBox) {
+        errBox.textContent = err.message || 'Error al importar novedades desde Excel';
+        errBox.classList.remove('d-none');
+      }
+      showToast(err.message || 'Error al importar novedades desde Excel', 'danger');
+    } finally {
+      if (btnImport) {
+        btnImport.innerHTML = '<i class="ti ti-upload me-1"></i> Importar al Período';
+      }
+      this.updateMatrixExcelActionButtons();
     }
   }
 
