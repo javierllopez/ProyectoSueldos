@@ -569,3 +569,53 @@ export const retroactiveApplySchema = z
       });
     }
   });
+
+const queryBooleanSchema = z
+  .union([z.boolean(), z.enum(['true', 'false', '1', '0'])])
+  .transform((val) => val === true || val === 'true' || val === '1');
+
+export const varianceAuditQuerySchema = z.object({
+  thresholdPct: z.coerce.number().min(1).max(500).optional().default(15),
+  minDeltaAmount: z.coerce.number().min(0).optional().default(10000),
+  deductionRatioPct: z.coerce.number().min(5).max(100).optional().default(35),
+  compareMode: z.enum(['CONSOLIDATED', 'SAME_TYPE']).optional().default('CONSOLIDATED'),
+  excludeExtraordinary: queryBooleanSchema.optional().default(true),
+  compareToFiscalPeriodId: z.string().trim().optional().nullable(),
+  compareToPeriodId: z.string().trim().optional().nullable(),
+});
+
+export const simulateEmployeePaySlipSchema = z.object({
+  workedDaysOverride: z.coerce.number().min(0).max(31).optional().nullable(),
+  draftNovelties: z
+    .array(
+      z.object({
+        conceptCode: z
+          .string()
+          .trim()
+          .min(1, 'El código de concepto es obligatorio')
+          .max(20)
+          .transform((val) => val.toUpperCase()),
+        units: z.coerce.number().optional().nullable(),
+        amount: z.coerce.number().optional().nullable(),
+        notes: z.string().trim().max(255).optional().nullable(),
+        remove: z.boolean().optional().default(false),
+      })
+    )
+    .max(100)
+    .optional()
+    .default([]),
+});
+
+export const debugFormulaSchema = z.object({
+  formula: z.string().trim().max(2000).optional().default(''),
+  conceptCode: z.string().trim().max(20).optional().nullable(),
+  conceptName: z.string().trim().max(191).optional().nullable(),
+  type: z.enum(['REMUNERATIVE', 'NON_REMUNERATIVE', 'DEDUCTION', 'AUXILIARY']).optional().default('REMUNERATIVE'),
+  calculationType: z.enum(['FIXED', 'PERCENTAGE', 'FORMULA', 'MATRIX']).optional().default('FORMULA'),
+  calculationOrder: z.coerce.number().int().min(0).max(99999).optional().nullable(),
+  matrixId: z.string().trim().optional().nullable(),
+  employeeId: z.string().trim().min(1, 'Debe seleccionar un colaborador para depurar la fórmula'),
+  periodId: z.string().trim().optional().nullable(),
+  testUnits: z.coerce.number().optional().nullable(),
+  testAmount: z.coerce.number().optional().nullable(),
+});

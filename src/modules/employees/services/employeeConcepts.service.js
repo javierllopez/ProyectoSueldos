@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { ensureTenantPersonnelSchema, ensureTenantPayrollSchema } from '../../../services/tenantProvisioner.service.js';
+import { fetchArcaLookups } from '../../../services/arcaCatalog.service.js';
 import { recordBulkWageIncreaseCareerEvents } from './employeeCareerHistory.service.js';
 
 /**
@@ -259,19 +260,16 @@ export async function getCctSummary(tenantPrisma) {
           id: true,
           name: true,
           cctCode: true,
-          cct: {
-            select: {
-              code: true,
-              name: true,
-              description: true,
-            },
-          },
         },
       },
     },
   });
 
-  const cctMap = new Map();
+  const { cctMap } = await fetchArcaLookups({
+    cctCodes: activeEmployees.map((e) => e.jobPosition?.cctCode),
+  });
+
+  const cctMapSummary = new Map();
   let sinConvenioCount = 0;
   let fueraConvenioCount = 0;
 
@@ -282,9 +280,11 @@ export async function getCctSummary(tenantPrisma) {
       continue;
     }
 
-    const cctCodeNorm = String(jp.cctCode).trim().toUpperCase();
+    const cleanCctCode = String(jp.cctCode).trim();
+    const cctInfo = cctMap.get(cleanCctCode) || null;
+    const cctCodeNorm = cleanCctCode.toUpperCase();
     const jpNameNorm = String(jp.name || '').trim().toLowerCase();
-    const cctNameNorm = String(jp.cct?.name || '').trim().toLowerCase();
+    const cctNameNorm = String(cctInfo?.name || '').trim().toLowerCase();
 
     if (
       cctCodeNorm === 'FUERA' ||
@@ -297,20 +297,20 @@ export async function getCctSummary(tenantPrisma) {
       continue;
     }
 
-    if (!cctMap.has(jp.cctCode)) {
-      const displayName = jp.cct
-        ? `[${jp.cct.code}] ${jp.cct.description || jp.cct.name}`
-        : `[${jp.cctCode}] Convenio ${jp.cctCode}`;
-      cctMap.set(jp.cctCode, {
-        code: jp.cctCode,
+    if (!cctMapSummary.has(cleanCctCode)) {
+      const displayName = cctInfo
+        ? `[${cctInfo.code}] ${cctInfo.name}`
+        : `[${cleanCctCode}] Convenio ${cleanCctCode}`;
+      cctMapSummary.set(cleanCctCode, {
+        code: cleanCctCode,
         name: displayName,
         count: 0,
       });
     }
-    cctMap.get(jp.cctCode).count++;
+    cctMapSummary.get(cleanCctCode).count++;
   }
 
-  const result = Array.from(cctMap.values()).sort((a, b) => a.code.localeCompare(b.code));
+  const result = Array.from(cctMapSummary.values()).sort((a, b) => a.code.localeCompare(b.code));
 
   result.push({
     code: 'FUERA_CONVENIO',

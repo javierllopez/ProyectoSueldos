@@ -173,7 +173,7 @@ export function splitArguments(argsStr) {
  * @param {object} historicalData - Historial de recibos e items previos del empleado
  * @returns {number}
  */
-export function resolveHistoricalMetric(metricKey, targetConceptCode, context = {}, historicalData = {}) {
+export function resolveHistoricalMetric(metricKey, targetConceptCode, context = {}, historicalData = {}, traceCollector = null) {
   const normKey = String(metricKey || '').toUpperCase().trim();
   const isOrdinaryOnly = /(?:_ORD(?:_ANT)?|_ANT_ORD|^ORD_)/i.test(normKey);
   const isStrictlyPrevious = /_ANT(?:_ORD)?$/i.test(normKey) || normKey.endsWith('_ANT');
@@ -384,20 +384,46 @@ export function resolveHistoricalMetric(metricKey, targetConceptCode, context = 
   }
 
   const monthlyValues = Array.from(monthlyMap.values());
-  if (monthlyValues.length === 0) return 0;
+  const pushHistoricalTrace = (finalVal, detailText) => {
+    if (traceCollector && Array.isArray(traceCollector.tokens)) {
+      const tokenStr = targetCode ? `[${normKey}:${targetCode}]` : `[${normKey}]`;
+      traceCollector.tokens.push({
+        token: tokenStr,
+        category: 'HISTORICAL',
+        value: finalVal,
+        detail: detailText,
+      });
+    }
+    return finalVal;
+  };
+
+  if (monthlyValues.length === 0) {
+    return pushHistoricalTrace(0, 'Sin recibos históricos en la ventana consultada');
+  }
+
+  const formatPeriodBreakdown = (list) =>
+    list
+      .slice()
+      .sort((a, b) => (a.year - b.year) || (a.month - b.month))
+      .map((m) => `${m.year}-${String(m.month).padStart(2, '0')}: $${Number(m.amount || 0).toLocaleString('es-AR', { minimumFractionDigits: 2 })}${m.isCurrent ? ' (actual)' : ''}`)
+      .join(' | ');
 
   const amounts = monthlyValues.map((m) => m.amount);
   const sum = amounts.reduce((acc, curr) => acc + curr, 0);
 
   // 1. Acumulado
   if (baseMetric.startsWith('ACUM')) {
-    return Math.round(sum * 100) / 100;
+    const val = Math.round(sum * 100) / 100;
+    return pushHistoricalTrace(val, `Acumulado (${monthlyValues.length} mes/es): ${formatPeriodBreakdown(monthlyValues)}`);
   }
 
   // 2. Mayor / Mejor valor
   if (baseMetric.startsWith('MEJOR') || baseMetric.startsWith('MAYOR') || baseMetric.startsWith('MAX')) {
     const maxVal = Math.max(...amounts, 0);
-    return Math.round(maxVal * 100) / 100;
+    const val = Math.round(maxVal * 100) / 100;
+    const best = monthlyValues.find((m) => Math.round(m.amount * 100) / 100 === val);
+    const bestLabel = best ? `${best.year}-${String(best.month).padStart(2, '0')}` : '-';
+    return pushHistoricalTrace(val, `Mejor mes ${bestLabel} (${formatPeriodBreakdown(monthlyValues)})`);
   }
 
   // 3. Promedio
@@ -405,93 +431,111 @@ export function resolveHistoricalMetric(metricKey, targetConceptCode, context = 
     // Si es promedio con divisor fijo (ej. PROM_FIJO_6M -> siempre divide por 6)
     if (baseMetric.includes('FIJO')) {
       const divisor = isSemester ? 6 : (isCalendarYear ? Math.max(1, periodMonth) : windowMonths);
-      return Math.round((sum / divisor) * 100) / 100;
+      const val = Math.round((sum / divisor) * 100) / 100;
+      return pushHistoricalTrace(val, `Promedio divisor fijo /${divisor}: ${formatPeriodBreakdown(monthlyValues)}`);
     }
 
     // Promedio con divisor dinámico (meses efectivamente liquidados)
     const effectiveCount = monthlyValues.filter((m) => m.amount > 0 || m.isCurrent).length;
     const divisor = effectiveCount > 0 ? effectiveCount : Math.max(1, monthlyValues.length);
-    return Math.round((sum / divisor) * 100) / 100;
+    const val = Math.round((sum / divisor) * 100) / 100;
+    return pushHistoricalTrace(val, `Promedio sobre ${divisor} mes/es (${formatPeriodBreakdown(monthlyValues)})`);
   }
 
-  return 0;
+  return pushHistoricalTrace(0, 'Métrica histórica sin coincidencia');
 }
 
 /**
  * Reemplaza tokens [TOKEN] por sus valores numéricos en el contexto.
  */
-export function substituteTokens(expr, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null) {
+export function substituteTokens(expr, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null, traceCollector = null) {
   if (!expr || typeof expr !== 'string') return '';
+
+  const recordToken = (token, category, value, detail) => {
+    if (traceCollector && Array.isArray(traceCollector.tokens)) {
+      traceCollector.tokens.push({ token, category, value, detail });
+    }
+  };
 
   let res = expr;
 
   // 1. Reemplazar matrices: [MATRIZ:CODIGO]
   res = res.replace(/\[MATRIZ:([^\]]+)\]/gi, (match, matrixKey) => {
+    const cleanKey = matrixKey.trim();
     if (matrixResolver) {
-      const val = matrixResolver(matrixKey.trim(), context);
-      return String(val !== undefined && val !== null ? val : 0);
+      const val = matrixResolver(cleanKey, context);
+      const numStr = String(val !== undefined && val !== null ? val : 0);
+      recordToken(match, 'MATRIX', Number(numStr), `Matriz "${cleanKey}"`);
+      return numStr;
     }
+    recordToken(match, 'MATRIX', 0, `Matriz "${cleanKey}" (sin resolver)`);
     return '0';
   });
 
   // 2. Reemplazar valores fijos / constantes: [VALOR:COD], [FIJO:COD], [CONST:COD]
   res = res.replace(/\[(?:VALOR|FIJO|CONST):([^\]]+)\]/gi, (match, fixedKey) => {
+    const cleanKey = fixedKey.trim();
     if (fixedValueResolver) {
-      const val = fixedValueResolver(fixedKey.trim());
-      return String(val !== undefined && val !== null ? val : 0);
+      const val = fixedValueResolver(cleanKey);
+      const numStr = String(val !== undefined && val !== null ? val : 0);
+      recordToken(match, 'FIXED_VALUE', Number(numStr), `Constante global "${cleanKey}"`);
+      return numStr;
     }
+    recordToken(match, 'FIXED_VALUE', 0, `Constante global "${cleanKey}"`);
     return '0';
   });
 
   // 2b. Reemplazar nóminas / escalas salariales: [NOMINA:COD], [ESCALA:COD], [SUELDO_NOMINA:COD]
   res = res.replace(/\[(?:NOMINA|ESCALA|SUELDO_NOMINA):([^\]]+)\]/gi, (match, scaleKey) => {
+    const cleanKey = scaleKey.trim();
     if (salaryScaleResolver) {
-      const val = salaryScaleResolver(scaleKey.trim());
-      return String(val !== undefined && val !== null ? val : 0);
+      const val = salaryScaleResolver(cleanKey);
+      const numStr = String(val !== undefined && val !== null ? val : 0);
+      recordToken(match, 'SALARY_SCALE', Number(numStr), `Nómina / Escala "${cleanKey}"`);
+      return numStr;
     }
+    recordToken(match, 'SALARY_SCALE', 0, `Nómina / Escala "${cleanKey}"`);
     return '0';
   });
 
   // 3. Reemplazar métricas históricas: [METRICA:CODIGO] o [METRICA]
   res = res.replace(/\[((?:ORD_)?(?:ACUM|PROM(?:_FIJO)?|MEJOR|MAYOR)_(?:6M|12M|ANUAL|SEMESTRE)(?:_(?:ANT|ORD|ANT_ORD|ORD_ANT))?)(?::([^\]]+))?\]/gi, (match, metric, conceptCode) => {
-    const val = resolveHistoricalMetric(metric, conceptCode, context, historicalData);
+    const val = resolveHistoricalMetric(metric, conceptCode, context, historicalData, traceCollector);
     return String(val);
   });
 
   // 3b. Reemplazar cantidad / unidades de conceptos: [CANTIDAD:CODIGO], [UNIDADES:CODIGO], [CODIGO:CANTIDAD], [CODIGO:UNIDADES]
   res = res.replace(/\[(?:(?:CANTIDAD|UNIDADES):([A-Z0-9_]+)|([A-Z0-9_]+):(CANTIDAD|UNIDADES))\]/gi, (match, code1, code2) => {
     const targetCode = (code1 || code2).trim().toUpperCase();
+    let out = '0';
     if (context.conceptUnitsMap && context.conceptUnitsMap.has(targetCode)) {
-      return String(context.conceptUnitsMap.get(targetCode));
-    }
-    if (context[`${targetCode}_CANTIDAD`] !== undefined) {
-      return String(context[`${targetCode}_CANTIDAD`]);
-    }
-    if (context[`${targetCode}_UNIDADES`] !== undefined) {
-      return String(context[`${targetCode}_UNIDADES`]);
-    }
-    const numOnly = targetCode.replace(/\D/g, '');
-    if (numOnly) {
-      if (context.conceptUnitsMap && context.conceptUnitsMap.has(numOnly)) {
-        return String(context.conceptUnitsMap.get(numOnly));
-      }
-      if (context[`${numOnly}_CANTIDAD`] !== undefined) {
-        return String(context[`${numOnly}_CANTIDAD`]);
-      }
-    }
-    if (Array.isArray(context.calculatedItems)) {
-      const it = context.calculatedItems.find((i) => String(i.conceptCode).toUpperCase() === targetCode || (numOnly && String(i.conceptCode).replace(/\D/g, '') === numOnly));
-      if (it && it.units !== undefined && it.units !== null) {
-        return String(it.units);
+      out = String(context.conceptUnitsMap.get(targetCode));
+    } else if (context[`${targetCode}_CANTIDAD`] !== undefined) {
+      out = String(context[`${targetCode}_CANTIDAD`]);
+    } else if (context[`${targetCode}_UNIDADES`] !== undefined) {
+      out = String(context[`${targetCode}_UNIDADES`]);
+    } else {
+      const numOnly = targetCode.replace(/\D/g, '');
+      if (numOnly && context.conceptUnitsMap && context.conceptUnitsMap.has(numOnly)) {
+        out = String(context.conceptUnitsMap.get(numOnly));
+      } else if (numOnly && context[`${numOnly}_CANTIDAD`] !== undefined) {
+        out = String(context[`${numOnly}_CANTIDAD`]);
+      } else if (Array.isArray(context.calculatedItems)) {
+        const it = context.calculatedItems.find((i) => String(i.conceptCode).toUpperCase() === targetCode || (numOnly && String(i.conceptCode).replace(/\D/g, '') === numOnly));
+        if (it && it.units !== undefined && it.units !== null) {
+          out = String(it.units);
+        }
       }
     }
-    return '0';
+    recordToken(match, 'QUANTITY', Number(out), `Unidades/Cantidad de ${targetCode}`);
+    return out;
   });
 
   // 4. Reemplazar tokens simples [CODIGO] o [VARIABLE]
   res = res.replace(/\[([A-Z0-9_]+)\]/gi, (match, token) => {
     const cleanToken = token.trim();
     const upperToken = cleanToken.toUpperCase();
+    const isConceptCode = /^[A-Z]{2}\d{4}$|^\d{3,4}$/.test(upperToken);
 
     // Variables de fechas relevantes para la liquidación
     const DATE_VARIABLES = new Set([
@@ -507,65 +551,74 @@ export function substituteTokens(expr, context = {}, historicalData = {}, matrix
         const y = d.getFullYear();
         const m = String(d.getMonth() + 1).padStart(2, '0');
         const day = String(d.getDate()).padStart(2, '0');
-        return `'${y}-${m}-${day}'`;
+        const iso = `${y}-${m}-${day}`;
+        recordToken(match, 'DATE', iso, 'Fecha de contexto');
+        return `'${iso}'`;
       }
+      recordToken(match, 'DATE', '', 'Fecha no informada en legajo/período');
       return "''";
     }
 
+    const retVal = (valStr, category, detail) => {
+      const num = Number(valStr);
+      recordToken(match, category, Number.isNaN(num) ? valStr : num, detail);
+      return String(valStr);
+    };
+
     // Variables de novedad del propio concepto
     if (upperToken === 'CANTIDAD' || upperToken === 'PROPIO_VALOR' || upperToken === 'UNIDADES') {
-      return String(context.CANTIDAD !== undefined ? context.CANTIDAD : (context.UNIDADES || 0));
+      return retVal(context.CANTIDAD !== undefined ? context.CANTIDAD : (context.UNIDADES || 0), 'NOVELTY', 'Unidades / Cantidad de novedad');
     }
     if (upperToken === 'HORAS') {
-      return String(context.HORAS !== undefined ? context.HORAS : (context.CANTIDAD || 0));
+      return retVal(context.HORAS !== undefined ? context.HORAS : (context.CANTIDAD || 0), 'NOVELTY', 'Horas cargadas en novedad');
     }
     if (upperToken === 'PORCENTAJE') {
-      return String(context.PORCENTAJE !== undefined ? context.PORCENTAJE : ((context.CANTIDAD || 0) / 100));
+      return retVal(context.PORCENTAJE !== undefined ? context.PORCENTAJE : ((context.CANTIDAD || 0) / 100), 'NOVELTY', 'Porcentaje decimal (unidad / 100)');
     }
     if (upperToken === 'PORCENTAJE_ENTERO') {
-      return String(context.PORCENTAJE_ENTERO !== undefined ? context.PORCENTAJE_ENTERO : (context.CANTIDAD || 0));
+      return retVal(context.PORCENTAJE_ENTERO !== undefined ? context.PORCENTAJE_ENTERO : (context.CANTIDAD || 0), 'NOVELTY', 'Porcentaje entero');
     }
     if (upperToken === 'VALOR_BASE' || upperToken === 'VALOR_DEFECTO' || upperToken === 'DEFECTO') {
-      return String(context.VALOR_BASE !== undefined ? context.VALOR_BASE : (context.defaultValue || 0));
+      return retVal(context.VALOR_BASE !== undefined ? context.VALOR_BASE : (context.defaultValue || 0), 'VARIABLE', 'Valor por defecto del concepto');
     }
     if (upperToken === 'IMPORTE' || upperToken === 'MONTO' || upperToken === 'VALOR_NOVEDAD') {
-      return String(context.IMPORTE !== undefined ? context.IMPORTE : (context.VALOR_BASE !== undefined ? context.VALOR_BASE : (context.defaultValue || 0)));
+      return retVal(context.IMPORTE !== undefined ? context.IMPORTE : (context.VALOR_BASE !== undefined ? context.VALOR_BASE : (context.defaultValue || 0)), 'NOVELTY', 'Importe de novedad o valor base');
     }
 
     // Totales de grupo
-    if (upperToken === 'TOTAL_REMUNERATIVO') return String(Number(context.TOTAL_REMUNERATIVO || 0));
-    if (upperToken === 'TOTAL_NO_REMUNERATIVO') return String(Number(context.TOTAL_NO_REMUNERATIVO || 0));
-    if (upperToken === 'TOTAL_DEDUCCIONES') return String(Number(context.TOTAL_DEDUCCIONES || 0));
+    if (upperToken === 'TOTAL_REMUNERATIVO') return retVal(Number(context.TOTAL_REMUNERATIVO || 0), 'GROUP_TOTAL', 'Subtotal remunerativo pre-calculado');
+    if (upperToken === 'TOTAL_NO_REMUNERATIVO') return retVal(Number(context.TOTAL_NO_REMUNERATIVO || 0), 'GROUP_TOTAL', 'Subtotal no remunerativo pre-calculado');
+    if (upperToken === 'TOTAL_DEDUCCIONES') return retVal(Number(context.TOTAL_DEDUCCIONES || 0), 'GROUP_TOTAL', 'Subtotal deducciones pre-calculadas');
     if (upperToken === 'TOTAL_BRUTO') {
-      return String(Number((context.TOTAL_REMUNERATIVO || 0) + (context.TOTAL_NO_REMUNERATIVO || 0)));
+      return retVal(Number((context.TOTAL_REMUNERATIVO || 0) + (context.TOTAL_NO_REMUNERATIVO || 0)), 'GROUP_TOTAL', 'Bruto total pre-calculado');
     }
 
     // Variables de jornada y coeficiente de tiempo parcial
     if (upperToken === 'COEFICIENTE_JORNADA' || upperToken === 'PORCENTAJE_JORNADA_DECIMAL' || upperToken === 'PROPORCION_JORNADA') {
       if (context.COEFICIENTE_JORNADA !== undefined && context.COEFICIENTE_JORNADA !== null) {
-        return String(context.COEFICIENTE_JORNADA);
+        return retVal(context.COEFICIENTE_JORNADA, 'VARIABLE', 'Coeficiente de jornada del legajo');
       }
       if (context.PORCENTAJE_JORNADA !== undefined && context.PORCENTAJE_JORNADA !== null) {
-        return String(Math.round((Number(context.PORCENTAJE_JORNADA) / 100) * 10000) / 10000);
+        return retVal(Math.round((Number(context.PORCENTAJE_JORNADA) / 100) * 10000) / 10000, 'VARIABLE', 'Coeficiente de jornada (pct / 100)');
       }
-      return '1';
+      return retVal('1', 'VARIABLE', 'Jornada completa por defecto');
     }
     if (upperToken === 'PORCENTAJE_JORNADA' || upperToken === 'JORNADA_PORCENTAJE') {
       if (context.PORCENTAJE_JORNADA !== undefined && context.PORCENTAJE_JORNADA !== null) {
-        return String(context.PORCENTAJE_JORNADA);
+        return retVal(context.PORCENTAJE_JORNADA, 'VARIABLE', 'Porcentaje de jornada del legajo');
       }
       if (context.COEFICIENTE_JORNADA !== undefined && context.COEFICIENTE_JORNADA !== null) {
-        return String(Math.round(Number(context.COEFICIENTE_JORNADA) * 100 * 100) / 100);
+        return retVal(Math.round(Number(context.COEFICIENTE_JORNADA) * 100 * 100) / 100, 'VARIABLE', 'Porcentaje de jornada calculado');
       }
-      return '100';
+      return retVal('100', 'VARIABLE', 'Jornada 100% por defecto');
     }
     if (upperToken === 'ES_JORNADA_PARCIAL') {
-      return String(context.ES_JORNADA_PARCIAL !== undefined ? context.ES_JORNADA_PARCIAL : 0);
+      return retVal(context.ES_JORNADA_PARCIAL !== undefined ? context.ES_JORNADA_PARCIAL : 0, 'VARIABLE', 'Indicador de tiempo parcial (Art. 92 ter LCT)');
     }
 
     // Variables de adherentes de Obra Social (Ley 23.660)
     if (upperToken === 'CANTIDAD_ADHERENTES' || upperToken === 'ADHERENTES' || upperToken === 'ADHERENTES_OS') {
-      return String(Number(context.CANTIDAD_ADHERENTES ?? context.ADHERENTES ?? context.ADHERENTES_OS ?? 0));
+      return retVal(Number(context.CANTIDAD_ADHERENTES ?? context.ADHERENTES ?? context.ADHERENTES_OS ?? 0), 'VARIABLE', 'Adherentes Obra Social (Ley 23.660)');
     }
 
     // Base de Obra Social y Base Completa proyectada
@@ -573,26 +626,30 @@ export function substituteTokens(expr, context = {}, historicalData = {}, matrix
       const bComp = Number(context.BASE_OBRA_SOCIAL_COMPLETA || 0);
       const bOs = Number(context.BASE_OBRA_SOCIAL || 0);
       const bRemun = Number(context.TOTAL_REMUNERATIVO || 0);
-      return String(bComp > 0 ? bComp : (bOs > 0 ? bOs : bRemun));
+      return retVal(bComp > 0 ? bComp : (bOs > 0 ? bOs : bRemun), 'VARIABLE', 'Base Obra Social jornada completa');
     }
 
     // Conceptos directos en el contexto
-    if (context[cleanToken] !== undefined) return String(context[cleanToken]);
-    if (context[upperToken] !== undefined) return String(context[upperToken]);
+    if (context[cleanToken] !== undefined) {
+      return retVal(context[cleanToken], isConceptCode ? 'CONCEPT' : 'VARIABLE', isConceptCode ? `Importe de concepto ${cleanToken}` : 'Variable de legajo/entorno');
+    }
+    if (context[upperToken] !== undefined) {
+      return retVal(context[upperToken], isConceptCode ? 'CONCEPT' : 'VARIABLE', isConceptCode ? `Importe de concepto ${upperToken}` : 'Variable de legajo/entorno');
+    }
 
     // Consultar valor fijo global directo (ej: [SMVM])
     if (fixedValueResolver) {
       const fVal = fixedValueResolver(upperToken);
-      if (fVal !== null && fVal !== undefined) return String(fVal);
+      if (fVal !== null && fVal !== undefined) return retVal(fVal, 'FIXED_VALUE', `Constante global ${upperToken}`);
     }
 
     // Consultar nómina directa si se utiliza por código directo (ej: [MUCAMA])
     if (salaryScaleResolver) {
       const sVal = salaryScaleResolver(upperToken);
-      if (sVal !== null && sVal !== undefined) return String(sVal);
+      if (sVal !== null && sVal !== undefined) return retVal(sVal, 'SALARY_SCALE', `Nómina / Escala ${upperToken}`);
     }
 
-    return '0';
+    return retVal('0', isConceptCode ? 'CONCEPT' : 'VARIABLE', 'Sin valor en contexto previo (0)');
   });
 
   return res;
@@ -658,7 +715,7 @@ function splitByLogicalOp(str, opRegex) {
   return parts.filter(Boolean);
 }
 
-function evaluateSingleComparison(rawCond, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null) {
+function evaluateSingleComparison(rawCond, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null, traceCollector = null) {
   if (!rawCond || typeof rawCond !== 'string') return false;
 
   let condStr = rawCond.trim();
@@ -716,7 +773,7 @@ function evaluateSingleComparison(rawCond, context = {}, historicalData = {}, ma
 
   if (!opFound) {
     // Si no tiene comparador, se evalúa como verdad si el valor numérico es distinto de 0
-    const val = evaluateFormula(condStr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+    const val = evaluateFormula(condStr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
     return Boolean(val && val !== 0);
   }
 
@@ -752,8 +809,8 @@ function evaluateSingleComparison(rawCond, context = {}, historicalData = {}, ma
   const isRightNum = !isNaN(Number(cleanRight)) && cleanRight !== '';
 
   if (isLeftQuoted || isRightQuoted || (!isLeftNum && !isRightNum && !leftStr.includes('+') && !leftStr.includes('-') && !leftStr.includes('*') && !leftStr.includes('/'))) {
-    const resLeft = substituteTokens(cleanLeft, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
-    const resRight = substituteTokens(cleanRight, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+    const resLeft = substituteTokens(cleanLeft, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
+    const resRight = substituteTokens(cleanRight, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
     const s1 = cleanOperandString(resLeft).toUpperCase();
     const s2 = cleanOperandString(resRight).toUpperCase();
 
@@ -771,8 +828,8 @@ function evaluateSingleComparison(rawCond, context = {}, historicalData = {}, ma
   }
 
   // 3. Comparación numérica / matemática
-  const leftVal = evaluateFormula(leftStr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
-  const rightVal = evaluateFormula(rightStr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+  const leftVal = evaluateFormula(leftStr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
+  const rightVal = evaluateFormula(rightStr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
 
   switch (opFound) {
     case '>=': return leftVal >= rightVal;
@@ -791,23 +848,23 @@ function evaluateSingleComparison(rawCond, context = {}, historicalData = {}, ma
  * Evalúa expresiones condicionales y comparaciones (>, <, >=, <=, ==, !=, =),
  * soportando operadores lógicos en castellano (Y, O) e inglés (AND, OR).
  */
-export function evaluateCondition(condStr, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null) {
+export function evaluateCondition(condStr, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null, traceCollector = null) {
   if (!condStr || typeof condStr !== 'string') return false;
 
   // 1. Separar por operador 'O' (OR) en nivel superior
   const orParts = splitByLogicalOp(condStr, /^(?:\s+(?:O|OR)\s+|\|\|)/i);
   if (orParts.length > 1) {
-    return orParts.some((orBranch) => evaluateCondition(orBranch, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver));
+    return orParts.some((orBranch) => evaluateCondition(orBranch, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector));
   }
 
   // 2. Separar por operador 'Y' (AND) en nivel superior
   const andParts = splitByLogicalOp(condStr, /^(?:\s+(?:Y|AND)\s+|&&)/i);
   if (andParts.length > 1) {
-    return andParts.every((andBranch) => evaluateCondition(andBranch, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver));
+    return andParts.every((andBranch) => evaluateCondition(andBranch, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector));
   }
 
   // 3. Evaluar condición individual simple
-  return evaluateSingleComparison(condStr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+  return evaluateSingleComparison(condStr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
 }
 
 /**
@@ -825,14 +882,14 @@ export function evaluateCondition(condStr, context = {}, historicalData = {}, ma
  * @param {function} salaryScaleResolver - Helper para escalas salariales / nóminas
  * @returns {string} Expresión matemática con funciones y tokens evaluados
  */
-export function resolveFormulaExpression(formulaStr, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null) {
+export function resolveFormulaExpression(formulaStr, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null, traceCollector = null) {
   if (!formulaStr || typeof formulaStr !== 'string') return '';
 
   let expr = formulaStr.trim();
   if (!expr) return '';
 
   // 1. Reemplazo preliminar de tokens directos
-  expr = substituteTokens(expr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+  expr = substituteTokens(expr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
 
   // 2. Soporte para operador infijo de topes |<= (techo) y |>= (piso) si el usuario los utilizara
   if (expr.includes('|<=') || expr.includes('|>=') || expr.includes('<|') || expr.includes('|>')) {
@@ -879,46 +936,57 @@ export function resolveFormulaExpression(formulaStr, context = {}, historicalDat
     const innerArgsStr = expr.substring(openParenIdx + 1, closeParenIdx);
     const args = splitArguments(innerArgsStr);
     let resolvedVal = 0;
+    let stepDetail = '';
 
     if (innermostName === 'SI' || innermostName === 'IF') {
       if (args.length >= 2) {
-        const isTrue = evaluateCondition(args[0], context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+        const isTrue = evaluateCondition(args[0], context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
         const branchExpr = isTrue ? args[1] : (args[2] !== undefined ? args[2] : '0');
-        resolvedVal = evaluateFormula(branchExpr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+        resolvedVal = evaluateFormula(branchExpr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
+        stepDetail = `Condición (${args[0].trim()}) => ${isTrue ? 'VERDADERO' : 'FALSO'} → rama [${branchExpr.trim()}]`;
       }
     } else if (innermostName === 'TOPE_MAX') {
-      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
-      const maxVal = evaluateFormula(args[1] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
+      const maxVal = evaluateFormula(args[1] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
       resolvedVal = Math.min(val, maxVal);
+      stepDetail = `min(${val}, techo ${maxVal})`;
     } else if (innermostName === 'TOPE_MIN') {
-      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
-      const minVal = evaluateFormula(args[1] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
+      const minVal = evaluateFormula(args[1] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
       resolvedVal = Math.max(val, minVal);
+      stepDetail = `max(${val}, piso ${minVal})`;
     } else if (innermostName === 'LIMITAR') {
-      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
-      const minVal = evaluateFormula(args[1] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
-      const maxVal = evaluateFormula(args[2] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
+      const minVal = evaluateFormula(args[1] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
+      const maxVal = evaluateFormula(args[2] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
       resolvedVal = Math.min(Math.max(val, minVal), maxVal);
+      stepDetail = `Acotar ${val} al rango [${minVal}, ${maxVal}]`;
     } else if (innermostName === 'MIN') {
-      const evaluatedArgs = args.map((a) => evaluateFormula(a, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver));
+      const evaluatedArgs = args.map((a) => evaluateFormula(a, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector));
       resolvedVal = Math.min(...evaluatedArgs);
+      stepDetail = `Mínimo entre (${evaluatedArgs.join(', ')})`;
     } else if (innermostName === 'MAX') {
-      const evaluatedArgs = args.map((a) => evaluateFormula(a, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver));
+      const evaluatedArgs = args.map((a) => evaluateFormula(a, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector));
       resolvedVal = Math.max(...evaluatedArgs);
+      stepDetail = `Máximo entre (${evaluatedArgs.join(', ')})`;
     } else if (innermostName === 'REDONDEAR' || innermostName === 'ROUND') {
-      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
-      const decimals = Math.max(0, Math.floor(evaluateFormula(args[1] || '2', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver)));
+      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
+      const decimals = Math.max(0, Math.floor(evaluateFormula(args[1] || '2', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector)));
       const factor = Math.pow(10, decimals);
       resolvedVal = Math.round(val * factor) / factor;
+      stepDetail = `Redondeo de ${val} a ${decimals} decimal(es)`;
     } else if (innermostName === 'ABS') {
-      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
       resolvedVal = Math.abs(val);
+      stepDetail = `Valor absoluto de ${val}`;
     } else if (innermostName === 'CEIL') {
-      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
       resolvedVal = Math.ceil(val);
+      stepDetail = `Techo entero de ${val}`;
     } else if (innermostName === 'FLOOR') {
-      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+      const val = evaluateFormula(args[0] || '0', context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
       resolvedVal = Math.floor(val);
+      stepDetail = `Piso entero de ${val}`;
     } else if (innermostName === 'DIF_DIAS') {
       const d1 = resolveDateValue(args[0], context);
       const d2 = resolveDateValue(args[1], context);
@@ -930,6 +998,7 @@ export function resolveFormulaExpression(formulaStr, context = {}, historicalDat
         const diffDays = Math.round(diffMs / 86400000);
         resolvedVal = inclusive ? diffDays + 1 : diffDays;
       }
+      stepDetail = `${d1 ? d1.toISOString().slice(0, 10) : '?'} → ${d2 ? d2.toISOString().slice(0, 10) : '?'}${inclusive ? ' (inclusivo)' : ''}`;
     } else if (innermostName === 'DIF_MESES') {
       const d1 = resolveDateValue(args[0], context);
       const d2 = resolveDateValue(args[1], context);
@@ -942,6 +1011,7 @@ export function resolveFormulaExpression(formulaStr, context = {}, historicalDat
         }
         resolvedVal = Math.max(0, months);
       }
+      stepDetail = `${d1 ? d1.toISOString().slice(0, 10) : '?'} → ${d2 ? d2.toISOString().slice(0, 10) : '?'} (meses)`;
     } else if (innermostName === 'DIF_ANIOS') {
       const d1 = resolveDateValue(args[0], context);
       const d2 = resolveDateValue(args[1], context);
@@ -955,6 +1025,7 @@ export function resolveFormulaExpression(formulaStr, context = {}, historicalDat
         }
         resolvedVal = Math.max(0, years);
       }
+      stepDetail = `${d1 ? d1.toISOString().slice(0, 10) : '?'} → ${d2 ? d2.toISOString().slice(0, 10) : '?'} (años)`;
     } else if (innermostName === 'DIF_FECHA' || innermostName === 'DIFERENCIA_FECHAS') {
       const d1 = resolveDateValue(args[0], context);
       const d2 = resolveDateValue(args[1], context);
@@ -978,6 +1049,17 @@ export function resolveFormulaExpression(formulaStr, context = {}, historicalDat
       } else {
         resolvedVal = 0;
       }
+      stepDetail = `${d1 ? d1.toISOString().slice(0, 10) : '?'} → ${d2 ? d2.toISOString().slice(0, 10) : '?'} (${unit})`;
+    }
+
+    if (traceCollector && Array.isArray(traceCollector.steps)) {
+      traceCollector.steps.push({
+        step: traceCollector.steps.length + 1,
+        fn: innermostName,
+        rawCall: `${innermostName}(${innerArgsStr})`,
+        detail: stepDetail,
+        result: resolvedVal,
+      });
     }
 
     // Reemplazar la llamada por el valor numérico
@@ -987,13 +1069,68 @@ export function resolveFormulaExpression(formulaStr, context = {}, historicalDat
   return expr;
 }
 
-export function evaluateFormula(formulaStr, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null) {
+export function evaluateFormula(formulaStr, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null, traceCollector = null) {
   if (!formulaStr || typeof formulaStr !== 'string') return 0;
 
-  const resolvedExpr = resolveFormulaExpression(formulaStr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver);
+  const resolvedExpr = resolveFormulaExpression(formulaStr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
   if (!resolvedExpr) return 0;
 
   // 4. Evaluar la aritmética básica resultante
   const finalVal = evaluateBasicMath(resolvedExpr);
   return Math.round(finalVal * 100) / 100;
+}
+
+/**
+ * Ejecuta la evaluación de una fórmula capturando la traza completa de tokens sustituidos,
+ * pasos intermedios de funciones, expresión aritmética final y resultado redondeado a 2 decimales.
+ */
+export function traceFormulaEvaluation(formulaStr, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null) {
+  if (!formulaStr || typeof formulaStr !== 'string' || !formulaStr.trim()) {
+    return {
+      rawFormula: '',
+      substitutedExpression: '0',
+      result: 0,
+      tokensTrace: [],
+      functionSteps: [],
+    };
+  }
+
+  const traceCollector = { tokens: [], steps: [] };
+  const resolvedExpr = resolveFormulaExpression(
+    formulaStr,
+    context,
+    historicalData,
+    matrixResolver,
+    fixedValueResolver,
+    salaryScaleResolver,
+    traceCollector
+  );
+  const rawFinal = resolvedExpr ? evaluateBasicMath(resolvedExpr) : 0;
+  const result = Number.isFinite(rawFinal) ? Math.round(rawFinal * 100) / 100 : 0;
+
+  // Deduplicar tokens manteniendo orden de primera aparición
+  const seenTokens = new Map();
+  for (const tk of traceCollector.tokens) {
+    const key = String(tk.token || '').toUpperCase();
+    if (!seenTokens.has(key)) {
+      seenTokens.set(key, {
+        token: tk.token,
+        category: tk.category,
+        value: tk.value,
+        detail: tk.detail,
+        occurrences: 1,
+      });
+    } else {
+      const existing = seenTokens.get(key);
+      existing.occurrences += 1;
+    }
+  }
+
+  return {
+    rawFormula: formulaStr.trim(),
+    substitutedExpression: resolvedExpr || '0',
+    result,
+    tokensTrace: Array.from(seenTokens.values()),
+    functionSteps: traceCollector.steps,
+  };
 }

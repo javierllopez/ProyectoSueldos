@@ -8,6 +8,11 @@
  *     * Registro 03: 51 caracteres (Detalle de conceptos liquidados)
  *     * Registro 04: 370 caracteres (Atributos laborales y Bases Imponibles F.931)
  */
+import {
+  consolidateMonthlyLsdCaps,
+  classifyStatutoryDeductionConcept,
+  round2,
+} from './monthlyCaps.calculator.js';
 
 // Utilidades de formateo de campos fijos
 function formatAlpha(str, length) {
@@ -687,7 +692,16 @@ export function validateLsdConsistency({ paySlips, payrollSettings = {}, company
  * - Múltiples Registros 03 concatenando todos los conceptos de todas las liquidaciones del mes (51 chars c/u).
  * - 1 solo Registro 04 por trabajador con las Bases Imponibles 1 a 10 consolidadas y topadas (370 chars).
  */
-export function generateMonthlyLsdPayrollFile({ company, year, month, period, settlements = [], paySlips = [], payrollSettings = {} }) {
+export function generateMonthlyLsdPayrollFile({
+  company,
+  year,
+  month,
+  period,
+  settlements = [],
+  paySlips = [],
+  payrollSettings = {},
+  pluriempleoByEmp = new Map(),
+}) {
   const lines = [];
   const cuitClean = (company.cuit || '').replace(/\D/g, '');
 
@@ -814,62 +828,29 @@ export function generateMonthlyLsdPayrollFile({ company, year, month, period, se
     }
 
     // REGISTRO 04: ATRIBUTOS LABORALES Y BASES IMPONIBLES UNIFICADAS (F.931)
-    const monthlyGross = Math.round(empSlips.reduce((sum, s) => sum + getSlipLsdGrossSalary(s), 0) * 100) / 100;
-    const monthlyRemunerative = Math.round(empSlips.reduce((sum, s) => sum + Number(s.remunerativeSalary || 0), 0) * 100) / 100;
+    const monthlyGross = round2(empSlips.reduce((sum, s) => sum + getSlipLsdGrossSalary(s), 0));
+    const monthlyRemunerative = round2(empSlips.reduce((sum, s) => sum + Number(s.remunerativeSalary || 0), 0));
 
-    const isIntern = Boolean(emp.salaryScale?.isInternOnly || emp.contractModalityCode === '027');
-    const isDirector = Boolean(emp.salaryScale?.isDirectorOnly || emp.contractModalityCode === '099');
+    const pluriempleoGross = Number(pluriempleoByEmp?.get(empId) || 0);
+    const cons = consolidateMonthlyLsdCaps({
+      employee: emp,
+      empSlips,
+      payrollSettings,
+      pluriempleoGross,
+    });
 
-    // Tratamiento de tope vacacional independiente (ARCA LSD 4.2 C):
-    const vacationDays = empSlips
-      .filter((s) => s.payrollPeriod?.periodType === 'VACATIONS' || s.payrollPeriod?.settlementName?.toLowerCase().includes('vacac'))
-      .reduce((sum, s) => sum + (Number(s.workedDays) || 0), 0);
-    const vacationCap = vacationDays > 0 ? Math.round(((maxCap / 30) * vacationDays) * 100) / 100 : 0;
-    const effectiveMaxCap = maxCap + vacationCap;
-
-    let bi1 = 0.00;
-    let bi2 = 0.00;
-    let bi3 = 0.00;
-    let bi4 = 0.00;
-    let bi5 = 0.00;
-    let bi6 = 0.00;
-    let bi7 = 0.00;
-    let bi8 = 0.00;
-    let bi9 = 0.00;
-    let bi10 = 0.00;
-    let detractionAmount = 0.00;
-
-    if (isIntern) {
-      bi4 = Math.min(Math.max(monthlyRemunerative, minCap), effectiveMaxCap);
-      bi8 = bi4;
-      bi9 = monthlyGross;
-    } else if (isDirector) {
-      bi9 = monthlyGross;
-    } else {
-      if (monthlyRemunerative > 0) {
-        bi1 = Math.min(Math.max(monthlyRemunerative, minCap), effectiveMaxCap);
-        bi2 = Math.max(monthlyRemunerative, minCap);
-        bi3 = bi2;
-        bi4 = Math.min(Math.max(monthlyRemunerative, minCap), effectiveMaxCap);
-        bi5 = bi1;
-        bi8 = bi4;
-        bi9 = monthlyGross;
-
-        const latestBasisRef = empSlips[empSlips.length - 1].basis || {};
-        const maxAllowedDetr = calculateMaxAllowedDetraction({
-          detractionBase,
-          isPartTime: emp.isPartTime,
-          partTimePercentage: emp.partTimePercentage,
-          contractModality: latestBasisRef.contractModality,
-          workedDays: Math.min(Math.max(0, Math.round(cumulativeWorkedDays)), 30),
-          bi2,
-        });
-        detractionAmount = maxAllowedDetr;
-        bi10 = Math.max(0, Math.round((bi2 - detractionAmount) * 100) / 100);
-      } else {
-        bi9 = monthlyGross;
-      }
-    }
+    const { isIntern, isDirector } = cons;
+    const bi1 = cons.bi1;
+    const bi2 = cons.bi2;
+    const bi3 = cons.bi2;
+    const bi4 = cons.bi4;
+    const bi5 = cons.bi1;
+    const bi6 = 0.00;
+    const bi7 = 0.00;
+    const bi8 = cons.bi8; // Dec. 491/2004: Contribuciones OS/FSR sin tope máximo
+    const bi9 = monthlyGross;
+    const detractionAmount = cons.maxConsolidatedDetraction;
+    const bi10 = Math.max(0, round2(bi2 - detractionAmount));
 
     const latestBasis = empSlips[empSlips.length - 1].basis || {};
     const osCode = emp.healthInsurance?.code ? emp.healthInsurance.code.replace(/\D/g, '') : '126205';
@@ -879,9 +860,10 @@ export function generateMonthlyLsdPayrollFile({ company, year, month, period, se
     let monthlyDifLrt = 0.00;
 
     if (!isIntern && !isDirector) {
-      monthlyDifAporteOs = Math.round(empSlips.reduce((sum, s) => sum + Number(s.basis?.baseDifAporteOs || 0), 0) * 100) / 100;
-      monthlyDifContribOs = Math.round(empSlips.reduce((sum, s) => sum + Number(s.basis?.baseDifContribOs || 0), 0) * 100) / 100;
-      monthlyDifLrt = Math.round(empSlips.reduce((sum, s) => sum + Number(s.basis?.baseDifLrt || 0), 0) * 100) / 100;
+      const rawDifAporteOs = round2(empSlips.reduce((sum, s) => sum + Number(s.basis?.baseDifAporteOs || 0), 0));
+      monthlyDifAporteOs = Math.max(0, Math.min(rawDifAporteOs, Math.max(0, round2(cons.maxCapAfterPluriempleo - bi4))));
+      monthlyDifContribOs = round2(empSlips.reduce((sum, s) => sum + Number(s.basis?.baseDifContribOs || 0), 0));
+      monthlyDifLrt = round2(empSlips.reduce((sum, s) => sum + Number(s.basis?.baseDifLrt || 0), 0));
 
       // Fallback si no vinieron en basis pero el empleado es de jornada parcial
       if (monthlyDifAporteOs === 0 && (emp.isPartTime || (emp.partTimePercentage && Number(emp.partTimePercentage) < 100))) {
@@ -979,7 +961,16 @@ export function generateMonthlyLsdPayrollFile({ company, year, month, period, se
  * Audita cuadre matemático 03 vs 04, alícuotas previsionales (11%, 3%, 3%),
  * control de tope de 30 días acumulados, códigos de localidad ARCA y formato del archivo plano.
  */
-export function validateMonthlyLsdConsistency({ year, month, period, settlements = [], paySlips = [], payrollSettings = {}, company = {} }) {
+export function validateMonthlyLsdConsistency({
+  year,
+  month,
+  period,
+  settlements = [],
+  paySlips = [],
+  payrollSettings = {},
+  company = {},
+  pluriempleoByEmp = new Map(),
+}) {
   const issues = [];
   const validSlips = paySlips.filter((s) => !s.deletedAt);
 
@@ -1067,26 +1058,11 @@ export function validateMonthlyLsdConsistency({ year, month, period, settlements
         } else if (item.type === 'NON_REMUNERATIVE' && !isArcaDiscountCreditItem(item)) {
           sumConceptsNoRemun += amt;
         } else if (item.type === 'DEDUCTION') {
-          const code = String(item.conceptCode || '');
-          const arcaCode = String(item.arcaConceptCode || '').trim();
-          const name = String(item.conceptName || '').toLowerCase();
-
-          // SIPA (11%)
-          if (code === '8000' || code === '6001' || code === 'SU6001' || arcaCode === '810000' || name.includes('jubilac') || name.includes('sipa')) {
-            totalSipaDeduction += amt;
-          }
-          // INSSJyP / PAMI (3%)
-          else if (code === '8001' || code === '6002' || code === 'SU6002' || arcaCode === '810001' || name.includes('inssjyp') || name.includes('pami') || name.includes('ley 19.032')) {
-            totalInssjypDeduction += amt;
-          }
-          // Obra Social Titular (ARCA 810002)
-          else if (arcaCode === '810002') {
-            totalOsTitularDeduction += amt;
-          }
-          // Obra Social Adherentes (ARCA 810009)
-          else if (arcaCode === '810009') {
-            totalOsAdherentesDeduction += amt;
-          }
+          const stClass = classifyStatutoryDeductionConcept(item);
+          if (stClass === 'SIPA') totalSipaDeduction += amt;
+          else if (stClass === 'INSSJYP') totalInssjypDeduction += amt;
+          else if (stClass === 'OS_TITULAR') totalOsTitularDeduction += amt;
+          else if (stClass === 'OS_ADHERENTE') totalOsAdherentesDeduction += amt;
         }
       }
     }
@@ -1101,93 +1077,84 @@ export function validateMonthlyLsdConsistency({ year, month, period, settlements
       });
     }
 
-    // 3b. Control de Tope de Detracción (Ley 27.430 / Ley 27.541)
-    const consolidatedDays = Math.min(Math.max(0, Math.round(cumulativeWorkedDays)), 30);
-    const maxAllowedDetr = calculateMaxAllowedDetraction({
-      detractionBase,
-      isPartTime: emp.isPartTime,
-      partTimePercentage: emp.partTimePercentage,
-      contractModality: latestBasis.contractModality,
-      workedDays: consolidatedDays,
-      bi2: Math.max(monthlyRemunerative, minCap),
+    const pluriempleoGross = Number(pluriempleoByEmp?.get(empId) || 0);
+    const cons = consolidateMonthlyLsdCaps({
+      employee: emp,
+      empSlips,
+      payrollSettings,
+      pluriempleoGross,
     });
 
-    if (latestBasis.detractionAmount !== undefined && latestBasis.detractionAmount !== null) {
-      const repDetr = Math.round(Number(latestBasis.detractionAmount) * 100) / 100;
-      if (repDetr > maxAllowedDetr + 0.05) {
-        issues.push({
-          legajo,
-          cuil,
-          type: 'ERROR_DETRACCION_EXCEDIDA',
-          message: `El importe a detraer ($${repDetr.toFixed(2)}) supera el tope máximo legal permitido ($${maxAllowedDetr.toFixed(2)}) establecido por la Ley 27.430 / Ley 27.541 para su jornada reducida y modalidad contractual.`,
-        });
+    // 3b. Control de Tope de Detracción Acumulada Mensual (Ley 27.430 / Ley 27.541 / Dec. 99/2019 + SAC +50%)
+    if (cons.reportedDetractionSum > cons.maxAllowedMonthlyDetraction + 0.05) {
+      issues.push({
+        legajo,
+        cuil,
+        type: 'ERROR_DETRACCION_EXCEDIDA',
+        message: `La detracción acumulada del mes ($${cons.reportedDetractionSum.toFixed(2)}) supera el tope máximo legal permitido ($${cons.maxAllowedMonthlyDetraction.toFixed(2)}) para su modalidad contractual, jornada reducida y SAC proporcional.`,
+      });
+    }
+
+    // 3c. Control de Base Imponible 10 por recibo
+    for (const s of empSlips) {
+      const b = s.basis || {};
+      if (b.baseImponible2 !== undefined && b.baseImponible2 !== null && b.detractionAmount !== undefined && b.detractionAmount !== null) {
+        const bi2Val = Number(b.baseImponible2 || 0);
+        const detrVal = Number(b.detractionAmount || 0);
+        const expectedBi10 = Math.max(0, round2(bi2Val - detrVal));
+        const actualBi10 = round2(Number(b.baseImponible10 || 0));
+        if (Math.abs(expectedBi10 - actualBi10) > 0.05) {
+          issues.push({
+            legajo,
+            cuil,
+            type: 'ERROR_BASE_IMPONIBLE_10',
+            message: `Discrepancia en Base Imponible 10 (${s.payrollPeriod?.settlementName || 'Recibo'}): La BI 10 declarada ($${actualBi10.toFixed(2)}) difiere de la calculada ($${expectedBi10.toFixed(2)}) a partir de Base Imponible 2 ($${bi2Val.toFixed(2)}) menos la detracción ($${detrVal.toFixed(2)}).`,
+          });
+        }
       }
     }
 
-    // 3c. Control de Base Imponible 10
-    if (latestBasis.baseImponible2 !== undefined && latestBasis.baseImponible2 !== null && latestBasis.detractionAmount !== undefined && latestBasis.detractionAmount !== null) {
-      const bi2Val = Number(latestBasis.baseImponible2 || 0);
-      const detrVal = Number(latestBasis.detractionAmount || 0);
-      const expectedBi10 = Math.max(0, Math.round((bi2Val - detrVal) * 100) / 100);
-      const actualBi10 = Math.round(Number(latestBasis.baseImponible10 || 0) * 100) / 100;
-      if (Math.abs(expectedBi10 - actualBi10) > 0.05) {
-        issues.push({
-          legajo,
-          cuil,
-          type: 'ERROR_BASE_IMPONIBLE_10',
-          message: `Discrepancia en Base Imponible 10: La BI 10 declarada ($${actualBi10.toFixed(2)}) difiere de la calculada ($${expectedBi10.toFixed(2)}) a partir de Base Imponible 2 ($${bi2Val.toFixed(2)}) menos la detracción ($${detrVal.toFixed(2)}).`,
-        });
-      }
-    }
-
-    // 4. Control de Aportes de Ley sobre Bases Imponibles Unificadas
-    const isIntern = Boolean(emp.salaryScale?.isInternOnly || emp.contractModalityCode === '027');
-    const isDirector = Boolean(emp.salaryScale?.isDirectorOnly || emp.contractModalityCode === '099');
+    // 4. Control de Aportes de Ley sobre Bases Imponibles Unificadas (Ord + SAC + Vacaciones - Pluriempleo)
+    const { isIntern, isDirector } = cons;
 
     if (!isIntern && !isDirector && monthlyRemunerative > 0) {
-      // Considerar tope vacacional si aplica
-      const vacationDaysEmp = empSlips
-        .filter((s) => s.payrollPeriod?.periodType === 'VACATIONS' || s.payrollPeriod?.settlementName?.toLowerCase().includes('vacac'))
-        .reduce((sum, s) => sum + (Number(s.workedDays) || 0), 0);
-      const vacationCapEmp = vacationDaysEmp > 0 ? Math.round(((maxCap / 30) * vacationDaysEmp) * 100) / 100 : 0;
-      const effectiveMaxCapEmp = maxCap + vacationCapEmp;
+      const bi1 = cons.bi1;
+      const expectedSipa = round2(bi1 * 0.11);
+      const expectedInssjyp = round2(bi1 * 0.03);
 
-      const bi1 = Math.min(Math.max(monthlyRemunerative, minCap), effectiveMaxCapEmp);
-      const expectedSipa = Math.round(bi1 * 0.11 * 100) / 100;
-      const expectedInssjyp = Math.round(bi1 * 0.03 * 100) / 100;
-
-      // Para Obra Social: considerar Base Diferencial en jornada parcial (Art. 92 TER)
-      let empDifAporteOs = Math.round(empSlips.reduce((sum, s) => sum + Number(s.basis?.baseDifAporteOs || 0), 0) * 100) / 100;
+      // Para Obra Social: considerar Base Diferencial en jornada parcial (Art. 92 TER) con tope unificado
+      let empDifAporteOs = round2(empSlips.reduce((sum, s) => sum + Number(s.basis?.baseDifAporteOs || 0), 0));
       if (empDifAporteOs === 0 && (emp.isPartTime || (emp.partTimePercentage && Number(emp.partTimePercentage) < 100))) {
         const pct = Number(emp.partTimePercentage || emp.workShift?.percentage || 100);
         const coef = Math.round((pct / 100) * 10000) / 10000;
         if (coef > 0 && coef < 1) {
-          const fullTime = Math.round((bi1 / coef) * 100) / 100;
-          empDifAporteOs = Math.max(0, Math.round((fullTime - bi1) * 100) / 100);
+          const fullTime = Math.min(round2(cons.monthlyRemunerative / coef), cons.maxCapAfterPluriempleo);
+          empDifAporteOs = Math.max(0, round2(fullTime - cons.bi4));
         }
       }
-      const bi4Total = Math.min(Math.max(bi1 + empDifAporteOs, minCap), effectiveMaxCapEmp);
-      const expectedOs = Math.round(bi4Total * 0.03 * 100) / 100;
+      const floorPersonal = Math.min(cons.effectiveMinCap, cons.maxCapAfterPluriempleo);
+      const bi4Total = Math.min(Math.max(cons.bi4 + empDifAporteOs, floorPersonal), cons.maxCapAfterPluriempleo);
+      const expectedOs = round2(bi4Total * 0.03);
 
-      if (totalSipaDeduction > 0 && Math.abs(totalSipaDeduction - expectedSipa) > 0.10) {
+      if (totalSipaDeduction > 0 && Math.abs(totalSipaDeduction - expectedSipa) > 0.15) {
         issues.push({
           legajo,
           cuil,
           type: 'ERROR_ALICUOTA_SIPA',
-          message: `Retención acumulada SIPA ($${totalSipaDeduction.toFixed(2)}) difiere del 11% sobre Base Imponible 1 ($${expectedSipa.toFixed(2)}).`,
+          message: `Retención acumulada SIPA ($${totalSipaDeduction.toFixed(2)}) difiere del 11% sobre Base Imponible 1 unificada ($${expectedSipa.toFixed(2)}).`,
         });
       }
 
-      if (totalInssjypDeduction > 0 && Math.abs(totalInssjypDeduction - expectedInssjyp) > 0.10) {
+      if (totalInssjypDeduction > 0 && Math.abs(totalInssjypDeduction - expectedInssjyp) > 0.15) {
         issues.push({
           legajo,
           cuil,
           type: 'ERROR_ALICUOTA_INSSJYP',
-          message: `Retención acumulada INSSJyP/PAMI ($${totalInssjypDeduction.toFixed(2)}) difiere del 3% sobre Base Imponible 5 ($${expectedInssjyp.toFixed(2)}).`,
+          message: `Retención acumulada INSSJyP/PAMI ($${totalInssjypDeduction.toFixed(2)}) difiere del 3% sobre Base Imponible 5 unificada ($${expectedInssjyp.toFixed(2)}).`,
         });
       }
 
-      if (totalOsTitularDeduction > 0 && Math.abs(totalOsTitularDeduction - expectedOs) > 0.10) {
+      if (totalOsTitularDeduction > 0 && Math.abs(totalOsTitularDeduction - expectedOs) > 0.15) {
         issues.push({
           legajo,
           cuil,

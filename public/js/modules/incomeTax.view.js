@@ -268,6 +268,49 @@ export function registerIncomeTaxMethods(proto) {
       });
     }
 
+    // Toggle opt-in de Pluriempleo para tope SIPA/OS (PROP-11)
+    const bindOtherIncomeCapToggle = (containerId) => {
+      const el = document.getElementById(containerId);
+      if (!el || el.dataset.prop11CapBound === '1') return;
+      el.dataset.prop11CapBound = '1';
+      el.addEventListener('change', async (e) => {
+        const checkbox = e.target.closest('.js-toggle-other-income-cap');
+        if (!checkbox) return;
+        const employeeId = checkbox.dataset.employeeId;
+        const otherIncomeId = checkbox.dataset.otherIncomeId;
+        const nextVal = Boolean(checkbox.checked);
+        checkbox.disabled = true;
+        try {
+          await apiRequest(`/income-tax/employees/${employeeId}/other-incomes/${otherIncomeId}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ applySocialSecurityCap: nextVal }),
+          });
+          const currList = this.incomeTaxState.currentProfile?.otherIncomes || [];
+          currList.forEach((item) => {
+            if (item.id === otherIncomeId) item.applySocialSecurityCap = nextVal;
+          });
+          document
+            .querySelectorAll(`.js-toggle-other-income-cap[data-other-income-id="${otherIncomeId}"]`)
+            .forEach((cb) => {
+              cb.checked = nextVal;
+            });
+          showToast(
+            nextVal
+              ? 'Pluriempleo activado para tope SIPA/OS (Art. 9° Ley 24.241)'
+              : 'Pluriempleo excluido del tope SIPA/OS',
+            'success'
+          );
+        } catch (err) {
+          checkbox.checked = !nextVal;
+          showToast(err.message || 'No se pudo actualizar el opt-in de pluriempleo', 'danger');
+        } finally {
+          checkbox.disabled = false;
+        }
+      });
+    };
+    bindOtherIncomeCapToggle('it-profile-details-container');
+    bindOtherIncomeCapToggle('it-modal-profile-body');
+
     // Procesar archivo SiRADIG
     const btnProcessSiradig = document.getElementById('btn-siradig-process');
     if (btnProcessSiradig) {
@@ -1607,28 +1650,36 @@ export function registerIncomeTaxMethods(proto) {
               <table class="table table-sm table-vcenter mb-0" style="table-layout: fixed; width: 100%;">
                 <thead class="table-light sticky-top" style="font-size: 0.72rem;">
                   <tr>
-                    <th style="width: 35%;">Razón Social Empleador</th>
-                    <th style="width: 18%;">CUIT Empleador</th>
-                    <th style="width: 11%;">Mes</th>
+                    <th style="width: 30%;">Razón Social Empleador</th>
+                    <th style="width: 17%;">CUIT Empleador</th>
+                    <th style="width: 9%;">Mes</th>
                     <th class="text-end" style="width: 12%;">Haber Bruto</th>
-                    <th class="text-end" style="width: 12%;">Aportes Ley</th>
-                    <th class="text-end" style="width: 12%;">Retención</th>
+                    <th class="text-end" style="width: 11%;">Aportes Ley</th>
+                    <th class="text-end" style="width: 11%;">Retención</th>
+                    <th class="text-center" style="width: 10%;" title="Descuenta tope máximo SIPA/OS (Art. 9° Ley 24.241)">Tope SIPA/OS</th>
                   </tr>
                 </thead>
                 <tbody style="font-size: 0.75rem;">
                   ${
                     otherIncomes.length === 0
-                      ? '<tr><td colspan="6" class="text-center py-3 text-muted">No posee pluriempleo declarado en este período.</td></tr>'
+                      ? '<tr><td colspan="7" class="text-center py-3 text-muted">No posee pluriempleo declarado en este período.</td></tr>'
                       : otherIncomes
                           .map(
                             (oi) => `
                         <tr>
-                          <td class="fw-bold text-dark text-truncate" title="${oi.employerName}">${oi.employerName}</td>
+                          <td class="fw-bold text-dark text-truncate" title="${escapeHtml(oi.employerName || '')}">${escapeHtml(oi.employerName || '-')}</td>
                           <td class="font-monospace small">${formatCuit(oi.employerCuit)}</td>
                           <td>Mes ${oi.month}</td>
                           <td class="text-end font-monospace text-nowrap">${formatCurrency(oi.grossIncome)}</td>
                           <td class="text-end font-monospace text-muted text-nowrap">${formatCurrency(Number(oi.pensionContrib || 0) + Number(oi.healthInsuranceContrib || 0))}</td>
                           <td class="text-end font-monospace text-danger text-nowrap">${formatCurrency(oi.withheldTax)}</td>
+                          <td class="text-center">
+                            <input type="checkbox" class="form-check-input js-toggle-other-income-cap"
+                              data-employee-id="${escapeHtml(emp.id || '')}"
+                              data-other-income-id="${escapeHtml(oi.id || '')}"
+                              ${oi.applySocialSecurityCap ? 'checked' : ''}
+                              title="Incluir este ingreso en el tope unificado SIPA/OS (Art. 9° Ley 24.241)">
+                          </td>
                         </tr>
                       `
                           )
@@ -1868,12 +1919,13 @@ export function registerIncomeTaxMethods(proto) {
                   <th class="text-end">Haber Bruto</th>
                   <th class="text-end">Aportes Seg. Social (17%)</th>
                   <th class="text-end">Retenciones Sufridas</th>
+                  <th class="text-center">Tope SIPA/OS (Art. 9°)</th>
                 </tr>
               </thead>
               <tbody style="font-size: 0.80rem;">
                 ${
                   otherIncomes.length === 0
-                    ? '<tr><td colspan="6" class="text-center py-3 text-muted">No posee pluriempleo declarado en el período fiscal.</td></tr>'
+                    ? '<tr><td colspan="7" class="text-center py-3 text-muted">No posee pluriempleo declarado en el período fiscal.</td></tr>'
                     : otherIncomes.map((oi) => `
                       <tr>
                         <td><strong>${escapeHtml(oi.employerName || '-')}</strong></td>
@@ -1882,6 +1934,14 @@ export function registerIncomeTaxMethods(proto) {
                         <td class="text-end font-monospace fw-bold">${formatCurrency(oi.grossIncome)}</td>
                         <td class="text-end font-monospace text-muted">${formatCurrency(Number(oi.pensionContrib || 0) + Number(oi.healthInsuranceContrib || 0))}</td>
                         <td class="text-end font-monospace text-danger">${formatCurrency(oi.withheldTax)}</td>
+                        <td class="text-center">
+                          <label class="form-check form-switch d-inline-flex justify-content-center mb-0">
+                            <input type="checkbox" class="form-check-input js-toggle-other-income-cap"
+                              data-employee-id="${escapeHtml(emp.id || '')}"
+                              data-other-income-id="${escapeHtml(oi.id || '')}"
+                              ${oi.applySocialSecurityCap ? 'checked' : ''}>
+                          </label>
+                        </td>
                       </tr>
                     `).join('')
                 }

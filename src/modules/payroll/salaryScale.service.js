@@ -554,6 +554,11 @@ export async function updateSalaryScale(tenantPrisma, id, data, actor = null) {
 
   const existing = await tenantPrisma.salaryScale.findFirst({
     where: { id, deletedAt: null },
+    include: {
+      periods: {
+        orderBy: { validFrom: 'asc' },
+      },
+    },
   });
 
   if (!existing) {
@@ -573,38 +578,101 @@ export async function updateSalaryScale(tenantPrisma, id, data, actor = null) {
   if (data.isInternOnly !== undefined) updateData.isInternOnly = Boolean(data.isInternOnly);
   if (data.isDirectorOnly !== undefined) updateData.isDirectorOnly = Boolean(data.isDirectorOnly);
 
-  const rawUpdated = await tenantPrisma.salaryScale.update({
-    where: { id },
-    data: updateData,
-  });
+  const hasAmountUpdate = data.amount !== undefined;
+  const newAmount = hasAmountUpdate ? Number(data.amount) : null;
+  const refPeriod = hasAmountUpdate
+    ? await resolveEffectiveScaleReferencePeriod(tenantPrisma)
+    : null;
 
-  const updated = await hydrateSalaryScale(rawUpdated);
+  const affectedBefore = hasAmountUpdate
+    ? await tenantPrisma.employee.findMany({
+        where: { salaryScaleId: id, deletedAt: null, status: { not: 'INACTIVE' } },
+        select: {
+          id: true,
+          departmentId: true,
+          jobPositionId: true,
+          salaryScaleId: true,
+          workShiftId: true,
+          basicSalary: true,
+          isPartTime: true,
+          partTimePercentage: true,
+          weeklyWorkingHours: true,
+          monthlyWorkingHours: true,
+          contractModalityCode: true,
+          status: true,
+        },
+      })
+    : [];
 
-  // Si se modificó el monto, sincronizar los básicos de todos los colaboradores asignados y registrar trayectoria laboral
   let affectedEmployeesCount = 0;
-  if (data.amount !== undefined) {
-    const newAmount = Number(data.amount);
-    const affectedBefore = await tenantPrisma.employee.findMany({
-      where: { salaryScaleId: id, deletedAt: null },
-      select: {
-        id: true,
-        departmentId: true,
-        jobPositionId: true,
-        salaryScaleId: true,
-        workShiftId: true,
-        basicSalary: true,
-        isPartTime: true,
-        partTimePercentage: true,
-        weeklyWorkingHours: true,
-        monthlyWorkingHours: true,
-        contractModalityCode: true,
-        status: true,
-      },
+
+  const rawUpdated = await tenantPrisma.$transaction(async (tx) => {
+    const updatedRow = await tx.salaryScale.update({
+      where: { id },
+      data: updateData,
     });
 
-    await tenantPrisma.$transaction(async (tx) => {
+    if (hasAmountUpdate && refPeriod) {
+      const refYM = refPeriod.ym;
+      const periodStart = new Date(Date.UTC(refPeriod.year, refPeriod.month - 1, 1, 12, 0, 0));
+      const periodEnd = new Date(Date.UTC(refPeriod.year, refPeriod.month, 0, 12, 0, 0));
+      const prevMonthEnd = new Date(Date.UTC(refPeriod.year, refPeriod.month - 1, 0, 12, 0, 0));
+      const existingPeriods = Array.isArray(existing.periods) ? existing.periods : [];
+
+      if (existingPeriods.length > 0) {
+        const coveringPeriods = existingPeriods.filter((p) => {
+          const f = extractScalePeriodYearMonth(p.validFrom);
+          const t = extractScalePeriodYearMonth(p.validTo);
+          return f && t && f.ym <= refYM && refYM <= t.ym;
+        });
+
+        if (coveringPeriods.length > 0) {
+          for (const p of coveringPeriods) {
+            const f = extractScalePeriodYearMonth(p.validFrom);
+            if (f && f.ym < refYM) {
+              // Preservar los meses anteriores cerrados/históricos y abrir tramo vigente desde refPeriod
+              await tx.salaryScalePeriod.update({
+                where: { id: p.id },
+                data: { validTo: prevMonthEnd },
+              });
+              await tx.salaryScalePeriod.create({
+                data: {
+                  id: crypto.randomUUID(),
+                  salaryScaleId: id,
+                  validFrom: periodStart,
+                  validTo: p.validTo,
+                  amount: newAmount,
+                  increaseType: 'MANUAL_EDIT',
+                  increaseValue: null,
+                  rounding: p.rounding || 'NONE',
+                },
+              });
+            } else {
+              await tx.salaryScalePeriod.update({
+                where: { id: p.id },
+                data: { amount: newAmount },
+              });
+            }
+          }
+        } else {
+          // Si solo existían tramos pasados (toYM < refYM), crear tramo vigente para evitar fallback al monto viejo
+          await tx.salaryScalePeriod.create({
+            data: {
+              id: crypto.randomUUID(),
+              salaryScaleId: id,
+              validFrom: periodStart,
+              validTo: periodEnd,
+              amount: newAmount,
+              increaseType: 'MANUAL_EDIT',
+              increaseValue: null,
+              rounding: 'NONE',
+            },
+          });
+        }
+      }
+
       const updateResult = await tx.employee.updateMany({
-        where: { salaryScaleId: id, deletedAt: null },
+        where: { salaryScaleId: id, deletedAt: null, status: { not: 'INACTIVE' } },
         data: { basicSalary: newAmount },
       });
       affectedEmployeesCount = updateResult.count;
@@ -612,22 +680,31 @@ export async function updateSalaryScale(tenantPrisma, id, data, actor = null) {
       if (affectedBefore.length > 0) {
         await recordBulkScaleCareerEvents(tx, {
           employeesBefore: affectedBefore,
-          scalesById: new Map([[id, rawUpdated]]),
+          scalesById: new Map([[id, updatedRow]]),
           targetAmountsByScaleId: new Map([[id, newAmount]]),
           effectiveDate: new Date(),
           source: 'SALARY_SCALE_UPDATE',
-          reason: `Actualización de nómina "${rawUpdated.name}"`,
+          reason: `Actualización de nómina "${updatedRow.name}"`,
           actor,
         });
       }
-    });
-  }
+    }
+
+    return updatedRow;
+  });
+
+  const rawWithPeriods = await tenantPrisma.salaryScale.findFirst({
+    where: { id },
+    include: { periods: { orderBy: { validFrom: 'asc' } } },
+  });
+  const updated = await hydrateSalaryScale(rawWithPeriods || rawUpdated);
 
   return {
     ...updated,
     cctCode: updated.cctCode || null,
     cct: updated.cct || null,
     amount: Number(updated.amount),
+    referencePeriod: refPeriod,
     isInternOnly: Boolean(updated.isInternOnly),
     isDirectorOnly: Boolean(updated.isDirectorOnly),
     affectedEmployeesCount,

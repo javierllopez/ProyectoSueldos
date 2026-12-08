@@ -13,6 +13,8 @@ import {
   resolveSettlementTypeConfig,
 } from './conceptsAndRules.service.js';
 import { getPeriodById } from './periodsAndCalculation.service.js';
+import { consolidateMonthlyLsdCaps, round2 } from '../monthlyCaps.calculator.js';
+import { loadMonthlyPluriempleoMap } from './monthlyCapsLoader.service.js';
 
 function isPeriodIncludedInLsd(periodType, stMap) {
   const key = String(periodType || 'MONTHLY').trim().toUpperCase();
@@ -307,6 +309,76 @@ export async function getMonthlyLsdPreview(tenantPrisma, year, month) {
     }
   }
 
+  const empIds = distinctEmployees.map((d) => d.employeeId);
+  const [previewSlips, payrollSettings, pluriempleoByEmp] = await Promise.all([
+    empIds.length > 0
+      ? tenantPrisma.paySlip.findMany({
+          where: {
+            payrollPeriodId: { in: settlements.map((s) => s.id) },
+            deletedAt: null,
+          },
+          include: {
+            payrollPeriod: true,
+            employee: {
+              select: {
+                id: true,
+                contractModalityCode: true,
+                isPartTime: true,
+                partTimePercentage: true,
+                salaryScale: { select: { isInternOnly: true, isDirectorOnly: true } },
+              },
+            },
+            items: {
+              select: {
+                conceptCode: true,
+                conceptName: true,
+                arcaConceptCode: true,
+                type: true,
+                units: true,
+                amount: true,
+              },
+            },
+            basis: true,
+          },
+        })
+      : Promise.resolve([]),
+    getPayrollSettings(tenantPrisma),
+    loadMonthlyPluriempleoMap(tenantPrisma, { year: numYear, month: numMonth, employeeIds: empIds }),
+  ]);
+
+  const slipsByEmpPreview = new Map();
+  for (const s of previewSlips) {
+    if (!slipsByEmpPreview.has(s.employeeId)) slipsByEmpPreview.set(s.employeeId, []);
+    slipsByEmpPreview.get(s.employeeId).push(s);
+  }
+
+  let totalBi1 = 0;
+  let totalBi2 = 0;
+  let totalBi4 = 0;
+  let totalBi8 = 0;
+  let totalDetraction = 0;
+  let employeesWithPluriempleoCap = 0;
+  let employeesCappedCount = 0;
+
+  for (const [eId, eSlips] of slipsByEmpPreview.entries()) {
+    const plurGross = Number(pluriempleoByEmp.get(eId) || 0);
+    if (plurGross > 0) employeesWithPluriempleoCap += 1;
+    const cons = consolidateMonthlyLsdCaps({
+      employee: eSlips[0]?.employee || {},
+      empSlips: eSlips,
+      payrollSettings,
+      pluriempleoGross: plurGross,
+    });
+    totalBi1 += cons.bi1;
+    totalBi2 += cons.bi2;
+    totalBi4 += cons.bi4;
+    totalBi8 += cons.bi8;
+    totalDetraction += cons.maxConsolidatedDetraction;
+    if (!cons.isIntern && !cons.isDirector && cons.monthlyRemunerative > cons.maxCapAfterPluriempleo) {
+      employeesCappedCount += 1;
+    }
+  }
+
   return {
     year: numYear,
     month: numMonth,
@@ -319,6 +391,18 @@ export async function getMonthlyLsdPreview(tenantPrisma, year, month) {
     totalNet: Math.round(totalNet * 100) / 100,
     hasOpen,
     latestPaymentDate,
+    monthlyCapSummary: {
+      ansesMinCap: Number(payrollSettings.ansesMinCap || 82287.12),
+      ansesMaxCap: Number(payrollSettings.ansesMaxCap || 2674292.72),
+      detractionBase: Number(payrollSettings.detractionBase || 7003.68),
+      totalBi1: round2(totalBi1),
+      totalBi2: round2(totalBi2),
+      totalBi4: round2(totalBi4),
+      totalBi8: round2(totalBi8),
+      totalDetraction: round2(totalDetraction),
+      employeesWithPluriempleoCap,
+      employeesCappedCount,
+    },
     settlements: settlements.map((s) => ({
       id: s.id,
       settlementName: s.settlementName,
@@ -394,6 +478,11 @@ export async function validateMonthlyLsd(tenantPrisma, year, month) {
 
   const payrollSettings = await getPayrollSettings(tenantPrisma);
   const companyProfile = await tenantPrisma.companyProfile.findFirst({ where: { deletedAt: null } });
+  const pluriempleoByEmp = await loadMonthlyPluriempleoMap(tenantPrisma, {
+    year: numYear,
+    month: numMonth,
+    employeeIds: paySlips.map((s) => s.employeeId),
+  });
 
   return validateMonthlyLsdConsistency({
     year: numYear,
@@ -402,6 +491,7 @@ export async function validateMonthlyLsd(tenantPrisma, year, month) {
     paySlips,
     payrollSettings,
     company: companyProfile || {},
+    pluriempleoByEmp,
   });
 }
 
@@ -470,6 +560,11 @@ export async function exportMonthlyLsdPayroll(tenantPrisma, year, month, company
   }
 
   const payrollSettings = await getPayrollSettings(tenantPrisma);
+  const pluriempleoByEmp = await loadMonthlyPluriempleoMap(tenantPrisma, {
+    year: numYear,
+    month: numMonth,
+    employeeIds: paySlips.map((s) => s.employeeId),
+  });
 
   return generateMonthlyLsdPayrollFile({
     company: companyProfile,
@@ -478,6 +573,7 @@ export async function exportMonthlyLsdPayroll(tenantPrisma, year, month, company
     settlements,
     paySlips,
     payrollSettings,
+    pluriempleoByEmp,
   });
 }
 

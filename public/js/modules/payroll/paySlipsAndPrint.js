@@ -768,8 +768,11 @@ class MixinMethods {
     const totalRem = Number(slip?.remunerativeSalary ?? slip?.totalRemunerative ?? 0);
     const gross = Number(slip?.grossSalary ?? 0);
     const bi2 = basis.baseImponible2 !== undefined ? Number(basis.baseImponible2) : totalRem;
-    const bi4 = Number(basis.baseImponible4 !== undefined ? basis.baseImponible4 : totalRem)
-      + Number(basis.baseDifContribOs || 0);
+    const bi8Contrib = Number(
+      basis.baseImponible8 !== undefined && basis.baseImponible8 !== null && Number(basis.baseImponible8) > 0
+        ? basis.baseImponible8
+        : (basis.baseImponible4 !== undefined ? basis.baseImponible4 : totalRem)
+    ) + Number(basis.baseDifContribOs || 0);
     const bi9 = basis.baseImponible9 !== undefined ? Number(basis.baseImponible9) : gross;
     const detraction = Number(basis.detractionAmount || 0);
     const bi10 = basis.baseImponible10 !== undefined
@@ -779,7 +782,7 @@ class MixinMethods {
     const defs = [
       { code: 'CP9100', field: 'sipaContrib', name: 'SIPA - Régimen Previsional Patronal', shortName: 'SIPA (Previsional)', ratePct: 10.77, base: bi10, basisLabel: 'BI 10 (SIPA c/ detracción)' },
       { code: 'CP9101', field: 'inssjypContrib', name: 'INSSJyP / PAMI - Contrib. Patronal', shortName: 'INSSJyP / PAMI', ratePct: 1.58, base: bi2, basisLabel: 'BI 2 (Contribución SIPA)' },
-      { code: 'CP9102', field: 'osContrib', name: 'Obra Social Patronal', shortName: 'Obra Social Patronal', ratePct: 6.0, base: bi4, basisLabel: 'BI 4 (Obra Social)' },
+      { code: 'CP9102', field: 'osContrib', name: 'Obra Social Patronal', shortName: 'Obra Social Patronal', ratePct: 6.0, base: bi8Contrib, basisLabel: 'BI 8 (Obra Social s/ tope)' },
       { code: 'CP9103', field: 'fneContrib', name: 'Fondo Nacional de Empleo (FNE)', shortName: 'FNE (Fondo Nac. Empleo)', ratePct: 0.94, base: bi2, basisLabel: 'BI 2 (Contribución SIPA)' },
       { code: 'CP9104', field: 'aaffContrib', name: 'Asignaciones Familiares (AAFF)', shortName: 'AAFF (Asig. Familiares)', ratePct: 4.7, base: bi2, basisLabel: 'BI 2 (Contribución SIPA)' },
       { code: 'CP9105', field: 'artContrib', name: 'ART - Aseguradora de Riesgos del Trabajo', shortName: 'ART (Riesgos del Trabajo)', ratePct: 3.5, base: bi9, basisLabel: 'BI 9 (LRT / ART)', fixedFee: 850 },
@@ -1311,7 +1314,7 @@ class MixinMethods {
                   <td class="text-end font-monospace fw-bold py-0">$ ${formatMoney(basis.baseImponible5)}</td>
                 </tr>
                 <tr>
-                  <td class="text-muted py-0">Remuneración 8: Contribuciones Obra Social y FSR</td>
+                  <td class="text-muted py-0">Remuneración 8: Contribuciones Obra Social y FSR (sin tope — Dec. 491/2004)</td>
                   <td class="text-end font-monospace fw-bold py-0">$ ${formatMoney(basis.baseImponible8 !== undefined && basis.baseImponible8 !== null ? basis.baseImponible8 : basis.baseImponible4)}</td>
                 </tr>
                 <tr>
@@ -1378,6 +1381,80 @@ class MixinMethods {
           </div>
         </div>
       </div>
+
+      ${(() => {
+        const capAudit = data?.capAudit || slip?.capAudit || null;
+        if (!capAudit) return '';
+        const priorNames = Array.isArray(capAudit.priorSettlementNames) && capAudit.priorSettlementNames.length > 0
+          ? capAudit.priorSettlementNames.map((n) => escapeHtml(n)).join(', ')
+          : 'Ninguna en este mes';
+        const subNames = Array.isArray(capAudit.subsequentPeriodNames) && capAudit.subsequentPeriodNames.length > 0
+          ? capAudit.subsequentPeriodNames.map((n) => escapeHtml(n)).join(', ')
+          : '';
+        return `
+      <div class="card shadow-xs mt-2 border-indigo-subtle">
+        <div class="card-header py-1 px-3 bg-white d-flex justify-content-between align-items-center">
+          <h5 class="card-title mb-0 small text-uppercase text-muted">
+            <i class="ti ti-shield-half me-1 text-indigo"></i> Control de Topes Previsionales y Detracción del Mes
+          </h5>
+          <span class="badge bg-indigo-lt text-indigo">Consolidado Mensual ANSES</span>
+        </div>
+        <div class="card-body py-2 px-3 small">
+          <div class="row g-2">
+            <div class="col-md-6">
+              <table class="table table-sm table-borderless mb-0 small">
+                <tr>
+                  <td class="text-muted py-0">Tope Máximo Mensual (Ord. + SAC + Vac.):</td>
+                  <td class="text-end font-monospace fw-bold py-0">$ ${formatMoney(capAudit.totalMonthlyMaxCap)}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted py-0">Desglose Esquemas (Ord / SAC / Vac):</td>
+                  <td class="text-end font-monospace py-0">$ ${formatMoney(capAudit.ordinaryMaxCap)} / $ ${formatMoney(capAudit.sacMaxCap)} / $ ${formatMoney(capAudit.vacationMaxCap)}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted py-0">Consumido liquidaciones previas (${priorNames}):</td>
+                  <td class="text-end font-monospace py-0">$ ${formatMoney(capAudit.priorBi1Consumed)}</td>
+                </tr>
+                ${Number(capAudit.pluriempleoGrossUsed || 0) > 0 ? `
+                <tr>
+                  <td class="text-muted py-0">Pluriempleo opt-in Art. 9° Ley 24.241:</td>
+                  <td class="text-end font-monospace text-indigo py-0">$ ${formatMoney(capAudit.pluriempleoGrossUsed)}</td>
+                </tr>` : ''}
+                <tr>
+                  <td class="text-muted py-0">Cupo SIPA restante después de este recibo:</td>
+                  <td class="text-end font-monospace fw-bold text-primary py-0">$ ${formatMoney(capAudit.remainingMaxCapSipaAfter)}</td>
+                </tr>
+              </table>
+            </div>
+            <div class="col-md-6">
+              <table class="table table-sm table-borderless mb-0 small">
+                <tr>
+                  <td class="text-muted py-0">Base Aportes aplicada (SIPA / Obra Social):</td>
+                  <td class="text-end font-monospace fw-bold py-0">$ ${formatMoney(capAudit.currentBaseSipa)} / $ ${formatMoney(capAudit.currentBaseOs)}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted py-0">Tope Detracción Mensual (Art. 22 Ley 27.541):</td>
+                  <td class="text-end font-monospace py-0">$ ${formatMoney(capAudit.totalMonthlyDetractionCap)}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted py-0">Detracción previa / aplicada este recibo:</td>
+                  <td class="text-end font-monospace py-0">$ ${formatMoney(capAudit.priorDetractionConsumed)} / $ ${formatMoney(capAudit.currentDetractionApplied)}</td>
+                </tr>
+                <tr>
+                  <td class="text-muted py-0">Cupo Detracción restante en el mes:</td>
+                  <td class="text-end font-monospace fw-bold text-teal py-0">$ ${formatMoney(capAudit.remainingDetractionAfter)}</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          ${capAudit.hasSubsequentPeriods ? `
+          <div class="alert alert-warning py-1 px-2 mt-2 mb-0 small">
+            <i class="ti ti-alert-triangle me-1"></i>
+            Existen liquidaciones posteriores en el mismo mes (<strong>${subNames}</strong>). Recalculalas si modificaste este recibo.
+          </div>` : ''}
+        </div>
+      </div>`;
+      })()}
     `;
   }
 

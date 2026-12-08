@@ -767,6 +767,7 @@ exports.Prisma.EmployeeOtherIncomeScalarFieldEnum = {
   healthInsuranceContrib: 'healthInsuranceContrib',
   unionContrib: 'unionContrib',
   withheldTax: 'withheldTax',
+  applySocialSecurityCap: 'applySocialSecurityCap',
   source: 'source',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

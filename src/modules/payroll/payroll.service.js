@@ -8,3 +8,5 @@ export * from './services/noveltiesAndLsd.service.js';
 export * from './services/periodClosing.service.js';
 export * from './services/finalSettlement.service.js';
 export * from './services/retroactiveSettlement.service.js';
+export * from './services/payrollVarianceAudit.service.js';
+export * from './services/payrollSimulator.service.js';

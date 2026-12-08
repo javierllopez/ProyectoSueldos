@@ -8,12 +8,12 @@ import { registerAdminMethods } from './modules/admin.view.js?v=admin-2.1';
 import { registerCompanyProfileMethods } from './modules/companyProfile.view.js?v=profile-2.1';
 import { registerPersonnelMethods } from './modules/personnel.view.js?v=personnel-3.4';
 import { registerDisciplinaryMethods } from './modules/disciplinary.view.js?v=disciplinary-1.3';
-import { registerPayrollMethods } from './modules/payroll.view.js?v=payroll-5.7';
+import { registerPayrollMethods } from './modules/payroll.view.js?v=payroll-5.11';
 import { registerSalaryScalesMethods } from './modules/salaryScales.view.js?v=scales-3.6';
-import { registerConceptsMethods } from './modules/concepts.view.js?v=concepts-2.4';
+import { registerConceptsMethods } from './modules/concepts.view.js?v=concepts-2.5';
 import { registerMatricesAndSettingsMethods } from './modules/matricesAndSettings.view.js?v=matrices-2.6';
 import { registerEmbargoesMethods } from './modules/embargoes.view.js?v=embargoes-2.1';
-import { registerIncomeTaxMethods } from './modules/incomeTax.view.js?v=payroll-2.7';
+import { registerIncomeTaxMethods } from './modules/incomeTax.view.js?v=payroll-2.8';
 import { registerReportsMethods } from './modules/reports.view.js?v=reports-2.6';
 
 export { ARCA_T03_ACTIVITIES, getArcaActivityInfo };
@@ -103,7 +103,7 @@ class AppController {
     if (this._partialsLoaded) return;
     if (this._partialsPromise) return this._partialsPromise;
 
-    const PARTIALS_VERSION = 'partials-4.2';
+    const PARTIALS_VERSION = 'partials-4.5';
     const viewFiles = [
       '/partials/core-views.html',
       '/partials/personnel-view.html',

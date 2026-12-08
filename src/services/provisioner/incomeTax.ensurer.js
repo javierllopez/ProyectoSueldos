@@ -99,6 +99,7 @@ export async function ensureTenantIncomeTaxSchema(tenantClient, { force = false 
         \`health_insurance_contrib\` DECIMAL(12, 2) NULL DEFAULT 0.00,
         \`union_contrib\` DECIMAL(12, 2) NULL DEFAULT 0.00,
         \`withheld_tax\` DECIMAL(12, 2) NULL DEFAULT 0.00,
+        \`apply_social_security_cap\` TINYINT(1) NOT NULL DEFAULT 0,
         \`source\` VARCHAR(20) NOT NULL DEFAULT 'SIRADIG',
         \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
         \`updated_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
@@ -106,6 +107,19 @@ export async function ensureTenantIncomeTaxSchema(tenantClient, { force = false 
         CONSTRAINT \`employee_other_incomes_employee_id_fkey\` FOREIGN KEY (\`employee_id\`) REFERENCES \`employees\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
+
+    const capColCheck = await tenantClient.$queryRawUnsafe(`
+      SELECT COLUMN_NAME FROM information_schema.COLUMNS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'employee_other_incomes'
+        AND COLUMN_NAME = 'apply_social_security_cap'
+    `);
+    if (!Array.isArray(capColCheck) || capColCheck.length === 0) {
+      await tenantClient.$executeRawUnsafe(`
+        ALTER TABLE \`employee_other_incomes\`
+        ADD COLUMN \`apply_social_security_cap\` TINYINT(1) NOT NULL DEFAULT 0 AFTER \`withheld_tax\`
+      `);
+    }
 
     await tenantClient.$executeRawUnsafe(`
       CREATE TABLE IF NOT EXISTS \`employee_income_tax_payments_on_account\` (

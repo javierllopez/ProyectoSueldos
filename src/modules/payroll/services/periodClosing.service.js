@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { ensureTenantPayrollSchema } from '../../../services/tenantProvisioner.service.js';
 import { validateLsd, validateMonthlyLsd } from './noveltiesAndLsd.service.js';
 import { resolveSettlementTypeLookupCode } from './conceptsAndRules.service.js';
+import { getVarianceAuditSummary } from './payrollVarianceAudit.service.js';
 import { normalizeUtcNoonDate } from '../../../utils/dateFormat.js';
 
 export { normalizeUtcNoonDate };
@@ -331,6 +332,43 @@ async function evaluateClosing(dbClient, { fiscalPeriodId = null, periodId = nul
     });
   }
 
+  // Control PROP-11: advertir si una liquidación posterior quedó con recibo más viejo que una liquidación anterior recalculada
+  const sortedOpenSettlements = [...openSettlements].sort(
+    (a, b) => Number(a.settlementNumber || 0) - Number(b.settlementNumber || 0)
+  );
+  const outdatedSubsequentSet = new Set();
+  const slipsByEmpForOutdated = new Map();
+  for (const s of validSlips) {
+    if (!slipsByEmpForOutdated.has(s.employeeId)) slipsByEmpForOutdated.set(s.employeeId, []);
+    slipsByEmpForOutdated.get(s.employeeId).push(s);
+  }
+  const orderIndexByPeriodId = new Map(sortedOpenSettlements.map((p, idx) => [p.id, idx]));
+  for (const empSlips of slipsByEmpForOutdated.values()) {
+    if (empSlips.length < 2) continue;
+    empSlips.sort(
+      (a, b) =>
+        (orderIndexByPeriodId.get(a.payrollPeriodId) ?? 999) -
+        (orderIndexByPeriodId.get(b.payrollPeriodId) ?? 999)
+    );
+    let maxPriorUpdatedMs = 0;
+    for (const s of empSlips) {
+      const sUpdatedMs = s.updatedAt ? new Date(s.updatedAt).getTime() : 0;
+      if (maxPriorUpdatedMs > 0 && sUpdatedMs > 0 && sUpdatedMs < maxPriorUpdatedMs) {
+        const pInfo = periodById.get(s.payrollPeriodId);
+        outdatedSubsequentSet.add(pInfo?.settlementName || s.payrollPeriodId);
+      }
+      if (sUpdatedMs > maxPriorUpdatedMs) maxPriorUpdatedMs = sUpdatedMs;
+    }
+  }
+  if (outdatedSubsequentSet.size > 0) {
+    const outdatedNames = Array.from(outdatedSubsequentSet);
+    warnings.push({
+      code: 'SUBSEQUENT_PERIOD_OUTDATED',
+      message: `La(s) liquidación(es) posterior(es) ${outdatedNames.join(', ')} fueron calculadas antes que una liquidación anterior recalculada en el mismo mes. Recalculá las posteriores para consolidar topes ANSES y detracción.`,
+      count: outdatedNames.length,
+    });
+  }
+
   let settlementTypesList = [];
   if (dbClient.payrollSettlementType?.findMany) {
     try {
@@ -525,6 +563,47 @@ async function evaluateClosing(dbClient, { fiscalPeriodId = null, periodId = nul
     });
   }
 
+  // Control PROP-09 Opción 2A-Block: bloqueo ante Neto Negativo en liquidaciones incluidas en LSD ARCA y advertencia ante Neto $0
+  const negativeNetLsdSlips = [];
+  const zeroNetSlips = [];
+  for (const s of validSlips) {
+    const net = Number(s.netSalary || 0);
+    const pInfo = periodById.get(s.payrollPeriodId);
+    const cfg = pInfo ? settlementTypeMap.get(resolveSettlementTypeLookupCode(pInfo.periodType)) : null;
+    const inLsd = cfg ? cfg.includeInLsd !== false : true;
+    if (inLsd && net < -0.009) {
+      negativeNetLsdSlips.push(s);
+    } else if (Math.abs(net) <= 0.009) {
+      zeroNetSlips.push(s);
+    }
+  }
+
+  if (negativeNetLsdSlips.length > 0) {
+    const sample = negativeNetLsdSlips
+      .slice(0, 4)
+      .map((s) => `Leg. ${s.employee?.fileNumber || '-'} ($${formatItAmt(s.netSalary)})`)
+      .join(', ');
+    const extra = negativeNetLsdSlips.length > 4 ? ` y ${negativeNetLsdSlips.length - 4} más` : '';
+    blockingErrors.push({
+      code: 'NET_SALARY_NEGATIVE',
+      message: `Existen ${negativeNetLsdSlips.length} recibo(s) con neto a pagar negativo en liquidaciones incluidas en ARCA LSD (${sample}${extra}). ARCA rechaza valores negativos en liquidaciones ordinarias; corregí las deducciones o novedades antes de cerrar.`,
+      count: negativeNetLsdSlips.length,
+    });
+  }
+
+  if (zeroNetSlips.length > 0) {
+    const sample = zeroNetSlips
+      .slice(0, 4)
+      .map((s) => `Leg. ${s.employee?.fileNumber || '-'}`)
+      .join(', ');
+    const extra = zeroNetSlips.length > 4 ? ` y ${zeroNetSlips.length - 4} más` : '';
+    warnings.push({
+      code: 'NET_SALARY_ZERO',
+      message: `Existen ${zeroNetSlips.length} recibo(s) con neto a pagar igual a $0,00 (${sample}${extra}). Verificá si corresponde a licencia sin goce (informar en Registro 04 F.931) o error de liquidación.`,
+      count: zeroNetSlips.length,
+    });
+  }
+
   // Validación ARCA LSD (solo en pre-flight con recibos existentes incluidos en LSD)
   let lsdValidationSummary = null;
   const targetStCfg = targetPeriod ? settlementTypeMap.get(resolveSettlementTypeLookupCode(targetPeriod.periodType)) : null;
@@ -622,24 +701,38 @@ async function evaluateClosing(dbClient, { fiscalPeriodId = null, periodId = nul
 
 export async function getFiscalPeriodClosePreview(tenantPrisma, fiscalPeriodId) {
   await ensureTenantPayrollSchema(tenantPrisma);
-  const evaluation = await evaluateClosing(tenantPrisma, {
-    fiscalPeriodId,
-    includeLsdValidation: true,
-  });
+  const [evaluation, varianceSummary] = await Promise.all([
+    evaluateClosing(tenantPrisma, {
+      fiscalPeriodId,
+      includeLsdValidation: true,
+    }),
+    getVarianceAuditSummary(tenantPrisma, {
+      scope: 'FISCAL_PERIOD',
+      fiscalPeriodId,
+    }).catch(() => null),
+  ]);
   return {
     ...evaluation,
+    varianceSummary,
     openSettlements: undefined,
   };
 }
 
 export async function getPeriodClosePreview(tenantPrisma, periodId) {
   await ensureTenantPayrollSchema(tenantPrisma);
-  const evaluation = await evaluateClosing(tenantPrisma, {
-    periodId,
-    includeLsdValidation: true,
-  });
+  const [evaluation, varianceSummary] = await Promise.all([
+    evaluateClosing(tenantPrisma, {
+      periodId,
+      includeLsdValidation: true,
+    }),
+    getVarianceAuditSummary(tenantPrisma, {
+      scope: 'PAYROLL_PERIOD',
+      periodId,
+    }).catch(() => null),
+  ]);
   return {
     ...evaluation,
+    varianceSummary,
     openSettlements: undefined,
   };
 }

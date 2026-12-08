@@ -24,6 +24,8 @@ import {
   finalSettlementApplySchema,
   retroactivePreviewSchema,
   retroactiveApplySchema,
+  simulateEmployeePaySlipSchema,
+  debugFormulaSchema,
 } from './payroll.validation.js';
 import {
   createSalaryScaleSchema,
@@ -61,6 +63,11 @@ router.post(
   payrollController.closeFiscalPeriod
 );
 router.get('/fiscal-periods/:id/summary', payrollController.getFiscalPeriodConceptsSummary);
+router.get(
+  '/fiscal-periods/:id/variance-audit',
+  requireCompanyRole('ADMIN', 'OPERATOR'),
+  payrollController.getFiscalPeriodVarianceAudit
+);
 
 // --- Liquidaciones Individuales ---
 router.get('/periods', payrollController.getPeriods);
@@ -95,6 +102,11 @@ router.delete(
   payrollController.deletePeriod
 );
 router.get('/periods/:id/summary', payrollController.getPeriodConceptsSummary);
+router.get(
+  '/periods/:id/variance-audit',
+  requireCompanyRole('ADMIN', 'OPERATOR'),
+  payrollController.getPeriodVarianceAudit
+);
 
 // --- Novedades de Período (No Persistentes) ---
 router.get('/periods/:id/novelties', payrollController.getPeriodNovelties);
@@ -132,6 +144,12 @@ router.post(
   '/periods/:id/calculate-single/:employeeId',
   requireCompanyRole('ADMIN', 'OPERATOR'),
   payrollController.calculateSingleEmployee
+);
+router.post(
+  '/periods/:id/simulate-employee/:employeeId',
+  requireCompanyRole('ADMIN', 'OPERATOR'),
+  validate(simulateEmployeePaySlipSchema),
+  payrollController.simulateEmployeePaySlip
 );
 router.post(
   '/periods/:id/calculate-batch',
@@ -210,6 +228,12 @@ router.post(
   '/concepts/validate-formula',
   requireCompanyRole('ADMIN', 'OPERATOR'),
   payrollController.validateFormula
+);
+router.post(
+  '/concepts/debug-formula',
+  requireCompanyRole('ADMIN', 'OPERATOR'),
+  validate(debugFormulaSchema),
+  payrollController.debugConceptFormula
 );
 router.put(
   '/concepts/:id',

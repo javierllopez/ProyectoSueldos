@@ -106,6 +106,34 @@ class MixinMethods {
         else warnBox.classList.add('d-none');
       }
 
+      const capsSummaryBox = document.getElementById('modal-lsd-confirm-caps-summary');
+      if (capsSummaryBox) {
+        const ms = preview.monthlyCapSummary;
+        if (ms) {
+          const fmt = (n) => '$' + Number(n || 0).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          capsSummaryBox.innerHTML = `
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+              <strong><i class="ti ti-shield-check me-1"></i>Consolidación Unificada de Topes y Bases F.931</strong>
+              <span>
+                <span class="badge bg-primary-lt text-primary me-1">${Number(ms.employeesCappedCount || 0)} tope(s) alcanzados</span>
+                ${Number(ms.employeesWithPluriempleoCap || 0) > 0 ? `<span class="badge bg-indigo-lt text-indigo">${Number(ms.employeesWithPluriempleoCap)} con Pluriempleo Art. 9°</span>` : ''}
+              </span>
+            </div>
+            <div class="small">
+              BI 1 (SIPA Aportes): <code class="font-monospace">${fmt(ms.totalBi1)}</code> ·
+              BI 2 (SIPA Contrib.): <code class="font-monospace">${fmt(ms.totalBi2)}</code> ·
+              BI 4 (OS Aportes): <code class="font-monospace">${fmt(ms.totalBi4)}</code> ·
+              BI 8 (OS Contrib. s/ tope): <code class="font-monospace">${fmt(ms.totalBi8)}</code> ·
+              Detracción total: <code class="font-monospace">${fmt(ms.totalDetraction)}</code>
+            </div>
+          `;
+          capsSummaryBox.classList.remove('d-none');
+        } else {
+          capsSummaryBox.classList.add('d-none');
+          capsSummaryBox.innerHTML = '';
+        }
+      }
+
       const latestDateStr = preview.latestPaymentDate
         ? new Date(String(preview.latestPaymentDate).slice(0, 10) + 'T12:00:00').toLocaleDateString('es-AR')
         : '-';

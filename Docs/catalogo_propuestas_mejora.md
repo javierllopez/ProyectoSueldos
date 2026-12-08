@@ -33,7 +33,7 @@ En cualquier conversación podés referenciar una propuesta por su **código**, 
 | `PROP-06` | II | Gestión de Cuotas y Saldos Decrecientes en Novedades Persistentes y Control Tope Art. 133 LCT | `PENDIENTE` | — |
 | `PROP-07` | II | Liquidador Automático de Retroactivos por Homologación Tardía de Escalas Salariales (Paritarias) | `IMPLEMENTADA` | Tipo nativo `RETROACTIVE` (0d, prefijo `RT`, 11 conceptos) + ABM `allowsRetroactives` + Doble Simulación + SAC + Alerta Inactivos/Ganancias + Reg. 03 `AAAAMM` + Corridas auditables `409` (2026-11-24) |
 | `PROP-08` | II | Validación Bancaria Módulo 10 de CBU (BCRA), Autocompletado DNI↔CUIL e Historial Laboral | `PENDIENTE` | — |
-| `PROP-09` | III | Auditoría Inteligente de Variaciones Intermensuales (Comparador Mes Actual vs. Mes Anterior) | `PENDIENTE` | — |
+| `PROP-09` | III | Auditoría Inteligente de Variaciones Intermensuales (Comparador Mes Actual vs. Mes Anterior) | `IMPLEMENTADA` | Tablero comparador XL (`1A`) + Bloqueo Neto Negativo LSD (`2A-Block`) + Controles `15%/$10k/35%` y Excel 3 hojas/A4 (`3A`) + Art. 133 LCT & RG 4003 (`2026-12-08`) |
 | `PROP-10` | III | Simulador "Recibo en Vivo" y Depurador Paso a Paso en Editor de Fórmulas y Novedades | `PENDIENTE` | — |
 | `PROP-11` | III | Control Unificado de Topes Previsionales Mensuales (SIPA / OS / Detracción) entre Liquidaciones del Mes | `PENDIENTE` | — |
 | `PROP-12` | III | Tipificación Impositiva por Concepto para Ganancias 4ta Categoría (RG 4003) | `PENDIENTE` | — |
@@ -155,7 +155,7 @@ En cualquier conversación podés referenciar una propuesta por su **código**, 
 ## Eje III — Motor de Cálculo, Auditoría Pre-Cierre y Precisión Fiscal
 
 ### PROP-09 — Auditoría Inteligente de Variaciones Intermensuales (Comparador Mes Actual vs. Mes Anterior)
-- **Estado:** `PENDIENTE`
+- **Estado:** `IMPLEMENTADA`
 - **Eje:** III — Motor de Cálculo, Auditoría Pre-Cierre y Precisión Fiscal
 - **Diagnóstico actual:** El pre-flight de cierre (`src/modules/payroll/services/periodClosing.service.js`) verifica LSD, Ganancias, bajas y novedades a purgar, pero no contrasta variaciones cuantitativas frente al mes inmediato anterior.
 - **Alcance propuesto:** Incorporar en el flujo previo al cierre un **Tablero de Control de Desvíos Intermensuales** que señale automáticamente:
@@ -165,13 +165,13 @@ En cualquier conversación podés referenciar una propuesta por su **código**, 
   - Tabla comparativa agrupada por concepto (*Mes Anterior vs. Mes Actual* en cantidad de empleados e importe total).
 - **Fundamento detallado:** Permite al liquidador detectar en segundos una novedad cargada con un dígito de más, una fórmula mal asignada o un colaborador omitido antes de transferir haberes y confirmar el período.
 - **Trazabilidad:**
-  - *Fase 1 (Brainstorming):* `—`
-  - *Fase 2 (Ejecución):* `—`
+  - *Fase 1 (Brainstorming):* [`fase1_brainstorming_prop09_auditoria_variaciones_intermensuales.md`](file:///C:/Users/javie/.gemini/antigravity/brain/1cfed17e-e045-4426-bd05-0a105f71fade/fase1_brainstorming_prop09_auditoria_variaciones_intermensuales.md) (`2026-12-08` — aprobada con Opciones `1A`, `2A-Block` y `3A`)
+  - *Fase 2 (Ejecución):* [`fase2_ejecucion_prop09_auditoria_variaciones_intermensuales.md`](file:///C:/Users/javie/.gemini/antigravity/brain/1cfed17e-e045-4426-bd05-0a105f71fade/fase2_ejecucion_prop09_auditoria_variaciones_intermensuales.md) (`2026-12-08` — Implementada y verificada `QA-01..QA-12`)
 
 ---
 
 ### PROP-10 — Simulador "Recibo en Vivo" y Depurador Paso a Paso en Editor de Fórmulas y Novedades
-- **Estado:** `PENDIENTE`
+- **Estado:** `IMPLEMENTADA`
 - **Eje:** III — Motor de Cálculo, Auditoría Pre-Cierre y Precisión Fiscal
 - **Diagnóstico actual:** El motor guarda `formula_explanation` en `pay_slip_items`, pero para comprobar el resultado de una fórmula (`public/js/modules/concepts.view.js`) o ver cómo impacta una novedad cargada es necesario correr o recalcular la liquidación.
 - **Alcance propuesto:**
@@ -179,20 +179,20 @@ En cualquier conversación podés referenciar una propuesta por su **código**, 
   2. Agregar en la carga de Novedades por Empleado un botón **"Simular Recibo"** para visualizar en tiempo real el recibo resultante sin persistir cambios definitivos ni re-procesar toda la nómina.
 - **Fundamento detallado:** Agiliza enormemente el diseño y depuración de fórmulas convencionales complejas y permite responder consultas de RRHH sobre netos estimados antes de liquidar.
 - **Trazabilidad:**
-  - *Fase 1 (Brainstorming):* `—`
-  - *Fase 2 (Ejecución):* `—`
+  - *Fase 1 (Brainstorming):* [`fase1_brainstorming_prop10_simulador_recibo_y_depurador_formulas.md`](file:///C:/Users/javie/.gemini/antigravity/brain/1cfed17e-e045-4426-bd05-0a105f71fade/fase1_brainstorming_prop10_simulador_recibo_y_depurador_formulas.md) (`2026-12-08` — aprobada con Opciones `1A`, `2A` y `3A`)
+  - *Fase 2 (Ejecución):* [`fase2_ejecucion_prop10_simulador_recibo_y_depurador_formulas.md`](file:///C:/Users/javie/.gemini/antigravity/brain/1cfed17e-e045-4426-bd05-0a105f71fade/fase2_ejecucion_prop10_simulador_recibo_y_depurador_formulas.md) (`2026-12-08` — Implementada y verificada `QA-01..QA-12`)
 
 ---
 
 ### PROP-11 — Control Unificado de Topes Previsionales Mensuales (SIPA / Obra Social / Detracción) entre Múltiples Liquidaciones del Mes
-- **Estado:** `PENDIENTE`
+- **Estado:** `IMPLEMENTADA`
 - **Eje:** III — Motor de Cálculo, Auditoría Pre-Cierre y Precisión Fiscal
 - **Diagnóstico actual:** En `payroll_settings` se definen `anses_min_cap`, `anses_max_cap` y `detraction_base`, pero al existir múltiples liquidaciones dentro de un mismo período fiscal mensual (`payroll_periods` bajo un mismo `fiscal_period_id`), debe consolidarse el consumo acumulado de topes y detracciones del mes.
 - **Alcance propuesto:** Hacer que el motor de cálculo consulte todas las liquidaciones previas del mismo `fiscal_period_id` (ej. *1ra Quincena* + *2da Quincena*, o *Mensual* + *Bono* + *Adicional*) y **descuente el cupo de tope previsional máximo (`anses_max_cap`) y de detracción patronal (`detraction_base`) ya utilizado en el mes** (considerando además ingresos de otros empleadores informados para pluriempleo cuando corresponda).
 - **Fundamento detallado:** El tope máximo de aportes y las detracciones previsionales aplican por trabajador y por período fiscal mensual devengado, no por recibo aislado; topear por separado cada liquidación del mes provoca retenciones en exceso al empleado y diferencias al presentar el F.931 mensual consolidado en ARCA.
 - **Trazabilidad:**
-  - *Fase 1 (Brainstorming):* `—`
-  - *Fase 2 (Ejecución):* `—`
+  - *Fase 1 (Brainstorming):* [`fase1_brainstorming_prop11_control_unificado_topes_mensuales.md`](file:///C:/Users/javie/.gemini/antigravity/brain/1cfed17e-e045-4426-bd05-0a105f71fade/fase1_brainstorming_prop11_control_unificado_topes_mensuales.md) (`2026-12-08` — aprobada con Opciones `1A`, `2A` y `3A`)
+  - *Fase 2 (Ejecución):* [`fase2_ejecucion_prop11_control_unificado_topes_mensuales.md`](file:///C:/Users/javie/.gemini/antigravity/brain/1cfed17e-e045-4426-bd05-0a105f71fade/fase2_ejecucion_prop11_control_unificado_topes_mensuales.md) (`2026-12-08` — Implementada y verificada `QA-01..QA-12`)
 
 ---
 

@@ -11,7 +11,9 @@ import { hoursToDecimal, decimalToHours } from '../../../utils/timeFormat.js';
 import {
   getPayrollSettings,
   resolveSettlementTypeConfig,
+  getSettlementTypeMap,
 } from './conceptsAndRules.service.js';
+import { loadSameMonthCapsAndPluriempleo } from './monthlyCapsLoader.service.js';
 
 
 // --- PERÍODOS FISCALES (MENSUALES) ---
@@ -748,6 +750,16 @@ export async function calculatePeriod(tenantPrisma, periodId, { employeeIds = []
     ? settlementTypeConfig.appliesStatutoryDeductions !== false
     : true;
 
+  let capBatch = null;
+  if (appliesStatutoryDeductions && employees.length > 0) {
+    const settlementTypeMap = await getSettlementTypeMap(tenantPrisma);
+    capBatch = await loadSameMonthCapsAndPluriempleo(tenantPrisma, {
+      period,
+      employeeIds: employees.map((e) => e.id),
+      settlementTypeMap,
+    });
+  }
+
   for (const emp of employees) {
     const empNovedades = novedadesByEmp.get(emp.id) || [];
     const empHistory = historyByEmp.get(emp.id) || [];
@@ -758,6 +770,15 @@ export async function calculatePeriod(tenantPrisma, periodId, { employeeIds = []
           conceptCodes: new Set(emb.conceptCodes),
         }))
       : [];
+    const empSubsequentNames = capBatch?.subsequentPeriodsByEmp?.get(emp.id) || [];
+    const monthlyCapInput = appliesStatutoryDeductions
+      ? {
+          priorSlips: capBatch?.priorSlipsByEmp?.get(emp.id) || [],
+          pluriempleoGross: capBatch?.pluriempleoByEmp?.get(emp.id) || 0,
+          hasSubsequentPeriods: empSubsequentNames.length > 0,
+          subsequentPeriodNames: empSubsequentNames,
+        }
+      : null;
 
     const calculation = calculateEmployeePayroll({
       employee: emp,
@@ -780,6 +801,7 @@ export async function calculatePeriod(tenantPrisma, periodId, { employeeIds = []
         settlementTypeConfig?.allowsRetroactives === true &&
         String(period?.periodType || '').toUpperCase() !== 'FINAL'
       ),
+      monthlyCapInput,
     });
 
     const validConcepts = (calculation.items || []).filter(
@@ -1050,9 +1072,16 @@ export async function calculatePeriod(tenantPrisma, periodId, { employeeIds = []
       department: o.employee.department?.name || '-',
       reason: o.reason,
     })),
-    warnings: omittedEmployees.length > 0
-      ? [`Se omitieron ${omittedEmployees.length} legajo(s) por no registrar conceptos a liquidar en este período.`]
-      : [],
+    warnings: [
+      ...(omittedEmployees.length > 0
+        ? [`Se omitieron ${omittedEmployees.length} legajo(s) por no registrar conceptos a liquidar en este período.`]
+        : []),
+      ...(appliesStatutoryDeductions && capBatch?.subsequentPeriodNames?.length > 0
+        ? [
+            `Existen liquidaciones posteriores ya calculadas en el mismo mes (${capBatch.subsequentPeriodNames.join(', ')}). Recalculalas para actualizar sus topes ANSES y detracción acumulada.`,
+          ]
+        : []),
+    ],
     totalGross: Math.round(totalGrossPeriod * 100) / 100,
     totalNet: Math.round(totalNetPeriod * 100) / 100,
     totalEmployerCost: Math.round(totalEmployerCostPeriod * 100) / 100,

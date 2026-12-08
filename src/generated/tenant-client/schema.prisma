@@ -928,7 +928,8 @@ model EmployeeOtherIncome {
   healthInsuranceContrib Decimal? @default(0) @map("health_insurance_contrib") @db.Decimal(12, 2)
   unionContrib           Decimal? @default(0) @map("union_contrib") @db.Decimal(12, 2)
   withheldTax            Decimal? @default(0) @map("withheld_tax") @db.Decimal(12, 2)
-  source                 String   @default("SIRADIG") @map("source")
+  applySocialSecurityCap Boolean  @default(false) @map("apply_social_security_cap")
+  source                 String   @default("MANUAL") @map("source") // SIRADIG, MANUAL
   createdAt              DateTime @default(now()) @map("created_at")
   updatedAt              DateTime @updatedAt @map("updated_at")
 

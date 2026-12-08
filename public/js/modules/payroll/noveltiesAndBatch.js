@@ -139,6 +139,8 @@ class MixinMethods {
     document.getElementById('nov-pers-emp-card')?.classList.add('d-none');
     const addBtn = document.getElementById('btn-nov-pers-emp-add');
     if (addBtn) addBtn.disabled = true;
+    const simBtn = document.getElementById('btn-nov-pers-emp-simulate');
+    if (simBtn) simBtn.disabled = true;
     const tbody = document.getElementById('nov-pers-emp-table-body');
     if (tbody) {
       tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">Seleccione un colaborador para visualizar sus conceptos persistentes.</td></tr>';
@@ -170,6 +172,8 @@ class MixinMethods {
 
     const addBtn = document.getElementById('btn-nov-pers-emp-add');
     if (addBtn) addBtn.disabled = false;
+    const simBtn = document.getElementById('btn-nov-pers-emp-simulate');
+    if (simBtn) simBtn.disabled = false;
 
     // Cargar conceptos persistentes del empleado
     const spinner = document.getElementById('nov-pers-emp-spinner');
@@ -2441,65 +2445,8 @@ class MixinMethods {
   // -------------------------------------------------------------------------
 
   async openSimulatePayslipModal(employeeId, periodId) {
-    if (!employeeId || !periodId) {
-      showToast('Seleccione un colaborador y una liquidación para simular el recibo', 'warning');
-      return;
-    }
-
-    const employees = await this.fetchActiveEmployees();
-    const emp = employees.find((e) => e.id === employeeId);
-    const period = this.payrollPeriods.find((p) => p.id === periodId);
-
-    document.getElementById('sim-payslip-subtitle').textContent = `Colaborador: ${emp ? `${emp.lastName}, ${emp.firstName}` : ''} | Liquidación: ${period ? period.settlementName : ''}`;
-    document.getElementById('sim-payslip-gross').textContent = '$0,00';
-    document.getElementById('sim-payslip-non-rem').textContent = '$0,00';
-    document.getElementById('sim-payslip-deductions').textContent = '$0,00';
-    document.getElementById('sim-payslip-net').textContent = '$0,00';
-
-    const tbody = document.getElementById('sim-payslip-tbody');
-    if (tbody) tbody.innerHTML = '';
-
-    const spinner = document.getElementById('sim-payslip-spinner');
-    if (spinner) spinner.classList.remove('d-none');
-
-    getBootstrapModal(document.getElementById('modal-simulate-payslip'))?.show();
-
-    try {
-      const res = await apiRequest(`/payroll/periods/${periodId}/calculate-single/${employeeId}`, {
-        method: 'POST',
-      });
-
-      const slip = res.data.paySlip || {};
-      document.getElementById('sim-payslip-gross').textContent = `$${formatNumber(slip.grossSalary || res.data.totalGross)}`;
-      document.getElementById('sim-payslip-non-rem').textContent = `$${formatNumber(slip.nonRemunerativeSalary || 0)}`;
-      document.getElementById('sim-payslip-deductions').textContent = `$${formatNumber(slip.deductionsTotal || res.data.totalDeductions)}`;
-      document.getElementById('sim-payslip-net').textContent = `$${formatNumber(slip.netSalary || res.data.totalNet)}`;
-
-      const items = slip.items || [];
-      if (tbody) {
-        tbody.innerHTML = items
-          .map((item) => {
-            const isRem = item.conceptType === 'REMUNERATIVE';
-            const isNonRem = item.conceptType === 'NON_REMUNERATIVE';
-            const isDed = item.conceptType === 'DEDUCTION';
-
-            return `
-              <tr>
-                <td><strong class="font-monospace">${escapeHtml(item.conceptCode)}</strong></td>
-                <td>${escapeHtml(item.conceptName)}</td>
-                <td class="text-center font-monospace">${item.units ? formatNumber(item.units) : '-'}</td>
-                <td class="text-end font-monospace">${isRem ? `$${formatNumber(item.amount)}` : '-'}</td>
-                <td class="text-end font-monospace text-azure">${isNonRem ? `$${formatNumber(item.amount)}` : '-'}</td>
-                <td class="text-end font-monospace text-danger">${isDed ? `$${formatNumber(item.amount)}` : '-'}</td>
-              </tr>
-            `;
-          })
-          .join('');
-      }
-    } catch (err) {
-      showToast(err.message || 'Error al simular recibo', 'danger');
-    } finally {
-      if (spinner) spinner.classList.add('d-none');
+    if (typeof this.openLivePaySlipSimulator === 'function') {
+      return this.openLivePaySlipSimulator({ employeeId, periodId });
     }
   }
 

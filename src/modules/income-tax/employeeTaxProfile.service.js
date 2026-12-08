@@ -229,7 +229,26 @@ export async function createEmployeeOtherIncome(tenantPrisma, employeeId, data) 
       healthInsuranceContrib: data.healthInsuranceContrib ? parseFloat(data.healthInsuranceContrib) : 0.0,
       unionContrib: data.unionContrib ? parseFloat(data.unionContrib) : 0.0,
       withheldTax: data.withheldTax ? parseFloat(data.withheldTax) : 0.0,
+      applySocialSecurityCap: Boolean(data.applySocialSecurityCap),
       source: data.source || 'MANUAL',
+    },
+  });
+}
+
+export async function updateEmployeeOtherIncome(tenantPrisma, employeeId, otherIncomeId, data) {
+  await ensureTenantIncomeTaxSchema(tenantPrisma);
+  const existing = await tenantPrisma.employeeOtherIncome.findFirst({
+    where: { id: otherIncomeId, employeeId },
+  });
+  if (!existing) {
+    const err = new Error('El registro de pluriempleo indicado no existe para este colaborador.');
+    err.status = 404;
+    throw err;
+  }
+  return tenantPrisma.employeeOtherIncome.update({
+    where: { id: otherIncomeId },
+    data: {
+      applySocialSecurityCap: Boolean(data.applySocialSecurityCap),
     },
   });
 }

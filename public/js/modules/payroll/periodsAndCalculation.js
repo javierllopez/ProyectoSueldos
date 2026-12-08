@@ -252,6 +252,7 @@ class MixinMethods {
     this.setupReportsEvents?.();
     this.setupFinalSettlementAssistant?.();
     this.setupRetroactiveSettlementWizard?.();
+    this.setupVarianceAuditModal?.();
 
     // --- Fiscal Period Modal & Cierre ---
     const newFiscalPeriodBtn = document.getElementById('btn-new-fiscal-period');
@@ -1067,14 +1068,25 @@ class MixinMethods {
             <td class="text-end font-monospace fw-bold text-success py-2">$${netSum.toLocaleString('es-AR', { minimumFractionDigits: 2 })}</td>
             <td class="text-center py-2"></td>
             <td class="text-end py-2">
-              <button type="button"
-                class="btn btn-sm btn-outline-info btn-summary-fiscal-period text-nowrap"
-                data-fiscal-id="${escapeHtml(active.id || groupKey)}"
-                data-period-key="${escapeHtml(groupKey)}"
-                ${canShowSummary ? '' : 'disabled'}
-                title="${canShowSummary ? `Informe resumen consolidado de todo el período ${monthStr}/${active.year}` : 'No hay liquidaciones con recibos en este período todavía'}">
-                <i class="ti ti-file-analytics me-1"></i> Informe resumen de período
-              </button>
+              <div class="d-inline-flex align-items-center gap-1 justify-content-end">
+                <button type="button"
+                  class="btn btn-sm btn-outline-purple btn-variance-fiscal-period text-nowrap"
+                  data-fiscal-id="${escapeHtml(active.id || groupKey)}"
+                  data-period-key="${escapeHtml(groupKey)}"
+                  data-label="${escapeHtml(`${monthName} ${active.year}`)}"
+                  ${canShowSummary ? '' : 'disabled'}
+                  title="${canShowSummary ? `Auditar variaciones intermensuales de ${monthStr}/${active.year}` : 'No hay liquidaciones con recibos en este período todavía'}">
+                  <i class="ti ti-activity me-1"></i> Auditar variaciones
+                </button>
+                <button type="button"
+                  class="btn btn-sm btn-outline-info btn-summary-fiscal-period text-nowrap"
+                  data-fiscal-id="${escapeHtml(active.id || groupKey)}"
+                  data-period-key="${escapeHtml(groupKey)}"
+                  ${canShowSummary ? '' : 'disabled'}
+                  title="${canShowSummary ? `Informe resumen consolidado de todo el período ${monthStr}/${active.year}` : 'No hay liquidaciones con recibos en este período todavía'}">
+                  <i class="ti ti-file-analytics me-1"></i> Informe resumen de período
+                </button>
+              </div>
             </td>
           </tr>
           <tr class="period-empty-group-row period-group-child-row ${isCollapsed ? 'd-none' : ''}" data-parent-group="${groupKey}">
@@ -1092,11 +1104,11 @@ class MixinMethods {
         const headerRow = tbody.querySelector('tr.period-group-header-row');
         if (headerRow) {
           headerRow.addEventListener('click', (e) => {
-            if (e.target.closest('.btn-summary-fiscal-period')) return;
+            if (e.target.closest('.btn-summary-fiscal-period, .btn-variance-fiscal-period')) return;
             this.togglePeriodGroup(headerRow.dataset.periodGroup);
           });
           headerRow.addEventListener('keydown', (e) => {
-            if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.btn-summary-fiscal-period')) {
+            if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.btn-summary-fiscal-period, .btn-variance-fiscal-period')) {
               e.preventDefault();
               this.togglePeriodGroup(headerRow.dataset.periodGroup);
             }
@@ -1117,6 +1129,17 @@ class MixinMethods {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             this.openFiscalPeriodSummaryModal(btn.dataset.fiscalId || btn.dataset.periodKey);
+          });
+        });
+
+        tbody.querySelectorAll('.btn-variance-fiscal-period:not([disabled])').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.openVarianceAuditModal?.({
+              scope: 'FISCAL_PERIOD',
+              id: btn.dataset.fiscalId || btn.dataset.periodKey,
+              label: btn.dataset.label || '',
+            });
           });
         });
 
@@ -1235,13 +1258,24 @@ class MixinMethods {
           <td class="text-end font-monospace fw-bold text-success py-2">$${groupNet.toLocaleString('es-AR', { minimumFractionDigits: 2 })}</td>
           <td class="text-center py-2"></td>
           <td class="text-end py-2">
-            <button type="button"
-              class="btn btn-sm btn-outline-info btn-summary-fiscal-period text-nowrap"
-              data-fiscal-id="${escapeHtml(group.fiscalPeriodId || group.key)}"
-              data-period-key="${escapeHtml(group.key)}"
-              title="Informe resumen consolidado de todo el período ${group.monthStr}/${group.year}">
-              <i class="ti ti-file-analytics me-1"></i> Informe resumen de período
-            </button>
+            <div class="d-inline-flex align-items-center gap-1 justify-content-end">
+              <button type="button"
+                class="btn btn-sm btn-outline-purple btn-variance-fiscal-period text-nowrap"
+                data-fiscal-id="${escapeHtml(group.fiscalPeriodId || group.key)}"
+                data-period-key="${escapeHtml(group.key)}"
+                data-label="${escapeHtml(`${group.monthName || group.monthStr} ${group.year}`)}"
+                ${groupSlips > 0 ? '' : 'disabled'}
+                title="Auditar variaciones intermensuales del período ${group.monthStr}/${group.year}">
+                <i class="ti ti-activity me-1"></i> Auditar variaciones
+              </button>
+              <button type="button"
+                class="btn btn-sm btn-outline-info btn-summary-fiscal-period text-nowrap"
+                data-fiscal-id="${escapeHtml(group.fiscalPeriodId || group.key)}"
+                data-period-key="${escapeHtml(group.key)}"
+                title="Informe resumen consolidado de todo el período ${group.monthStr}/${group.year}">
+                <i class="ti ti-file-analytics me-1"></i> Informe resumen de período
+              </button>
+            </div>
           </td>
         </tr>
       `);
@@ -1292,6 +1326,9 @@ class MixinMethods {
                 <button type="button" class="btn btn-outline-success btn-view-period-slips" data-id="${p.id}" title="Ver recibos generados">
                   <i class="ti ti-receipt-2"></i>
                 </button>
+                <button type="button" class="btn btn-outline-purple btn-variance-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName || 'Liquidación')}" ${count > 0 ? '' : 'disabled'} title="Auditar variaciones intermensuales">
+                  <i class="ti ti-activity"></i>
+                </button>
                 <button type="button" class="btn btn-outline-info btn-summary-period" data-id="${p.id}" title="Informe Resumen de Liquidación">
                   <i class="ti ti-file-analytics"></i>
                 </button>
@@ -1325,11 +1362,11 @@ class MixinMethods {
     // Listeners de colapso tipo menú y botones de acción
     tbody.querySelectorAll('tr.period-group-header-row').forEach((headerRow) => {
       headerRow.addEventListener('click', (e) => {
-        if (e.target.closest('.btn-summary-fiscal-period')) return;
+        if (e.target.closest('.btn-summary-fiscal-period, .btn-variance-fiscal-period')) return;
         this.togglePeriodGroup(headerRow.dataset.periodGroup);
       });
       headerRow.addEventListener('keydown', (e) => {
-        if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.btn-summary-fiscal-period')) {
+        if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.btn-summary-fiscal-period, .btn-variance-fiscal-period')) {
           e.preventDefault();
           this.togglePeriodGroup(headerRow.dataset.periodGroup);
         }
@@ -1340,6 +1377,17 @@ class MixinMethods {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         this.openFiscalPeriodSummaryModal(btn.dataset.fiscalId || btn.dataset.periodKey);
+      });
+    });
+
+    tbody.querySelectorAll('.btn-variance-fiscal-period:not([disabled])').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.openVarianceAuditModal?.({
+          scope: 'FISCAL_PERIOD',
+          id: btn.dataset.fiscalId || btn.dataset.periodKey,
+          label: btn.dataset.label || '',
+        });
       });
     });
 
@@ -1371,6 +1419,16 @@ class MixinMethods {
         this.payrollSlipsPage = 1;
         this.syncPayrollPeriodSelectors(periodId);
         this.switchPayrollPane('#pane-payroll-slips');
+      });
+    });
+
+    tbody.querySelectorAll('.btn-variance-period:not([disabled])').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.openVarianceAuditModal?.({
+          scope: 'PAYROLL_PERIOD',
+          id: btn.dataset.id,
+          label: btn.dataset.name || '',
+        });
       });
     });
 
@@ -2738,35 +2796,7 @@ class MixinMethods {
   }
 
   setupSimulatePayslipHandlers() {
-    const btnSimulate = document.getElementById('btn-nov-nopers-emp-simulate');
-    if (btnSimulate) {
-      btnSimulate.addEventListener('click', () => {
-        const periodId = document.getElementById('nov-nopers-emp-period-select')?.value;
-        const empId = document.getElementById('nov-nopers-emp-select')?.value;
-        this.openSimulatePayslipModal(empId, periodId);
-      });
-    }
-
-    const btnGoSettle = document.getElementById('btn-sim-go-settle');
-    if (btnGoSettle) {
-      btnGoSettle.addEventListener('click', () => {
-        getBootstrapModal(document.getElementById('modal-simulate-payslip'))?.hide();
-        const periodId = document.getElementById('nov-nopers-emp-period-select')?.value;
-        const empId = document.getElementById('nov-nopers-emp-select')?.value;
-        if (periodId) {
-          this.activePayrollPeriodId = periodId;
-          this.syncPayrollPeriodSelectors(periodId);
-        }
-        this.switchPayrollPane('#pane-payroll-settlement');
-        this.loadSettlementView().then(() => {
-          const singleSelect = document.getElementById('settlement-single-emp-select');
-          if (singleSelect && empId) {
-            singleSelect.value = empId;
-            this.onSettlementSingleSelected(empId);
-          }
-        });
-      });
-    }
+    this.setupSimulatorAndDebugger?.();
   }
 
   setupSettlementHandlers() {
@@ -3837,6 +3867,45 @@ class MixinMethods {
     document.getElementById('payroll-close-kpi-slips').textContent = String(preview?.totalSlipsToLock || 0);
     document.getElementById('payroll-close-kpi-novelties').textContent = String(preview?.noveltiesToPurgeCount || 0);
     document.getElementById('payroll-close-kpi-terminations').textContent = String(terminations.length);
+
+    const varCard = document.getElementById('payroll-close-variance-card');
+    const varCompEl = document.getElementById('payroll-close-variance-comparable');
+    const varBadgesEl = document.getElementById('payroll-close-variance-badges');
+    const varOpenBtn = document.getElementById('btn-open-variance-from-close');
+    const vSum = preview?.varianceSummary || null;
+    if (varCard && varBadgesEl) {
+      if (vSum) {
+        varCard.classList.remove('d-none');
+        if (varCompEl) {
+          varCompEl.textContent = vSum.hasComparablePeriod
+            ? ` (vs. ${vSum.comparableLabel})`
+            : ' (sin período anterior comparable)';
+        }
+        varBadgesEl.innerHTML = [
+          `<span class="badge ${vSum.criticalAnomaliesCount > 0 ? 'bg-danger-lt text-danger' : 'bg-success-lt text-success'}">${vSum.criticalAnomaliesCount || 0} anomalía(s)</span>`,
+          `<span class="badge bg-purple-lt text-purple">${vSum.deviationsCount || 0} desvío(s) ±15%</span>`,
+          `<span class="badge ${vSum.omittedActiveCount > 0 ? 'bg-warning-lt text-warning' : 'bg-secondary-lt text-secondary'}">${vSum.omittedActiveCount || 0} activo(s) omitido(s)</span>`,
+          vSum.onLeaveWithoutSlipCount > 0
+            ? `<span class="badge bg-yellow-lt text-yellow">${vSum.onLeaveWithoutSlipCount} c/licencia Reg.04</span>`
+            : '',
+        ]
+          .filter(Boolean)
+          .join('');
+        if (varOpenBtn) {
+          varOpenBtn.onclick = () => {
+            if (this._pendingCloseContext) {
+              this.openVarianceAuditModal?.({
+                scope: this._pendingCloseContext.scope,
+                id: this._pendingCloseContext.id,
+                label: this._pendingCloseContext.name || '',
+              });
+            }
+          };
+        }
+      } else {
+        varCard.classList.add('d-none');
+      }
+    }
 
     const typeLabels = {
       MONTHLY: 'Mensual',

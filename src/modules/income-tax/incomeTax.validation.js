@@ -45,6 +45,11 @@ export const createEmployeeOtherIncomeSchema = z.object({
   healthInsuranceContrib: z.coerce.number().min(0).optional().default(0),
   unionContrib: z.coerce.number().min(0).optional().default(0),
   withheldTax: z.coerce.number().min(0).optional().default(0),
+  applySocialSecurityCap: z.boolean().optional().default(false),
+});
+
+export const updateEmployeeOtherIncomeSchema = z.object({
+  applySocialSecurityCap: z.boolean(),
 });
 
 export const createEmployeePaymentOnAccountSchema = z.object({

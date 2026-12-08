@@ -44483,6 +44483,7 @@ export namespace Prisma {
     healthInsuranceContrib: Decimal | null
     unionContrib: Decimal | null
     withheldTax: Decimal | null
+    applySocialSecurityCap: boolean | null
     source: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -44502,6 +44503,7 @@ export namespace Prisma {
     healthInsuranceContrib: Decimal | null
     unionContrib: Decimal | null
     withheldTax: Decimal | null
+    applySocialSecurityCap: boolean | null
     source: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -44521,6 +44523,7 @@ export namespace Prisma {
     healthInsuranceContrib: number
     unionContrib: number
     withheldTax: number
+    applySocialSecurityCap: number
     source: number
     createdAt: number
     updatedAt: number
@@ -44566,6 +44569,7 @@ export namespace Prisma {
     healthInsuranceContrib?: true
     unionContrib?: true
     withheldTax?: true
+    applySocialSecurityCap?: true
     source?: true
     createdAt?: true
     updatedAt?: true
@@ -44585,6 +44589,7 @@ export namespace Prisma {
     healthInsuranceContrib?: true
     unionContrib?: true
     withheldTax?: true
+    applySocialSecurityCap?: true
     source?: true
     createdAt?: true
     updatedAt?: true
@@ -44604,6 +44609,7 @@ export namespace Prisma {
     healthInsuranceContrib?: true
     unionContrib?: true
     withheldTax?: true
+    applySocialSecurityCap?: true
     source?: true
     createdAt?: true
     updatedAt?: true
@@ -44710,6 +44716,7 @@ export namespace Prisma {
     healthInsuranceContrib: Decimal | null
     unionContrib: Decimal | null
     withheldTax: Decimal | null
+    applySocialSecurityCap: boolean
     source: string
     createdAt: Date
     updatedAt: Date
@@ -44748,6 +44755,7 @@ export namespace Prisma {
     healthInsuranceContrib?: boolean
     unionContrib?: boolean
     withheldTax?: boolean
+    applySocialSecurityCap?: boolean
     source?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -44770,12 +44778,13 @@ export namespace Prisma {
     healthInsuranceContrib?: boolean
     unionContrib?: boolean
     withheldTax?: boolean
+    applySocialSecurityCap?: boolean
     source?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type EmployeeOtherIncomeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "fiscalYear" | "month" | "employerCuit" | "employerName" | "grossIncome" | "nonTaxableIncome" | "exemptIncome" | "pensionContrib" | "healthInsuranceContrib" | "unionContrib" | "withheldTax" | "source" | "createdAt" | "updatedAt", ExtArgs["result"]["employeeOtherIncome"]>
+  export type EmployeeOtherIncomeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "fiscalYear" | "month" | "employerCuit" | "employerName" | "grossIncome" | "nonTaxableIncome" | "exemptIncome" | "pensionContrib" | "healthInsuranceContrib" | "unionContrib" | "withheldTax" | "applySocialSecurityCap" | "source" | "createdAt" | "updatedAt", ExtArgs["result"]["employeeOtherIncome"]>
   export type EmployeeOtherIncomeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employee?: boolean | EmployeeDefaultArgs<ExtArgs>
   }
@@ -44799,6 +44808,7 @@ export namespace Prisma {
       healthInsuranceContrib: Prisma.Decimal | null
       unionContrib: Prisma.Decimal | null
       withheldTax: Prisma.Decimal | null
+      applySocialSecurityCap: boolean
       source: string
       createdAt: Date
       updatedAt: Date
@@ -45185,6 +45195,7 @@ export namespace Prisma {
     readonly healthInsuranceContrib: FieldRef<"EmployeeOtherIncome", 'Decimal'>
     readonly unionContrib: FieldRef<"EmployeeOtherIncome", 'Decimal'>
     readonly withheldTax: FieldRef<"EmployeeOtherIncome", 'Decimal'>
+    readonly applySocialSecurityCap: FieldRef<"EmployeeOtherIncome", 'Boolean'>
     readonly source: FieldRef<"EmployeeOtherIncome", 'String'>
     readonly createdAt: FieldRef<"EmployeeOtherIncome", 'DateTime'>
     readonly updatedAt: FieldRef<"EmployeeOtherIncome", 'DateTime'>
@@ -60029,6 +60040,7 @@ export namespace Prisma {
     healthInsuranceContrib: 'healthInsuranceContrib',
     unionContrib: 'unionContrib',
     withheldTax: 'withheldTax',
+    applySocialSecurityCap: 'applySocialSecurityCap',
     source: 'source',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -64940,6 +64952,7 @@ export namespace Prisma {
     healthInsuranceContrib?: DecimalNullableFilter<"EmployeeOtherIncome"> | Decimal | DecimalJsLike | number | string | null
     unionContrib?: DecimalNullableFilter<"EmployeeOtherIncome"> | Decimal | DecimalJsLike | number | string | null
     withheldTax?: DecimalNullableFilter<"EmployeeOtherIncome"> | Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: BoolFilter<"EmployeeOtherIncome"> | boolean
     source?: StringFilter<"EmployeeOtherIncome"> | string
     createdAt?: DateTimeFilter<"EmployeeOtherIncome"> | Date | string
     updatedAt?: DateTimeFilter<"EmployeeOtherIncome"> | Date | string
@@ -64960,6 +64973,7 @@ export namespace Prisma {
     healthInsuranceContrib?: SortOrderInput | SortOrder
     unionContrib?: SortOrderInput | SortOrder
     withheldTax?: SortOrderInput | SortOrder
+    applySocialSecurityCap?: SortOrder
     source?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -64984,6 +64998,7 @@ export namespace Prisma {
     healthInsuranceContrib?: DecimalNullableFilter<"EmployeeOtherIncome"> | Decimal | DecimalJsLike | number | string | null
     unionContrib?: DecimalNullableFilter<"EmployeeOtherIncome"> | Decimal | DecimalJsLike | number | string | null
     withheldTax?: DecimalNullableFilter<"EmployeeOtherIncome"> | Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: BoolFilter<"EmployeeOtherIncome"> | boolean
     source?: StringFilter<"EmployeeOtherIncome"> | string
     createdAt?: DateTimeFilter<"EmployeeOtherIncome"> | Date | string
     updatedAt?: DateTimeFilter<"EmployeeOtherIncome"> | Date | string
@@ -65004,6 +65019,7 @@ export namespace Prisma {
     healthInsuranceContrib?: SortOrderInput | SortOrder
     unionContrib?: SortOrderInput | SortOrder
     withheldTax?: SortOrderInput | SortOrder
+    applySocialSecurityCap?: SortOrder
     source?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -65031,6 +65047,7 @@ export namespace Prisma {
     healthInsuranceContrib?: DecimalNullableWithAggregatesFilter<"EmployeeOtherIncome"> | Decimal | DecimalJsLike | number | string | null
     unionContrib?: DecimalNullableWithAggregatesFilter<"EmployeeOtherIncome"> | Decimal | DecimalJsLike | number | string | null
     withheldTax?: DecimalNullableWithAggregatesFilter<"EmployeeOtherIncome"> | Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: BoolWithAggregatesFilter<"EmployeeOtherIncome"> | boolean
     source?: StringWithAggregatesFilter<"EmployeeOtherIncome"> | string
     createdAt?: DateTimeWithAggregatesFilter<"EmployeeOtherIncome"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"EmployeeOtherIncome"> | Date | string
@@ -70922,6 +70939,7 @@ export namespace Prisma {
     healthInsuranceContrib?: Decimal | DecimalJsLike | number | string | null
     unionContrib?: Decimal | DecimalJsLike | number | string | null
     withheldTax?: Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: boolean
     source?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -70942,6 +70960,7 @@ export namespace Prisma {
     healthInsuranceContrib?: Decimal | DecimalJsLike | number | string | null
     unionContrib?: Decimal | DecimalJsLike | number | string | null
     withheldTax?: Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: boolean
     source?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -70960,6 +70979,7 @@ export namespace Prisma {
     healthInsuranceContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     unionContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     withheldTax?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: BoolFieldUpdateOperationsInput | boolean
     source?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -70980,6 +71000,7 @@ export namespace Prisma {
     healthInsuranceContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     unionContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     withheldTax?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: BoolFieldUpdateOperationsInput | boolean
     source?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -70999,6 +71020,7 @@ export namespace Prisma {
     healthInsuranceContrib?: Decimal | DecimalJsLike | number | string | null
     unionContrib?: Decimal | DecimalJsLike | number | string | null
     withheldTax?: Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: boolean
     source?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -71017,6 +71039,7 @@ export namespace Prisma {
     healthInsuranceContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     unionContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     withheldTax?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: BoolFieldUpdateOperationsInput | boolean
     source?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -71036,6 +71059,7 @@ export namespace Prisma {
     healthInsuranceContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     unionContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     withheldTax?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: BoolFieldUpdateOperationsInput | boolean
     source?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -75827,6 +75851,7 @@ export namespace Prisma {
     healthInsuranceContrib?: SortOrder
     unionContrib?: SortOrder
     withheldTax?: SortOrder
+    applySocialSecurityCap?: SortOrder
     source?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -75858,6 +75883,7 @@ export namespace Prisma {
     healthInsuranceContrib?: SortOrder
     unionContrib?: SortOrder
     withheldTax?: SortOrder
+    applySocialSecurityCap?: SortOrder
     source?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -75877,6 +75903,7 @@ export namespace Prisma {
     healthInsuranceContrib?: SortOrder
     unionContrib?: SortOrder
     withheldTax?: SortOrder
+    applySocialSecurityCap?: SortOrder
     source?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -82475,6 +82502,7 @@ export namespace Prisma {
     healthInsuranceContrib?: Decimal | DecimalJsLike | number | string | null
     unionContrib?: Decimal | DecimalJsLike | number | string | null
     withheldTax?: Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: boolean
     source?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -82493,6 +82521,7 @@ export namespace Prisma {
     healthInsuranceContrib?: Decimal | DecimalJsLike | number | string | null
     unionContrib?: Decimal | DecimalJsLike | number | string | null
     withheldTax?: Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: boolean
     source?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -83375,6 +83404,7 @@ export namespace Prisma {
     healthInsuranceContrib?: DecimalNullableFilter<"EmployeeOtherIncome"> | Decimal | DecimalJsLike | number | string | null
     unionContrib?: DecimalNullableFilter<"EmployeeOtherIncome"> | Decimal | DecimalJsLike | number | string | null
     withheldTax?: DecimalNullableFilter<"EmployeeOtherIncome"> | Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: BoolFilter<"EmployeeOtherIncome"> | boolean
     source?: StringFilter<"EmployeeOtherIncome"> | string
     createdAt?: DateTimeFilter<"EmployeeOtherIncome"> | Date | string
     updatedAt?: DateTimeFilter<"EmployeeOtherIncome"> | Date | string
@@ -92547,6 +92577,7 @@ export namespace Prisma {
     healthInsuranceContrib?: Decimal | DecimalJsLike | number | string | null
     unionContrib?: Decimal | DecimalJsLike | number | string | null
     withheldTax?: Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: boolean
     source?: string
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -93066,6 +93097,7 @@ export namespace Prisma {
     healthInsuranceContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     unionContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     withheldTax?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: BoolFieldUpdateOperationsInput | boolean
     source?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -93084,6 +93116,7 @@ export namespace Prisma {
     healthInsuranceContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     unionContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     withheldTax?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: BoolFieldUpdateOperationsInput | boolean
     source?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -93102,6 +93135,7 @@ export namespace Prisma {
     healthInsuranceContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     unionContrib?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     withheldTax?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    applySocialSecurityCap?: BoolFieldUpdateOperationsInput | boolean
     source?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string

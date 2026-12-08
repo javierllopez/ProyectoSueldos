@@ -482,6 +482,7 @@ class ConceptsMethods {
     const infoAlert = document.getElementById('concept-matrix-info');
     if (infoAlert) infoAlert.classList.add('d-none');
 
+    this.populateFormulaDebuggerSelects?.();
     getBootstrapModal(document.getElementById('modal-concept-form'))?.show();
   }
 
@@ -632,6 +633,7 @@ class ConceptsMethods {
       this.validateFormulaInDesigner();
     }
 
+    this.populateFormulaDebuggerSelects?.();
     getBootstrapModal(document.getElementById('modal-concept-form'))?.show();
   }
 
@@ -785,6 +787,7 @@ class ConceptsMethods {
     const metricSelect = document.getElementById('formula-select-concept-metric');
     const formulaInput = document.getElementById('concept-input-formula');
     const tokenContainer = document.getElementById('formula-token-buttons');
+    this.setupSimulatorAndDebugger?.();
 
     const insertTextAtCursor = (text) => {
       if (!formulaInput) return;

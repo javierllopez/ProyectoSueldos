@@ -64,6 +64,22 @@ export async function createEmployeeOtherIncome(req, res) {
   });
 }
 
+export async function updateEmployeeOtherIncome(req, res) {
+  const { employeeId, otherIncomeId } = req.params;
+  const result = await employeeTaxProfileService.updateEmployeeOtherIncome(
+    req.tenantPrisma,
+    employeeId,
+    otherIncomeId,
+    req.body
+  );
+  res.status(200).json({
+    data: result,
+    message: result.applySocialSecurityCap
+      ? 'Pluriempleo activado para control de tope previsional SIPA/OS (Art. 9° Ley 24.241)'
+      : 'Pluriempleo excluido del control de tope previsional SIPA/OS',
+  });
+}
+
 export async function deleteEmployeeOtherIncome(req, res) {
   const { otherIncomeId } = req.params;
   await employeeTaxProfileService.deleteEmployeeOtherIncome(req.tenantPrisma, otherIncomeId);

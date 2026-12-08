@@ -10,6 +10,7 @@ import {
   exportToPayrollSchema,
   createEmployeeDeductionSchema,
   createEmployeeOtherIncomeSchema,
+  updateEmployeeOtherIncomeSchema,
   createEmployeePaymentOnAccountSchema,
   importSiradigSchema,
   generateF1359Schema,
@@ -96,6 +97,12 @@ router.post(
   requireCompanyRole('ADMIN', 'OPERATOR'),
   validate(createEmployeeOtherIncomeSchema),
   incomeTaxController.createEmployeeOtherIncome
+);
+router.patch(
+  '/employees/:employeeId/other-incomes/:otherIncomeId',
+  requireCompanyRole('ADMIN', 'OPERATOR'),
+  validate(updateEmployeeOtherIncomeSchema),
+  incomeTaxController.updateEmployeeOtherIncome
 );
 router.delete(
   '/employees/:employeeId/other-incomes/:otherIncomeId',

@@ -1,9 +1,11 @@
-import { registerPayrollPeriodsCalcMethods } from './payroll/periodsAndCalculation.js?v=payroll-5.7';
-import { registerPayrollNoveltiesMethods } from './payroll/noveltiesAndBatch.js?v=payroll-5.7';
-import { registerPayrollSlipsMethods } from './payroll/paySlipsAndPrint.js?v=payroll-5.6';
-import { registerPayrollLsdMethods } from './payroll/lsdExportUi.js?v=payroll-5.6';
+import { registerPayrollPeriodsCalcMethods } from './payroll/periodsAndCalculation.js?v=payroll-5.9';
+import { registerPayrollNoveltiesMethods } from './payroll/noveltiesAndBatch.js?v=payroll-5.9';
+import { registerPayrollSlipsMethods } from './payroll/paySlipsAndPrint.js?v=payroll-5.11';
+import { registerPayrollLsdMethods } from './payroll/lsdExportUi.js?v=payroll-5.11';
 import { registerFinalSettlementAssistantMethods } from './payroll/finalSettlementAssistant.js?v=payroll-5.6';
 import { registerRetroactiveSettlementMethods } from './payroll/retroactiveSettlements.js?v=payroll-5.6';
+import { registerPayrollVarianceAuditMethods } from './payroll/varianceAudit.js?v=payroll-5.8';
+import { registerPayrollSimulatorMethods } from './payroll/simulatorAndDebugger.js?v=payroll-5.11';
 
 export function registerPayrollMethods(proto) {
   registerPayrollPeriodsCalcMethods(proto);
@@ -12,4 +14,6 @@ export function registerPayrollMethods(proto) {
   registerPayrollLsdMethods(proto);
   registerFinalSettlementAssistantMethods(proto);
   registerRetroactiveSettlementMethods(proto);
+  registerPayrollVarianceAuditMethods(proto);
+  registerPayrollSimulatorMethods(proto);
 }

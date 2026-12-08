@@ -1,7 +1,9 @@
 import { ensureTenantPayrollSchema } from '../../../services/tenantProvisioner.service.js';
 import { hydratePaySlips } from '../../../services/arcaCatalog.service.js';
 import { buildEmployerContributionAuditItems } from '../payroll.calculator.js';
+import { computeMonthlyCapContext } from '../monthlyCaps.calculator.js';
 import { getPayrollSettings } from './conceptsAndRules.service.js';
+import { loadSameMonthCapsAndPluriempleo } from './monthlyCapsLoader.service.js';
 
 
 // --- RECIBOS DE SUELDO ---
@@ -195,12 +197,18 @@ export async function getPaySlipDetail(tenantPrisma, slipId) {
 
   const [slip] = await hydratePaySlips([rawSlip]);
 
-  // Obtener perfil de la empresa
-  const [companyProfile, payrollSettings] = await Promise.all([
+  // Obtener perfil de la empresa y contexto unificado de topes mensuales
+  const [companyProfile, payrollSettings, capBatch] = await Promise.all([
     tenantPrisma.companyProfile.findFirst({
       where: { deletedAt: null },
     }),
     getPayrollSettings(tenantPrisma).catch(() => ({})),
+    slip.payrollPeriod
+      ? loadSameMonthCapsAndPluriempleo(tenantPrisma, {
+          period: slip.payrollPeriod,
+          employeeIds: [slip.employeeId],
+        }).catch(() => null)
+      : Promise.resolve(null),
   ]);
 
   // Organizar items en bloques según normativa Decreto 407/2026 y auditoría
@@ -247,12 +255,36 @@ export async function getPaySlipDetail(tenantPrisma, slipId) {
     ],
   };
 
+  const empForCap = slip.employee || {};
+  const ptPct = Number(empForCap.partTimePercentage || 100);
+  const jCoef = ptPct > 0 && ptPct < 100 ? ptPct / 100 : 1;
+  const subNames = capBatch?.subsequentPeriodsByEmp?.get(slip.employeeId) || [];
+  const capContext = slip.payrollPeriod
+    ? computeMonthlyCapContext({
+        employee: empForCap,
+        period: slip.payrollPeriod,
+        payrollSettings,
+        priorSlips: capBatch?.priorSlipsByEmp?.get(slip.employeeId) || [],
+        currentWorkedDays: Number(slip.workedDays || 0),
+        currentItems: slip.items || [],
+        currentTotalRemunerative: Number(slip.remunerativeSalary || 0),
+        currentBaseOs: Number(slip.basis?.baseImponible8 || slip.remunerativeSalary || 0),
+        pluriempleoGross: capBatch?.pluriempleoByEmp?.get(slip.employeeId) || 0,
+        isPartTimeWorker: Boolean(empForCap.isPartTime || (ptPct > 0 && ptPct < 100)),
+        effectivePartTimePct: ptPct,
+        jornadaCoef: jCoef,
+        hasSubsequentPeriods: subNames.length > 0,
+        subsequentPeriodNames: subNames,
+      })
+    : null;
+
   return {
     ...slip,
     slip,
     netSalaryWords: slip.netSalaryWords,
     company: companyProfile,
     employerContributionItems,
+    capAudit: capContext ? capContext.auditSummary : null,
     breakdown: {
       remunerativeItems,
       nonRemunerativeItems,

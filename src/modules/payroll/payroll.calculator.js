@@ -1,6 +1,11 @@
 import crypto from 'crypto';
 import { evaluateFormula, evaluateSafeExpression, substituteTokens, resolveFormulaExpression } from './formulaEvaluator.js';
 import { hoursToDecimal } from '../../utils/timeFormat.js';
+import {
+  computeMonthlyCapContext,
+  classifyStatutoryDeductionConcept,
+  round2,
+} from './monthlyCaps.calculator.js';
 
 export { evaluateSafeExpression } from './formulaEvaluator.js';
 
@@ -472,6 +477,8 @@ export function calculateEmployeePayroll({
   activeEmbargoes = [], // Embargos judiciales activos del empleado con control de topes y acumulados
   workedDaysOverride = null, // Override directo de días trabajados / días para proporcionar tope (Reg 02)
   isRetroactiveOnlyInactive = false, // Cuando un colaborador egresado recibe únicamente ajustes retroactivos
+  returnDebugContext = false, // Cuando true, expone context interno para depuración en memoria (PROP-10)
+  monthlyCapInput = null, // Contexto de topes unificados del mes (liquidaciones previas del mes + pluriempleo opt-in)
 }) {
   const appliesStatutory = settlementTypeConfig
     ? settlementTypeConfig.appliesStatutoryDeductions !== false
@@ -538,6 +545,7 @@ export function calculateEmployeePayroll({
         hasCct: false,
       },
       signatureHash: '',
+      capAudit: null,
     };
   }
 
@@ -885,6 +893,13 @@ export function calculateEmployeePayroll({
     BASE_OBRA_SOCIAL: 0,
     BASE_OBRA_SOCIAL_COMPLETA: 0,
     BASE_LRT: 0,
+    BASE_APORTES_SIPA: 0,
+    BASE_APORTES_OS: 0,
+    TOPE_ANSES_MAX: Number(payrollSettings?.ansesMaxCap || 2674292.72),
+    TOPE_ANSES_MIN: Number(payrollSettings?.ansesMinCap || 82287.12),
+    CUPO_TOPE_SIPA_DISPONIBLE: Number(payrollSettings?.ansesMaxCap || 2674292.72),
+    CUPO_TOPE_OS_DISPONIBLE: Number(payrollSettings?.ansesMaxCap || 2674292.72),
+    CUPO_DETRACCION_DISPONIBLE: Number(payrollSettings?.detractionBase || 7003.68),
     CANTIDAD_ADHERENTES: adherentsCount,
     ADHERENTES: adherentsCount,
     ADHERENTES_OS: adherentsCount,
@@ -922,6 +937,41 @@ export function calculateEmployeePayroll({
   const calculatedItems = [];
   context.calculatedItems = calculatedItems;
   context.conceptUnitsMap = new Map();
+
+  let capState = null;
+  let capStateKey = '';
+  const ensureCapState = () => {
+    const nextKey = `${context.TOTAL_REMUNERATIVO}|${context.BASE_OBRA_SOCIAL}|${calculatedItems.length}`;
+    if (capState && capStateKey === nextKey) return capState;
+    capStateKey = nextKey;
+    capState = computeMonthlyCapContext({
+      employee,
+      period,
+      payrollSettings,
+      priorSlips: monthlyCapInput?.priorSlips || [],
+      currentWorkedDays: workedDays,
+      currentItems: calculatedItems,
+      currentTotalRemunerative: context.TOTAL_REMUNERATIVO,
+      currentBaseOs: context.BASE_OBRA_SOCIAL,
+      pluriempleoGross: monthlyCapInput?.pluriempleoGross || 0,
+      isPartTimeWorker,
+      effectivePartTimePct,
+      jornadaCoef,
+      isRetroactiveOnlyInactive,
+      hasSubsequentPeriods: Boolean(monthlyCapInput?.hasSubsequentPeriods),
+      subsequentPeriodNames: monthlyCapInput?.subsequentPeriodNames || [],
+    });
+    context.TOPE_ANSES_MAX = capState.caps.totalMonthlyMaxCap;
+    context.TOPE_ANSES_MIN = capState.caps.effectiveMonthlyMinCap;
+    context.CUPO_TOPE_SIPA_DISPONIBLE = capState.current.remainingMaxCapSipa;
+    context.CUPO_TOPE_OS_DISPONIBLE = capState.current.remainingMaxCapOs;
+    context.CUPO_DETRACCION_DISPONIBLE = capState.current.remainingDetractionCap;
+    context.BASE_APORTES_SIPA = capState.current.cappedBaseSipa;
+    context.BASE_APORTES_OS = isPartTimeWorker
+      ? capState.current.cappedBaseOsTotal
+      : capState.current.cappedBaseOsReal;
+    return capState;
+  };
 
   // Función interna para evaluar un concepto
   function resolveConceptValue(concept, inputOverride) {
@@ -1542,44 +1592,87 @@ export function calculateEmployeePayroll({
         });
       }
     } else if (concept.type === 'DEDUCTION') {
-      const isArcaOsTitular = String(concept.arcaConceptCode || '').trim() === '810002';
-      const isArcaOsAdherente = String(concept.arcaConceptCode || '').trim() === '810009';
+      const currentCaps = ensureCapState();
+      const statutoryClass = classifyStatutoryDeductionConcept(concept);
+      const isArcaOsTitular = statutoryClass === 'OS_TITULAR' || String(concept.arcaConceptCode || '').trim() === '810002';
+      const isArcaOsAdherente = statutoryClass === 'OS_ADHERENTE' || String(concept.arcaConceptCode || '').trim() === '810009';
       const isObraSocial = isArcaOsTitular || isArcaOsAdherente;
-      let baseForDeduction = isObraSocial ? context.BASE_OBRA_SOCIAL : context.TOTAL_REMUNERATIVO;
-      if (isObraSocial && isPartTimeWorker && jornadaCoef > 0 && jornadaCoef < 1 && context.BASE_OBRA_SOCIAL > 0) {
-        baseForDeduction = Math.round((context.BASE_OBRA_SOCIAL / jornadaCoef) * 100) / 100;
-      }
-
-      const minCap = Number(payrollSettings.ansesMinCap || 82287.12);
-      const maxCap = Number(payrollSettings.ansesMaxCap || 2674292.72);
-      const sac120003Item = calculatedItems.find(
-        (it) => it.type === 'REMUNERATIVE' && String(it.arcaConceptCode || '').trim() === '120003' && Number(it.units || 0) > 0
-      );
-      let effectiveMinCap = minCap;
-      if (workedDays > 0 && workedDays < 30) {
-        effectiveMinCap = Math.round(minCap * (workedDays / 30) * 100) / 100;
-      } else if (workedDays === 0 && sac120003Item) {
-        effectiveMinCap = Math.round(minCap * (Math.min(360, Number(sac120003Item.units)) / 360) * 100) / 100;
-      }
-      let cappedBase = 0;
-      if (baseForDeduction > 0) {
-        cappedBase = Math.min(Math.max(baseForDeduction, effectiveMinCap), maxCap);
-      }
+      const isStatutoryDeduction = Boolean(statutoryClass);
 
       // Base Obra Social Jornada Completa disponible para tokens de fórmulas
-      context.BASE_OBRA_SOCIAL_COMPLETA = (isPartTimeWorker && jornadaCoef > 0 && jornadaCoef < 1 && context.BASE_OBRA_SOCIAL > 0)
-        ? Math.round((context.BASE_OBRA_SOCIAL / jornadaCoef) * 100) / 100
+      const fullTimeOsBase = (isPartTimeWorker && jornadaCoef > 0 && jornadaCoef < 1 && context.BASE_OBRA_SOCIAL > 0)
+        ? round2(context.BASE_OBRA_SOCIAL / jornadaCoef)
         : context.BASE_OBRA_SOCIAL;
+      context.BASE_OBRA_SOCIAL_COMPLETA = fullTimeOsBase;
+
+      const baseForDeduction = isObraSocial ? fullTimeOsBase : context.TOTAL_REMUNERATIVO;
+      let cappedBase = 0;
+      if (baseForDeduction > 0) {
+        if (isObraSocial) {
+          cappedBase = currentCaps.current.cappedBaseOsTotal;
+        } else if (isStatutoryDeduction) {
+          cappedBase = currentCaps.current.cappedBaseSipa;
+        } else {
+          cappedBase = round2(
+            Math.min(
+              Math.max(baseForDeduction, currentCaps.current.remainingMinCapSipa),
+              currentCaps.current.remainingMaxCapSipa
+            )
+          );
+        }
+      }
+
+      const rawFormulaStr = String(concept.formula || '');
+      const hasExplicitCapControl = /\b(TOPE_MAX|LIMITAR|BASE_APORTES_SIPA|BASE_APORTES_OS|CUPO_TOPE_SIPA_DISPONIBLE|CUPO_TOPE_OS_DISPONIBLE)\b/i.test(
+        rawFormulaStr
+      );
+      const shouldCapStatutoryFormula =
+        concept.calculationType === 'FORMULA' &&
+        Boolean(concept.formula) &&
+        isStatutoryDeduction &&
+        !hasExplicitCapControl &&
+        !(inputOverride?.amount !== undefined && inputOverride?.amount !== null && concept.noveltyDataType !== 'IMPORTE');
 
       let rawAmount = 0;
+      let explanationOverride = null;
+
       if (inputOverride?.amount !== undefined && inputOverride?.amount !== null && (concept.calculationType !== 'FORMULA' || concept.noveltyDataType !== 'IMPORTE')) {
         rawAmount = Number(inputOverride.amount);
+      } else if (shouldCapStatutoryFormula) {
+        const savedTotalRem = context.TOTAL_REMUNERATIVO;
+        const savedBaseOs = context.BASE_OBRA_SOCIAL;
+        const savedFullOs = context.BASE_OBRA_SOCIAL_COMPLETA;
+        try {
+          if (isObraSocial) {
+            const usesCoefInFormula = /\bCOEFICIENTE_JORNADA\b/i.test(rawFormulaStr);
+            const scaledBase =
+              usesCoefInFormula && isPartTimeWorker && jornadaCoef > 0 && jornadaCoef < 1
+                ? round2(cappedBase * jornadaCoef)
+                : cappedBase;
+            context.TOTAL_REMUNERATIVO = scaledBase;
+            context.BASE_OBRA_SOCIAL = scaledBase;
+            context.BASE_OBRA_SOCIAL_COMPLETA = cappedBase;
+          } else {
+            context.TOTAL_REMUNERATIVO = cappedBase;
+          }
+          rawAmount = resolveConceptValue(concept, inputOverride);
+          explanationOverride = resolveFormulaExplanation(concept, inputOverride, cappedBase);
+        } finally {
+          context.TOTAL_REMUNERATIVO = savedTotalRem;
+          context.BASE_OBRA_SOCIAL = savedBaseOs;
+          context.BASE_OBRA_SOCIAL_COMPLETA = savedFullOs;
+        }
+        if (Math.abs(cappedBase - baseForDeduction) > 0.01) {
+          explanationOverride = `${explanationOverride} | Tope unif. mes ($ ${fmtArNum(cappedBase)})`;
+        }
       } else if (concept.calculationType === 'FORMULA' && concept.formula) {
         rawAmount = resolveConceptValue(concept, inputOverride);
       } else if (concept.calculationType === 'PERCENTAGE') {
         const pct = Number(concept.defaultValue || 0) / 100;
         if (isArcaOsAdherente) {
-          rawAmount = (cappedBase > 0 ? cappedBase : baseForDeduction) * pct * (context.CANTIDAD_ADHERENTES || 0);
+          rawAmount = cappedBase * pct * (context.CANTIDAD_ADHERENTES || 0);
+        } else if (isStatutoryDeduction) {
+          rawAmount = cappedBase * pct;
         } else {
           rawAmount = (cappedBase > 0 ? cappedBase : baseForDeduction) * pct;
         }
@@ -1618,7 +1711,13 @@ export function calculateEmployeePayroll({
         totalDeductions += finalAmount;
         context.TOTAL_DEDUCCIONES = totalDeductions;
 
-        let explanation = resolveFormulaExplanation(concept, inputOverride, cappedBase > 0 ? cappedBase : baseForDeduction);
+        let explanation = explanationOverride !== null
+          ? explanationOverride
+          : resolveFormulaExplanation(
+              concept,
+              inputOverride,
+              isStatutoryDeduction ? cappedBase : (cappedBase > 0 ? cappedBase : baseForDeduction)
+            );
         if (linkedEmbargo) {
           const balanceMsg = linkedEmbargo.hasCap
             ? ` | Saldo rest.: $${linkedEmbargo.remainingBalance.toLocaleString('es-AR', { minimumFractionDigits: 2 })}`
@@ -1634,7 +1733,7 @@ export function calculateEmployeePayroll({
           units: noveltyType === 'IMPORTE' ? 1 : (units !== undefined && units !== null ? units : null),
           unitLabel: noveltyType === 'IMPORTE' ? '$' : (concept.calculationType === 'PERCENTAGE' ? '%' : (unitLabel || null)),
           rate: concept.defaultValue ? Number(concept.defaultValue) : null,
-          baseAmount: cappedBase > 0 ? cappedBase : null,
+          baseAmount: isStatutoryDeduction ? cappedBase : (cappedBase > 0 ? cappedBase : null),
           amount: finalAmount,
           calculationOrder: concept.calculationOrder || 200,
           formula: concept.formula || null,
@@ -1656,9 +1755,8 @@ export function calculateEmployeePayroll({
   const netSalaryWords = numberToSpanishWords(netSalary);
 
   // --- PASO 5: Contribuciones Patronales (Bloque 2 Ley 27.802 & Dec. 407/2026) ---
-  const minCap = Number(payrollSettings.ansesMinCap || 82287.12);
-  const maxCap = Number(payrollSettings.ansesMaxCap || 2674292.72);
-  const detraction = Number(payrollSettings.detractionBase || 7003.68);
+  const finalCaps = ensureCapState();
+  const effectiveMinCap = finalCaps.caps.effectiveMonthlyMinCap;
 
   // Conceptos No Remunerativos asociados a códigos ARCA 8xxxxx (ej. 820000 Crédito en liquidación de Anticipos)
   // acreditan neto positivo al trabajador pero no integran la Remuneración Bruta F.931 ni BI 9 (LRT).
@@ -1670,64 +1768,54 @@ export function calculateEmployeePayroll({
   const f931GrossSalary = Math.max(0, Math.round((grossSalary - arca8CreditNonRemun) * 100) / 100);
   const lrtTaxableBase = Math.max(0, Math.round((context.BASE_LRT || 0) * 100) / 100);
 
-  const sac120003ForCap = calculatedItems.find(
-    (it) => it.type === 'REMUNERATIVE' && String(it.arcaConceptCode || '').trim() === '120003' && Number(it.units || 0) > 0
-  );
-  let effectiveMinCap = minCap;
-  if (workedDays > 0 && workedDays < 30) {
-    effectiveMinCap = Math.round(minCap * (workedDays / 30) * 100) / 100;
-  } else if (workedDays === 0 && sac120003ForCap) {
-    effectiveMinCap = Math.round(minCap * (Math.min(360, Number(sac120003ForCap.units)) / 360) * 100) / 100;
-  }
-
   const hasSipaBase = appliesStatutory && totalRemunerative > 0;
   const hasOsBase = appliesStatutory && context.BASE_OBRA_SOCIAL > 0;
   const hasLrtBase = appliesStatutory && lrtTaxableBase > 0;
   const hasAnyStatutoryBase = hasSipaBase || hasOsBase || hasLrtBase;
 
-  // Base Imponible SIPA Contribuciones (Sin tope máximo)
+  // Base Imponible SIPA Contribuciones (BI 2) y Obra Social Patronal (BI 8): SIN tope máximo (Dec. 491/2004)
+  // Base Imponible Obra Social Aportes (BI 4): CON tope máximo unificado mensual y pluriempleo opt-in
   let biSipaContrib = 0;
   let effectiveDetraction = 0;
   let biSipaWithDetraction = 0;
+  let biOsAporte = 0;
   let biOsContrib = 0;
   let biLrt = 0;
+  let diffOsAporte = 0;
+  let diffOsContrib = 0;
 
   if (hasAnyStatutoryBase) {
     if (isDirector) {
       biSipaContrib = 0.00;
       effectiveDetraction = 0.00;
       biSipaWithDetraction = 0.00;
+      biOsAporte = 0.00;
       biOsContrib = 0.00;
       biLrt = hasLrtBase ? lrtTaxableBase : 0.00;
     } else if (isIntern) {
       biSipaContrib = 0.00;
       effectiveDetraction = 0.00;
       biSipaWithDetraction = 0.00;
-      biOsContrib = hasOsBase ? Math.round(context.BASE_OBRA_SOCIAL * 100) / 100 : 0.00;
+      biOsAporte = hasOsBase ? finalCaps.current.cappedBaseOsReal : 0.00;
+      biOsContrib = hasOsBase ? round2(context.BASE_OBRA_SOCIAL) : 0.00;
       biLrt = hasLrtBase ? lrtTaxableBase : 0.00;
     } else {
       if (hasSipaBase) {
-        biSipaContrib = Math.max(totalRemunerative, effectiveMinCap);
-
-        // Detracción legalmente proporcionada a jornada reducida y días trabajados (Ley 27.430 / Ley 27.541 / Dec. 99/2019)
-        // En liquidación complementaria de retroactivos o egresado con 0 días no se aplica una segunda detracción mensual.
-        const isRetroactiveDetractionZero = pType === 'RETROACTIVE' || pType === 'RETROACTIVO' || Boolean(isRetroactiveOnlyInactive);
-        let maxAllowedDetraction = isRetroactiveDetractionZero ? 0 : detraction;
-        const isModality002 = employee.contractModalityCode === '002' || employee.contractModalityCode === '2';
-        if (!isRetroactiveDetractionZero && (isPartTimeWorker || isModality002 || (effectivePartTimePct > 0 && effectivePartTimePct < 100))) {
-          const ptPct = (effectivePartTimePct > 0 && effectivePartTimePct < 100) ? effectivePartTimePct : 67;
-          maxAllowedDetraction = Math.round(detraction * (ptPct / 100) * 100) / 100;
-        }
-        if (!isRetroactiveDetractionZero && workedDays > 0 && workedDays < 30 && period?.periodType !== 'VACATIONS') {
-          maxAllowedDetraction = Math.round(maxAllowedDetraction * (workedDays / 30) * 100) / 100;
-        }
-
-        effectiveDetraction = Math.min(maxAllowedDetraction, biSipaContrib);
-        biSipaWithDetraction = Math.max(0, Math.round((biSipaContrib - effectiveDetraction) * 100) / 100);
+        biSipaContrib = finalCaps.current.currentBi2;
+        effectiveDetraction = finalCaps.current.appliedDetraction;
+        biSipaWithDetraction = finalCaps.current.currentBi10;
       }
 
       if (hasOsBase) {
-        biOsContrib = Math.min(Math.max(context.BASE_OBRA_SOCIAL, effectiveMinCap), maxCap);
+        // BI 4 (Aportes Obra Social): con tope unificado mensual y pluriempleo
+        biOsAporte = finalCaps.current.cappedBaseOsReal;
+        // BI 8 (Contribuciones Obra Social / FSR): SIN tope máximo (Decreto 491/2004 / Art. 16 Ley 23.660)
+        const priorBi8Total = (monthlyCapInput?.priorSlips || []).reduce(
+          (acc, s) => acc + Number(s?.basis?.baseImponible8 || 0) + Number(s?.basis?.baseDifContribOs || 0),
+          0
+        );
+        const remainingMinCapOsContrib = Math.max(0, round2(effectiveMinCap - priorBi8Total));
+        biOsContrib = round2(Math.max(context.BASE_OBRA_SOCIAL, remainingMinCapOsContrib));
       }
 
       if (hasLrtBase) {
@@ -1737,10 +1825,12 @@ export function calculateEmployeePayroll({
   }
 
   // Base diferencial de Obra Social para jornada parcial (Art. 92 TER LCT / LSD Posición 101-130)
-  let diffOs = 0.00;
-  if (hasOsBase && isPartTimeWorker && jornadaCoef > 0 && jornadaCoef < 1 && context.BASE_OBRA_SOCIAL > 0) {
-    const fullTimeOs = Math.min(Math.max(Math.round((context.BASE_OBRA_SOCIAL / jornadaCoef) * 100) / 100, effectiveMinCap), maxCap);
-    diffOs = Math.max(0, Math.round((fullTimeOs - biOsContrib) * 100) / 100);
+  if (!isIntern && !isDirector && hasOsBase && isPartTimeWorker && jornadaCoef > 0 && jornadaCoef < 1 && context.BASE_OBRA_SOCIAL > 0) {
+    // Diferencial Aportes (topeado al cupo mensual OS)
+    diffOsAporte = Math.max(0, round2(finalCaps.current.cappedBaseOsTotal - biOsAporte));
+    // Diferencial Contribuciones (sin tope máximo, Dec. 491/2004)
+    const fullTimeOsUncapped = round2(context.BASE_OBRA_SOCIAL / jornadaCoef);
+    diffOsContrib = Math.max(0, round2(Math.max(fullTimeOsUncapped - biOsContrib, 0)));
   }
 
   const sipaRate = Number(payrollSettings.sipaRate || 10.77) / 100;
@@ -1755,7 +1845,7 @@ export function calculateEmployeePayroll({
   const sipaContrib = (!isIntern && !isDirector && hasSipaBase) ? Math.round(biSipaWithDetraction * sipaRate * 100) / 100 : 0.00;
   const inssjypContrib = (!isIntern && !isDirector && hasSipaBase) ? Math.round(biSipaContrib * inssjypRate * 100) / 100 : 0.00;
   const biOsContribTotal = (!isDirector && hasOsBase)
-    ? (isPartTimeWorker ? Math.min(Math.max(context.BASE_OBRA_SOCIAL + diffOs, effectiveMinCap), maxCap) : biOsContrib)
+    ? round2(biOsContrib + diffOsContrib)
     : 0.00;
   const osContrib = (!isDirector && hasOsBase) ? Math.round(biOsContribTotal * osRate * 100) / 100 : 0.00;
   const fneContrib = (!isIntern && !isDirector && hasSipaBase) ? Math.round(biSipaContrib * fneRate * 100) / 100 : 0.00;
@@ -1795,7 +1885,7 @@ export function calculateEmployeePayroll({
   }
 
   // --- PASO 7: Bases Imponibles F.931 (LSD Registro 04) ---
-  const biSipaAporte = (!isIntern && !isDirector && hasSipaBase) ? Math.min(Math.max(totalRemunerative, effectiveMinCap), maxCap) : 0.00;
+  const biSipaAporte = (!isIntern && !isDirector && hasSipaBase) ? finalCaps.current.cappedBaseSipa : 0.00;
   const biInssjypAporte = biSipaAporte;
 
   const hasSpouse = activeRelatives.some((r) => r.kinship?.code === 'CONYUGE' || r.kinship?.code === 'CONVIVIENTE');
@@ -1805,7 +1895,7 @@ export function calculateEmployeePayroll({
     baseImponible1: biSipaAporte,
     baseImponible2: (isIntern || isDirector) ? 0.00 : biSipaContrib,
     baseImponible3: (isIntern || isDirector) ? 0.00 : biSipaContrib,
-    baseImponible4: biOsContrib,
+    baseImponible4: biOsAporte,
     baseImponible5: biInssjypAporte,
     baseImponible6: 0.00,
     baseImponible7: 0.00,
@@ -1813,8 +1903,8 @@ export function calculateEmployeePayroll({
     baseImponible9: biLrt,
     baseImponible10: (isIntern || isDirector) ? 0.00 : biSipaWithDetraction,
     detractionAmount: (isIntern || isDirector) ? 0.00 : effectiveDetraction,
-    baseDifAporteOs: isPartTimeWorker ? diffOs : 0.00,
-    baseDifContribOs: isPartTimeWorker ? diffOs : 0.00,
+    baseDifAporteOs: isPartTimeWorker ? diffOsAporte : 0.00,
+    baseDifContribOs: isPartTimeWorker ? diffOsContrib : 0.00,
     baseDifLrt: 0.00,
     situationCode: employee.status === 'ACTIVE' ? '01' : '13',
     conditionCode: '01',
@@ -1888,6 +1978,8 @@ export function calculateEmployeePayroll({
     paymentMethod: employee.cbu && String(employee.cbu).trim() ? 'CBU' : 'EFECTIVO',
     cbu: employee.cbu && String(employee.cbu).trim() ? String(employee.cbu).trim() : null,
     bankName: employee.cbu && String(employee.cbu).trim() ? (employee.bankName || 'Acreditación Bancaria') : null,
+    capAudit: (!appliesStatutory || isDirector) ? null : finalCaps.auditSummary,
+    ...(returnDebugContext ? { debugContext: context } : {}),
   };
 }
 
@@ -1930,7 +2022,7 @@ export const EMPLOYER_CONTRIBUTION_DEFINITIONS = [
     settingKey: 'osRate',
     defaultRate: 6.0,
     order: 9102,
-    basisLabel: 'BI 4 (Obra Social)',
+    basisLabel: 'BI 8 (Obra Social s/ tope)',
   },
   {
     code: 'CP9103',
@@ -1996,8 +2088,11 @@ export function buildEmployerContributionAuditItems(slip, payrollSettings = {}) 
   const totalRem = Number(slip.totalRemunerative || 0);
   const gross = Number(slip.grossSalary || 0);
   const bi2 = f931.baseImponible2 !== undefined ? Number(f931.baseImponible2) : totalRem;
-  const bi4 = Number(f931.baseImponible4 !== undefined ? f931.baseImponible4 : totalRem)
-    + Number(f931.baseDifContribOs || 0);
+  const bi8Contrib = Number(
+    f931.baseImponible8 !== undefined && Number(f931.baseImponible8) > 0
+      ? f931.baseImponible8
+      : (f931.baseImponible4 !== undefined ? f931.baseImponible4 : totalRem)
+  ) + Number(f931.baseDifContribOs || 0);
   const bi9 = f931.baseImponible9 !== undefined ? Number(f931.baseImponible9) : gross;
   const detraction = Number(f931.detractionAmount || 0);
   const bi10 = f931.baseImponible10 !== undefined
@@ -2027,7 +2122,7 @@ export function buildEmployerContributionAuditItems(slip, payrollSettings = {}) 
     let baseAmount = totalRem;
     if (def.field === 'sipaContrib') baseAmount = bi10;
     else if (def.field === 'inssjypContrib' || def.field === 'fneContrib' || def.field === 'aaffContrib') baseAmount = bi2;
-    else if (def.field === 'osContrib') baseAmount = bi4;
+    else if (def.field === 'osContrib') baseAmount = bi8Contrib;
     else if (def.field === 'artContrib') baseAmount = bi9;
     else if (def.field === 'scvoContrib') baseAmount = amount;
 

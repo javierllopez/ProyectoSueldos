@@ -1,4 +1,5 @@
 import * as payrollService from './payroll.service.js';
+import { varianceAuditQuerySchema } from './payroll.validation.js';
 
 // --- PERÍODOS FISCALES (MENSUALES) ---
 
@@ -36,6 +37,16 @@ export async function closeFiscalPeriod(req, res) {
 export async function getFiscalPeriodConceptsSummary(req, res) {
   const summary = await payrollService.getFiscalPeriodConceptsSummary(req.tenantPrisma, req.params.id);
   return res.status(200).json({ data: summary });
+}
+
+export async function getFiscalPeriodVarianceAudit(req, res) {
+  const opts = varianceAuditQuerySchema.parse(req.query);
+  const audit = await payrollService.evaluateVarianceAudit(req.tenantPrisma, {
+    scope: 'FISCAL_PERIOD',
+    fiscalPeriodId: req.params.id,
+    ...opts,
+  });
+  return res.status(200).json({ data: audit });
 }
 
 // --- LIQUIDACIONES INDIVIDUALES ---
@@ -96,6 +107,16 @@ export async function getPeriodConceptsSummary(req, res) {
   return res.status(200).json({ data: summary });
 }
 
+export async function getPeriodVarianceAudit(req, res) {
+  const opts = varianceAuditQuerySchema.parse(req.query);
+  const audit = await payrollService.evaluateVarianceAudit(req.tenantPrisma, {
+    scope: 'PAYROLL_PERIOD',
+    periodId: req.params.id,
+    ...opts,
+  });
+  return res.status(200).json({ data: audit });
+}
+
 // --- CÁLCULO DE HABERES ---
 
 export async function calculatePeriod(req, res) {
@@ -104,6 +125,16 @@ export async function calculatePeriod(req, res) {
     message: `Cálculo de nómina completado para ${result.processedEmployees} empleado(s)`,
     data: result,
   });
+}
+
+export async function simulateEmployeePaySlip(req, res) {
+  const simulation = await payrollService.simulateEmployeePaySlipInMemory(
+    req.tenantPrisma,
+    req.params.id,
+    req.params.employeeId,
+    req.body || {}
+  );
+  return res.status(200).json({ data: simulation });
 }
 
 // --- RECIBOS DE SUELDO ---
@@ -175,6 +206,11 @@ export async function validateFormula(req, res) {
     conceptCode,
     calculationOrder,
   });
+  return res.status(200).json({ data: result });
+}
+
+export async function debugConceptFormula(req, res) {
+  const result = await payrollService.debugConceptFormulaWithEmployee(req.tenantPrisma, req.body || {});
   return res.status(200).json({ data: result });
 }
 
