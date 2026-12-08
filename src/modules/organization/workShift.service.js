@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { ensureTenantPersonnelSchema } from '../../services/tenantProvisioner.service.js';
+import { recordBulkWorkShiftCareerEvents } from '../employees/services/employeeCareerHistory.service.js';
 
 /**
  * Lista las jornadas de trabajo registradas en la empresa con soporte de búsqueda y conteo de empleados asignados.
@@ -173,7 +174,7 @@ export async function createWorkShift(tenantPrisma, data) {
 /**
  * Actualiza una jornada de trabajo y su diagrama de horarios de forma atómica.
  */
-export async function updateWorkShift(tenantPrisma, id, data) {
+export async function updateWorkShift(tenantPrisma, id, data, actor = null) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
   const existing = await tenantPrisma.workShift.findFirst({
@@ -201,8 +202,9 @@ export async function updateWorkShift(tenantPrisma, id, data) {
     if (headerData.percentage !== undefined) updatePayload.percentage = Number(headerData.percentage);
     if (headerData.isActive !== undefined) updatePayload.isActive = Boolean(headerData.isActive);
 
+    let updatedShift = existing;
     if (Object.keys(updatePayload).length > 0) {
-      await tx.workShift.update({
+      updatedShift = await tx.workShift.update({
         where: { id },
         data: updatePayload,
       });
@@ -232,6 +234,52 @@ export async function updateWorkShift(tenantPrisma, id, data) {
 
         await tx.workShiftDetail.createMany({
           data: detailsData,
+        });
+      }
+    }
+
+    const hoursChanged =
+      Math.abs(Number(existing.weeklyHours || 48) - Number(updatedShift.weeklyHours || 48)) > 0.01 ||
+      Math.abs(Number(existing.monthlyHours || 200) - Number(updatedShift.monthlyHours || 200)) > 0.01 ||
+      Math.abs(Number(existing.percentage || 100) - Number(updatedShift.percentage || 100)) > 0.01;
+
+    const shiftContractChanged =
+      hoursChanged ||
+      (existing.name || '') !== (updatedShift.name || '') ||
+      Math.abs(Number(existing.dailyHours || 0) - Number(updatedShift.dailyHours || 0)) > 0.01 ||
+      (existing.cycleType || '') !== (updatedShift.cycleType || '');
+
+    if (shiftContractChanged) {
+      const affectedEmployees = await tx.employee.findMany({
+        where: { workShiftId: id, deletedAt: null, status: { not: 'INACTIVE' } },
+        include: {
+          department: { select: { id: true, name: true } },
+          jobPosition: { select: { id: true, name: true, cctCode: true, categoryCode: true } },
+          salaryScale: { select: { id: true, name: true } },
+        },
+      });
+
+      if (affectedEmployees.length > 0) {
+        if (hoursChanged) {
+          const wHours = Number(updatedShift.weeklyHours || 48);
+          const mHours = Number(updatedShift.monthlyHours || 200);
+          const pct = Number(updatedShift.percentage ?? Math.min(100, Math.round((wHours / 48) * 10000) / 100));
+          await tx.employee.updateMany({
+            where: { id: { in: affectedEmployees.map((e) => e.id) } },
+            data: {
+              weeklyWorkingHours: wHours,
+              monthlyWorkingHours: mHours,
+              isPartTime: wHours < 48,
+              partTimePercentage: pct,
+            },
+          });
+        }
+
+        await recordBulkWorkShiftCareerEvents(tx, {
+          employeesBefore: affectedEmployees,
+          prevShift: existing,
+          nextShift: updatedShift,
+          actor,
         });
       }
     }

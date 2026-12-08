@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { validateCbu } from '../../utils/argentinaValidators.js';
 
 export const updateCompanyProfileSchema = z.object({
   legalName: z.string().trim().min(2, 'La razón social debe tener al menos 2 caracteres').optional(),
@@ -30,8 +31,17 @@ export const updateCompanyProfileSchema = z.object({
   bankCbu: z
     .string()
     .trim()
-    .length(22, 'El CBU bancario debe tener exactamente 22 dígitos')
     .optional()
     .or(z.literal(''))
-    .nullable(),
+    .nullable()
+    .superRefine((val, ctx) => {
+      if (!val) return;
+      const res = validateCbu(val);
+      if (!res.valid) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: res.errorMessage || 'El CBU bancario no es válido según el algoritmo Módulo 10 del B.C.R.A.',
+        });
+      }
+    }),
 });

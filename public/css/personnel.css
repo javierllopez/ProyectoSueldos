@@ -1027,6 +1027,25 @@
   transition: all 0.15s ease;
 }
 
+.nav-tabs-personnel.nav-tabs-personnel-compact {
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+.nav-tabs-personnel.nav-tabs-personnel-compact .nav-link {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.employee-tabs-bar {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
 .nav-tabs-personnel .nav-link:hover {
   color: var(--pers-forest-900);
   background: var(--pers-mint-50);

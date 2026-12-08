@@ -708,6 +708,82 @@ export async function ensureTenantPersonnelSchema(tenantClient, { force = false 
 
     // 9. Sincronizar y asegurar esquema del módulo de liquidación de sueldos
     await ensureTenantPayrollSchema(tenantClient);
+
+    // 10. Crear tabla employee_career_history (PROP-08) y backfill inicial idempotente de INGRESO
+    await tenantClient.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS \`employee_career_history\` (
+        \`id\` VARCHAR(191) NOT NULL PRIMARY KEY,
+        \`employee_id\` VARCHAR(191) NOT NULL,
+        \`event_type\` VARCHAR(40) NOT NULL,
+        \`source\` VARCHAR(40) NOT NULL,
+        \`effective_date\` DATETIME(3) NOT NULL,
+        \`reason\` VARCHAR(500) NULL,
+        \`changes_json\` TEXT NOT NULL,
+        \`department_id\` VARCHAR(191) NULL,
+        \`department_name\` VARCHAR(191) NULL,
+        \`job_position_id\` VARCHAR(191) NULL,
+        \`job_position_name\` VARCHAR(191) NULL,
+        \`cct_code\` VARCHAR(50) NULL,
+        \`category_code\` VARCHAR(50) NULL,
+        \`salary_scale_id\` VARCHAR(191) NULL,
+        \`salary_scale_name\` VARCHAR(191) NULL,
+        \`basic_salary\` DECIMAL(12, 2) NULL,
+        \`work_shift_id\` VARCHAR(191) NULL,
+        \`work_shift_name\` VARCHAR(191) NULL,
+        \`is_part_time\` BOOLEAN NOT NULL DEFAULT FALSE,
+        \`part_time_percentage\` DECIMAL(5, 2) NULL,
+        \`weekly_working_hours\` DECIMAL(5, 2) NULL,
+        \`monthly_working_hours\` DECIMAL(6, 2) NULL,
+        \`contract_modality_code\` VARCHAR(50) NULL,
+        \`status\` VARCHAR(30) NULL,
+        \`salary_decreased\` BOOLEAN NOT NULL DEFAULT FALSE,
+        \`status_record\` VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+        \`voided_reason\` VARCHAR(300) NULL,
+        \`voided_at\` DATETIME(3) NULL,
+        \`voided_by\` VARCHAR(191) NULL,
+        \`reference_id\` VARCHAR(191) NULL,
+        \`created_by_user_id\` VARCHAR(191) NULL,
+        \`created_by_email\` VARCHAR(191) NULL,
+        \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+        INDEX \`idx_emp_career_emp_date\` (\`employee_id\`, \`effective_date\`),
+        INDEX \`idx_emp_career_event_type\` (\`event_type\`),
+        INDEX \`idx_emp_career_ref\` (\`reference_id\`),
+        CONSTRAINT \`fk_emp_career_employee\` FOREIGN KEY (\`employee_id\`) REFERENCES \`employees\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    try {
+      await tenantClient.$executeRawUnsafe(`
+        INSERT INTO \`employee_career_history\` (
+          \`id\`, \`employee_id\`, \`event_type\`, \`source\`, \`effective_date\`, \`reason\`, \`changes_json\`,
+          \`department_id\`, \`department_name\`, \`job_position_id\`, \`job_position_name\`,
+          \`cct_code\`, \`category_code\`, \`salary_scale_id\`, \`salary_scale_name\`, \`basic_salary\`,
+          \`work_shift_id\`, \`work_shift_name\`, \`is_part_time\`, \`part_time_percentage\`,
+          \`weekly_working_hours\`, \`monthly_working_hours\`, \`contract_modality_code\`, \`status\`,
+          \`salary_decreased\`, \`status_record\`, \`created_by_email\`, \`created_at\`
+        )
+        SELECT
+          UUID(), e.\`id\`, 'INGRESO', 'BACKFILL_INITIAL', e.\`hire_date\`,
+          'Registro inicial de trayectoria laboral (alta histórica del legajo)', '[]',
+          e.\`department_id\`, d.\`name\`, e.\`job_position_id\`, jp.\`name\`,
+          jp.\`cct_code\`, jp.\`category_code\`, e.\`salary_scale_id\`, ss.\`name\`, e.\`basic_salary\`,
+          e.\`work_shift_id\`, ws.\`name\`, e.\`is_part_time\`, e.\`part_time_percentage\`,
+          e.\`weekly_working_hours\`, e.\`monthly_working_hours\`, e.\`contract_modality_code\`, e.\`status\`,
+          FALSE, 'ACTIVE', 'system@backfill', NOW(3)
+        FROM \`employees\` e
+        LEFT JOIN \`departments\` d ON d.\`id\` = e.\`department_id\`
+        LEFT JOIN \`job_positions\` jp ON jp.\`id\` = e.\`job_position_id\`
+        LEFT JOIN \`salary_scales\` ss ON ss.\`id\` = e.\`salary_scale_id\`
+        LEFT JOIN \`work_shifts\` ws ON ws.\`id\` = e.\`work_shift_id\`
+        WHERE e.\`deleted_at\` IS NULL
+          AND NOT EXISTS (
+            SELECT 1 FROM \`employee_career_history\` h WHERE h.\`employee_id\` = e.\`id\`
+          );
+      `);
+    } catch (backfillErr) {
+      console.warn('Aviso al inicializar historial laboral de legajos existentes:', backfillErr.message);
+    }
+
     return true;
   } catch (err) {
     console.warn('Aviso al verificar esquema de personal y afiliaciones:', err.message);

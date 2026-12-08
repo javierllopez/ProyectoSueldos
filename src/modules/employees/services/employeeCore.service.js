@@ -6,9 +6,14 @@ import {
   assertMasterArcaContractModalityExists,
   listMasterArcaContractModalities,
 } from '../../../services/arcaCatalog.service.js';
-import { isValidCuit } from '../../companies/company.validation.js';
+import { isValidCuit, validateCbu } from '../../../utils/argentinaValidators.js';
 import { hoursToDecimal, decimalToHours } from '../../../utils/timeFormat.js';
 import { normalizeUtcNoonDate } from '../../../utils/dateFormat.js';
+import {
+  resolveCareerSnapshot,
+  detectCareerChanges,
+  recordCareerEvent,
+} from './employeeCareerHistory.service.js';
 
 /**
  * Lista empleados de la base de datos de la empresa activa con filtros y paginación.
@@ -400,7 +405,7 @@ function assertSalaryScaleCompatibility(scale, { isInternModality, isDirectorMod
 /**
  * Da de alta un nuevo empleado en la base de datos de la empresa activa.
  */
-export async function createEmployee(tenantPrisma, employeeData) {
+export async function createEmployee(tenantPrisma, employeeData, actor = null) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
   const cleanCuil = employeeData.cuil.replace(/\D/g, '');
@@ -516,6 +521,7 @@ export async function createEmployee(tenantPrisma, employeeData) {
   const isDirectorModality = modCode === '99';
   const scaleId = employeeData.salaryScaleId ? employeeData.salaryScaleId.trim() : null;
 
+  let assignedScale = null;
   if (scaleId) {
     const scale = await tenantPrisma.salaryScale.findFirst({
       where: { id: scaleId, deletedAt: null },
@@ -526,8 +532,33 @@ export async function createEmployee(tenantPrisma, employeeData) {
         isDirectorModality,
         jobCctCode: jobPosition?.cctCode || null,
       });
+      assignedScale = scale;
       assignedBasicSalary = Number(scale.amount);
     }
+  }
+
+  let normalizedCbu = null;
+  if (employeeData.cbu !== undefined && employeeData.cbu !== null && String(employeeData.cbu).trim() !== '') {
+    const cbuCheck = validateCbu(employeeData.cbu);
+    if (!cbuCheck.valid) {
+      const error = new Error(cbuCheck.errorMessage || 'El C.B.U. ingresado no es válido según el algoritmo del B.C.R.A.');
+      error.status = 400;
+      throw error;
+    }
+    const isExemptScaleOrModality =
+      Boolean(employeeData.allowCvuException) ||
+      isInternModality ||
+      isDirectorModality ||
+      Boolean(assignedScale?.isInternOnly) ||
+      Boolean(assignedScale?.isDirectorOnly);
+    if (cbuCheck.isCvu && !isExemptScaleOrModality) {
+      const error = new Error(
+        'El prefijo 000 corresponde a una CVU (Billetera Virtual PSP). Conforme al Art. 124 de la L.C.T., los haberes en relación de dependencia deben acreditarse en Cuenta Sueldo bancaria (CBU), salvo confirmación explícita de excepción.'
+      );
+      error.status = 400;
+      throw error;
+    }
+    normalizedCbu = cbuCheck.normalized;
   }
 
   let assignedWorkShiftId = employeeData.workShiftId ? employeeData.workShiftId.trim() : null;
@@ -593,7 +624,7 @@ export async function createEmployee(tenantPrisma, employeeData) {
       partTimePercentage: finalPartTimePct,
       basicSalary: assignedBasicSalary,
       hourlyRate: employeeData.hourlyRate !== undefined && employeeData.hourlyRate !== null ? Number(employeeData.hourlyRate) : 0.00,
-      cbu: employeeData.cbu ? employeeData.cbu.trim() : null,
+      cbu: normalizedCbu,
       bankAccountType: employeeData.bankAccountType ? employeeData.bankAccountType.trim() : null,
       relatives: relativesData,
     },
@@ -616,13 +647,78 @@ export async function createEmployee(tenantPrisma, employeeData) {
     },
   };
 
+  const runCreateWithHistory = async () =>
+    tenantPrisma.$transaction(async (tx) => {
+      const created = await tx.employee.create(createPayload);
+      const initialSnapshot = await resolveCareerSnapshot(tx, created);
+      const effectiveHireDate = created.hireDate || new Date();
+      await recordCareerEvent(tx, {
+        employeeId: created.id,
+        eventType: 'INGRESO',
+        source: 'HIRE',
+        effectiveDate: effectiveHireDate,
+        reason: 'Alta inicial del colaborador en nómina',
+        changes: [],
+        snapshot: initialSnapshot,
+        salaryDecreased: false,
+        actor,
+      });
+      if (created.unionId) {
+        await recordCareerEvent(tx, {
+          employeeId: created.id,
+          eventType: 'AFILIACION_SINDICAL',
+          source: 'HIRE',
+          effectiveDate: effectiveHireDate,
+          reason: 'Afiliación sindical informada al ingreso',
+          changes: [
+            {
+              field: 'unionId',
+              label: 'Alta Sindicato',
+              prevId: null,
+              prevLabel: 'No afiliado',
+              newId: created.unionId,
+              newLabel: initialSnapshot.unionName || 'Sindicato asignado',
+              sensitive: true,
+            },
+          ],
+          snapshot: initialSnapshot,
+          salaryDecreased: false,
+          actor,
+        });
+      }
+      if (created.mutualId) {
+        await recordCareerEvent(tx, {
+          employeeId: created.id,
+          eventType: 'AFILIACION_MUTUAL',
+          source: 'HIRE',
+          effectiveDate: effectiveHireDate,
+          reason: 'Afiliación mutual informada al ingreso',
+          changes: [
+            {
+              field: 'mutualId',
+              label: 'Alta Mutual',
+              prevId: null,
+              prevLabel: 'Sin mutual',
+              newId: created.mutualId,
+              newLabel: initialSnapshot.mutualName || 'Mutual asignada',
+              sensitive: true,
+            },
+          ],
+          snapshot: initialSnapshot,
+          salaryDecreased: false,
+          actor,
+        });
+      }
+      return created;
+    });
+
   let employee;
   try {
-    employee = await tenantPrisma.employee.create(createPayload);
+    employee = await runCreateWithHistory();
   } catch (err) {
     if (err.code === 'P2011' || err.code === 'P2021' || err.code === 'P2022') {
       await ensureTenantPersonnelSchema(tenantPrisma, { force: true });
-      employee = await tenantPrisma.employee.create(createPayload);
+      employee = await runCreateWithHistory();
     } else {
       throw err;
     }
@@ -655,9 +751,10 @@ export async function createEmployee(tenantPrisma, employeeData) {
 /**
  * Actualiza un empleado en la base del tenant.
  */
-export async function updateEmployee(tenantPrisma, employeeId, data) {
+export async function updateEmployee(tenantPrisma, employeeId, data, actor = null) {
   await ensureTenantPersonnelSchema(tenantPrisma);
   const current = await getEmployeeById(tenantPrisma, employeeId);
+  const warnings = [];
 
   const cleanCuil = data.cuil ? data.cuil.replace(/\D/g, '') : undefined;
   const cleanDoc = data.documentNumber ? data.documentNumber.trim() : undefined;
@@ -791,6 +888,7 @@ export async function updateEmployee(tenantPrisma, employeeId, data) {
   const isInternModality = targetModality === '27' || targetModality === '51';
   const isDirectorModality = targetModality === '99';
 
+  let targetScaleObj = current.salaryScale || null;
   if (data.salaryScaleId !== undefined) {
     updatePayload.salaryScaleId = data.salaryScaleId ? data.salaryScaleId.trim() : null;
     if (updatePayload.salaryScaleId) {
@@ -804,7 +902,10 @@ export async function updateEmployee(tenantPrisma, employeeId, data) {
           jobCctCode: resolvedJobCctCode,
         });
         updatePayload.basicSalary = Number(scale.amount);
+        targetScaleObj = scale;
       }
+    } else {
+      targetScaleObj = null;
     }
   } else if (
     (updatePayload.contractModalityCode !== undefined || updatePayload.jobPositionId !== undefined) &&
@@ -819,6 +920,7 @@ export async function updateEmployee(tenantPrisma, employeeId, data) {
         isDirectorModality,
         jobCctCode: resolvedJobCctCode,
       });
+      targetScaleObj = scale;
     }
   }
 
@@ -865,44 +967,126 @@ export async function updateEmployee(tenantPrisma, employeeId, data) {
   if (data.partTimePercentage !== undefined && data.workShiftId === undefined) updatePayload.partTimePercentage = Number(data.partTimePercentage);
   if (data.basicSalary !== undefined) updatePayload.basicSalary = Number(data.basicSalary);
   if (data.hourlyRate !== undefined) updatePayload.hourlyRate = Number(data.hourlyRate);
-  if (data.cbu !== undefined) updatePayload.cbu = data.cbu ? data.cbu.trim() : null;
-  if (data.bankAccountType !== undefined) updatePayload.bankAccountType = data.bankAccountType ? data.bankAccountType.trim() : null;
 
-  if (isInternModality) {
-    // Para pasantes (Ley 26.427), desactivar conceptos asignados residuales de código 1001, remunerativos o eliminados
-    await tenantPrisma.employeeConcept.updateMany({
-      where: {
-        employeeId,
-        OR: [
-          { concept: { code: '1001' } },
-          { concept: { type: 'REMUNERATIVE' } },
-          { concept: { deletedAt: { not: null } } },
-        ],
-      },
-      data: { isActive: false },
-    });
+  // Regla Opción 1A para CBU/CVU y legajos legacy
+  if (data.cbu !== undefined) {
+    const incomingCbu = data.cbu ? String(data.cbu).replace(/\D/g, '') : null;
+    const existingCbu = current.cbu ? String(current.cbu).replace(/\D/g, '') : null;
+    if (!incomingCbu) {
+      updatePayload.cbu = null;
+    } else if (incomingCbu === existingCbu) {
+      updatePayload.cbu = incomingCbu;
+      const legacyCheck = validateCbu(incomingCbu);
+      if (!legacyCheck.valid) {
+        warnings.push(
+          'Este legajo conserva un C.B.U. previo con formato inválido. Te recomendamos regularizarlo en la pestaña 6 (Haberes y Cobro).'
+        );
+      }
+    } else {
+      const cbuCheck = validateCbu(incomingCbu);
+      if (!cbuCheck.valid) {
+        const error = new Error(
+          cbuCheck.errorMessage || 'El C.B.U. ingresado no es válido según el algoritmo del B.C.R.A.'
+        );
+        error.status = 400;
+        throw error;
+      }
+      const isExemptScaleOrModality =
+        Boolean(data.allowCvuException) ||
+        isInternModality ||
+        isDirectorModality ||
+        Boolean(targetScaleObj?.isInternOnly) ||
+        Boolean(targetScaleObj?.isDirectorOnly);
+      if (cbuCheck.isCvu && !isExemptScaleOrModality) {
+        const error = new Error(
+          'El prefijo 000 corresponde a una CVU (Billetera Virtual PSP). Conforme al Art. 124 de la L.C.T., los haberes en relación de dependencia deben acreditarse en Cuenta Sueldo bancaria (CBU), salvo confirmación explícita de excepción.'
+        );
+        error.status = 400;
+        throw error;
+      }
+      updatePayload.cbu = cbuCheck.normalized;
+    }
   }
 
-  const employee = await tenantPrisma.employee.update({
-    where: { id: employeeId },
-    data: updatePayload,
-    include: {
-      department: true,
-      jobPosition: true,
-      healthInsurance: true,
-      union: true,
-      mutual: true,
-      salaryScale: true,
-      workShift: true,
-      paymentMethod: true,
-      assignedConcepts: {
+  if (data.bankAccountType !== undefined) {
+    updatePayload.bankAccountType = data.bankAccountType ? data.bankAccountType.trim() : null;
+  }
+
+  const prevSnapshot = await resolveCareerSnapshot(tenantPrisma, current);
+
+  let careerEventRecorded = null;
+  const employee = await tenantPrisma.$transaction(async (tx) => {
+    if (isInternModality) {
+      // Para pasantes (Ley 26.427), desactivar conceptos asignados residuales de código 1001, remunerativos o eliminados
+      await tx.employeeConcept.updateMany({
         where: {
-          concept: { deletedAt: null },
+          employeeId,
+          OR: [
+            { concept: { code: '1001' } },
+            { concept: { type: 'REMUNERATIVE' } },
+            { concept: { deletedAt: { not: null } } },
+          ],
         },
-        include: { concept: true },
-        orderBy: { createdAt: 'asc' },
+        data: { isActive: false },
+      });
+    }
+
+    const updatedEmp = await tx.employee.update({
+      where: { id: employeeId },
+      data: updatePayload,
+      include: {
+        department: true,
+        jobPosition: true,
+        healthInsurance: true,
+        union: true,
+        mutual: true,
+        salaryScale: true,
+        workShift: true,
+        paymentMethod: true,
+        assignedConcepts: {
+          where: {
+            concept: { deletedAt: null },
+          },
+          include: { concept: true },
+          orderBy: { createdAt: 'asc' },
+        },
       },
-    },
+    });
+
+    const nextSnapshot = await resolveCareerSnapshot(tx, updatedEmp);
+    const diff = detectCareerChanges(prevSnapshot, nextSnapshot);
+    if (diff.hasChanges) {
+      const defaultReasonByEvent = {
+        LICENCIA: 'Pase a estado Con Licencia',
+        REINGRESO: 'Reingreso / Reactivación laboral',
+        BAJA: updatedEmp.terminationReason || 'Baja laboral registrada en legajo',
+        CAMBIO_OBRA_SOCIAL: 'Actualización de Obra Social en legajo',
+        AFILIACION_SINDICAL: 'Actualización de afiliación sindical en legajo',
+        AFILIACION_MUTUAL: 'Actualización de afiliación mutual en legajo',
+      };
+      const effectiveDate =
+        data.careerEffectiveDate ||
+        (diff.eventType === 'BAJA' && updatedEmp.terminationDate ? updatedEmp.terminationDate : null) ||
+        new Date();
+      careerEventRecorded = await recordCareerEvent(tx, {
+        employeeId: updatedEmp.id,
+        eventType: diff.eventType,
+        source: 'MANUAL_EDIT',
+        effectiveDate,
+        reason: data.careerChangeReason || defaultReasonByEvent[diff.eventType] || null,
+        changes: diff.changes,
+        snapshot: nextSnapshot,
+        salaryDecreased: diff.salaryDecreased,
+        actor,
+      });
+      if (diff.salaryDecreased) {
+        warnings.push(
+          'Atención (Arts. 12 y 66 LCT): el sueldo básico asignado disminuyó respecto al valor previo y quedó registrado en el Historial Laboral.'
+        );
+      }
+    }
+
+    return updatedEmp;
   });
 
   if (data.unionId !== undefined || data.mutualId !== undefined) {
@@ -928,23 +1112,54 @@ export async function updateEmployee(tenantPrisma, employeeId, data) {
     ...hydrated,
     weeklyWorkingHoursFormatted: decimalToHours(hydrated.weeklyWorkingHours),
     monthlyWorkingHoursFormatted: decimalToHours(hydrated.monthlyWorkingHours),
+    warnings,
+    careerEventRecorded: careerEventRecorded ? { id: careerEventRecorded.id, eventType: careerEventRecorded.eventType } : null,
   };
 }
 
 /**
- * Da de baja lógica a un empleado.
+ * Da de baja lógica a un empleado y registra el hito BAJA en su historial laboral.
  */
-export async function deleteEmployee(tenantPrisma, employeeId) {
+export async function deleteEmployee(tenantPrisma, employeeId, actor = null) {
   await ensureTenantPersonnelSchema(tenantPrisma);
-  await getEmployeeById(tenantPrisma, employeeId);
+  const current = await getEmployeeById(tenantPrisma, employeeId);
+  const prevSnapshot = await resolveCareerSnapshot(tenantPrisma, current);
+  const terminationDate = new Date();
 
-  return tenantPrisma.employee.update({
-    where: { id: employeeId },
-    data: {
-      status: 'INACTIVE',
-      deletedAt: new Date(),
-      terminationDate: new Date(),
-    },
+  return tenantPrisma.$transaction(async (tx) => {
+    const updated = await tx.employee.update({
+      where: { id: employeeId },
+      data: {
+        status: 'INACTIVE',
+        deletedAt: terminationDate,
+        terminationDate,
+      },
+    });
+
+    if (prevSnapshot.status !== 'INACTIVE') {
+      await recordCareerEvent(tx, {
+        employeeId,
+        eventType: 'BAJA',
+        source: 'SOFT_DELETE',
+        effectiveDate: terminationDate,
+        reason: current.terminationReason || 'Baja lógica de colaborador desde módulo de Personal',
+        changes: [
+          {
+            field: 'status',
+            label: 'Estado Laboral',
+            prevId: prevSnapshot.status || 'ACTIVE',
+            prevLabel: prevSnapshot.status === 'ON_LEAVE' ? 'Con Licencia' : 'Activo',
+            newId: 'INACTIVE',
+            newLabel: 'Inactivo / Baja',
+          },
+        ],
+        snapshot: { ...prevSnapshot, status: 'INACTIVE' },
+        salaryDecreased: false,
+        actor,
+      });
+    }
+
+    return updated;
   });
 }
 
@@ -959,7 +1174,7 @@ export async function deleteEmployee(tenantPrisma, employeeId) {
  * Claves foráneas: busca por código o por descripción/nombre.
  * Bajas: si viene Fecha de baja, se da de alta con status 'INACTIVE', fecha y motivo.
  */
-export async function importEmployees(tenantPrisma, employees) {
+export async function importEmployees(tenantPrisma, employees, actor = null) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
   if (!Array.isArray(employees) || employees.length === 0) {
@@ -984,7 +1199,7 @@ export async function importEmployees(tenantPrisma, employees) {
     }),
     tenantPrisma.jobPosition.findMany({
       where: { deletedAt: null },
-      select: { id: true, code: true, name: true },
+      select: { id: true, code: true, name: true, cctCode: true, categoryCode: true },
     }),
     tenantPrisma.healthInsurance.findMany({
       where: { deletedAt: null },
@@ -1102,6 +1317,8 @@ export async function importEmployees(tenantPrisma, employees) {
     const rawUnion = item.union !== undefined && item.union !== null ? String(item.union).trim() : '';
     const rawMutual = item.mutual !== undefined && item.mutual !== null ? String(item.mutual).trim() : '';
     const rawModality = item.contractModality !== undefined && item.contractModality !== null ? String(item.contractModality).trim() : '';
+    const rawCbu = item.cbu !== undefined && item.cbu !== null ? String(item.cbu).trim() : '';
+    const rawBankAccountType = item.bankAccountType !== undefined && item.bankAccountType !== null ? String(item.bankAccountType).trim() : '';
 
     const labelName = lastName || firstName ? `${lastName}, ${firstName}`.trim() : '(Sin nombre)';
 
@@ -1274,6 +1491,33 @@ export async function importEmployees(tenantPrisma, employees) {
         : 'Baja informada en importación';
     }
 
+    let normalizedImportCbu = null;
+    if (rawCbu) {
+      const cbuCheck = validateCbu(rawCbu);
+      if (!cbuCheck.valid) {
+        skipped.push({
+          fileNumber,
+          name: labelName,
+          reason: cbuCheck.errorMessage || `C.B.U. inválido ("${rawCbu}") según algoritmo B.C.R.A.`,
+        });
+        continue;
+      }
+      const isExemptModality =
+        contractModalityCode === '27' ||
+        contractModalityCode === '51' ||
+        contractModalityCode === '99' ||
+        Boolean(item.allowCvuException);
+      if (cbuCheck.isCvu && !isExemptModality) {
+        skipped.push({
+          fileNumber,
+          name: labelName,
+          reason: 'El prefijo 000 corresponde a CVU (Billetera Virtual). El Art. 124 LCT exige CBU bancaria para personal dependiente.',
+        });
+        continue;
+      }
+      normalizedImportCbu = cbuCheck.normalized;
+    }
+
     batchFilesSet.add(fileLower);
     batchCuilsSet.add(cleanCuil);
 
@@ -1307,18 +1551,137 @@ export async function importEmployees(tenantPrisma, employees) {
       unionId,
       mutualId,
       contractModalityCode,
+      cbu: normalizedImportCbu,
+      bankAccountType: rawBankAccountType || (normalizedImportCbu ? 'CAJA_AHORRO_PESOS' : null),
     });
   }
 
-  // Inserción en transacción
+  // Inserción en transacción + registro masivo INGRESO/AFILIACIONES/BAJA en historial laboral
   if (toCreate.length > 0) {
-    const createdEmployees = await tenantPrisma.$transaction(
-      toCreate.map((emp) =>
-        tenantPrisma.employee.create({
-          data: emp,
-        })
-      )
-    );
+    const deptNameById = new Map(departments.map((d) => [d.id, d.name]));
+    const jobById = new Map(jobPositions.map((j) => [j.id, j]));
+    const unionById = new Map(unions.map((u) => [u.id, u]));
+    const mutualById = new Map(mutuals.map((m) => [m.id, m]));
+
+    const createdEmployees = await tenantPrisma.$transaction(async (tx) => {
+      const inserted = [];
+      for (const emp of toCreate) {
+        inserted.push(await tx.employee.create({ data: emp }));
+      }
+      if (tx.employeeCareerHistory?.createMany) {
+        const historyRows = [];
+        for (const emp of inserted) {
+          const job = emp.jobPositionId ? jobById.get(emp.jobPositionId) || null : null;
+          const deptName = emp.departmentId ? deptNameById.get(emp.departmentId) || null : null;
+          const hireEffDate = emp.hireDate || new Date();
+          const baseSnapshotFields = {
+            employeeId: emp.id,
+            departmentId: emp.departmentId || null,
+            departmentName: deptName,
+            jobPositionId: emp.jobPositionId || null,
+            jobPositionName: job?.name || null,
+            cctCode: job?.cctCode || null,
+            categoryCode: job?.categoryCode || null,
+            basicSalary: 0,
+            isPartTime: false,
+            partTimePercentage: 100,
+            weeklyWorkingHours: 48,
+            monthlyWorkingHours: 200,
+            contractModalityCode: emp.contractModalityCode || null,
+            salaryDecreased: false,
+            statusRecord: 'ACTIVE',
+            createdByUserId: actor?.userId || null,
+            createdByEmail: actor?.email || null,
+          };
+
+          historyRows.push({
+            id: crypto.randomUUID(),
+            ...baseSnapshotFields,
+            eventType: 'INGRESO',
+            source: 'MASS_IMPORT',
+            effectiveDate: hireEffDate,
+            reason: 'Alta por importación masiva de personal',
+            changesJson: '[]',
+            status: 'ACTIVE',
+          });
+
+          if (emp.unionId) {
+            const union = unionById.get(emp.unionId) || null;
+            const unionLabel = union ? (union.code ? `[${union.code}] ${union.name}` : union.name) : 'Sindicato asignado';
+            historyRows.push({
+              id: crypto.randomUUID(),
+              ...baseSnapshotFields,
+              eventType: 'AFILIACION_SINDICAL',
+              source: 'MASS_IMPORT',
+              effectiveDate: hireEffDate,
+              reason: 'Afiliación sindical informada en importación masiva',
+              changesJson: JSON.stringify([
+                {
+                  field: 'unionId',
+                  label: 'Alta Sindicato',
+                  prevId: null,
+                  prevLabel: 'No afiliado',
+                  newId: emp.unionId,
+                  newLabel: unionLabel,
+                  sensitive: true,
+                },
+              ]),
+              status: 'ACTIVE',
+            });
+          }
+
+          if (emp.mutualId) {
+            const mutual = mutualById.get(emp.mutualId) || null;
+            const mutualLabel = mutual ? (mutual.code ? `[${mutual.code}] ${mutual.name}` : mutual.name) : 'Mutual asignada';
+            historyRows.push({
+              id: crypto.randomUUID(),
+              ...baseSnapshotFields,
+              eventType: 'AFILIACION_MUTUAL',
+              source: 'MASS_IMPORT',
+              effectiveDate: hireEffDate,
+              reason: 'Afiliación mutual informada en importación masiva',
+              changesJson: JSON.stringify([
+                {
+                  field: 'mutualId',
+                  label: 'Alta Mutual',
+                  prevId: null,
+                  prevLabel: 'Sin mutual',
+                  newId: emp.mutualId,
+                  newLabel: mutualLabel,
+                  sensitive: true,
+                },
+              ]),
+              status: 'ACTIVE',
+            });
+          }
+
+          if (emp.status === 'INACTIVE' && emp.terminationDate) {
+            historyRows.push({
+              id: crypto.randomUUID(),
+              ...baseSnapshotFields,
+              eventType: 'BAJA',
+              source: 'MASS_IMPORT',
+              effectiveDate: emp.terminationDate,
+              reason: emp.terminationReason || 'Baja informada en importación masiva',
+              changesJson: JSON.stringify([
+                {
+                  field: 'status',
+                  label: 'Estado Laboral',
+                  prevId: 'ACTIVE',
+                  prevLabel: 'Activo',
+                  newId: 'INACTIVE',
+                  newLabel: 'Inactivo / Baja',
+                },
+              ]),
+              status: 'INACTIVE',
+            });
+          }
+        }
+
+        await tx.employeeCareerHistory.createMany({ data: historyRows });
+      }
+      return inserted;
+    });
 
     for (const emp of createdEmployees) {
       if (emp.unionId || emp.mutualId) {

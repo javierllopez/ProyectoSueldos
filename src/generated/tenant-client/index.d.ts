@@ -74,6 +74,11 @@ export type Employee = $Result.DefaultSelection<Prisma.$EmployeePayload>
  */
 export type PaymentMethod = $Result.DefaultSelection<Prisma.$PaymentMethodPayload>
 /**
+ * Model EmployeeCareerHistory
+ * 
+ */
+export type EmployeeCareerHistory = $Result.DefaultSelection<Prisma.$EmployeeCareerHistoryPayload>
+/**
  * Model SalaryScale
  * 
  */
@@ -491,6 +496,16 @@ export class PrismaClient<
     * ```
     */
   get paymentMethod(): Prisma.PaymentMethodDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.employeeCareerHistory`: Exposes CRUD operations for the **EmployeeCareerHistory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EmployeeCareerHistories
+    * const employeeCareerHistories = await prisma.employeeCareerHistory.findMany()
+    * ```
+    */
+  get employeeCareerHistory(): Prisma.EmployeeCareerHistoryDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.salaryScale`: Exposes CRUD operations for the **SalaryScale** model.
@@ -1304,6 +1319,7 @@ export namespace Prisma {
     MutualConcept: 'MutualConcept',
     Employee: 'Employee',
     PaymentMethod: 'PaymentMethod',
+    EmployeeCareerHistory: 'EmployeeCareerHistory',
     SalaryScale: 'SalaryScale',
     SalaryScalePeriod: 'SalaryScalePeriod',
     Kinship: 'Kinship',
@@ -1358,7 +1374,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "companyProfile" | "department" | "jobPosition" | "workShift" | "workShiftDetail" | "healthInsurance" | "union" | "unionConcept" | "mutual" | "mutualConcept" | "employee" | "paymentMethod" | "salaryScale" | "salaryScalePeriod" | "kinship" | "employeeRelative" | "concept" | "employeeConcept" | "payrollMatrix" | "payrollFixedValue" | "payrollFiscalPeriod" | "payrollPeriod" | "paySlip" | "paySlipItem" | "payrollClosingAudit" | "paySlipBasis" | "payrollSetting" | "periodNovelty" | "employeeEmbargo" | "employeeEmbargoConcept" | "incomeTaxTable" | "incomeTaxScale" | "incomeTaxGeneralDeductionLimit" | "employeeIncomeTaxDeduction" | "employeeOtherIncome" | "employeeIncomeTaxPaymentOnAccount" | "siradigImport" | "incomeTaxSettlement" | "incomeTaxSettlementDetail" | "reportTemplate" | "incidentType" | "sanctionType" | "employeeIncident" | "employeeSanction" | "sanctionIncidentLink" | "payrollSettlementType" | "finalSettlementWorksheet" | "retroactiveAdjustmentRun"
+      modelProps: "companyProfile" | "department" | "jobPosition" | "workShift" | "workShiftDetail" | "healthInsurance" | "union" | "unionConcept" | "mutual" | "mutualConcept" | "employee" | "paymentMethod" | "employeeCareerHistory" | "salaryScale" | "salaryScalePeriod" | "kinship" | "employeeRelative" | "concept" | "employeeConcept" | "payrollMatrix" | "payrollFixedValue" | "payrollFiscalPeriod" | "payrollPeriod" | "paySlip" | "paySlipItem" | "payrollClosingAudit" | "paySlipBasis" | "payrollSetting" | "periodNovelty" | "employeeEmbargo" | "employeeEmbargoConcept" | "incomeTaxTable" | "incomeTaxScale" | "incomeTaxGeneralDeductionLimit" | "employeeIncomeTaxDeduction" | "employeeOtherIncome" | "employeeIncomeTaxPaymentOnAccount" | "siradigImport" | "incomeTaxSettlement" | "incomeTaxSettlementDetail" | "reportTemplate" | "incidentType" | "sanctionType" | "employeeIncident" | "employeeSanction" | "sanctionIncidentLink" | "payrollSettlementType" | "finalSettlementWorksheet" | "retroactiveAdjustmentRun"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2151,6 +2167,72 @@ export namespace Prisma {
           count: {
             args: Prisma.PaymentMethodCountArgs<ExtArgs>
             result: $Utils.Optional<PaymentMethodCountAggregateOutputType> | number
+          }
+        }
+      }
+      EmployeeCareerHistory: {
+        payload: Prisma.$EmployeeCareerHistoryPayload<ExtArgs>
+        fields: Prisma.EmployeeCareerHistoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EmployeeCareerHistoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeCareerHistoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EmployeeCareerHistoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeCareerHistoryPayload>
+          }
+          findFirst: {
+            args: Prisma.EmployeeCareerHistoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeCareerHistoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EmployeeCareerHistoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeCareerHistoryPayload>
+          }
+          findMany: {
+            args: Prisma.EmployeeCareerHistoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeCareerHistoryPayload>[]
+          }
+          create: {
+            args: Prisma.EmployeeCareerHistoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeCareerHistoryPayload>
+          }
+          createMany: {
+            args: Prisma.EmployeeCareerHistoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.EmployeeCareerHistoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeCareerHistoryPayload>
+          }
+          update: {
+            args: Prisma.EmployeeCareerHistoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeCareerHistoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.EmployeeCareerHistoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EmployeeCareerHistoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.EmployeeCareerHistoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeCareerHistoryPayload>
+          }
+          aggregate: {
+            args: Prisma.EmployeeCareerHistoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEmployeeCareerHistory>
+          }
+          groupBy: {
+            args: Prisma.EmployeeCareerHistoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EmployeeCareerHistoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EmployeeCareerHistoryCountArgs<ExtArgs>
+            result: $Utils.Optional<EmployeeCareerHistoryCountAggregateOutputType> | number
           }
         }
       }
@@ -4638,6 +4720,7 @@ export namespace Prisma {
     mutualConcept?: MutualConceptOmit
     employee?: EmployeeOmit
     paymentMethod?: PaymentMethodOmit
+    employeeCareerHistory?: EmployeeCareerHistoryOmit
     salaryScale?: SalaryScaleOmit
     salaryScalePeriod?: SalaryScalePeriodOmit
     kinship?: KinshipOmit
@@ -4979,6 +5062,7 @@ export namespace Prisma {
     incidents: number
     sanctions: number
     finalSettlementWorksheets: number
+    careerHistory: number
   }
 
   export type EmployeeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4994,6 +5078,7 @@ export namespace Prisma {
     incidents?: boolean | EmployeeCountOutputTypeCountIncidentsArgs
     sanctions?: boolean | EmployeeCountOutputTypeCountSanctionsArgs
     finalSettlementWorksheets?: boolean | EmployeeCountOutputTypeCountFinalSettlementWorksheetsArgs
+    careerHistory?: boolean | EmployeeCountOutputTypeCountCareerHistoryArgs
   }
 
   // Custom InputTypes
@@ -5089,6 +5174,13 @@ export namespace Prisma {
    */
   export type EmployeeCountOutputTypeCountFinalSettlementWorksheetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FinalSettlementWorksheetWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountCareerHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmployeeCareerHistoryWhereInput
   }
 
 
@@ -16283,6 +16375,7 @@ export namespace Prisma {
     incidents?: boolean | Employee$incidentsArgs<ExtArgs>
     sanctions?: boolean | Employee$sanctionsArgs<ExtArgs>
     finalSettlementWorksheets?: boolean | Employee$finalSettlementWorksheetsArgs<ExtArgs>
+    careerHistory?: boolean | Employee$careerHistoryArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employee"]>
 
@@ -16357,6 +16450,7 @@ export namespace Prisma {
     incidents?: boolean | Employee$incidentsArgs<ExtArgs>
     sanctions?: boolean | Employee$sanctionsArgs<ExtArgs>
     finalSettlementWorksheets?: boolean | Employee$finalSettlementWorksheetsArgs<ExtArgs>
+    careerHistory?: boolean | Employee$careerHistoryArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -16383,6 +16477,7 @@ export namespace Prisma {
       incidents: Prisma.$EmployeeIncidentPayload<ExtArgs>[]
       sanctions: Prisma.$EmployeeSanctionPayload<ExtArgs>[]
       finalSettlementWorksheets: Prisma.$FinalSettlementWorksheetPayload<ExtArgs>[]
+      careerHistory: Prisma.$EmployeeCareerHistoryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -16789,6 +16884,7 @@ export namespace Prisma {
     incidents<T extends Employee$incidentsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$incidentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeeIncidentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sanctions<T extends Employee$sanctionsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$sanctionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeeSanctionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     finalSettlementWorksheets<T extends Employee$finalSettlementWorksheetsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$finalSettlementWorksheetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FinalSettlementWorksheetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    careerHistory<T extends Employee$careerHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Employee$careerHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeeCareerHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17642,6 +17738,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: FinalSettlementWorksheetScalarFieldEnum | FinalSettlementWorksheetScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.careerHistory
+   */
+  export type Employee$careerHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeCareerHistory
+     */
+    select?: EmployeeCareerHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeCareerHistory
+     */
+    omit?: EmployeeCareerHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeCareerHistoryInclude<ExtArgs> | null
+    where?: EmployeeCareerHistoryWhereInput
+    orderBy?: EmployeeCareerHistoryOrderByWithRelationInput | EmployeeCareerHistoryOrderByWithRelationInput[]
+    cursor?: EmployeeCareerHistoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EmployeeCareerHistoryScalarFieldEnum | EmployeeCareerHistoryScalarFieldEnum[]
   }
 
   /**
@@ -18626,6 +18746,1289 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: PaymentMethodInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EmployeeCareerHistory
+   */
+
+  export type AggregateEmployeeCareerHistory = {
+    _count: EmployeeCareerHistoryCountAggregateOutputType | null
+    _avg: EmployeeCareerHistoryAvgAggregateOutputType | null
+    _sum: EmployeeCareerHistorySumAggregateOutputType | null
+    _min: EmployeeCareerHistoryMinAggregateOutputType | null
+    _max: EmployeeCareerHistoryMaxAggregateOutputType | null
+  }
+
+  export type EmployeeCareerHistoryAvgAggregateOutputType = {
+    basicSalary: Decimal | null
+    partTimePercentage: Decimal | null
+    weeklyWorkingHours: Decimal | null
+    monthlyWorkingHours: Decimal | null
+  }
+
+  export type EmployeeCareerHistorySumAggregateOutputType = {
+    basicSalary: Decimal | null
+    partTimePercentage: Decimal | null
+    weeklyWorkingHours: Decimal | null
+    monthlyWorkingHours: Decimal | null
+  }
+
+  export type EmployeeCareerHistoryMinAggregateOutputType = {
+    id: string | null
+    employeeId: string | null
+    eventType: string | null
+    source: string | null
+    effectiveDate: Date | null
+    reason: string | null
+    changesJson: string | null
+    departmentId: string | null
+    departmentName: string | null
+    jobPositionId: string | null
+    jobPositionName: string | null
+    cctCode: string | null
+    categoryCode: string | null
+    salaryScaleId: string | null
+    salaryScaleName: string | null
+    basicSalary: Decimal | null
+    workShiftId: string | null
+    workShiftName: string | null
+    isPartTime: boolean | null
+    partTimePercentage: Decimal | null
+    weeklyWorkingHours: Decimal | null
+    monthlyWorkingHours: Decimal | null
+    contractModalityCode: string | null
+    status: string | null
+    salaryDecreased: boolean | null
+    statusRecord: string | null
+    voidedReason: string | null
+    voidedAt: Date | null
+    voidedBy: string | null
+    referenceId: string | null
+    createdByUserId: string | null
+    createdByEmail: string | null
+    createdAt: Date | null
+  }
+
+  export type EmployeeCareerHistoryMaxAggregateOutputType = {
+    id: string | null
+    employeeId: string | null
+    eventType: string | null
+    source: string | null
+    effectiveDate: Date | null
+    reason: string | null
+    changesJson: string | null
+    departmentId: string | null
+    departmentName: string | null
+    jobPositionId: string | null
+    jobPositionName: string | null
+    cctCode: string | null
+    categoryCode: string | null
+    salaryScaleId: string | null
+    salaryScaleName: string | null
+    basicSalary: Decimal | null
+    workShiftId: string | null
+    workShiftName: string | null
+    isPartTime: boolean | null
+    partTimePercentage: Decimal | null
+    weeklyWorkingHours: Decimal | null
+    monthlyWorkingHours: Decimal | null
+    contractModalityCode: string | null
+    status: string | null
+    salaryDecreased: boolean | null
+    statusRecord: string | null
+    voidedReason: string | null
+    voidedAt: Date | null
+    voidedBy: string | null
+    referenceId: string | null
+    createdByUserId: string | null
+    createdByEmail: string | null
+    createdAt: Date | null
+  }
+
+  export type EmployeeCareerHistoryCountAggregateOutputType = {
+    id: number
+    employeeId: number
+    eventType: number
+    source: number
+    effectiveDate: number
+    reason: number
+    changesJson: number
+    departmentId: number
+    departmentName: number
+    jobPositionId: number
+    jobPositionName: number
+    cctCode: number
+    categoryCode: number
+    salaryScaleId: number
+    salaryScaleName: number
+    basicSalary: number
+    workShiftId: number
+    workShiftName: number
+    isPartTime: number
+    partTimePercentage: number
+    weeklyWorkingHours: number
+    monthlyWorkingHours: number
+    contractModalityCode: number
+    status: number
+    salaryDecreased: number
+    statusRecord: number
+    voidedReason: number
+    voidedAt: number
+    voidedBy: number
+    referenceId: number
+    createdByUserId: number
+    createdByEmail: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type EmployeeCareerHistoryAvgAggregateInputType = {
+    basicSalary?: true
+    partTimePercentage?: true
+    weeklyWorkingHours?: true
+    monthlyWorkingHours?: true
+  }
+
+  export type EmployeeCareerHistorySumAggregateInputType = {
+    basicSalary?: true
+    partTimePercentage?: true
+    weeklyWorkingHours?: true
+    monthlyWorkingHours?: true
+  }
+
+  export type EmployeeCareerHistoryMinAggregateInputType = {
+    id?: true
+    employeeId?: true
+    eventType?: true
+    source?: true
+    effectiveDate?: true
+    reason?: true
+    changesJson?: true
+    departmentId?: true
+    departmentName?: true
+    jobPositionId?: true
+    jobPositionName?: true
+    cctCode?: true
+    categoryCode?: true
+    salaryScaleId?: true
+    salaryScaleName?: true
+    basicSalary?: true
+    workShiftId?: true
+    workShiftName?: true
+    isPartTime?: true
+    partTimePercentage?: true
+    weeklyWorkingHours?: true
+    monthlyWorkingHours?: true
+    contractModalityCode?: true
+    status?: true
+    salaryDecreased?: true
+    statusRecord?: true
+    voidedReason?: true
+    voidedAt?: true
+    voidedBy?: true
+    referenceId?: true
+    createdByUserId?: true
+    createdByEmail?: true
+    createdAt?: true
+  }
+
+  export type EmployeeCareerHistoryMaxAggregateInputType = {
+    id?: true
+    employeeId?: true
+    eventType?: true
+    source?: true
+    effectiveDate?: true
+    reason?: true
+    changesJson?: true
+    departmentId?: true
+    departmentName?: true
+    jobPositionId?: true
+    jobPositionName?: true
+    cctCode?: true
+    categoryCode?: true
+    salaryScaleId?: true
+    salaryScaleName?: true
+    basicSalary?: true
+    workShiftId?: true
+    workShiftName?: true
+    isPartTime?: true
+    partTimePercentage?: true
+    weeklyWorkingHours?: true
+    monthlyWorkingHours?: true
+    contractModalityCode?: true
+    status?: true
+    salaryDecreased?: true
+    statusRecord?: true
+    voidedReason?: true
+    voidedAt?: true
+    voidedBy?: true
+    referenceId?: true
+    createdByUserId?: true
+    createdByEmail?: true
+    createdAt?: true
+  }
+
+  export type EmployeeCareerHistoryCountAggregateInputType = {
+    id?: true
+    employeeId?: true
+    eventType?: true
+    source?: true
+    effectiveDate?: true
+    reason?: true
+    changesJson?: true
+    departmentId?: true
+    departmentName?: true
+    jobPositionId?: true
+    jobPositionName?: true
+    cctCode?: true
+    categoryCode?: true
+    salaryScaleId?: true
+    salaryScaleName?: true
+    basicSalary?: true
+    workShiftId?: true
+    workShiftName?: true
+    isPartTime?: true
+    partTimePercentage?: true
+    weeklyWorkingHours?: true
+    monthlyWorkingHours?: true
+    contractModalityCode?: true
+    status?: true
+    salaryDecreased?: true
+    statusRecord?: true
+    voidedReason?: true
+    voidedAt?: true
+    voidedBy?: true
+    referenceId?: true
+    createdByUserId?: true
+    createdByEmail?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type EmployeeCareerHistoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmployeeCareerHistory to aggregate.
+     */
+    where?: EmployeeCareerHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmployeeCareerHistories to fetch.
+     */
+    orderBy?: EmployeeCareerHistoryOrderByWithRelationInput | EmployeeCareerHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EmployeeCareerHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmployeeCareerHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmployeeCareerHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EmployeeCareerHistories
+    **/
+    _count?: true | EmployeeCareerHistoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EmployeeCareerHistoryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EmployeeCareerHistorySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EmployeeCareerHistoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EmployeeCareerHistoryMaxAggregateInputType
+  }
+
+  export type GetEmployeeCareerHistoryAggregateType<T extends EmployeeCareerHistoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateEmployeeCareerHistory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEmployeeCareerHistory[P]>
+      : GetScalarType<T[P], AggregateEmployeeCareerHistory[P]>
+  }
+
+
+
+
+  export type EmployeeCareerHistoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmployeeCareerHistoryWhereInput
+    orderBy?: EmployeeCareerHistoryOrderByWithAggregationInput | EmployeeCareerHistoryOrderByWithAggregationInput[]
+    by: EmployeeCareerHistoryScalarFieldEnum[] | EmployeeCareerHistoryScalarFieldEnum
+    having?: EmployeeCareerHistoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EmployeeCareerHistoryCountAggregateInputType | true
+    _avg?: EmployeeCareerHistoryAvgAggregateInputType
+    _sum?: EmployeeCareerHistorySumAggregateInputType
+    _min?: EmployeeCareerHistoryMinAggregateInputType
+    _max?: EmployeeCareerHistoryMaxAggregateInputType
+  }
+
+  export type EmployeeCareerHistoryGroupByOutputType = {
+    id: string
+    employeeId: string
+    eventType: string
+    source: string
+    effectiveDate: Date
+    reason: string | null
+    changesJson: string
+    departmentId: string | null
+    departmentName: string | null
+    jobPositionId: string | null
+    jobPositionName: string | null
+    cctCode: string | null
+    categoryCode: string | null
+    salaryScaleId: string | null
+    salaryScaleName: string | null
+    basicSalary: Decimal | null
+    workShiftId: string | null
+    workShiftName: string | null
+    isPartTime: boolean
+    partTimePercentage: Decimal | null
+    weeklyWorkingHours: Decimal | null
+    monthlyWorkingHours: Decimal | null
+    contractModalityCode: string | null
+    status: string | null
+    salaryDecreased: boolean
+    statusRecord: string
+    voidedReason: string | null
+    voidedAt: Date | null
+    voidedBy: string | null
+    referenceId: string | null
+    createdByUserId: string | null
+    createdByEmail: string | null
+    createdAt: Date
+    _count: EmployeeCareerHistoryCountAggregateOutputType | null
+    _avg: EmployeeCareerHistoryAvgAggregateOutputType | null
+    _sum: EmployeeCareerHistorySumAggregateOutputType | null
+    _min: EmployeeCareerHistoryMinAggregateOutputType | null
+    _max: EmployeeCareerHistoryMaxAggregateOutputType | null
+  }
+
+  type GetEmployeeCareerHistoryGroupByPayload<T extends EmployeeCareerHistoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EmployeeCareerHistoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EmployeeCareerHistoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EmployeeCareerHistoryGroupByOutputType[P]>
+            : GetScalarType<T[P], EmployeeCareerHistoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EmployeeCareerHistorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    eventType?: boolean
+    source?: boolean
+    effectiveDate?: boolean
+    reason?: boolean
+    changesJson?: boolean
+    departmentId?: boolean
+    departmentName?: boolean
+    jobPositionId?: boolean
+    jobPositionName?: boolean
+    cctCode?: boolean
+    categoryCode?: boolean
+    salaryScaleId?: boolean
+    salaryScaleName?: boolean
+    basicSalary?: boolean
+    workShiftId?: boolean
+    workShiftName?: boolean
+    isPartTime?: boolean
+    partTimePercentage?: boolean
+    weeklyWorkingHours?: boolean
+    monthlyWorkingHours?: boolean
+    contractModalityCode?: boolean
+    status?: boolean
+    salaryDecreased?: boolean
+    statusRecord?: boolean
+    voidedReason?: boolean
+    voidedAt?: boolean
+    voidedBy?: boolean
+    referenceId?: boolean
+    createdByUserId?: boolean
+    createdByEmail?: boolean
+    createdAt?: boolean
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["employeeCareerHistory"]>
+
+
+
+  export type EmployeeCareerHistorySelectScalar = {
+    id?: boolean
+    employeeId?: boolean
+    eventType?: boolean
+    source?: boolean
+    effectiveDate?: boolean
+    reason?: boolean
+    changesJson?: boolean
+    departmentId?: boolean
+    departmentName?: boolean
+    jobPositionId?: boolean
+    jobPositionName?: boolean
+    cctCode?: boolean
+    categoryCode?: boolean
+    salaryScaleId?: boolean
+    salaryScaleName?: boolean
+    basicSalary?: boolean
+    workShiftId?: boolean
+    workShiftName?: boolean
+    isPartTime?: boolean
+    partTimePercentage?: boolean
+    weeklyWorkingHours?: boolean
+    monthlyWorkingHours?: boolean
+    contractModalityCode?: boolean
+    status?: boolean
+    salaryDecreased?: boolean
+    statusRecord?: boolean
+    voidedReason?: boolean
+    voidedAt?: boolean
+    voidedBy?: boolean
+    referenceId?: boolean
+    createdByUserId?: boolean
+    createdByEmail?: boolean
+    createdAt?: boolean
+  }
+
+  export type EmployeeCareerHistoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "eventType" | "source" | "effectiveDate" | "reason" | "changesJson" | "departmentId" | "departmentName" | "jobPositionId" | "jobPositionName" | "cctCode" | "categoryCode" | "salaryScaleId" | "salaryScaleName" | "basicSalary" | "workShiftId" | "workShiftName" | "isPartTime" | "partTimePercentage" | "weeklyWorkingHours" | "monthlyWorkingHours" | "contractModalityCode" | "status" | "salaryDecreased" | "statusRecord" | "voidedReason" | "voidedAt" | "voidedBy" | "referenceId" | "createdByUserId" | "createdByEmail" | "createdAt", ExtArgs["result"]["employeeCareerHistory"]>
+  export type EmployeeCareerHistoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $EmployeeCareerHistoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EmployeeCareerHistory"
+    objects: {
+      employee: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      employeeId: string
+      eventType: string
+      source: string
+      effectiveDate: Date
+      reason: string | null
+      changesJson: string
+      departmentId: string | null
+      departmentName: string | null
+      jobPositionId: string | null
+      jobPositionName: string | null
+      cctCode: string | null
+      categoryCode: string | null
+      salaryScaleId: string | null
+      salaryScaleName: string | null
+      basicSalary: Prisma.Decimal | null
+      workShiftId: string | null
+      workShiftName: string | null
+      isPartTime: boolean
+      partTimePercentage: Prisma.Decimal | null
+      weeklyWorkingHours: Prisma.Decimal | null
+      monthlyWorkingHours: Prisma.Decimal | null
+      contractModalityCode: string | null
+      status: string | null
+      salaryDecreased: boolean
+      statusRecord: string
+      voidedReason: string | null
+      voidedAt: Date | null
+      voidedBy: string | null
+      referenceId: string | null
+      createdByUserId: string | null
+      createdByEmail: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["employeeCareerHistory"]>
+    composites: {}
+  }
+
+  type EmployeeCareerHistoryGetPayload<S extends boolean | null | undefined | EmployeeCareerHistoryDefaultArgs> = $Result.GetResult<Prisma.$EmployeeCareerHistoryPayload, S>
+
+  type EmployeeCareerHistoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EmployeeCareerHistoryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EmployeeCareerHistoryCountAggregateInputType | true
+    }
+
+  export interface EmployeeCareerHistoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EmployeeCareerHistory'], meta: { name: 'EmployeeCareerHistory' } }
+    /**
+     * Find zero or one EmployeeCareerHistory that matches the filter.
+     * @param {EmployeeCareerHistoryFindUniqueArgs} args - Arguments to find a EmployeeCareerHistory
+     * @example
+     * // Get one EmployeeCareerHistory
+     * const employeeCareerHistory = await prisma.employeeCareerHistory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EmployeeCareerHistoryFindUniqueArgs>(args: SelectSubset<T, EmployeeCareerHistoryFindUniqueArgs<ExtArgs>>): Prisma__EmployeeCareerHistoryClient<$Result.GetResult<Prisma.$EmployeeCareerHistoryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EmployeeCareerHistory that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EmployeeCareerHistoryFindUniqueOrThrowArgs} args - Arguments to find a EmployeeCareerHistory
+     * @example
+     * // Get one EmployeeCareerHistory
+     * const employeeCareerHistory = await prisma.employeeCareerHistory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EmployeeCareerHistoryFindUniqueOrThrowArgs>(args: SelectSubset<T, EmployeeCareerHistoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EmployeeCareerHistoryClient<$Result.GetResult<Prisma.$EmployeeCareerHistoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmployeeCareerHistory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeCareerHistoryFindFirstArgs} args - Arguments to find a EmployeeCareerHistory
+     * @example
+     * // Get one EmployeeCareerHistory
+     * const employeeCareerHistory = await prisma.employeeCareerHistory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EmployeeCareerHistoryFindFirstArgs>(args?: SelectSubset<T, EmployeeCareerHistoryFindFirstArgs<ExtArgs>>): Prisma__EmployeeCareerHistoryClient<$Result.GetResult<Prisma.$EmployeeCareerHistoryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmployeeCareerHistory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeCareerHistoryFindFirstOrThrowArgs} args - Arguments to find a EmployeeCareerHistory
+     * @example
+     * // Get one EmployeeCareerHistory
+     * const employeeCareerHistory = await prisma.employeeCareerHistory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EmployeeCareerHistoryFindFirstOrThrowArgs>(args?: SelectSubset<T, EmployeeCareerHistoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__EmployeeCareerHistoryClient<$Result.GetResult<Prisma.$EmployeeCareerHistoryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EmployeeCareerHistories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeCareerHistoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EmployeeCareerHistories
+     * const employeeCareerHistories = await prisma.employeeCareerHistory.findMany()
+     * 
+     * // Get first 10 EmployeeCareerHistories
+     * const employeeCareerHistories = await prisma.employeeCareerHistory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const employeeCareerHistoryWithIdOnly = await prisma.employeeCareerHistory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EmployeeCareerHistoryFindManyArgs>(args?: SelectSubset<T, EmployeeCareerHistoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeeCareerHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EmployeeCareerHistory.
+     * @param {EmployeeCareerHistoryCreateArgs} args - Arguments to create a EmployeeCareerHistory.
+     * @example
+     * // Create one EmployeeCareerHistory
+     * const EmployeeCareerHistory = await prisma.employeeCareerHistory.create({
+     *   data: {
+     *     // ... data to create a EmployeeCareerHistory
+     *   }
+     * })
+     * 
+     */
+    create<T extends EmployeeCareerHistoryCreateArgs>(args: SelectSubset<T, EmployeeCareerHistoryCreateArgs<ExtArgs>>): Prisma__EmployeeCareerHistoryClient<$Result.GetResult<Prisma.$EmployeeCareerHistoryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EmployeeCareerHistories.
+     * @param {EmployeeCareerHistoryCreateManyArgs} args - Arguments to create many EmployeeCareerHistories.
+     * @example
+     * // Create many EmployeeCareerHistories
+     * const employeeCareerHistory = await prisma.employeeCareerHistory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EmployeeCareerHistoryCreateManyArgs>(args?: SelectSubset<T, EmployeeCareerHistoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a EmployeeCareerHistory.
+     * @param {EmployeeCareerHistoryDeleteArgs} args - Arguments to delete one EmployeeCareerHistory.
+     * @example
+     * // Delete one EmployeeCareerHistory
+     * const EmployeeCareerHistory = await prisma.employeeCareerHistory.delete({
+     *   where: {
+     *     // ... filter to delete one EmployeeCareerHistory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EmployeeCareerHistoryDeleteArgs>(args: SelectSubset<T, EmployeeCareerHistoryDeleteArgs<ExtArgs>>): Prisma__EmployeeCareerHistoryClient<$Result.GetResult<Prisma.$EmployeeCareerHistoryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EmployeeCareerHistory.
+     * @param {EmployeeCareerHistoryUpdateArgs} args - Arguments to update one EmployeeCareerHistory.
+     * @example
+     * // Update one EmployeeCareerHistory
+     * const employeeCareerHistory = await prisma.employeeCareerHistory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EmployeeCareerHistoryUpdateArgs>(args: SelectSubset<T, EmployeeCareerHistoryUpdateArgs<ExtArgs>>): Prisma__EmployeeCareerHistoryClient<$Result.GetResult<Prisma.$EmployeeCareerHistoryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EmployeeCareerHistories.
+     * @param {EmployeeCareerHistoryDeleteManyArgs} args - Arguments to filter EmployeeCareerHistories to delete.
+     * @example
+     * // Delete a few EmployeeCareerHistories
+     * const { count } = await prisma.employeeCareerHistory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EmployeeCareerHistoryDeleteManyArgs>(args?: SelectSubset<T, EmployeeCareerHistoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmployeeCareerHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeCareerHistoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EmployeeCareerHistories
+     * const employeeCareerHistory = await prisma.employeeCareerHistory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EmployeeCareerHistoryUpdateManyArgs>(args: SelectSubset<T, EmployeeCareerHistoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one EmployeeCareerHistory.
+     * @param {EmployeeCareerHistoryUpsertArgs} args - Arguments to update or create a EmployeeCareerHistory.
+     * @example
+     * // Update or create a EmployeeCareerHistory
+     * const employeeCareerHistory = await prisma.employeeCareerHistory.upsert({
+     *   create: {
+     *     // ... data to create a EmployeeCareerHistory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EmployeeCareerHistory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EmployeeCareerHistoryUpsertArgs>(args: SelectSubset<T, EmployeeCareerHistoryUpsertArgs<ExtArgs>>): Prisma__EmployeeCareerHistoryClient<$Result.GetResult<Prisma.$EmployeeCareerHistoryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EmployeeCareerHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeCareerHistoryCountArgs} args - Arguments to filter EmployeeCareerHistories to count.
+     * @example
+     * // Count the number of EmployeeCareerHistories
+     * const count = await prisma.employeeCareerHistory.count({
+     *   where: {
+     *     // ... the filter for the EmployeeCareerHistories we want to count
+     *   }
+     * })
+    **/
+    count<T extends EmployeeCareerHistoryCountArgs>(
+      args?: Subset<T, EmployeeCareerHistoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EmployeeCareerHistoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EmployeeCareerHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeCareerHistoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EmployeeCareerHistoryAggregateArgs>(args: Subset<T, EmployeeCareerHistoryAggregateArgs>): Prisma.PrismaPromise<GetEmployeeCareerHistoryAggregateType<T>>
+
+    /**
+     * Group by EmployeeCareerHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeCareerHistoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EmployeeCareerHistoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EmployeeCareerHistoryGroupByArgs['orderBy'] }
+        : { orderBy?: EmployeeCareerHistoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EmployeeCareerHistoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEmployeeCareerHistoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EmployeeCareerHistory model
+   */
+  readonly fields: EmployeeCareerHistoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EmployeeCareerHistory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EmployeeCareerHistoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EmployeeCareerHistory model
+   */
+  interface EmployeeCareerHistoryFieldRefs {
+    readonly id: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly employeeId: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly eventType: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly source: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly effectiveDate: FieldRef<"EmployeeCareerHistory", 'DateTime'>
+    readonly reason: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly changesJson: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly departmentId: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly departmentName: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly jobPositionId: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly jobPositionName: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly cctCode: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly categoryCode: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly salaryScaleId: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly salaryScaleName: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly basicSalary: FieldRef<"EmployeeCareerHistory", 'Decimal'>
+    readonly workShiftId: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly workShiftName: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly isPartTime: FieldRef<"EmployeeCareerHistory", 'Boolean'>
+    readonly partTimePercentage: FieldRef<"EmployeeCareerHistory", 'Decimal'>
+    readonly weeklyWorkingHours: FieldRef<"EmployeeCareerHistory", 'Decimal'>
+    readonly monthlyWorkingHours: FieldRef<"EmployeeCareerHistory", 'Decimal'>
+    readonly contractModalityCode: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly status: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly salaryDecreased: FieldRef<"EmployeeCareerHistory", 'Boolean'>
+    readonly statusRecord: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly voidedReason: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly voidedAt: FieldRef<"EmployeeCareerHistory", 'DateTime'>
+    readonly voidedBy: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly referenceId: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly createdByUserId: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly createdByEmail: FieldRef<"EmployeeCareerHistory", 'String'>
+    readonly createdAt: FieldRef<"EmployeeCareerHistory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EmployeeCareerHistory findUnique
+   */
+  export type EmployeeCareerHistoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeCareerHistory
+     */
+    select?: EmployeeCareerHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeCareerHistory
+     */
+    omit?: EmployeeCareerHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeCareerHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployeeCareerHistory to fetch.
+     */
+    where: EmployeeCareerHistoryWhereUniqueInput
+  }
+
+  /**
+   * EmployeeCareerHistory findUniqueOrThrow
+   */
+  export type EmployeeCareerHistoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeCareerHistory
+     */
+    select?: EmployeeCareerHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeCareerHistory
+     */
+    omit?: EmployeeCareerHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeCareerHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployeeCareerHistory to fetch.
+     */
+    where: EmployeeCareerHistoryWhereUniqueInput
+  }
+
+  /**
+   * EmployeeCareerHistory findFirst
+   */
+  export type EmployeeCareerHistoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeCareerHistory
+     */
+    select?: EmployeeCareerHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeCareerHistory
+     */
+    omit?: EmployeeCareerHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeCareerHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployeeCareerHistory to fetch.
+     */
+    where?: EmployeeCareerHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmployeeCareerHistories to fetch.
+     */
+    orderBy?: EmployeeCareerHistoryOrderByWithRelationInput | EmployeeCareerHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmployeeCareerHistories.
+     */
+    cursor?: EmployeeCareerHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmployeeCareerHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmployeeCareerHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmployeeCareerHistories.
+     */
+    distinct?: EmployeeCareerHistoryScalarFieldEnum | EmployeeCareerHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * EmployeeCareerHistory findFirstOrThrow
+   */
+  export type EmployeeCareerHistoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeCareerHistory
+     */
+    select?: EmployeeCareerHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeCareerHistory
+     */
+    omit?: EmployeeCareerHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeCareerHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployeeCareerHistory to fetch.
+     */
+    where?: EmployeeCareerHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmployeeCareerHistories to fetch.
+     */
+    orderBy?: EmployeeCareerHistoryOrderByWithRelationInput | EmployeeCareerHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmployeeCareerHistories.
+     */
+    cursor?: EmployeeCareerHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmployeeCareerHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmployeeCareerHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmployeeCareerHistories.
+     */
+    distinct?: EmployeeCareerHistoryScalarFieldEnum | EmployeeCareerHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * EmployeeCareerHistory findMany
+   */
+  export type EmployeeCareerHistoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeCareerHistory
+     */
+    select?: EmployeeCareerHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeCareerHistory
+     */
+    omit?: EmployeeCareerHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeCareerHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployeeCareerHistories to fetch.
+     */
+    where?: EmployeeCareerHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmployeeCareerHistories to fetch.
+     */
+    orderBy?: EmployeeCareerHistoryOrderByWithRelationInput | EmployeeCareerHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EmployeeCareerHistories.
+     */
+    cursor?: EmployeeCareerHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmployeeCareerHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmployeeCareerHistories.
+     */
+    skip?: number
+    distinct?: EmployeeCareerHistoryScalarFieldEnum | EmployeeCareerHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * EmployeeCareerHistory create
+   */
+  export type EmployeeCareerHistoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeCareerHistory
+     */
+    select?: EmployeeCareerHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeCareerHistory
+     */
+    omit?: EmployeeCareerHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeCareerHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EmployeeCareerHistory.
+     */
+    data: XOR<EmployeeCareerHistoryCreateInput, EmployeeCareerHistoryUncheckedCreateInput>
+  }
+
+  /**
+   * EmployeeCareerHistory createMany
+   */
+  export type EmployeeCareerHistoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EmployeeCareerHistories.
+     */
+    data: EmployeeCareerHistoryCreateManyInput | EmployeeCareerHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EmployeeCareerHistory update
+   */
+  export type EmployeeCareerHistoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeCareerHistory
+     */
+    select?: EmployeeCareerHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeCareerHistory
+     */
+    omit?: EmployeeCareerHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeCareerHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EmployeeCareerHistory.
+     */
+    data: XOR<EmployeeCareerHistoryUpdateInput, EmployeeCareerHistoryUncheckedUpdateInput>
+    /**
+     * Choose, which EmployeeCareerHistory to update.
+     */
+    where: EmployeeCareerHistoryWhereUniqueInput
+  }
+
+  /**
+   * EmployeeCareerHistory updateMany
+   */
+  export type EmployeeCareerHistoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EmployeeCareerHistories.
+     */
+    data: XOR<EmployeeCareerHistoryUpdateManyMutationInput, EmployeeCareerHistoryUncheckedUpdateManyInput>
+    /**
+     * Filter which EmployeeCareerHistories to update
+     */
+    where?: EmployeeCareerHistoryWhereInput
+    /**
+     * Limit how many EmployeeCareerHistories to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmployeeCareerHistory upsert
+   */
+  export type EmployeeCareerHistoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeCareerHistory
+     */
+    select?: EmployeeCareerHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeCareerHistory
+     */
+    omit?: EmployeeCareerHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeCareerHistoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EmployeeCareerHistory to update in case it exists.
+     */
+    where: EmployeeCareerHistoryWhereUniqueInput
+    /**
+     * In case the EmployeeCareerHistory found by the `where` argument doesn't exist, create a new EmployeeCareerHistory with this data.
+     */
+    create: XOR<EmployeeCareerHistoryCreateInput, EmployeeCareerHistoryUncheckedCreateInput>
+    /**
+     * In case the EmployeeCareerHistory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EmployeeCareerHistoryUpdateInput, EmployeeCareerHistoryUncheckedUpdateInput>
+  }
+
+  /**
+   * EmployeeCareerHistory delete
+   */
+  export type EmployeeCareerHistoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeCareerHistory
+     */
+    select?: EmployeeCareerHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeCareerHistory
+     */
+    omit?: EmployeeCareerHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeCareerHistoryInclude<ExtArgs> | null
+    /**
+     * Filter which EmployeeCareerHistory to delete.
+     */
+    where: EmployeeCareerHistoryWhereUniqueInput
+  }
+
+  /**
+   * EmployeeCareerHistory deleteMany
+   */
+  export type EmployeeCareerHistoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmployeeCareerHistories to delete
+     */
+    where?: EmployeeCareerHistoryWhereInput
+    /**
+     * Limit how many EmployeeCareerHistories to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmployeeCareerHistory without action
+   */
+  export type EmployeeCareerHistoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeCareerHistory
+     */
+    select?: EmployeeCareerHistorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeCareerHistory
+     */
+    omit?: EmployeeCareerHistoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeCareerHistoryInclude<ExtArgs> | null
   }
 
 
@@ -58091,6 +59494,45 @@ export namespace Prisma {
   export type PaymentMethodScalarFieldEnum = (typeof PaymentMethodScalarFieldEnum)[keyof typeof PaymentMethodScalarFieldEnum]
 
 
+  export const EmployeeCareerHistoryScalarFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    eventType: 'eventType',
+    source: 'source',
+    effectiveDate: 'effectiveDate',
+    reason: 'reason',
+    changesJson: 'changesJson',
+    departmentId: 'departmentId',
+    departmentName: 'departmentName',
+    jobPositionId: 'jobPositionId',
+    jobPositionName: 'jobPositionName',
+    cctCode: 'cctCode',
+    categoryCode: 'categoryCode',
+    salaryScaleId: 'salaryScaleId',
+    salaryScaleName: 'salaryScaleName',
+    basicSalary: 'basicSalary',
+    workShiftId: 'workShiftId',
+    workShiftName: 'workShiftName',
+    isPartTime: 'isPartTime',
+    partTimePercentage: 'partTimePercentage',
+    weeklyWorkingHours: 'weeklyWorkingHours',
+    monthlyWorkingHours: 'monthlyWorkingHours',
+    contractModalityCode: 'contractModalityCode',
+    status: 'status',
+    salaryDecreased: 'salaryDecreased',
+    statusRecord: 'statusRecord',
+    voidedReason: 'voidedReason',
+    voidedAt: 'voidedAt',
+    voidedBy: 'voidedBy',
+    referenceId: 'referenceId',
+    createdByUserId: 'createdByUserId',
+    createdByEmail: 'createdByEmail',
+    createdAt: 'createdAt'
+  };
+
+  export type EmployeeCareerHistoryScalarFieldEnum = (typeof EmployeeCareerHistoryScalarFieldEnum)[keyof typeof EmployeeCareerHistoryScalarFieldEnum]
+
+
   export const SalaryScaleScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -59041,6 +60483,36 @@ export namespace Prisma {
   };
 
   export type PaymentMethodOrderByRelevanceFieldEnum = (typeof PaymentMethodOrderByRelevanceFieldEnum)[keyof typeof PaymentMethodOrderByRelevanceFieldEnum]
+
+
+  export const EmployeeCareerHistoryOrderByRelevanceFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    eventType: 'eventType',
+    source: 'source',
+    reason: 'reason',
+    changesJson: 'changesJson',
+    departmentId: 'departmentId',
+    departmentName: 'departmentName',
+    jobPositionId: 'jobPositionId',
+    jobPositionName: 'jobPositionName',
+    cctCode: 'cctCode',
+    categoryCode: 'categoryCode',
+    salaryScaleId: 'salaryScaleId',
+    salaryScaleName: 'salaryScaleName',
+    workShiftId: 'workShiftId',
+    workShiftName: 'workShiftName',
+    contractModalityCode: 'contractModalityCode',
+    status: 'status',
+    statusRecord: 'statusRecord',
+    voidedReason: 'voidedReason',
+    voidedBy: 'voidedBy',
+    referenceId: 'referenceId',
+    createdByUserId: 'createdByUserId',
+    createdByEmail: 'createdByEmail'
+  };
+
+  export type EmployeeCareerHistoryOrderByRelevanceFieldEnum = (typeof EmployeeCareerHistoryOrderByRelevanceFieldEnum)[keyof typeof EmployeeCareerHistoryOrderByRelevanceFieldEnum]
 
 
   export const SalaryScaleOrderByRelevanceFieldEnum: {
@@ -60421,6 +61893,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentListRelationFilter
     sanctions?: EmployeeSanctionListRelationFilter
     finalSettlementWorksheets?: FinalSettlementWorksheetListRelationFilter
+    careerHistory?: EmployeeCareerHistoryListRelationFilter
   }
 
   export type EmployeeOrderByWithRelationInput = {
@@ -60488,6 +61961,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentOrderByRelationAggregateInput
     sanctions?: EmployeeSanctionOrderByRelationAggregateInput
     finalSettlementWorksheets?: FinalSettlementWorksheetOrderByRelationAggregateInput
+    careerHistory?: EmployeeCareerHistoryOrderByRelationAggregateInput
     _relevance?: EmployeeOrderByRelevanceInput
   }
 
@@ -60559,6 +62033,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentListRelationFilter
     sanctions?: EmployeeSanctionListRelationFilter
     finalSettlementWorksheets?: FinalSettlementWorksheetListRelationFilter
+    careerHistory?: EmployeeCareerHistoryListRelationFilter
   }, "id" | "fileNumber" | "cuil">
 
   export type EmployeeOrderByWithAggregationInput = {
@@ -60722,6 +62197,204 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"PaymentMethod"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"PaymentMethod"> | Date | string
     deletedAt?: DateTimeNullableWithAggregatesFilter<"PaymentMethod"> | Date | string | null
+  }
+
+  export type EmployeeCareerHistoryWhereInput = {
+    AND?: EmployeeCareerHistoryWhereInput | EmployeeCareerHistoryWhereInput[]
+    OR?: EmployeeCareerHistoryWhereInput[]
+    NOT?: EmployeeCareerHistoryWhereInput | EmployeeCareerHistoryWhereInput[]
+    id?: StringFilter<"EmployeeCareerHistory"> | string
+    employeeId?: StringFilter<"EmployeeCareerHistory"> | string
+    eventType?: StringFilter<"EmployeeCareerHistory"> | string
+    source?: StringFilter<"EmployeeCareerHistory"> | string
+    effectiveDate?: DateTimeFilter<"EmployeeCareerHistory"> | Date | string
+    reason?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    changesJson?: StringFilter<"EmployeeCareerHistory"> | string
+    departmentId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    departmentName?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    jobPositionId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    jobPositionName?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    cctCode?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    categoryCode?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    salaryScaleId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    salaryScaleName?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    basicSalary?: DecimalNullableFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    workShiftId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    workShiftName?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    isPartTime?: BoolFilter<"EmployeeCareerHistory"> | boolean
+    partTimePercentage?: DecimalNullableFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: DecimalNullableFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: DecimalNullableFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    status?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    salaryDecreased?: BoolFilter<"EmployeeCareerHistory"> | boolean
+    statusRecord?: StringFilter<"EmployeeCareerHistory"> | string
+    voidedReason?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    voidedAt?: DateTimeNullableFilter<"EmployeeCareerHistory"> | Date | string | null
+    voidedBy?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    referenceId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    createdByUserId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    createdByEmail?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    createdAt?: DateTimeFilter<"EmployeeCareerHistory"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type EmployeeCareerHistoryOrderByWithRelationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    eventType?: SortOrder
+    source?: SortOrder
+    effectiveDate?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    changesJson?: SortOrder
+    departmentId?: SortOrderInput | SortOrder
+    departmentName?: SortOrderInput | SortOrder
+    jobPositionId?: SortOrderInput | SortOrder
+    jobPositionName?: SortOrderInput | SortOrder
+    cctCode?: SortOrderInput | SortOrder
+    categoryCode?: SortOrderInput | SortOrder
+    salaryScaleId?: SortOrderInput | SortOrder
+    salaryScaleName?: SortOrderInput | SortOrder
+    basicSalary?: SortOrderInput | SortOrder
+    workShiftId?: SortOrderInput | SortOrder
+    workShiftName?: SortOrderInput | SortOrder
+    isPartTime?: SortOrder
+    partTimePercentage?: SortOrderInput | SortOrder
+    weeklyWorkingHours?: SortOrderInput | SortOrder
+    monthlyWorkingHours?: SortOrderInput | SortOrder
+    contractModalityCode?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    salaryDecreased?: SortOrder
+    statusRecord?: SortOrder
+    voidedReason?: SortOrderInput | SortOrder
+    voidedAt?: SortOrderInput | SortOrder
+    voidedBy?: SortOrderInput | SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    createdByUserId?: SortOrderInput | SortOrder
+    createdByEmail?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    employee?: EmployeeOrderByWithRelationInput
+    _relevance?: EmployeeCareerHistoryOrderByRelevanceInput
+  }
+
+  export type EmployeeCareerHistoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: EmployeeCareerHistoryWhereInput | EmployeeCareerHistoryWhereInput[]
+    OR?: EmployeeCareerHistoryWhereInput[]
+    NOT?: EmployeeCareerHistoryWhereInput | EmployeeCareerHistoryWhereInput[]
+    employeeId?: StringFilter<"EmployeeCareerHistory"> | string
+    eventType?: StringFilter<"EmployeeCareerHistory"> | string
+    source?: StringFilter<"EmployeeCareerHistory"> | string
+    effectiveDate?: DateTimeFilter<"EmployeeCareerHistory"> | Date | string
+    reason?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    changesJson?: StringFilter<"EmployeeCareerHistory"> | string
+    departmentId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    departmentName?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    jobPositionId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    jobPositionName?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    cctCode?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    categoryCode?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    salaryScaleId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    salaryScaleName?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    basicSalary?: DecimalNullableFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    workShiftId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    workShiftName?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    isPartTime?: BoolFilter<"EmployeeCareerHistory"> | boolean
+    partTimePercentage?: DecimalNullableFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: DecimalNullableFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: DecimalNullableFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    status?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    salaryDecreased?: BoolFilter<"EmployeeCareerHistory"> | boolean
+    statusRecord?: StringFilter<"EmployeeCareerHistory"> | string
+    voidedReason?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    voidedAt?: DateTimeNullableFilter<"EmployeeCareerHistory"> | Date | string | null
+    voidedBy?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    referenceId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    createdByUserId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    createdByEmail?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    createdAt?: DateTimeFilter<"EmployeeCareerHistory"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id">
+
+  export type EmployeeCareerHistoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    eventType?: SortOrder
+    source?: SortOrder
+    effectiveDate?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    changesJson?: SortOrder
+    departmentId?: SortOrderInput | SortOrder
+    departmentName?: SortOrderInput | SortOrder
+    jobPositionId?: SortOrderInput | SortOrder
+    jobPositionName?: SortOrderInput | SortOrder
+    cctCode?: SortOrderInput | SortOrder
+    categoryCode?: SortOrderInput | SortOrder
+    salaryScaleId?: SortOrderInput | SortOrder
+    salaryScaleName?: SortOrderInput | SortOrder
+    basicSalary?: SortOrderInput | SortOrder
+    workShiftId?: SortOrderInput | SortOrder
+    workShiftName?: SortOrderInput | SortOrder
+    isPartTime?: SortOrder
+    partTimePercentage?: SortOrderInput | SortOrder
+    weeklyWorkingHours?: SortOrderInput | SortOrder
+    monthlyWorkingHours?: SortOrderInput | SortOrder
+    contractModalityCode?: SortOrderInput | SortOrder
+    status?: SortOrderInput | SortOrder
+    salaryDecreased?: SortOrder
+    statusRecord?: SortOrder
+    voidedReason?: SortOrderInput | SortOrder
+    voidedAt?: SortOrderInput | SortOrder
+    voidedBy?: SortOrderInput | SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    createdByUserId?: SortOrderInput | SortOrder
+    createdByEmail?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: EmployeeCareerHistoryCountOrderByAggregateInput
+    _avg?: EmployeeCareerHistoryAvgOrderByAggregateInput
+    _max?: EmployeeCareerHistoryMaxOrderByAggregateInput
+    _min?: EmployeeCareerHistoryMinOrderByAggregateInput
+    _sum?: EmployeeCareerHistorySumOrderByAggregateInput
+  }
+
+  export type EmployeeCareerHistoryScalarWhereWithAggregatesInput = {
+    AND?: EmployeeCareerHistoryScalarWhereWithAggregatesInput | EmployeeCareerHistoryScalarWhereWithAggregatesInput[]
+    OR?: EmployeeCareerHistoryScalarWhereWithAggregatesInput[]
+    NOT?: EmployeeCareerHistoryScalarWhereWithAggregatesInput | EmployeeCareerHistoryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"EmployeeCareerHistory"> | string
+    employeeId?: StringWithAggregatesFilter<"EmployeeCareerHistory"> | string
+    eventType?: StringWithAggregatesFilter<"EmployeeCareerHistory"> | string
+    source?: StringWithAggregatesFilter<"EmployeeCareerHistory"> | string
+    effectiveDate?: DateTimeWithAggregatesFilter<"EmployeeCareerHistory"> | Date | string
+    reason?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    changesJson?: StringWithAggregatesFilter<"EmployeeCareerHistory"> | string
+    departmentId?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    departmentName?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    jobPositionId?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    jobPositionName?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    cctCode?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    categoryCode?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    salaryScaleId?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    salaryScaleName?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    basicSalary?: DecimalNullableWithAggregatesFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    workShiftId?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    workShiftName?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    isPartTime?: BoolWithAggregatesFilter<"EmployeeCareerHistory"> | boolean
+    partTimePercentage?: DecimalNullableWithAggregatesFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: DecimalNullableWithAggregatesFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: DecimalNullableWithAggregatesFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    status?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    salaryDecreased?: BoolWithAggregatesFilter<"EmployeeCareerHistory"> | boolean
+    statusRecord?: StringWithAggregatesFilter<"EmployeeCareerHistory"> | string
+    voidedReason?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    voidedAt?: DateTimeNullableWithAggregatesFilter<"EmployeeCareerHistory"> | Date | string | null
+    voidedBy?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    referenceId?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    createdByUserId?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    createdByEmail?: StringNullableWithAggregatesFilter<"EmployeeCareerHistory"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"EmployeeCareerHistory"> | Date | string
   }
 
   export type SalaryScaleWhereInput = {
@@ -65632,6 +67305,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateInput = {
@@ -65691,6 +67365,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUpdateInput = {
@@ -65750,6 +67425,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateInput = {
@@ -65809,6 +67485,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateManyInput = {
@@ -66009,6 +67686,257 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type EmployeeCareerHistoryCreateInput = {
+    id?: string
+    eventType: string
+    source: string
+    effectiveDate: Date | string
+    reason?: string | null
+    changesJson: string
+    departmentId?: string | null
+    departmentName?: string | null
+    jobPositionId?: string | null
+    jobPositionName?: string | null
+    cctCode?: string | null
+    categoryCode?: string | null
+    salaryScaleId?: string | null
+    salaryScaleName?: string | null
+    basicSalary?: Decimal | DecimalJsLike | number | string | null
+    workShiftId?: string | null
+    workShiftName?: string | null
+    isPartTime?: boolean
+    partTimePercentage?: Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: string | null
+    status?: string | null
+    salaryDecreased?: boolean
+    statusRecord?: string
+    voidedReason?: string | null
+    voidedAt?: Date | string | null
+    voidedBy?: string | null
+    referenceId?: string | null
+    createdByUserId?: string | null
+    createdByEmail?: string | null
+    createdAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutCareerHistoryInput
+  }
+
+  export type EmployeeCareerHistoryUncheckedCreateInput = {
+    id?: string
+    employeeId: string
+    eventType: string
+    source: string
+    effectiveDate: Date | string
+    reason?: string | null
+    changesJson: string
+    departmentId?: string | null
+    departmentName?: string | null
+    jobPositionId?: string | null
+    jobPositionName?: string | null
+    cctCode?: string | null
+    categoryCode?: string | null
+    salaryScaleId?: string | null
+    salaryScaleName?: string | null
+    basicSalary?: Decimal | DecimalJsLike | number | string | null
+    workShiftId?: string | null
+    workShiftName?: string | null
+    isPartTime?: boolean
+    partTimePercentage?: Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: string | null
+    status?: string | null
+    salaryDecreased?: boolean
+    statusRecord?: string
+    voidedReason?: string | null
+    voidedAt?: Date | string | null
+    voidedBy?: string | null
+    referenceId?: string | null
+    createdByUserId?: string | null
+    createdByEmail?: string | null
+    createdAt?: Date | string
+  }
+
+  export type EmployeeCareerHistoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    effectiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    changesJson?: StringFieldUpdateOperationsInput | string
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionName?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleId?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleName?: NullableStringFieldUpdateOperationsInput | string | null
+    basicSalary?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    workShiftId?: NullableStringFieldUpdateOperationsInput | string | null
+    workShiftName?: NullableStringFieldUpdateOperationsInput | string | null
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    partTimePercentage?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryDecreased?: BoolFieldUpdateOperationsInput | boolean
+    statusRecord?: StringFieldUpdateOperationsInput | string
+    voidedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    voidedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutCareerHistoryNestedInput
+  }
+
+  export type EmployeeCareerHistoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    effectiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    changesJson?: StringFieldUpdateOperationsInput | string
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionName?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleId?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleName?: NullableStringFieldUpdateOperationsInput | string | null
+    basicSalary?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    workShiftId?: NullableStringFieldUpdateOperationsInput | string | null
+    workShiftName?: NullableStringFieldUpdateOperationsInput | string | null
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    partTimePercentage?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryDecreased?: BoolFieldUpdateOperationsInput | boolean
+    statusRecord?: StringFieldUpdateOperationsInput | string
+    voidedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    voidedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmployeeCareerHistoryCreateManyInput = {
+    id?: string
+    employeeId: string
+    eventType: string
+    source: string
+    effectiveDate: Date | string
+    reason?: string | null
+    changesJson: string
+    departmentId?: string | null
+    departmentName?: string | null
+    jobPositionId?: string | null
+    jobPositionName?: string | null
+    cctCode?: string | null
+    categoryCode?: string | null
+    salaryScaleId?: string | null
+    salaryScaleName?: string | null
+    basicSalary?: Decimal | DecimalJsLike | number | string | null
+    workShiftId?: string | null
+    workShiftName?: string | null
+    isPartTime?: boolean
+    partTimePercentage?: Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: string | null
+    status?: string | null
+    salaryDecreased?: boolean
+    statusRecord?: string
+    voidedReason?: string | null
+    voidedAt?: Date | string | null
+    voidedBy?: string | null
+    referenceId?: string | null
+    createdByUserId?: string | null
+    createdByEmail?: string | null
+    createdAt?: Date | string
+  }
+
+  export type EmployeeCareerHistoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    effectiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    changesJson?: StringFieldUpdateOperationsInput | string
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionName?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleId?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleName?: NullableStringFieldUpdateOperationsInput | string | null
+    basicSalary?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    workShiftId?: NullableStringFieldUpdateOperationsInput | string | null
+    workShiftName?: NullableStringFieldUpdateOperationsInput | string | null
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    partTimePercentage?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryDecreased?: BoolFieldUpdateOperationsInput | boolean
+    statusRecord?: StringFieldUpdateOperationsInput | string
+    voidedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    voidedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmployeeCareerHistoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    effectiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    changesJson?: StringFieldUpdateOperationsInput | string
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionName?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleId?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleName?: NullableStringFieldUpdateOperationsInput | string | null
+    basicSalary?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    workShiftId?: NullableStringFieldUpdateOperationsInput | string | null
+    workShiftName?: NullableStringFieldUpdateOperationsInput | string | null
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    partTimePercentage?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryDecreased?: BoolFieldUpdateOperationsInput | boolean
+    statusRecord?: StringFieldUpdateOperationsInput | string
+    voidedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    voidedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SalaryScaleCreateInput = {
@@ -71490,6 +73418,12 @@ export namespace Prisma {
     none?: FinalSettlementWorksheetWhereInput
   }
 
+  export type EmployeeCareerHistoryListRelationFilter = {
+    every?: EmployeeCareerHistoryWhereInput
+    some?: EmployeeCareerHistoryWhereInput
+    none?: EmployeeCareerHistoryWhereInput
+  }
+
   export type PaySlipOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -71535,6 +73469,10 @@ export namespace Prisma {
   }
 
   export type FinalSettlementWorksheetOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EmployeeCareerHistoryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -71734,6 +73672,166 @@ export namespace Prisma {
     deletedAt?: SortOrder
   }
 
+  export type DecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type EmployeeScalarRelationFilter = {
+    is?: EmployeeWhereInput
+    isNot?: EmployeeWhereInput
+  }
+
+  export type EmployeeCareerHistoryOrderByRelevanceInput = {
+    fields: EmployeeCareerHistoryOrderByRelevanceFieldEnum | EmployeeCareerHistoryOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type EmployeeCareerHistoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    eventType?: SortOrder
+    source?: SortOrder
+    effectiveDate?: SortOrder
+    reason?: SortOrder
+    changesJson?: SortOrder
+    departmentId?: SortOrder
+    departmentName?: SortOrder
+    jobPositionId?: SortOrder
+    jobPositionName?: SortOrder
+    cctCode?: SortOrder
+    categoryCode?: SortOrder
+    salaryScaleId?: SortOrder
+    salaryScaleName?: SortOrder
+    basicSalary?: SortOrder
+    workShiftId?: SortOrder
+    workShiftName?: SortOrder
+    isPartTime?: SortOrder
+    partTimePercentage?: SortOrder
+    weeklyWorkingHours?: SortOrder
+    monthlyWorkingHours?: SortOrder
+    contractModalityCode?: SortOrder
+    status?: SortOrder
+    salaryDecreased?: SortOrder
+    statusRecord?: SortOrder
+    voidedReason?: SortOrder
+    voidedAt?: SortOrder
+    voidedBy?: SortOrder
+    referenceId?: SortOrder
+    createdByUserId?: SortOrder
+    createdByEmail?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EmployeeCareerHistoryAvgOrderByAggregateInput = {
+    basicSalary?: SortOrder
+    partTimePercentage?: SortOrder
+    weeklyWorkingHours?: SortOrder
+    monthlyWorkingHours?: SortOrder
+  }
+
+  export type EmployeeCareerHistoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    eventType?: SortOrder
+    source?: SortOrder
+    effectiveDate?: SortOrder
+    reason?: SortOrder
+    changesJson?: SortOrder
+    departmentId?: SortOrder
+    departmentName?: SortOrder
+    jobPositionId?: SortOrder
+    jobPositionName?: SortOrder
+    cctCode?: SortOrder
+    categoryCode?: SortOrder
+    salaryScaleId?: SortOrder
+    salaryScaleName?: SortOrder
+    basicSalary?: SortOrder
+    workShiftId?: SortOrder
+    workShiftName?: SortOrder
+    isPartTime?: SortOrder
+    partTimePercentage?: SortOrder
+    weeklyWorkingHours?: SortOrder
+    monthlyWorkingHours?: SortOrder
+    contractModalityCode?: SortOrder
+    status?: SortOrder
+    salaryDecreased?: SortOrder
+    statusRecord?: SortOrder
+    voidedReason?: SortOrder
+    voidedAt?: SortOrder
+    voidedBy?: SortOrder
+    referenceId?: SortOrder
+    createdByUserId?: SortOrder
+    createdByEmail?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EmployeeCareerHistoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    eventType?: SortOrder
+    source?: SortOrder
+    effectiveDate?: SortOrder
+    reason?: SortOrder
+    changesJson?: SortOrder
+    departmentId?: SortOrder
+    departmentName?: SortOrder
+    jobPositionId?: SortOrder
+    jobPositionName?: SortOrder
+    cctCode?: SortOrder
+    categoryCode?: SortOrder
+    salaryScaleId?: SortOrder
+    salaryScaleName?: SortOrder
+    basicSalary?: SortOrder
+    workShiftId?: SortOrder
+    workShiftName?: SortOrder
+    isPartTime?: SortOrder
+    partTimePercentage?: SortOrder
+    weeklyWorkingHours?: SortOrder
+    monthlyWorkingHours?: SortOrder
+    contractModalityCode?: SortOrder
+    status?: SortOrder
+    salaryDecreased?: SortOrder
+    statusRecord?: SortOrder
+    voidedReason?: SortOrder
+    voidedAt?: SortOrder
+    voidedBy?: SortOrder
+    referenceId?: SortOrder
+    createdByUserId?: SortOrder
+    createdByEmail?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EmployeeCareerHistorySumOrderByAggregateInput = {
+    basicSalary?: SortOrder
+    partTimePercentage?: SortOrder
+    weeklyWorkingHours?: SortOrder
+    monthlyWorkingHours?: SortOrder
+  }
+
+  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
   export type SalaryScalePeriodListRelationFilter = {
     every?: SalaryScalePeriodWhereInput
     some?: SalaryScalePeriodWhereInput
@@ -71800,17 +73898,6 @@ export namespace Prisma {
     amount?: SortOrder
   }
 
-  export type DecimalNullableFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-  }
-
   export type SalaryScaleScalarRelationFilter = {
     is?: SalaryScaleWhereInput
     isNot?: SalaryScaleWhereInput
@@ -71874,22 +73961,6 @@ export namespace Prisma {
     increaseValue?: SortOrder
   }
 
-  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | null
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedDecimalNullableFilter<$PrismaModel>
-    _sum?: NestedDecimalNullableFilter<$PrismaModel>
-    _min?: NestedDecimalNullableFilter<$PrismaModel>
-    _max?: NestedDecimalNullableFilter<$PrismaModel>
-  }
-
   export type KinshipOrderByRelevanceInput = {
     fields: KinshipOrderByRelevanceFieldEnum | KinshipOrderByRelevanceFieldEnum[]
     sort: SortOrder
@@ -71921,11 +73992,6 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
-  }
-
-  export type EmployeeScalarRelationFilter = {
-    is?: EmployeeWhereInput
-    isNot?: EmployeeWhereInput
   }
 
   export type KinshipScalarRelationFilter = {
@@ -75391,6 +77457,13 @@ export namespace Prisma {
     connect?: FinalSettlementWorksheetWhereUniqueInput | FinalSettlementWorksheetWhereUniqueInput[]
   }
 
+  export type EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<EmployeeCareerHistoryCreateWithoutEmployeeInput, EmployeeCareerHistoryUncheckedCreateWithoutEmployeeInput> | EmployeeCareerHistoryCreateWithoutEmployeeInput[] | EmployeeCareerHistoryUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: EmployeeCareerHistoryCreateOrConnectWithoutEmployeeInput | EmployeeCareerHistoryCreateOrConnectWithoutEmployeeInput[]
+    createMany?: EmployeeCareerHistoryCreateManyEmployeeInputEnvelope
+    connect?: EmployeeCareerHistoryWhereUniqueInput | EmployeeCareerHistoryWhereUniqueInput[]
+  }
+
   export type PaySlipUncheckedCreateNestedManyWithoutEmployeeInput = {
     create?: XOR<PaySlipCreateWithoutEmployeeInput, PaySlipUncheckedCreateWithoutEmployeeInput> | PaySlipCreateWithoutEmployeeInput[] | PaySlipUncheckedCreateWithoutEmployeeInput[]
     connectOrCreate?: PaySlipCreateOrConnectWithoutEmployeeInput | PaySlipCreateOrConnectWithoutEmployeeInput[]
@@ -75473,6 +77546,13 @@ export namespace Prisma {
     connectOrCreate?: FinalSettlementWorksheetCreateOrConnectWithoutEmployeeInput | FinalSettlementWorksheetCreateOrConnectWithoutEmployeeInput[]
     createMany?: FinalSettlementWorksheetCreateManyEmployeeInputEnvelope
     connect?: FinalSettlementWorksheetWhereUniqueInput | FinalSettlementWorksheetWhereUniqueInput[]
+  }
+
+  export type EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<EmployeeCareerHistoryCreateWithoutEmployeeInput, EmployeeCareerHistoryUncheckedCreateWithoutEmployeeInput> | EmployeeCareerHistoryCreateWithoutEmployeeInput[] | EmployeeCareerHistoryUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: EmployeeCareerHistoryCreateOrConnectWithoutEmployeeInput | EmployeeCareerHistoryCreateOrConnectWithoutEmployeeInput[]
+    createMany?: EmployeeCareerHistoryCreateManyEmployeeInputEnvelope
+    connect?: EmployeeCareerHistoryWhereUniqueInput | EmployeeCareerHistoryWhereUniqueInput[]
   }
 
   export type DepartmentUpdateOneWithoutEmployeesNestedInput = {
@@ -75723,6 +77803,20 @@ export namespace Prisma {
     deleteMany?: FinalSettlementWorksheetScalarWhereInput | FinalSettlementWorksheetScalarWhereInput[]
   }
 
+  export type EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<EmployeeCareerHistoryCreateWithoutEmployeeInput, EmployeeCareerHistoryUncheckedCreateWithoutEmployeeInput> | EmployeeCareerHistoryCreateWithoutEmployeeInput[] | EmployeeCareerHistoryUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: EmployeeCareerHistoryCreateOrConnectWithoutEmployeeInput | EmployeeCareerHistoryCreateOrConnectWithoutEmployeeInput[]
+    upsert?: EmployeeCareerHistoryUpsertWithWhereUniqueWithoutEmployeeInput | EmployeeCareerHistoryUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: EmployeeCareerHistoryCreateManyEmployeeInputEnvelope
+    set?: EmployeeCareerHistoryWhereUniqueInput | EmployeeCareerHistoryWhereUniqueInput[]
+    disconnect?: EmployeeCareerHistoryWhereUniqueInput | EmployeeCareerHistoryWhereUniqueInput[]
+    delete?: EmployeeCareerHistoryWhereUniqueInput | EmployeeCareerHistoryWhereUniqueInput[]
+    connect?: EmployeeCareerHistoryWhereUniqueInput | EmployeeCareerHistoryWhereUniqueInput[]
+    update?: EmployeeCareerHistoryUpdateWithWhereUniqueWithoutEmployeeInput | EmployeeCareerHistoryUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: EmployeeCareerHistoryUpdateManyWithWhereWithoutEmployeeInput | EmployeeCareerHistoryUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: EmployeeCareerHistoryScalarWhereInput | EmployeeCareerHistoryScalarWhereInput[]
+  }
+
   export type PaySlipUncheckedUpdateManyWithoutEmployeeNestedInput = {
     create?: XOR<PaySlipCreateWithoutEmployeeInput, PaySlipUncheckedCreateWithoutEmployeeInput> | PaySlipCreateWithoutEmployeeInput[] | PaySlipUncheckedCreateWithoutEmployeeInput[]
     connectOrCreate?: PaySlipCreateOrConnectWithoutEmployeeInput | PaySlipCreateOrConnectWithoutEmployeeInput[]
@@ -75891,6 +77985,20 @@ export namespace Prisma {
     deleteMany?: FinalSettlementWorksheetScalarWhereInput | FinalSettlementWorksheetScalarWhereInput[]
   }
 
+  export type EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<EmployeeCareerHistoryCreateWithoutEmployeeInput, EmployeeCareerHistoryUncheckedCreateWithoutEmployeeInput> | EmployeeCareerHistoryCreateWithoutEmployeeInput[] | EmployeeCareerHistoryUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: EmployeeCareerHistoryCreateOrConnectWithoutEmployeeInput | EmployeeCareerHistoryCreateOrConnectWithoutEmployeeInput[]
+    upsert?: EmployeeCareerHistoryUpsertWithWhereUniqueWithoutEmployeeInput | EmployeeCareerHistoryUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: EmployeeCareerHistoryCreateManyEmployeeInputEnvelope
+    set?: EmployeeCareerHistoryWhereUniqueInput | EmployeeCareerHistoryWhereUniqueInput[]
+    disconnect?: EmployeeCareerHistoryWhereUniqueInput | EmployeeCareerHistoryWhereUniqueInput[]
+    delete?: EmployeeCareerHistoryWhereUniqueInput | EmployeeCareerHistoryWhereUniqueInput[]
+    connect?: EmployeeCareerHistoryWhereUniqueInput | EmployeeCareerHistoryWhereUniqueInput[]
+    update?: EmployeeCareerHistoryUpdateWithWhereUniqueWithoutEmployeeInput | EmployeeCareerHistoryUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: EmployeeCareerHistoryUpdateManyWithWhereWithoutEmployeeInput | EmployeeCareerHistoryUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: EmployeeCareerHistoryScalarWhereInput | EmployeeCareerHistoryScalarWhereInput[]
+  }
+
   export type EmployeeCreateNestedManyWithoutPaymentMethodInput = {
     create?: XOR<EmployeeCreateWithoutPaymentMethodInput, EmployeeUncheckedCreateWithoutPaymentMethodInput> | EmployeeCreateWithoutPaymentMethodInput[] | EmployeeUncheckedCreateWithoutPaymentMethodInput[]
     connectOrCreate?: EmployeeCreateOrConnectWithoutPaymentMethodInput | EmployeeCreateOrConnectWithoutPaymentMethodInput[]
@@ -75931,6 +78039,28 @@ export namespace Prisma {
     update?: EmployeeUpdateWithWhereUniqueWithoutPaymentMethodInput | EmployeeUpdateWithWhereUniqueWithoutPaymentMethodInput[]
     updateMany?: EmployeeUpdateManyWithWhereWithoutPaymentMethodInput | EmployeeUpdateManyWithWhereWithoutPaymentMethodInput[]
     deleteMany?: EmployeeScalarWhereInput | EmployeeScalarWhereInput[]
+  }
+
+  export type EmployeeCreateNestedOneWithoutCareerHistoryInput = {
+    create?: XOR<EmployeeCreateWithoutCareerHistoryInput, EmployeeUncheckedCreateWithoutCareerHistoryInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutCareerHistoryInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type NullableDecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string | null
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutCareerHistoryNestedInput = {
+    create?: XOR<EmployeeCreateWithoutCareerHistoryInput, EmployeeUncheckedCreateWithoutCareerHistoryInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutCareerHistoryInput
+    upsert?: EmployeeUpsertWithoutCareerHistoryInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutCareerHistoryInput, EmployeeUpdateWithoutCareerHistoryInput>, EmployeeUncheckedUpdateWithoutCareerHistoryInput>
   }
 
   export type EmployeeCreateNestedManyWithoutSalaryScaleInput = {
@@ -76021,14 +78151,6 @@ export namespace Prisma {
     create?: XOR<SalaryScaleCreateWithoutPeriodsInput, SalaryScaleUncheckedCreateWithoutPeriodsInput>
     connectOrCreate?: SalaryScaleCreateOrConnectWithoutPeriodsInput
     connect?: SalaryScaleWhereUniqueInput
-  }
-
-  export type NullableDecimalFieldUpdateOperationsInput = {
-    set?: Decimal | DecimalJsLike | number | string | null
-    increment?: Decimal | DecimalJsLike | number | string
-    decrement?: Decimal | DecimalJsLike | number | string
-    multiply?: Decimal | DecimalJsLike | number | string
-    divide?: Decimal | DecimalJsLike | number | string
   }
 
   export type SalaryScaleUpdateOneRequiredWithoutPeriodsNestedInput = {
@@ -77738,6 +79860,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutDepartmentInput = {
@@ -77796,6 +79919,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutDepartmentInput = {
@@ -77930,6 +80054,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutJobPositionInput = {
@@ -77988,6 +80113,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutJobPositionInput = {
@@ -78114,6 +80240,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutWorkShiftInput = {
@@ -78172,6 +80299,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutWorkShiftInput = {
@@ -78380,6 +80508,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutHealthInsuranceInput = {
@@ -78438,6 +80567,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutHealthInsuranceInput = {
@@ -78643,6 +80773,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutUnionInput = {
@@ -78701,6 +80832,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutUnionInput = {
@@ -79301,6 +81433,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutMutualInput = {
@@ -79359,6 +81492,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutMutualInput = {
@@ -80604,6 +82738,86 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type EmployeeCareerHistoryCreateWithoutEmployeeInput = {
+    id?: string
+    eventType: string
+    source: string
+    effectiveDate: Date | string
+    reason?: string | null
+    changesJson: string
+    departmentId?: string | null
+    departmentName?: string | null
+    jobPositionId?: string | null
+    jobPositionName?: string | null
+    cctCode?: string | null
+    categoryCode?: string | null
+    salaryScaleId?: string | null
+    salaryScaleName?: string | null
+    basicSalary?: Decimal | DecimalJsLike | number | string | null
+    workShiftId?: string | null
+    workShiftName?: string | null
+    isPartTime?: boolean
+    partTimePercentage?: Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: string | null
+    status?: string | null
+    salaryDecreased?: boolean
+    statusRecord?: string
+    voidedReason?: string | null
+    voidedAt?: Date | string | null
+    voidedBy?: string | null
+    referenceId?: string | null
+    createdByUserId?: string | null
+    createdByEmail?: string | null
+    createdAt?: Date | string
+  }
+
+  export type EmployeeCareerHistoryUncheckedCreateWithoutEmployeeInput = {
+    id?: string
+    eventType: string
+    source: string
+    effectiveDate: Date | string
+    reason?: string | null
+    changesJson: string
+    departmentId?: string | null
+    departmentName?: string | null
+    jobPositionId?: string | null
+    jobPositionName?: string | null
+    cctCode?: string | null
+    categoryCode?: string | null
+    salaryScaleId?: string | null
+    salaryScaleName?: string | null
+    basicSalary?: Decimal | DecimalJsLike | number | string | null
+    workShiftId?: string | null
+    workShiftName?: string | null
+    isPartTime?: boolean
+    partTimePercentage?: Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: string | null
+    status?: string | null
+    salaryDecreased?: boolean
+    statusRecord?: string
+    voidedReason?: string | null
+    voidedAt?: Date | string | null
+    voidedBy?: string | null
+    referenceId?: string | null
+    createdByUserId?: string | null
+    createdByEmail?: string | null
+    createdAt?: Date | string
+  }
+
+  export type EmployeeCareerHistoryCreateOrConnectWithoutEmployeeInput = {
+    where: EmployeeCareerHistoryWhereUniqueInput
+    create: XOR<EmployeeCareerHistoryCreateWithoutEmployeeInput, EmployeeCareerHistoryUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type EmployeeCareerHistoryCreateManyEmployeeInputEnvelope = {
+    data: EmployeeCareerHistoryCreateManyEmployeeInput | EmployeeCareerHistoryCreateManyEmployeeInput[]
+    skipDuplicates?: boolean
+  }
+
   export type DepartmentUpsertWithoutEmployeesInput = {
     update: XOR<DepartmentUpdateWithoutEmployeesInput, DepartmentUncheckedUpdateWithoutEmployeesInput>
     create: XOR<DepartmentCreateWithoutEmployeesInput, DepartmentUncheckedCreateWithoutEmployeesInput>
@@ -81354,6 +83568,61 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"FinalSettlementWorksheet"> | Date | string
   }
 
+  export type EmployeeCareerHistoryUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: EmployeeCareerHistoryWhereUniqueInput
+    update: XOR<EmployeeCareerHistoryUpdateWithoutEmployeeInput, EmployeeCareerHistoryUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<EmployeeCareerHistoryCreateWithoutEmployeeInput, EmployeeCareerHistoryUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type EmployeeCareerHistoryUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: EmployeeCareerHistoryWhereUniqueInput
+    data: XOR<EmployeeCareerHistoryUpdateWithoutEmployeeInput, EmployeeCareerHistoryUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type EmployeeCareerHistoryUpdateManyWithWhereWithoutEmployeeInput = {
+    where: EmployeeCareerHistoryScalarWhereInput
+    data: XOR<EmployeeCareerHistoryUpdateManyMutationInput, EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type EmployeeCareerHistoryScalarWhereInput = {
+    AND?: EmployeeCareerHistoryScalarWhereInput | EmployeeCareerHistoryScalarWhereInput[]
+    OR?: EmployeeCareerHistoryScalarWhereInput[]
+    NOT?: EmployeeCareerHistoryScalarWhereInput | EmployeeCareerHistoryScalarWhereInput[]
+    id?: StringFilter<"EmployeeCareerHistory"> | string
+    employeeId?: StringFilter<"EmployeeCareerHistory"> | string
+    eventType?: StringFilter<"EmployeeCareerHistory"> | string
+    source?: StringFilter<"EmployeeCareerHistory"> | string
+    effectiveDate?: DateTimeFilter<"EmployeeCareerHistory"> | Date | string
+    reason?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    changesJson?: StringFilter<"EmployeeCareerHistory"> | string
+    departmentId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    departmentName?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    jobPositionId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    jobPositionName?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    cctCode?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    categoryCode?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    salaryScaleId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    salaryScaleName?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    basicSalary?: DecimalNullableFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    workShiftId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    workShiftName?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    isPartTime?: BoolFilter<"EmployeeCareerHistory"> | boolean
+    partTimePercentage?: DecimalNullableFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: DecimalNullableFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: DecimalNullableFilter<"EmployeeCareerHistory"> | Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    status?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    salaryDecreased?: BoolFilter<"EmployeeCareerHistory"> | boolean
+    statusRecord?: StringFilter<"EmployeeCareerHistory"> | string
+    voidedReason?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    voidedAt?: DateTimeNullableFilter<"EmployeeCareerHistory"> | Date | string | null
+    voidedBy?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    referenceId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    createdByUserId?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    createdByEmail?: StringNullableFilter<"EmployeeCareerHistory"> | string | null
+    createdAt?: DateTimeFilter<"EmployeeCareerHistory"> | Date | string
+  }
+
   export type EmployeeCreateWithoutPaymentMethodInput = {
     id?: string
     fileNumber: string
@@ -81410,6 +83679,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPaymentMethodInput = {
@@ -81468,6 +83738,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPaymentMethodInput = {
@@ -81494,6 +83765,258 @@ export namespace Prisma {
   export type EmployeeUpdateManyWithWhereWithoutPaymentMethodInput = {
     where: EmployeeScalarWhereInput
     data: XOR<EmployeeUpdateManyMutationInput, EmployeeUncheckedUpdateManyWithoutPaymentMethodInput>
+  }
+
+  export type EmployeeCreateWithoutCareerHistoryInput = {
+    id?: string
+    fileNumber: string
+    lastName: string
+    firstName: string
+    photo?: string | null
+    hireDate: Date | string
+    birthDate: Date | string
+    documentType?: string
+    documentNumber: string
+    cuil: string
+    gender?: string
+    street?: string | null
+    streetNumber?: string | null
+    floor?: string | null
+    apartment?: string | null
+    city?: string | null
+    postalCode?: string | null
+    province?: string | null
+    email?: string | null
+    phone?: string | null
+    status?: string
+    terminationDate?: Date | string | null
+    terminationReason?: string | null
+    contractModalityCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    payrollGroup?: string
+    isPartTime?: boolean
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string
+    partTimePercentage?: Decimal | DecimalJsLike | number | string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    hourlyRate?: Decimal | DecimalJsLike | number | string
+    cbu?: string | null
+    bankAccountType?: string | null
+    department?: DepartmentCreateNestedOneWithoutEmployeesInput
+    jobPosition?: JobPositionCreateNestedOneWithoutEmployeesInput
+    healthInsurance?: HealthInsuranceCreateNestedOneWithoutEmployeesInput
+    union?: UnionCreateNestedOneWithoutEmployeesInput
+    mutual?: MutualCreateNestedOneWithoutEmployeesInput
+    salaryScale?: SalaryScaleCreateNestedOneWithoutEmployeesInput
+    workShift?: WorkShiftCreateNestedOneWithoutEmployeesInput
+    paymentMethod?: PaymentMethodCreateNestedOneWithoutEmployeesInput
+    paySlips?: PaySlipCreateNestedManyWithoutEmployeeInput
+    relatives?: EmployeeRelativeCreateNestedManyWithoutEmployeeInput
+    assignedConcepts?: EmployeeConceptCreateNestedManyWithoutEmployeeInput
+    periodNovelties?: PeriodNoveltyCreateNestedManyWithoutEmployeeInput
+    embargoes?: EmployeeEmbargoCreateNestedManyWithoutEmployeeInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionCreateNestedManyWithoutEmployeeInput
+    otherIncomes?: EmployeeOtherIncomeCreateNestedManyWithoutEmployeeInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountCreateNestedManyWithoutEmployeeInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailCreateNestedManyWithoutEmployeeInput
+    incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
+    sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutCareerHistoryInput = {
+    id?: string
+    fileNumber: string
+    lastName: string
+    firstName: string
+    photo?: string | null
+    hireDate: Date | string
+    birthDate: Date | string
+    documentType?: string
+    documentNumber: string
+    cuil: string
+    gender?: string
+    street?: string | null
+    streetNumber?: string | null
+    floor?: string | null
+    apartment?: string | null
+    city?: string | null
+    postalCode?: string | null
+    province?: string | null
+    email?: string | null
+    phone?: string | null
+    status?: string
+    terminationDate?: Date | string | null
+    terminationReason?: string | null
+    departmentId?: string | null
+    jobPositionId?: string | null
+    healthInsuranceId?: string | null
+    unionId?: string | null
+    mutualId?: string | null
+    contractModalityCode?: string | null
+    salaryScaleId?: string | null
+    workShiftId?: string | null
+    paymentMethodId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    payrollGroup?: string
+    isPartTime?: boolean
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string
+    partTimePercentage?: Decimal | DecimalJsLike | number | string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    hourlyRate?: Decimal | DecimalJsLike | number | string
+    cbu?: string | null
+    bankAccountType?: string | null
+    paySlips?: PaySlipUncheckedCreateNestedManyWithoutEmployeeInput
+    relatives?: EmployeeRelativeUncheckedCreateNestedManyWithoutEmployeeInput
+    assignedConcepts?: EmployeeConceptUncheckedCreateNestedManyWithoutEmployeeInput
+    periodNovelties?: PeriodNoveltyUncheckedCreateNestedManyWithoutEmployeeInput
+    embargoes?: EmployeeEmbargoUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUncheckedCreateNestedManyWithoutEmployeeInput
+    otherIncomes?: EmployeeOtherIncomeUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedCreateNestedManyWithoutEmployeeInput
+    incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
+    sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutCareerHistoryInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutCareerHistoryInput, EmployeeUncheckedCreateWithoutCareerHistoryInput>
+  }
+
+  export type EmployeeUpsertWithoutCareerHistoryInput = {
+    update: XOR<EmployeeUpdateWithoutCareerHistoryInput, EmployeeUncheckedUpdateWithoutCareerHistoryInput>
+    create: XOR<EmployeeCreateWithoutCareerHistoryInput, EmployeeUncheckedCreateWithoutCareerHistoryInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutCareerHistoryInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutCareerHistoryInput, EmployeeUncheckedUpdateWithoutCareerHistoryInput>
+  }
+
+  export type EmployeeUpdateWithoutCareerHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileNumber?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    birthDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    documentNumber?: StringFieldUpdateOperationsInput | string
+    cuil?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    streetNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    floor?: NullableStringFieldUpdateOperationsInput | string | null
+    apartment?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payrollGroup?: StringFieldUpdateOperationsInput | string
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    weeklyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    partTimePercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hourlyRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: DepartmentUpdateOneWithoutEmployeesNestedInput
+    jobPosition?: JobPositionUpdateOneWithoutEmployeesNestedInput
+    healthInsurance?: HealthInsuranceUpdateOneWithoutEmployeesNestedInput
+    union?: UnionUpdateOneWithoutEmployeesNestedInput
+    mutual?: MutualUpdateOneWithoutEmployeesNestedInput
+    salaryScale?: SalaryScaleUpdateOneWithoutEmployeesNestedInput
+    workShift?: WorkShiftUpdateOneWithoutEmployeesNestedInput
+    paymentMethod?: PaymentMethodUpdateOneWithoutEmployeesNestedInput
+    paySlips?: PaySlipUpdateManyWithoutEmployeeNestedInput
+    relatives?: EmployeeRelativeUpdateManyWithoutEmployeeNestedInput
+    assignedConcepts?: EmployeeConceptUpdateManyWithoutEmployeeNestedInput
+    periodNovelties?: PeriodNoveltyUpdateManyWithoutEmployeeNestedInput
+    embargoes?: EmployeeEmbargoUpdateManyWithoutEmployeeNestedInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUpdateManyWithoutEmployeeNestedInput
+    otherIncomes?: EmployeeOtherIncomeUpdateManyWithoutEmployeeNestedInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUpdateManyWithoutEmployeeNestedInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUpdateManyWithoutEmployeeNestedInput
+    incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
+    sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutCareerHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileNumber?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    birthDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    documentNumber?: StringFieldUpdateOperationsInput | string
+    cuil?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    streetNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    floor?: NullableStringFieldUpdateOperationsInput | string | null
+    apartment?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
+    unionId?: NullableStringFieldUpdateOperationsInput | string | null
+    mutualId?: NullableStringFieldUpdateOperationsInput | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleId?: NullableStringFieldUpdateOperationsInput | string | null
+    workShiftId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMethodId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payrollGroup?: StringFieldUpdateOperationsInput | string
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    weeklyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    partTimePercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hourlyRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    paySlips?: PaySlipUncheckedUpdateManyWithoutEmployeeNestedInput
+    relatives?: EmployeeRelativeUncheckedUpdateManyWithoutEmployeeNestedInput
+    assignedConcepts?: EmployeeConceptUncheckedUpdateManyWithoutEmployeeNestedInput
+    periodNovelties?: PeriodNoveltyUncheckedUpdateManyWithoutEmployeeNestedInput
+    embargoes?: EmployeeEmbargoUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUncheckedUpdateManyWithoutEmployeeNestedInput
+    otherIncomes?: EmployeeOtherIncomeUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedUpdateManyWithoutEmployeeNestedInput
+    incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
+    sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutSalaryScaleInput = {
@@ -81552,6 +84075,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryScaleInput = {
@@ -81610,6 +84134,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryScaleInput = {
@@ -81909,6 +84434,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutRelativesInput = {
@@ -81967,6 +84493,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutRelativesInput = {
@@ -82064,6 +84591,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutRelativesInput = {
@@ -82122,6 +84650,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type KinshipUpsertWithoutRelativesInput = {
@@ -82633,6 +85162,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutAssignedConceptsInput = {
@@ -82691,6 +85221,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutAssignedConceptsInput = {
@@ -82864,6 +85395,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAssignedConceptsInput = {
@@ -82922,6 +85454,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ConceptUpsertWithoutAssignedEmployeesInput = {
@@ -83841,6 +86374,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPaySlipsInput = {
@@ -83899,6 +86433,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPaySlipsInput = {
@@ -84151,6 +86686,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPaySlipsInput = {
@@ -84209,6 +86745,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PaySlipItemUpsertWithWhereUniqueWithoutPaySlipInput = {
@@ -84812,6 +87349,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPeriodNoveltiesInput = {
@@ -84870,6 +87408,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPeriodNoveltiesInput = {
@@ -85110,6 +87649,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPeriodNoveltiesInput = {
@@ -85168,6 +87708,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ConceptUpsertWithoutPeriodNoveltiesInput = {
@@ -85331,6 +87872,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutEmbargoesInput = {
@@ -85389,6 +87931,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutEmbargoesInput = {
@@ -85485,6 +88028,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutEmbargoesInput = {
@@ -85543,6 +88087,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeEmbargoConceptUpsertWithWhereUniqueWithoutEmbargoInput = {
@@ -85917,6 +88462,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutIncomeTaxDeductionsInput = {
@@ -85975,6 +88521,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutIncomeTaxDeductionsInput = {
@@ -86049,6 +88596,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutIncomeTaxDeductionsInput = {
@@ -86107,6 +88655,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutOtherIncomesInput = {
@@ -86165,6 +88714,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutOtherIncomesInput = {
@@ -86223,6 +88773,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutOtherIncomesInput = {
@@ -86297,6 +88848,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutOtherIncomesInput = {
@@ -86355,6 +88907,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutIncomeTaxPaymentsOnAccountInput = {
@@ -86413,6 +88966,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutIncomeTaxPaymentsOnAccountInput = {
@@ -86471,6 +89025,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutIncomeTaxPaymentsOnAccountInput = {
@@ -86545,6 +89100,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutIncomeTaxPaymentsOnAccountInput = {
@@ -86603,6 +89159,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type IncomeTaxSettlementDetailCreateWithoutSettlementInput = {
@@ -86776,6 +89333,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutIncomeTaxSettlementDetailsInput = {
@@ -86834,6 +89392,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutIncomeTaxSettlementDetailsInput = {
@@ -86957,6 +89516,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutIncomeTaxSettlementDetailsInput = {
@@ -87015,6 +89575,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeIncidentCreateWithoutIncidentTypeInput = {
@@ -87175,6 +89736,7 @@ export namespace Prisma {
     incomeTaxSettlementDetails?: IncomeTaxSettlementDetailCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutIncidentsInput = {
@@ -87233,6 +89795,7 @@ export namespace Prisma {
     incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutIncidentsInput = {
@@ -87358,6 +89921,7 @@ export namespace Prisma {
     incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutIncidentsInput = {
@@ -87416,6 +89980,7 @@ export namespace Prisma {
     incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type IncidentTypeUpsertWithoutIncidentsInput = {
@@ -87535,6 +90100,7 @@ export namespace Prisma {
     incomeTaxSettlementDetails?: IncomeTaxSettlementDetailCreateNestedManyWithoutEmployeeInput
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutSanctionsInput = {
@@ -87593,6 +90159,7 @@ export namespace Prisma {
     incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedCreateNestedManyWithoutEmployeeInput
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutSanctionsInput = {
@@ -87718,6 +90285,7 @@ export namespace Prisma {
     incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUpdateManyWithoutEmployeeNestedInput
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSanctionsInput = {
@@ -87776,6 +90344,7 @@ export namespace Prisma {
     incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedUpdateManyWithoutEmployeeNestedInput
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type SanctionTypeUpsertWithoutSanctionsInput = {
@@ -88078,6 +90647,7 @@ export namespace Prisma {
     incomeTaxSettlementDetails?: IncomeTaxSettlementDetailCreateNestedManyWithoutEmployeeInput
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutFinalSettlementWorksheetsInput = {
@@ -88136,6 +90706,7 @@ export namespace Prisma {
     incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedCreateNestedManyWithoutEmployeeInput
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutFinalSettlementWorksheetsInput = {
@@ -88277,6 +90848,7 @@ export namespace Prisma {
     incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUpdateManyWithoutEmployeeNestedInput
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutFinalSettlementWorksheetsInput = {
@@ -88335,6 +90907,7 @@ export namespace Prisma {
     incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedUpdateManyWithoutEmployeeNestedInput
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PayrollPeriodCreateWithoutRetroactiveAdjustmentRunsInput = {
@@ -88567,6 +91140,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutDepartmentInput = {
@@ -88625,6 +91199,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutDepartmentInput = {
@@ -88775,6 +91350,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutJobPositionInput = {
@@ -88833,6 +91409,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutJobPositionInput = {
@@ -89047,6 +91624,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutWorkShiftInput = {
@@ -89105,6 +91683,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutWorkShiftInput = {
@@ -89255,6 +91834,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutHealthInsuranceInput = {
@@ -89313,6 +91893,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutHealthInsuranceInput = {
@@ -89487,6 +92068,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutUnionInput = {
@@ -89545,6 +92127,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutUnionInput = {
@@ -89719,6 +92302,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutMutualInput = {
@@ -89777,6 +92361,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutMutualInput = {
@@ -90053,6 +92638,41 @@ export namespace Prisma {
     appliedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type EmployeeCareerHistoryCreateManyEmployeeInput = {
+    id?: string
+    eventType: string
+    source: string
+    effectiveDate: Date | string
+    reason?: string | null
+    changesJson: string
+    departmentId?: string | null
+    departmentName?: string | null
+    jobPositionId?: string | null
+    jobPositionName?: string | null
+    cctCode?: string | null
+    categoryCode?: string | null
+    salaryScaleId?: string | null
+    salaryScaleName?: string | null
+    basicSalary?: Decimal | DecimalJsLike | number | string | null
+    workShiftId?: string | null
+    workShiftName?: string | null
+    isPartTime?: boolean
+    partTimePercentage?: Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: string | null
+    status?: string | null
+    salaryDecreased?: boolean
+    statusRecord?: string
+    voidedReason?: string | null
+    voidedAt?: Date | string | null
+    voidedBy?: string | null
+    referenceId?: string | null
+    createdByUserId?: string | null
+    createdByEmail?: string | null
+    createdAt?: Date | string
   }
 
   export type PaySlipUpdateWithoutEmployeeInput = {
@@ -90755,6 +93375,111 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type EmployeeCareerHistoryUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    effectiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    changesJson?: StringFieldUpdateOperationsInput | string
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionName?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleId?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleName?: NullableStringFieldUpdateOperationsInput | string | null
+    basicSalary?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    workShiftId?: NullableStringFieldUpdateOperationsInput | string | null
+    workShiftName?: NullableStringFieldUpdateOperationsInput | string | null
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    partTimePercentage?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryDecreased?: BoolFieldUpdateOperationsInput | boolean
+    statusRecord?: StringFieldUpdateOperationsInput | string
+    voidedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    voidedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmployeeCareerHistoryUncheckedUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    effectiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    changesJson?: StringFieldUpdateOperationsInput | string
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionName?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleId?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleName?: NullableStringFieldUpdateOperationsInput | string | null
+    basicSalary?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    workShiftId?: NullableStringFieldUpdateOperationsInput | string | null
+    workShiftName?: NullableStringFieldUpdateOperationsInput | string | null
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    partTimePercentage?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryDecreased?: BoolFieldUpdateOperationsInput | boolean
+    statusRecord?: StringFieldUpdateOperationsInput | string
+    voidedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    voidedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    source?: StringFieldUpdateOperationsInput | string
+    effectiveDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    changesJson?: StringFieldUpdateOperationsInput | string
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentName?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionName?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleId?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleName?: NullableStringFieldUpdateOperationsInput | string | null
+    basicSalary?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    workShiftId?: NullableStringFieldUpdateOperationsInput | string | null
+    workShiftName?: NullableStringFieldUpdateOperationsInput | string | null
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    partTimePercentage?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    weeklyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    monthlyWorkingHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryDecreased?: BoolFieldUpdateOperationsInput | boolean
+    statusRecord?: StringFieldUpdateOperationsInput | string
+    voidedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    voidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    voidedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type EmployeeCreateManyPaymentMethodInput = {
     id?: string
     fileNumber: string
@@ -90857,6 +93582,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPaymentMethodInput = {
@@ -90915,6 +93641,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutPaymentMethodInput = {
@@ -91078,6 +93805,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryScaleInput = {
@@ -91136,6 +93864,7 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutSalaryScaleInput = {

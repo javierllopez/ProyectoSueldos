@@ -776,10 +776,11 @@ async function executeClosingTransaction(tenantPrisma, { fiscalPeriodId = null, 
 
       const terminatedEmployeesAudit = [];
       const terminatedEmpIds = [];
+      const terminatedCareerRows = [];
       for (let i = 0; i < evaluation.terminationsPreview.length; i += 20) {
         const chunk = evaluation.terminationsPreview.slice(i, i + 20);
         await Promise.all(
-          chunk.map((t) => {
+          chunk.map(async (t) => {
             const rowOverride = terminationReasonOverrideMap.get(t.employeeId) || '';
             const effectiveTerminationReason = normalizeBriefTerminationReason(
               rowOverride ||
@@ -797,16 +798,74 @@ async function executeClosingTransaction(tenantPrisma, { fiscalPeriodId = null, 
               sourcePeriodId: t.sourcePeriodId,
               sourceSettlementName: t.sourceSettlementName,
             });
-            return tx.employee.update({
+            const updatedEmp = await tx.employee.update({
               where: { id: t.employeeId },
               data: {
                 status: 'INACTIVE',
                 terminationDate: t.proposedTerminationDate,
                 terminationReason: effectiveTerminationReason,
               },
+              include: {
+                department: { select: { name: true } },
+                jobPosition: { select: { name: true, cctCode: true, categoryCode: true } },
+                salaryScale: { select: { name: true } },
+                workShift: { select: { name: true } },
+              },
             });
+
+            if (t.previousStatus !== 'INACTIVE') {
+              terminatedCareerRows.push({
+                id: crypto.randomUUID(),
+                employeeId: t.employeeId,
+                eventType: 'BAJA',
+                source: 'FINAL_SETTLEMENT',
+                effectiveDate: t.proposedTerminationDate,
+                reason: effectiveTerminationReason || 'Baja por cierre de Liquidación Final',
+                changesJson: JSON.stringify([
+                  {
+                    field: 'status',
+                    label: 'Estado Laboral',
+                    prevId: t.previousStatus || 'ACTIVE',
+                    prevLabel: t.previousStatus || 'ACTIVE',
+                    newId: 'INACTIVE',
+                    newLabel: 'INACTIVE',
+                  },
+                ]),
+                departmentId: updatedEmp?.departmentId || null,
+                departmentName: updatedEmp?.department?.name || null,
+                jobPositionId: updatedEmp?.jobPositionId || null,
+                jobPositionName: updatedEmp?.jobPosition?.name || null,
+                cctCode: updatedEmp?.jobPosition?.cctCode || null,
+                categoryCode: updatedEmp?.jobPosition?.categoryCode || null,
+                salaryScaleId: updatedEmp?.salaryScaleId || null,
+                salaryScaleName: updatedEmp?.salaryScale?.name || null,
+                basicSalary: updatedEmp?.basicSalary !== undefined ? Number(updatedEmp.basicSalary) : 0,
+                workShiftId: updatedEmp?.workShiftId || null,
+                workShiftName: updatedEmp?.workShift?.name || null,
+                isPartTime: Boolean(updatedEmp?.isPartTime),
+                partTimePercentage:
+                  updatedEmp?.partTimePercentage !== undefined ? Number(updatedEmp.partTimePercentage) : 100,
+                weeklyWorkingHours:
+                  updatedEmp?.weeklyWorkingHours !== undefined ? Number(updatedEmp.weeklyWorkingHours) : 48,
+                monthlyWorkingHours:
+                  updatedEmp?.monthlyWorkingHours !== undefined ? Number(updatedEmp.monthlyWorkingHours) : 200,
+                contractModalityCode: updatedEmp?.contractModalityCode || null,
+                status: 'INACTIVE',
+                salaryDecreased: false,
+                statusRecord: 'ACTIVE',
+                referenceId: t.sourcePeriodId || periodId || null,
+                createdByUserId: userMeta.closedBy || null,
+                createdByEmail: userMeta.closedByName || null,
+              });
+            }
+
+            return updatedEmp;
           })
         );
+      }
+
+      if (tx.employeeCareerHistory?.createMany && terminatedCareerRows.length > 0) {
+        await tx.employeeCareerHistory.createMany({ data: terminatedCareerRows });
       }
 
       // 5. Procesos adicionales configurados (embargos en egresados, conceptos vencidos, Ganancias)

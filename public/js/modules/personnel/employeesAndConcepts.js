@@ -4,6 +4,7 @@ import {
   formatCuit,
   BCRA_BANK_CODES,
   getCbuBankName,
+  validateCbu,
   isValidCbu,
   formatNumber,
   escapeHtml,
@@ -548,6 +549,8 @@ class MixinMethods {
     const cbuStatus = document.getElementById('employee-cbu-status');
     const cbuFeedback = document.getElementById('employee-cbu-feedback');
     const cbuBadge = document.getElementById('employee-cbu-bank-badge');
+    const cvuWarningBox = document.getElementById('employee-cvu-warning-box');
+    const legacyBanner = document.getElementById('employee-legacy-cbu-banner');
     if (!cbuInput) return;
 
     const val = cbuInput.value.replace(/\D/g, '');
@@ -564,31 +567,59 @@ class MixinMethods {
         cbuBadge.className = 'badge bg-secondary-lt font-monospace';
         cbuBadge.textContent = 'Sin C.B.U.';
       }
+      if (cvuWarningBox) cvuWarningBox.classList.add('d-none');
+      if (legacyBanner) legacyBanner.classList.add('d-none');
       return;
     }
 
-    const bankName = getCbuBankName(val);
+    const check = validateCbu(val);
+    const bankName = check.bankName || getCbuBankName(val);
+    const isLegacyUntouched = Boolean(
+      document.getElementById('employee-form-id')?.value &&
+      this._initialEmployeeCbu &&
+      val === this._initialEmployeeCbu &&
+      !check.valid
+    );
+
+    if (legacyBanner) {
+      legacyBanner.classList.toggle('d-none', !isLegacyUntouched);
+    }
 
     if (val.length === 22) {
-      if (isValidCbu(val)) {
-        cbuInput.classList.remove('is-invalid');
-        cbuInput.classList.add('is-valid');
-        if (cbuStatus) cbuStatus.innerHTML = '<i class="ti ti-check text-success"></i>';
-        if (cbuFeedback) {
-          cbuFeedback.className = 'valid-feedback d-block';
-          cbuFeedback.innerHTML = `✓ C.B.U. válido (${escapeHtml(bankName || 'Entidad Bancaria')})`;
-        }
-        if (cbuBadge) {
-          cbuBadge.className = 'badge bg-success-lt font-monospace';
-          cbuBadge.innerHTML = `<i class="ti ti-building-bank me-1"></i>${escapeHtml(bankName || 'Banco Oficial')}`;
+      if (check.valid) {
+        if (cvuWarningBox) cvuWarningBox.classList.toggle('d-none', !check.isCvu);
+        if (check.isCvu) {
+          cbuInput.classList.remove('is-invalid', 'is-valid');
+          if (cbuStatus) cbuStatus.innerHTML = '<i class="ti ti-alert-triangle text-warning"></i>';
+          if (cbuFeedback) {
+            cbuFeedback.className = 'form-hint text-warning fw-bold';
+            cbuFeedback.innerHTML = `⚠ CVU válida (${escapeHtml(bankName)}) — Revisar restricción Art. 124 L.C.T.`;
+          }
+          if (cbuBadge) {
+            cbuBadge.className = 'badge bg-warning-lt text-warning font-monospace';
+            cbuBadge.innerHTML = `<i class="ti ti-wallet me-1"></i>CVU · ${escapeHtml(bankName)}`;
+          }
+        } else {
+          cbuInput.classList.remove('is-invalid');
+          cbuInput.classList.add('is-valid');
+          if (cbuStatus) cbuStatus.innerHTML = '<i class="ti ti-check text-success"></i>';
+          if (cbuFeedback) {
+            cbuFeedback.className = 'valid-feedback d-block';
+            cbuFeedback.innerHTML = `✓ C.B.U. válido — [${escapeHtml(check.bankCode)}] ${escapeHtml(bankName || 'Entidad Bancaria')} · Suc. ${escapeHtml(check.branchCode || '—')}`;
+          }
+          if (cbuBadge) {
+            cbuBadge.className = 'badge bg-success-lt font-monospace';
+            cbuBadge.innerHTML = `<i class="ti ti-building-bank me-1"></i>${escapeHtml(bankName || 'Banco Oficial')}`;
+          }
         }
       } else {
+        if (cvuWarningBox) cvuWarningBox.classList.add('d-none');
         cbuInput.classList.remove('is-valid');
         cbuInput.classList.add('is-invalid');
         if (cbuStatus) cbuStatus.innerHTML = '<i class="ti ti-x text-danger"></i>';
         if (cbuFeedback) {
           cbuFeedback.className = 'invalid-feedback d-block';
-          cbuFeedback.textContent = '✗ Dígitos verificadores de C.B.U. incorrectos (Algoritmo B.C.R.A.)';
+          cbuFeedback.textContent = `✗ ${check.errorMessage || 'Dígitos verificadores de C.B.U. incorrectos (Algoritmo B.C.R.A.)'}`;
         }
         if (cbuBadge) {
           cbuBadge.className = 'badge bg-danger-lt font-monospace';
@@ -596,6 +627,7 @@ class MixinMethods {
         }
       }
     } else {
+      if (cvuWarningBox) cvuWarningBox.classList.add('d-none');
       cbuInput.classList.remove('is-valid', 'is-invalid');
       if (cbuStatus) cbuStatus.innerHTML = '<i class="ti ti-credit-card text-warning"></i>';
       if (cbuFeedback) {
@@ -604,7 +636,7 @@ class MixinMethods {
       }
       if (cbuBadge) {
         if (val.length >= 3 && bankName) {
-          cbuBadge.className = 'badge bg-info-lt font-monospace';
+          cbuBadge.className = val.startsWith('000') ? 'badge bg-warning-lt text-warning font-monospace' : 'badge bg-info-lt font-monospace';
           cbuBadge.textContent = bankName;
         } else {
           cbuBadge.className = 'badge bg-secondary-lt font-monospace';
@@ -1490,7 +1522,12 @@ class MixinMethods {
     if (btnRemovePhoto) btnRemovePhoto.classList.add('d-none');
 
     const cuilInput = document.getElementById('employee-input-cuil');
-    if (cuilInput) cuilInput.classList.remove('is-valid', 'is-invalid');
+    if (cuilInput) {
+      cuilInput.classList.remove('is-valid', 'is-invalid');
+      delete cuilInput.dataset.autosuggested;
+    }
+    const docNumInputNew = document.getElementById('employee-input-doc-number');
+    if (docNumInputNew) delete docNumInputNew.dataset.autosuggested;
     const cuilStatus = document.getElementById('employee-cuil-status');
     if (cuilStatus) cuilStatus.innerHTML = '<i class="ti ti-id"></i>';
     const cuilFeedback = document.getElementById('employee-cuil-feedback');
@@ -1498,6 +1535,12 @@ class MixinMethods {
       cuilFeedback.className = 'form-hint';
       cuilFeedback.textContent = '11 dígitos numéricos sin guiones.';
     }
+
+    this._initialEmployeeCbu = null;
+    const cvuAllowCheckNew = document.getElementById('employee-input-allow-cvu-exception');
+    if (cvuAllowCheckNew) cvuAllowCheckNew.checked = false;
+    document.getElementById('employee-cvu-warning-box')?.classList.add('d-none');
+    document.getElementById('employee-legacy-cbu-banner')?.classList.add('d-none');
 
     this.currentEmployeeRelatives = [];
     this.renderEmployeeRelativesTable();
@@ -1550,6 +1593,9 @@ class MixinMethods {
     this.updateEmployeeEncuadrePreview('');
     this.updateEmployeeMapPreview();
     this.resetEmployeeDisciplinaryHistoryTab?.();
+    this.captureInitialCareerSnapshot?.(null);
+    this.resetCareerHistoryTab?.();
+    this._refreshEmpIdentityUI?.({ triggerAutoFill: false });
 
     const firstTab = document.getElementById('tab-btn-emp-personal');
     if (firstTab && window.bootstrap?.Tab) {
@@ -1667,6 +1713,11 @@ class MixinMethods {
     this.updateEmployeeJornadaBadge();
 
     // Cargar CBU y Tipo de Cuenta Bancaria
+    this._initialEmployeeCbu = fullEmp.cbu ? String(fullEmp.cbu).replace(/\D/g, '') : null;
+    const cvuAllowCheckEdit = document.getElementById('employee-input-allow-cvu-exception');
+    if (cvuAllowCheckEdit) {
+      cvuAllowCheckEdit.checked = Boolean(this._initialEmployeeCbu && this._initialEmployeeCbu.startsWith('000'));
+    }
     const cbuInputEdit = document.getElementById('employee-input-cbu');
     if (cbuInputEdit) {
       cbuInputEdit.value = fullEmp.cbu || '';
@@ -1676,6 +1727,11 @@ class MixinMethods {
       acctTypeSelectEdit.value = fullEmp.bankAccountType || 'CAJA_AHORRO_PESOS';
     }
     this.updateCbuValidationUI();
+
+    const cuilEditEl = document.getElementById('employee-input-cuil');
+    if (cuilEditEl) delete cuilEditEl.dataset.autosuggested;
+    const docEditEl = document.getElementById('employee-input-doc-number');
+    if (docEditEl) delete docEditEl.dataset.autosuggested;
 
     const empShiftId = fullEmp.workShiftId || fullEmp.workShift?.id || '';
     const empPaymentMethodId = fullEmp.paymentMethodId || fullEmp.paymentMethod?.id || '';
@@ -1694,6 +1750,13 @@ class MixinMethods {
     this.updateEmployeeEncuadrePreview(fullEmp.jobPositionId);
     this.updateEmployeeMapPreview();
     this.loadEmployeeDisciplinaryHistoryTab?.(fullEmp.id);
+    this.captureInitialCareerSnapshot?.(fullEmp);
+    this.invalidateCareerHistoryCache?.(fullEmp.id);
+    this._refreshEmpIdentityUI?.({ triggerAutoFill: false });
+    const careerTbody = document.getElementById('emp-career-history-tbody');
+    if (careerTbody) {
+      careerTbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-muted">Abrí esta pestaña para consultar el historial laboral del colaborador.</td></tr>';
+    }
 
     const firstTab = document.getElementById('tab-btn-emp-personal');
     if (firstTab && window.bootstrap?.Tab) {

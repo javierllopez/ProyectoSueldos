@@ -265,6 +265,7 @@ model Employee {
   incidents                     EmployeeIncident[]
   sanctions                     EmployeeSanction[]
   finalSettlementWorksheets     FinalSettlementWorksheet[]
+  careerHistory                 EmployeeCareerHistory[]
 
   @@index([departmentId])
   @@index([jobPositionId])
@@ -289,6 +290,49 @@ model PaymentMethod {
   employees   Employee[]
 
   @@map("payment_methods")
+}
+
+model EmployeeCareerHistory {
+  id                   String    @id @default(uuid())
+  employeeId           String    @map("employee_id")
+  eventType            String    @map("event_type") @db.VarChar(40)
+  source               String    @map("source") @db.VarChar(40)
+  effectiveDate        DateTime  @map("effective_date")
+  reason               String?   @map("reason") @db.VarChar(500)
+  changesJson          String    @map("changes_json") @db.Text
+  departmentId         String?   @map("department_id") @db.VarChar(191)
+  departmentName       String?   @map("department_name") @db.VarChar(191)
+  jobPositionId        String?   @map("job_position_id") @db.VarChar(191)
+  jobPositionName      String?   @map("job_position_name") @db.VarChar(191)
+  cctCode              String?   @map("cct_code") @db.VarChar(50)
+  categoryCode         String?   @map("category_code") @db.VarChar(50)
+  salaryScaleId        String?   @map("salary_scale_id") @db.VarChar(191)
+  salaryScaleName      String?   @map("salary_scale_name") @db.VarChar(191)
+  basicSalary          Decimal?  @map("basic_salary") @db.Decimal(12, 2)
+  workShiftId          String?   @map("work_shift_id") @db.VarChar(191)
+  workShiftName        String?   @map("work_shift_name") @db.VarChar(191)
+  isPartTime           Boolean   @default(false) @map("is_part_time")
+  partTimePercentage   Decimal?  @map("part_time_percentage") @db.Decimal(5, 2)
+  weeklyWorkingHours   Decimal?  @map("weekly_working_hours") @db.Decimal(5, 2)
+  monthlyWorkingHours  Decimal?  @map("monthly_working_hours") @db.Decimal(6, 2)
+  contractModalityCode String?   @map("contract_modality_code") @db.VarChar(50)
+  status               String?   @map("status") @db.VarChar(30)
+  salaryDecreased      Boolean   @default(false) @map("salary_decreased")
+  statusRecord         String    @default("ACTIVE") @map("status_record") @db.VarChar(20)
+  voidedReason         String?   @map("voided_reason") @db.VarChar(300)
+  voidedAt             DateTime? @map("voided_at")
+  voidedBy             String?   @map("voided_by") @db.VarChar(191)
+  referenceId          String?   @map("reference_id") @db.VarChar(191)
+  createdByUserId      String?   @map("created_by_user_id") @db.VarChar(191)
+  createdByEmail       String?   @map("created_by_email") @db.VarChar(191)
+  createdAt            DateTime  @default(now()) @map("created_at")
+
+  employee             Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([employeeId, effectiveDate])
+  @@index([eventType])
+  @@index([referenceId])
+  @@map("employee_career_history")
 }
 
 model SalaryScale {

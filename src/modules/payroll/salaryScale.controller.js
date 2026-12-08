@@ -19,7 +19,8 @@ export async function create(req, res) {
 }
 
 export async function update(req, res) {
-  const result = await salaryScaleService.updateSalaryScale(req.tenantPrisma, req.params.id, req.body);
+  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  const result = await salaryScaleService.updateSalaryScale(req.tenantPrisma, req.params.id, req.body, actor);
   res.status(200).json({
     data: result,
     message: 'Nómina actualizada exitosamente',
@@ -37,7 +38,8 @@ export async function previewMassIncrease(req, res) {
 }
 
 export async function applyMassIncrease(req, res) {
-  const result = await salaryScaleService.applyMassScaleIncrease(req.tenantPrisma, req.body);
+  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  const result = await salaryScaleService.applyMassScaleIncrease(req.tenantPrisma, req.body, actor);
   res.status(200).json({
     data: result,
     message: `Aumento masivo aplicado con éxito a ${result.updatedScalesCount} nómina(s) y ${result.totalEmployeesUpdated} colaborador(es)`,

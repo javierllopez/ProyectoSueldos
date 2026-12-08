@@ -9,6 +9,7 @@ import {
   extractScalePeriodYearMonth,
   resolveSalaryScaleAmountForPeriod,
 } from './payroll.calculator.js';
+import { recordBulkScaleCareerEvents } from '../employees/services/employeeCareerHistory.service.js';
 
 /**
  * Determina el período de referencia vigente:
@@ -181,7 +182,7 @@ function enrichScalePeriodStatus(period, refYM, closedYMSet) {
  */
 export async function validateAndSyncSalaryScalesForPeriod(
   tenantPrisma,
-  { year, month, requireExplicitPeriodMatch = false } = {}
+  { year, month, requireExplicitPeriodMatch = false, actor = null } = {}
 ) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
@@ -193,7 +194,7 @@ export async function validateAndSyncSalaryScalesForPeriod(
   const targetYM = refPeriod.ym;
   const mm = String(refPeriod.month).padStart(2, '0');
 
-  const [scales, activeEmployees] = await Promise.all([
+  const [scales, nonInactiveEmployees] = await Promise.all([
     tenantPrisma.salaryScale.findMany({
       where: { deletedAt: null },
       include: {
@@ -204,17 +205,28 @@ export async function validateAndSyncSalaryScalesForPeriod(
       orderBy: [{ name: 'asc' }],
     }),
     tenantPrisma.employee.findMany({
-      where: { deletedAt: null, status: 'ACTIVE' },
+      where: { deletedAt: null, status: { not: 'INACTIVE' } },
       select: {
         id: true,
         fileNumber: true,
         firstName: true,
         lastName: true,
+        departmentId: true,
+        jobPositionId: true,
         salaryScaleId: true,
+        workShiftId: true,
+        isPartTime: true,
+        partTimePercentage: true,
+        weeklyWorkingHours: true,
+        monthlyWorkingHours: true,
+        contractModalityCode: true,
+        status: true,
         basicSalary: true,
       },
     }),
   ]);
+
+  const activeEmployees = nonInactiveEmployees.filter((e) => e.status === 'ACTIVE');
 
   const validScaleIds = new Set(scales.map((s) => s.id));
   const activeCountByScaleId = new Map();
@@ -280,41 +292,61 @@ export async function validateAndSyncSalaryScalesForPeriod(
 
   let syncedScales = 0;
   let syncedEmployees = 0;
-  const syncOps = [];
+  const scalesToUpdate = [];
+  const scaleIdsToSyncEmployees = [];
+  const scalesById = new Map();
+  const targetAmountsByScaleId = new Map();
+  const referenceIdByScaleId = new Map();
 
   for (const scale of scales) {
     const effectiveAmount = resolveSalaryScaleAmountForPeriod(scale, refPeriod.year, refPeriod.month);
     const nominalAmount = Number(scale.amount || 0);
     const scaleNeedsUpdate = Math.abs(nominalAmount - effectiveAmount) > 0.009;
-    const hasOutdatedEmployees = activeEmployees.some(
+    const outdatedNonInactive = nonInactiveEmployees.filter(
       (e) => e.salaryScaleId === scale.id && Math.abs(Number(e.basicSalary || 0) - effectiveAmount) > 0.009
     );
 
+    scalesById.set(scale.id, scale);
+    targetAmountsByScaleId.set(scale.id, effectiveAmount);
+    referenceIdByScaleId.set(scale.id, `SCALE_SYNC:${refPeriod.year}-${mm}:${scale.id}`);
+
     if (scaleNeedsUpdate) {
       syncedScales += 1;
-      syncOps.push(
-        tenantPrisma.salaryScale.update({
-          where: { id: scale.id },
-          data: { amount: effectiveAmount },
-        })
-      );
+      scalesToUpdate.push({ id: scale.id, amount: effectiveAmount });
     }
 
-    if (scaleNeedsUpdate || hasOutdatedEmployees) {
-      syncedEmployees += activeEmployees.filter(
-        (e) => e.salaryScaleId === scale.id && Math.abs(Number(e.basicSalary || 0) - effectiveAmount) > 0.009
-      ).length;
-      syncOps.push(
-        tenantPrisma.employee.updateMany({
-          where: { salaryScaleId: scale.id, deletedAt: null },
-          data: { basicSalary: effectiveAmount },
-        })
-      );
+    if (scaleNeedsUpdate || outdatedNonInactive.length > 0) {
+      syncedEmployees += outdatedNonInactive.length;
+      scaleIdsToSyncEmployees.push({ scaleId: scale.id, amount: effectiveAmount });
     }
   }
 
-  if (syncOps.length > 0) {
-    await Promise.all(syncOps);
+  if (scalesToUpdate.length > 0 || scaleIdsToSyncEmployees.length > 0) {
+    await tenantPrisma.$transaction(async (tx) => {
+      for (const sUpd of scalesToUpdate) {
+        await tx.salaryScale.update({
+          where: { id: sUpd.id },
+          data: { amount: sUpd.amount },
+        });
+      }
+      for (const empSync of scaleIdsToSyncEmployees) {
+        await tx.employee.updateMany({
+          where: { salaryScaleId: empSync.scaleId, deletedAt: null, status: { not: 'INACTIVE' } },
+          data: { basicSalary: empSync.amount },
+        });
+      }
+      await recordBulkScaleCareerEvents(tx, {
+        employeesBefore: nonInactiveEmployees,
+        scalesById,
+        targetAmountsByScaleId,
+        effectiveDate: new Date(Date.UTC(refPeriod.year, refPeriod.month - 1, 1, 12, 0, 0)),
+        source: 'SCALE_PERIOD_SYNC',
+        reason: `Sincronización paritaria de nómina período ${mm}/${refPeriod.year}`,
+        referenceIdByScaleId,
+        deduplicateByReference: true,
+        actor,
+      });
+    });
   }
 
   return {
@@ -517,7 +549,7 @@ export async function createSalaryScale(tenantPrisma, data) {
 /**
  * Actualiza una nómina y sincroniza en cascada el sueldo básico de los colaboradores asociados.
  */
-export async function updateSalaryScale(tenantPrisma, id, data) {
+export async function updateSalaryScale(tenantPrisma, id, data, actor = null) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
   const existing = await tenantPrisma.salaryScale.findFirst({
@@ -548,14 +580,47 @@ export async function updateSalaryScale(tenantPrisma, id, data) {
 
   const updated = await hydrateSalaryScale(rawUpdated);
 
-  // Si se modificó el monto, sincronizar los básicos de todos los colaboradores asignados
+  // Si se modificó el monto, sincronizar los básicos de todos los colaboradores asignados y registrar trayectoria laboral
   let affectedEmployeesCount = 0;
   if (data.amount !== undefined) {
-    const updateResult = await tenantPrisma.employee.updateMany({
+    const newAmount = Number(data.amount);
+    const affectedBefore = await tenantPrisma.employee.findMany({
       where: { salaryScaleId: id, deletedAt: null },
-      data: { basicSalary: Number(data.amount) },
+      select: {
+        id: true,
+        departmentId: true,
+        jobPositionId: true,
+        salaryScaleId: true,
+        workShiftId: true,
+        basicSalary: true,
+        isPartTime: true,
+        partTimePercentage: true,
+        weeklyWorkingHours: true,
+        monthlyWorkingHours: true,
+        contractModalityCode: true,
+        status: true,
+      },
     });
-    affectedEmployeesCount = updateResult.count;
+
+    await tenantPrisma.$transaction(async (tx) => {
+      const updateResult = await tx.employee.updateMany({
+        where: { salaryScaleId: id, deletedAt: null },
+        data: { basicSalary: newAmount },
+      });
+      affectedEmployeesCount = updateResult.count;
+
+      if (affectedBefore.length > 0) {
+        await recordBulkScaleCareerEvents(tx, {
+          employeesBefore: affectedBefore,
+          scalesById: new Map([[id, rawUpdated]]),
+          targetAmountsByScaleId: new Map([[id, newAmount]]),
+          effectiveDate: new Date(),
+          source: 'SALARY_SCALE_UPDATE',
+          reason: `Actualización de nómina "${rawUpdated.name}"`,
+          actor,
+        });
+      }
+    });
   }
 
   return {
@@ -780,7 +845,7 @@ export async function previewMassScaleIncrease(tenantPrisma, options) {
  * Aplica en transacción el aumento masivo multi-período a las nóminas, guarda las vigencias en salary_scale_periods
  * y sincroniza el sueldo básico nominal de las nóminas y empleados según el período fiscal abierto.
  */
-export async function applyMassScaleIncrease(tenantPrisma, options) {
+export async function applyMassScaleIncrease(tenantPrisma, options, actor = null) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
   const normalizedPeriods = normalizeMassIncreasePeriods(options);
@@ -815,8 +880,29 @@ export async function applyMassScaleIncrease(tenantPrisma, options) {
 
   const refYM = refPeriod.ym;
   const batchId = crypto.randomUUID();
+  const scaleIdsList = scales.map((s) => s.id);
+  const employeesBefore = await tenantPrisma.employee.findMany({
+    where: { salaryScaleId: { in: scaleIdsList }, deletedAt: null },
+    select: {
+      id: true,
+      departmentId: true,
+      jobPositionId: true,
+      salaryScaleId: true,
+      workShiftId: true,
+      basicSalary: true,
+      isPartTime: true,
+      partTimePercentage: true,
+      weeklyWorkingHours: true,
+      monthlyWorkingHours: true,
+      contractModalityCode: true,
+      status: true,
+    },
+  });
+  const scalesById = new Map(scales.map((s) => [s.id, s]));
+  const targetAmountsByScaleId = new Map();
 
-  const operations = [];
+  const scalePeriodOps = [];
+  const scaleUpdateOps = [];
   const changes = [];
   let totalEmployeesUpdated = 0;
 
@@ -883,53 +969,62 @@ export async function applyMassScaleIncrease(tenantPrisma, options) {
       const startWindow = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate(), 0, 0, 0, 0);
       const endWindow = new Date(toDate.getFullYear(), toDate.getMonth(), toDate.getDate(), 23, 59, 59, 999);
 
-      operations.push(
-        tenantPrisma.salaryScalePeriod.deleteMany({
-          where: {
-            salaryScaleId: scale.id,
-            validFrom: { lte: endWindow },
-            validTo: { gte: startWindow },
-          },
-        })
-      );
-
-      operations.push(
-        tenantPrisma.salaryScalePeriod.create({
-          data: {
-            id: crypto.randomUUID(),
-            salaryScaleId: scale.id,
-            validFrom: fromDate,
-            validTo: toDate,
-            amount: pv.newAmount,
-            increaseType: pv.increaseType,
-            increaseValue: pv.value,
-            rounding: pv.rounding,
-            batchId,
-          },
-        })
-      );
+      scalePeriodOps.push({
+        deleteWhere: {
+          salaryScaleId: scale.id,
+          validFrom: { lte: endWindow },
+          validTo: { gte: startWindow },
+        },
+        createData: {
+          id: crypto.randomUUID(),
+          salaryScaleId: scale.id,
+          validFrom: fromDate,
+          validTo: toDate,
+          amount: pv.newAmount,
+          increaseType: pv.increaseType,
+          increaseValue: pv.value,
+          rounding: pv.rounding,
+          batchId,
+        },
+      });
     }
 
-    // 2. Actualizar básico nominal de referencia en la nómina
-    operations.push(
-      tenantPrisma.salaryScale.update({
-        where: { id: scale.id },
-        data: { amount: nominalTargetAmount },
-      })
-    );
-
-    // 3. Sincronizar empleados vinculados a esta nómina con el básico vigente del período abierto
-    operations.push(
-      tenantPrisma.employee.updateMany({
-        where: { salaryScaleId: scale.id, deletedAt: null },
-        data: { basicSalary: nominalTargetAmount },
-      })
-    );
+    targetAmountsByScaleId.set(scale.id, nominalTargetAmount);
+    scaleUpdateOps.push({ scaleId: scale.id, nominalTargetAmount });
   }
 
-  await tenantPrisma.$transaction(operations);
-
   const firstPeriod = normalizedPeriods[0] || {};
+  const firstValidFrom = firstPeriod.validFrom ? parseLocalDateNoon(firstPeriod.validFrom) : new Date();
+
+  await tenantPrisma.$transaction(async (tx) => {
+    for (const op of scalePeriodOps) {
+      await tx.salaryScalePeriod.deleteMany({ where: op.deleteWhere });
+      await tx.salaryScalePeriod.create({ data: op.createData });
+    }
+    for (const upd of scaleUpdateOps) {
+      await tx.salaryScale.update({
+        where: { id: upd.scaleId },
+        data: { amount: upd.nominalTargetAmount },
+      });
+      await tx.employee.updateMany({
+        where: { salaryScaleId: upd.scaleId, deletedAt: null },
+        data: { basicSalary: upd.nominalTargetAmount },
+      });
+    }
+
+    if (employeesBefore.length > 0) {
+      await recordBulkScaleCareerEvents(tx, {
+        employeesBefore,
+        scalesById,
+        targetAmountsByScaleId,
+        effectiveDate: firstValidFrom,
+        source: 'MASS_PARITARIA',
+        reason: `Aumento masivo paritario (${cctCode || 'Nóminas seleccionadas'})`,
+        referenceId: batchId,
+        actor,
+      });
+    }
+  });
 
   return {
     cctCode: cctCode || 'ALL',

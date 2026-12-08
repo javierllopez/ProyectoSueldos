@@ -138,7 +138,7 @@ En cualquier conversación podés referenciar una propuesta por su **código**, 
 ---
 
 ### PROP-08 — Validación Bancaria Módulo 10 de CBU (BCRA), Autocompletado DNI↔CUIL e Historial de Carrera del Legajo
-- **Estado:** `PENDIENTE`
+- **Estado:** `IMPLEMENTADA`
 - **Eje:** II — Agilización del Ingreso de Datos y Automatización Masiva
 - **Diagnóstico actual:** En `src/modules/employees/services/employeeCore.service.js` se valida el CUIL, pero el CBU sólo controla longitud de 22 dígitos y las modificaciones de categoría, puesto, jornada o básico reemplazan el dato previo sin trazabilidad histórica.
 - **Alcance propuesto:**
@@ -147,8 +147,8 @@ En cualquier conversación podés referenciar una propuesta por su **código**, 
   3. Incorporar una pestaña de **Historial Laboral del Legajo** que registre cambios de puesto, categoría, jornada y remuneración con fecha de vigencia y motivo.
 - **Fundamento detallado:** Evita rechazos de acreditación bancaria en el día de pago por un CBU mal tipeado, acelera altas de personal y brinda respaldo documental para cambios de categoría a mitad de mes y confección del Certificado de Trabajo Art. 80 LCT.
 - **Trazabilidad:**
-  - *Fase 1 (Brainstorming):* `—`
-  - *Fase 2 (Ejecución):* `—`
+  - *Fase 1 (Brainstorming):* [fase1_brainstorming_prop08_cbu_cuil_historial_carrera.md](file:///C:/Users/javie/.gemini/antigravity/brain/1cfed17e-e045-4426-bd05-0a105f71fade/fase1_brainstorming_prop08_cbu_cuil_historial_carrera.md)
+  - *Fase 2 (Ejecución):* [fase2_ejecucion_prop08_cbu_cuil_historial_carrera.md](file:///C:/Users/javie/.gemini/antigravity/brain/1cfed17e-e045-4426-bd05-0a105f71fade/fase2_ejecucion_prop08_cbu_cuil_historial_carrera.md) (Implementado `2026-11-28`, Opciones `1A + 2A + 3A`)
 
 ---
 

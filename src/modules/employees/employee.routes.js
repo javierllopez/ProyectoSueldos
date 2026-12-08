@@ -13,6 +13,8 @@ import {
   assignEmployeeConceptSchema,
   updateEmployeeConceptSchema,
   massWageIncreaseSchema,
+  createCareerHistorySchema,
+  voidCareerHistorySchema,
 } from './employee.validation.js';
 
 const router = Router();
@@ -150,6 +152,24 @@ router.delete(
   '/:id/concepts/:conceptAssignmentId',
   requireCompanyRole('ADMIN', 'OPERATOR'),
   employeeController.removeConcept
+);
+
+// --- Rutas de Historial de Carrera / Trayectoria Laboral (PROP-08) ---
+
+router.get('/:id/history', employeeController.listCareerHistory);
+
+router.post(
+  '/:id/history',
+  requireCompanyRole('ADMIN', 'OPERATOR'),
+  validate(createCareerHistorySchema),
+  employeeController.createCareerHistory
+);
+
+router.patch(
+  '/:id/history/:historyId/void',
+  requireCompanyRole('ADMIN'),
+  validate(voidCareerHistorySchema),
+  employeeController.voidCareerHistory
 );
 
 export default router;

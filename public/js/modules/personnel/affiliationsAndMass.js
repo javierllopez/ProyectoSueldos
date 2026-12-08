@@ -2420,6 +2420,9 @@ class MixinMethods {
     if (toMonth) toMonth.value = '12';
 
     this.updateAdherentSwitchState();
+    const relCuilNew = document.getElementById('relative-input-cuil');
+    if (relCuilNew) delete relCuilNew.dataset.autosuggested;
+    this._refreshRelativeIdentityUI?.();
     getBootstrapModal(document.getElementById('modal-employee-relative-form'))?.show();
   }
 
@@ -2437,7 +2440,12 @@ class MixinMethods {
     document.getElementById('relative-input-first-name').value = rel.firstName || '';
     document.getElementById('relative-input-doc-type').value = rel.documentType || 'DNI';
     document.getElementById('relative-input-doc-number').value = rel.documentNumber || '';
-    document.getElementById('relative-input-cuil').value = rel.cuil ? formatCuit(rel.cuil) : '';
+    const relCuilEdit = document.getElementById('relative-input-cuil');
+    if (relCuilEdit) {
+      relCuilEdit.value = rel.cuil ? formatCuit(rel.cuil) : '';
+      delete relCuilEdit.dataset.autosuggested;
+    }
+    this._refreshRelativeIdentityUI?.();
     document.getElementById('relative-input-birth-date').value = rel.birthDate ? rel.birthDate.split('T')[0] : '';
 
     const adherentSwitch = document.getElementById('relative-input-is-adherent');

@@ -4,6 +4,7 @@ import {
   formatCuit,
   BCRA_BANK_CODES,
   getCbuBankName,
+  validateCbu,
   isValidCbu,
   formatNumber,
   escapeHtml,
@@ -480,6 +481,7 @@ class MixinMethods {
 
     // Botones de gestión de familiares y accesos rápidos
     document.getElementById('btn-add-employee-relative')?.addEventListener('click', () => this.openNewRelativeModal());
+    this.initCareerAndIdentityListeners?.();
     document.getElementById('btn-manage-kinships-quick')?.addEventListener('click', () => {
       getBootstrapModal(document.getElementById('modal-employee-form'))?.hide();
       this.switchPersonnelPane('#pane-personnel-kinships');
@@ -840,18 +842,51 @@ class MixinMethods {
         }
 
         const cbuRaw = document.getElementById('employee-input-cbu')?.value?.replace(/\D/g, '') || null;
+        const allowCvuException = Boolean(document.getElementById('employee-input-allow-cvu-exception')?.checked);
+        const modCodeVal = document.getElementById('employee-input-contract-modality')?.value || '';
+        const selectedScaleObj = (this.salaryScales || []).find(
+          (s) => s.id === (document.getElementById('employee-select-salary-scale')?.value || '')
+        );
+        const isExemptCvuScale =
+          modCodeVal === '27' ||
+          modCodeVal === '51' ||
+          modCodeVal === '99' ||
+          Boolean(selectedScaleObj?.isInternOnly) ||
+          Boolean(selectedScaleObj?.isDirectorOnly);
+
         if (cbuRaw) {
-          if (!isValidCbu(cbuRaw)) {
-            const tabBtn = document.getElementById('tab-btn-emp-payroll');
-            if (tabBtn && window.bootstrap?.Tab) new window.bootstrap.Tab(tabBtn).show();
-            document.getElementById('employee-input-cbu')?.focus();
-            if (alertBox) {
-              alertBox.innerHTML = 'El C.B.U. ingresado es inválido según los dígitos verificadores del B.C.R.A.';
-              alertBox.classList.remove('d-none');
-              alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const isLegacyUntouched = Boolean(
+            id && this._initialEmployeeCbu && cbuRaw === this._initialEmployeeCbu && !validateCbu(cbuRaw).valid
+          );
+          if (!isLegacyUntouched) {
+            const cbuCheck = validateCbu(cbuRaw);
+            if (!cbuCheck.valid) {
+              const tabBtn = document.getElementById('tab-btn-emp-payroll');
+              if (tabBtn && window.bootstrap?.Tab) new window.bootstrap.Tab(tabBtn).show();
+              document.getElementById('employee-input-cbu')?.focus();
+              if (alertBox) {
+                alertBox.innerHTML = escapeHtml(
+                  cbuCheck.errorMessage || 'El C.B.U. ingresado es inválido según los dígitos verificadores del B.C.R.A.'
+                );
+                alertBox.classList.remove('d-none');
+                alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+              showToast(cbuCheck.errorMessage || 'El C.B.U. ingresado es inválido (algoritmo B.C.R.A.)', 'danger');
+              return;
             }
-            showToast('El C.B.U. ingresado es inválido (algoritmo B.C.R.A.)', 'danger');
-            return;
+            if (cbuCheck.isCvu && !allowCvuException && !isExemptCvuScale) {
+              const tabBtn = document.getElementById('tab-btn-emp-payroll');
+              if (tabBtn && window.bootstrap?.Tab) new window.bootstrap.Tab(tabBtn).show();
+              document.getElementById('employee-input-allow-cvu-exception')?.focus();
+              if (alertBox) {
+                alertBox.innerHTML =
+                  'El prefijo <strong>000</strong> corresponde a una <strong>CVU (Billetera Virtual PSP)</strong>. Por Art. 124 L.C.T. los haberes deben depositarse en Cuenta Sueldo bancaria (CBU), salvo que confirmes explícitamente la excepción en la pestaña 6.';
+                alertBox.classList.remove('d-none');
+                alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+              showToast('Confirmá la excepción CVU en la pestaña 6 o ingresá una CBU bancaria (Art. 124 LCT).', 'warning');
+              return;
+            }
           }
         }
         const bankAccountType = document.getElementById('employee-select-account-type')?.value || 'CAJA_AHORRO_PESOS';
@@ -898,9 +933,20 @@ class MixinMethods {
           basicSalary: Number(document.getElementById('employee-input-basic-salary')?.value || 0),
           cbu: cbuRaw,
           bankAccountType: bankAccountType,
+          allowCvuException,
           email: document.getElementById('employee-input-email')?.value?.trim() || null,
           phone: document.getElementById('employee-input-phone')?.value?.trim() || null,
         };
+
+        if (id) {
+          const stripEl = document.getElementById('employee-career-change-strip');
+          if (stripEl && !stripEl.classList.contains('d-none')) {
+            const effDate = document.getElementById('employee-input-career-effective-date')?.value;
+            const changeReason = document.getElementById('employee-input-career-reason')?.value?.trim();
+            if (effDate) payload.careerEffectiveDate = effDate;
+            if (changeReason) payload.careerChangeReason = changeReason;
+          }
+        }
 
         if (!id && this.currentEmployeeRelatives.length > 0) {
           payload.relatives = this.currentEmployeeRelatives.map((r) => ({
@@ -924,11 +970,15 @@ class MixinMethods {
 
         try {
           if (id) {
-            await apiRequest(`/employees/${id}`, {
+            const updateRes = await apiRequest(`/employees/${id}`, {
               method: 'PATCH',
               body: JSON.stringify(payload),
             });
+            this.invalidateCareerHistoryCache?.(id);
             showToast('Legajo de empleado actualizado correctamente', 'success');
+            if (Array.isArray(updateRes?.warnings)) {
+              updateRes.warnings.forEach((w) => showToast(w, 'warning'));
+            }
           } else {
             await apiRequest('/employees', {
               method: 'POST',

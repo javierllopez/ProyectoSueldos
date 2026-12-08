@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { ensureTenantPersonnelSchema, ensureTenantPayrollSchema } from '../../../services/tenantProvisioner.service.js';
+import { recordBulkWageIncreaseCareerEvents } from './employeeCareerHistory.service.js';
 
 /**
  * Lista los conceptos fijos/recurrentes asignados a un empleado.
@@ -750,7 +751,7 @@ export async function deleteEmployeeConcept(tenantPrisma, employeeId, assignment
 /**
  * Aplica o previsualiza aumentos generalizados / masivos de haberes.
  */
-export async function applyMassWageIncrease(tenantPrisma, options, isPreview = false) {
+export async function applyMassWageIncrease(tenantPrisma, options, isPreview = false, actor = null) {
   await ensureTenantPersonnelSchema(tenantPrisma);
   const increaseType = options.increaseType;
   const value = options.value !== undefined ? options.value : options.increaseValue;
@@ -802,6 +803,9 @@ export async function applyMassWageIncrease(tenantPrisma, options, isPreview = f
     where,
     include: {
       department: true,
+      jobPosition: { select: { id: true, name: true, cctCode: true, categoryCode: true } },
+      salaryScale: { select: { id: true, name: true } },
+      workShift: { select: { id: true, name: true } },
       assignedConcepts: {
         where: conceptId ? { conceptId, isActive: true } : { isActive: true },
         include: { concept: true },
@@ -824,9 +828,13 @@ export async function applyMassWageIncrease(tenantPrisma, options, isPreview = f
   };
 
   const changes = [];
-  const updates = [];
+  const pendingEmpUpdates = [];
+  const pendingConceptUpdates = [];
+  const careerEmployeesWithChanges = [];
 
   for (const emp of employees) {
+    const prevBasic = Number(emp.basicSalary) || 0;
+    const prevHourly = Number(emp.hourlyRate) || 0;
     const changeItem = {
       employeeId: emp.id,
       fileNumber: emp.fileNumber,
@@ -834,12 +842,12 @@ export async function applyMassWageIncrease(tenantPrisma, options, isPreview = f
       departmentName: emp.department?.name || '-',
       payrollGroup: emp.payrollGroup || 'MENSUAL',
       basicSalary: {
-        old: Number(emp.basicSalary) || 0,
-        new: Number(emp.basicSalary) || 0,
+        old: prevBasic,
+        new: prevBasic,
       },
       hourlyRate: {
-        old: Number(emp.hourlyRate) || 0,
-        new: Number(emp.hourlyRate) || 0,
+        old: prevHourly,
+        new: prevHourly,
       },
       assignedConcepts: [],
     };
@@ -859,10 +867,19 @@ export async function applyMassWageIncrease(tenantPrisma, options, isPreview = f
     }
 
     if (Object.keys(empUpdateData).length > 0) {
-      updates.push(tenantPrisma.employee.update({
-        where: { id: emp.id },
-        data: empUpdateData,
-      }));
+      pendingEmpUpdates.push({ id: emp.id, data: empUpdateData });
+      if (
+        Math.abs(changeItem.basicSalary.new - prevBasic) > 0.009 ||
+        Math.abs(changeItem.hourlyRate.new - prevHourly) > 0.009
+      ) {
+        careerEmployeesWithChanges.push({
+          employee: emp,
+          prevBasic,
+          nextBasic: changeItem.basicSalary.new,
+          prevHourly,
+          nextHourly: changeItem.hourlyRate.new,
+        });
+      }
     }
 
     if (targetFields.includes('FIXED_CONCEPTS') && emp.assignedConcepts?.length > 0) {
@@ -877,10 +894,7 @@ export async function applyMassWageIncrease(tenantPrisma, options, isPreview = f
             newAmount,
           });
 
-          updates.push(tenantPrisma.employeeConcept.update({
-            where: { id: ac.id },
-            data: { amount: newAmount },
-          }));
+          pendingConceptUpdates.push({ id: ac.id, amount: newAmount });
         }
       }
     }
@@ -888,8 +902,24 @@ export async function applyMassWageIncrease(tenantPrisma, options, isPreview = f
     changes.push(changeItem);
   }
 
-  if (!isPreview && updates.length > 0) {
-    await tenantPrisma.$transaction(updates);
+  if (!isPreview && (pendingEmpUpdates.length > 0 || pendingConceptUpdates.length > 0)) {
+    await tenantPrisma.$transaction(async (tx) => {
+      for (const upd of pendingEmpUpdates) {
+        await tx.employee.update({ where: { id: upd.id }, data: upd.data });
+      }
+      for (const cup of pendingConceptUpdates) {
+        await tx.employeeConcept.update({ where: { id: cup.id }, data: { amount: cup.amount } });
+      }
+      if (careerEmployeesWithChanges.length > 0) {
+        await recordBulkWageIncreaseCareerEvents(tx, {
+          employeesWithChanges: careerEmployeesWithChanges,
+          effectiveDate: options.effectiveDate || new Date(),
+          increaseType,
+          value: numVal,
+          actor,
+        });
+      }
+    });
   }
 
   return {

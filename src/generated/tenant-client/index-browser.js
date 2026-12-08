@@ -301,6 +301,42 @@ exports.Prisma.PaymentMethodScalarFieldEnum = {
   deletedAt: 'deletedAt'
 };
 
+exports.Prisma.EmployeeCareerHistoryScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  eventType: 'eventType',
+  source: 'source',
+  effectiveDate: 'effectiveDate',
+  reason: 'reason',
+  changesJson: 'changesJson',
+  departmentId: 'departmentId',
+  departmentName: 'departmentName',
+  jobPositionId: 'jobPositionId',
+  jobPositionName: 'jobPositionName',
+  cctCode: 'cctCode',
+  categoryCode: 'categoryCode',
+  salaryScaleId: 'salaryScaleId',
+  salaryScaleName: 'salaryScaleName',
+  basicSalary: 'basicSalary',
+  workShiftId: 'workShiftId',
+  workShiftName: 'workShiftName',
+  isPartTime: 'isPartTime',
+  partTimePercentage: 'partTimePercentage',
+  weeklyWorkingHours: 'weeklyWorkingHours',
+  monthlyWorkingHours: 'monthlyWorkingHours',
+  contractModalityCode: 'contractModalityCode',
+  status: 'status',
+  salaryDecreased: 'salaryDecreased',
+  statusRecord: 'statusRecord',
+  voidedReason: 'voidedReason',
+  voidedAt: 'voidedAt',
+  voidedBy: 'voidedBy',
+  referenceId: 'referenceId',
+  createdByUserId: 'createdByUserId',
+  createdByEmail: 'createdByEmail',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SalaryScaleScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -1097,6 +1133,33 @@ exports.Prisma.PaymentMethodOrderByRelevanceFieldEnum = {
   description: 'description'
 };
 
+exports.Prisma.EmployeeCareerHistoryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  eventType: 'eventType',
+  source: 'source',
+  reason: 'reason',
+  changesJson: 'changesJson',
+  departmentId: 'departmentId',
+  departmentName: 'departmentName',
+  jobPositionId: 'jobPositionId',
+  jobPositionName: 'jobPositionName',
+  cctCode: 'cctCode',
+  categoryCode: 'categoryCode',
+  salaryScaleId: 'salaryScaleId',
+  salaryScaleName: 'salaryScaleName',
+  workShiftId: 'workShiftId',
+  workShiftName: 'workShiftName',
+  contractModalityCode: 'contractModalityCode',
+  status: 'status',
+  statusRecord: 'statusRecord',
+  voidedReason: 'voidedReason',
+  voidedBy: 'voidedBy',
+  referenceId: 'referenceId',
+  createdByUserId: 'createdByUserId',
+  createdByEmail: 'createdByEmail'
+};
+
 exports.Prisma.SalaryScaleOrderByRelevanceFieldEnum = {
   id: 'id',
   name: 'name',
@@ -1439,6 +1502,7 @@ exports.Prisma.ModelName = {
   MutualConcept: 'MutualConcept',
   Employee: 'Employee',
   PaymentMethod: 'PaymentMethod',
+  EmployeeCareerHistory: 'EmployeeCareerHistory',
   SalaryScale: 'SalaryScale',
   SalaryScalePeriod: 'SalaryScalePeriod',
   Kinship: 'Kinship',

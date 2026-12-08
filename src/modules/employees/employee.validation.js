@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { isValidCuit } from '../companies/company.validation.js';
+import { isValidCuit, validateCbu } from '../../utils/argentinaValidators.js';
 
-export const createEmployeeSchema = z.object({
+export const createEmployeeBaseSchema = z.object({
   fileNumber: z.string({ required_error: 'El número de legajo es obligatorio' })
     .trim()
     .min(1, 'El legajo debe tener al menos 1 carácter')
@@ -75,8 +75,9 @@ export const createEmployeeSchema = z.object({
   partTimePercentage: z.coerce.number().min(0).max(100).nullable().optional(),
   basicSalary: z.coerce.number().min(0, 'El sueldo básico debe ser mayor o igual a 0').nullable().optional(),
   hourlyRate: z.coerce.number().min(0, 'El valor hora debe ser mayor o igual a 0').nullable().optional(),
-  cbu: z.string().trim().max(22).nullable().optional().or(z.literal('')),
+  cbu: z.string().trim().max(30).nullable().optional().or(z.literal('')),
   bankAccountType: z.string().trim().max(30).nullable().optional().or(z.literal('')),
+  allowCvuException: z.boolean().optional().default(false),
 
   // Familiares opcionales
   relatives: z.array(
@@ -103,7 +104,25 @@ export const createEmployeeSchema = z.object({
   ).optional(),
 });
 
-export const updateEmployeeSchema = createEmployeeSchema.partial();
+export const createEmployeeSchema = createEmployeeBaseSchema.superRefine((data, ctx) => {
+  const cleanCbu = data.cbu ? String(data.cbu).replace(/\D/g, '') : '';
+  if (!cleanCbu) return;
+  const check = validateCbu(cleanCbu);
+  if (!check.valid) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['cbu'],
+      message: check.errorMessage || 'El C.B.U. ingresado no es válido según el algoritmo del B.C.R.A.',
+    });
+  }
+});
+
+export const updateEmployeeSchema = createEmployeeBaseSchema
+  .extend({
+    careerEffectiveDate: z.union([z.coerce.date(), z.literal('')]).nullable().optional(),
+    careerChangeReason: z.string().trim().max(500).nullable().optional().or(z.literal('')),
+  })
+  .partial();
 
 export const assignEmployeeConceptSchema = z.object({
   conceptId: z.string({ required_error: 'El concepto es obligatorio' }).min(1, 'Debes seleccionar un concepto'),
@@ -201,8 +220,44 @@ export const importEmployeesSchema = z.object({
         phone: z.any().optional(),
         terminationDate: z.any().optional(),
         terminationReason: z.any().optional(),
+        cbu: z.any().optional(),
+        bankAccountType: z.any().optional(),
+        allowCvuException: z.any().optional(),
       })
     )
     .min(1, 'Debe enviar al menos un empleado para importar'),
+});
+
+export const createCareerHistorySchema = z.object({
+  effectiveDate: z.coerce.date({
+    required_error: 'La fecha de vigencia es obligatoria',
+    invalid_type_error: 'Fecha de vigencia inválida',
+  }),
+  eventType: z
+    .enum(['CAPACITACION', 'REGISTRO_HISTORICO'])
+    .default('REGISTRO_HISTORICO'),
+  historicalSubtype: z.string().trim().max(100).nullable().optional().or(z.literal('')),
+  reason: z.string().trim().min(2, 'Ingresá un motivo o referencia breve').max(500),
+  departmentId: z.string().trim().nullable().optional().or(z.literal('')),
+  departmentName: z.string().trim().max(191).nullable().optional().or(z.literal('')),
+  jobPositionId: z.string().trim().nullable().optional().or(z.literal('')),
+  jobPositionName: z.string().trim().max(191).nullable().optional().or(z.literal('')),
+  cctCode: z.string().trim().max(50).nullable().optional().or(z.literal('')),
+  categoryCode: z.string().trim().max(50).nullable().optional().or(z.literal('')),
+  salaryScaleId: z.string().trim().nullable().optional().or(z.literal('')),
+  salaryScaleName: z.string().trim().max(191).nullable().optional().or(z.literal('')),
+  basicSalary: z.coerce.number().min(0).nullable().optional(),
+  workShiftId: z.string().trim().nullable().optional().or(z.literal('')),
+  workShiftName: z.string().trim().max(191).nullable().optional().or(z.literal('')),
+  contractModalityCode: z.string().trim().max(50).nullable().optional().or(z.literal('')),
+  status: z.string().trim().max(30).nullable().optional().or(z.literal('')),
+});
+
+export const voidCareerHistorySchema = z.object({
+  voidedReason: z
+    .string({ required_error: 'El motivo de anulación es obligatorio' })
+    .trim()
+    .min(3, 'El motivo de anulación debe tener al menos 3 caracteres')
+    .max(300),
 });
 

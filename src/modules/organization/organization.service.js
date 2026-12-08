@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { ensureTenantPersonnelSchema, getArcaActivitiesData, DEFAULT_PAYMENT_METHODS } from '../../services/tenantProvisioner.service.js';
+import { recordBulkJobPositionCareerEvents } from '../employees/services/employeeCareerHistory.service.js';
 import {
   hydrateJobPosition,
   hydrateJobPositions,
@@ -518,21 +519,50 @@ export async function importJobPositions(tenantPrisma, jobPositions) {
 }
 
 
-export async function updateJobPosition(tenantPrisma, id, data) {
+export async function updateJobPosition(tenantPrisma, id, data, actor = null) {
   await ensureTenantPersonnelSchema(tenantPrisma);
-  await getJobPositionById(tenantPrisma, id);
+  const existing = await getJobPositionById(tenantPrisma, id);
 
-  const updated = await tenantPrisma.jobPosition.update({
-    where: { id },
-    data: {
-      ...(data.name !== undefined ? { name: data.name } : {}),
-      ...(data.code !== undefined ? { code: data.code } : {}),
-      ...(data.cctCode !== undefined ? { cctCode: data.cctCode || null } : {}),
-      ...(data.categoryCode !== undefined ? { categoryCode: data.categoryCode || null } : {}),
-      ...(data.positionCode !== undefined ? { positionCode: data.positionCode || null } : {}),
-      ...(data.serviceTypeCode !== undefined ? { serviceTypeCode: data.serviceTypeCode || null } : {}),
-      ...(data.activityCode !== undefined ? { activityCode: data.activityCode || '049' } : {}),
-    },
+  const updated = await tenantPrisma.$transaction(async (tx) => {
+    const upd = await tx.jobPosition.update({
+      where: { id },
+      data: {
+        ...(data.name !== undefined ? { name: data.name } : {}),
+        ...(data.code !== undefined ? { code: data.code } : {}),
+        ...(data.cctCode !== undefined ? { cctCode: data.cctCode || null } : {}),
+        ...(data.categoryCode !== undefined ? { categoryCode: data.categoryCode || null } : {}),
+        ...(data.positionCode !== undefined ? { positionCode: data.positionCode || null } : {}),
+        ...(data.serviceTypeCode !== undefined ? { serviceTypeCode: data.serviceTypeCode || null } : {}),
+        ...(data.activityCode !== undefined ? { activityCode: data.activityCode || '049' } : {}),
+      },
+    });
+
+    const jobChanged =
+      (existing.name || '') !== (upd.name || '') ||
+      (existing.cctCode || null) !== (upd.cctCode || null) ||
+      (existing.categoryCode || null) !== (upd.categoryCode || null) ||
+      (existing.positionCode || null) !== (upd.positionCode || null);
+
+    if (jobChanged) {
+      const affectedEmployees = await tx.employee.findMany({
+        where: { jobPositionId: id, deletedAt: null, status: { not: 'INACTIVE' } },
+        include: {
+          department: { select: { id: true, name: true } },
+          salaryScale: { select: { id: true, name: true } },
+          workShift: { select: { id: true, name: true } },
+        },
+      });
+      if (affectedEmployees.length > 0) {
+        await recordBulkJobPositionCareerEvents(tx, {
+          employeesBefore: affectedEmployees,
+          prevJob: existing,
+          nextJob: upd,
+          actor,
+        });
+      }
+    }
+
+    return upd;
   });
 
   return hydrateJobPosition(updated);

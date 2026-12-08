@@ -226,7 +226,7 @@
 
           <!-- NAVEGACIÓN POR PESTAÑAS -->
           <div class="px-4 pt-2 flex-shrink-0 employee-tabs-bar">
-            <ul class="nav nav-tabs nav-fill nav-tabs-personnel flex-nowrap text-nowrap" id="employee-form-tabs"
+            <ul class="nav nav-tabs nav-fill nav-tabs-personnel nav-tabs-personnel-compact flex-nowrap text-nowrap" id="employee-form-tabs"
               role="tablist">
               <li class="nav-item" role="presentation">
                 <button class="nav-link active" id="tab-btn-emp-personal" data-bs-toggle="tab"
@@ -274,8 +274,16 @@
                 <button class="nav-link" id="tab-btn-emp-disciplinary" data-bs-toggle="tab"
                   data-bs-target="#tab-pane-emp-disciplinary" type="button" role="tab"
                   aria-controls="tab-pane-emp-disciplinary" aria-selected="false">
-                  <i class="ti ti-gavel me-1"></i> 7. Incidentes y Sanciones (<span
+                  <i class="ti ti-gavel me-1"></i> 7. Disciplinario (<span
                     id="emp-disciplinary-tab-count">0</span>)
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-btn-emp-career" data-bs-toggle="tab"
+                  data-bs-target="#tab-pane-emp-career" type="button" role="tab"
+                  aria-controls="tab-pane-emp-career" aria-selected="false">
+                  <i class="ti ti-timeline me-1"></i> 8. Historial Laboral (<span
+                    id="emp-career-tab-count">0</span>)
                 </button>
               </li>
             </ul>
@@ -309,13 +317,24 @@
 
                 <div class="row g-2">
                   <div class="col-md-5">
-                    <label class="form-label required fw-bold">CUIL</label>
+                    <div class="d-flex align-items-center justify-content-between">
+                      <label class="form-label required fw-bold mb-1">CUIL</label>
+                      <button type="button" class="btn btn-link btn-sm p-0 text-teal d-none" id="btn-emp-suggest-cuil"
+                        title="Sugerir CUIL desde DNI y Género (Módulo 11)">
+                        <i class="ti ti-wand me-1"></i>Sugerir por DNI
+                      </button>
+                    </div>
                     <div class="input-icon">
                       <input type="text" class="form-control font-monospace" id="employee-input-cuil" required
                         placeholder="20-34567890-8" maxlength="13" />
                       <span class="input-icon-addon" id="employee-cuil-status"><i class="ti ti-id"></i></span>
                     </div>
                     <div id="employee-cuil-feedback" class="form-hint">11 dígitos sin guiones.</div>
+                    <div id="employee-cuil-mismatch-warning" class="alert alert-warning py-1 px-2 mt-1 mb-0 small d-none"
+                      style="font-size: 0.72rem;"></div>
+                    <div id="employee-cuil-gender-x-hint" class="text-info small mt-1 d-none" style="font-size: 0.72rem;">
+                      <i class="ti ti-info-circle me-1"></i>Género No Binario (Dto. 476/2021): ingresá el CUIL desde la constancia oficial de ANSES.
+                    </div>
                   </div>
                   <div class="col-md-3">
                     <label class="form-label required fw-bold">Género</label>
@@ -926,6 +945,19 @@
                           Ingresá los 22 dígitos numéricos. Se validarán los dígitos verificadores según el
                           procedimiento del B.C.R.A.
                         </div>
+                        <div id="employee-cvu-warning-box" class="alert alert-warning py-2 px-2 mt-2 mb-0 small d-none"
+                          style="font-size: 0.74rem;">
+                          <div class="fw-bold"><i class="ti ti-alert-triangle me-1"></i>Atención Art. 124 L.C.T. — Cuenta Virtual (CVU prefijo 000)</div>
+                          <div class="mt-1">La L.C.T. exige Cuenta Sueldo bancaria tradicional (CBU) para haberes en relación de dependencia. Para pasantes/directores o excepciones autorizadas, confirmá debajo:</div>
+                          <label class="form-check mt-1 mb-0">
+                            <input class="form-check-input" type="checkbox" id="employee-input-allow-cvu-exception" />
+                            <span class="form-check-label fw-bold">Confirmar excepción de acreditación en CVU (PSP) bajo responsabilidad del empleador</span>
+                          </label>
+                        </div>
+                        <div id="employee-legacy-cbu-banner" class="alert alert-info py-1 px-2 mt-2 mb-0 small d-none"
+                          style="font-size: 0.72rem;">
+                          <i class="ti ti-info-circle me-1"></i>Este legajo conserva una C.B.U. histórica con formato inválido. Si no modificás este campo podrás guardar otras pestañas, pero te recomendamos regularizarlo.
+                        </div>
                       </div>
                       <div class="col-md-5 mt-2">
                         <label class="form-label fw-bold mb-1 small">Tipo de Cuenta Bancaria</label>
@@ -1002,6 +1034,190 @@
                   </table>
                 </div>
               </div>
+
+              <!-- PESTAÑA 8: HISTORIAL DE CARRERA / TRAYECTORIA LABORAL (PROP-08) -->
+              <div class="tab-pane fade" id="tab-pane-emp-career" role="tabpanel"
+                aria-labelledby="tab-btn-emp-career">
+                <div
+                  class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2 p-2 px-3 bg-light-subtle border rounded">
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <div>
+                      <div class="fw-bold text-dark"><i class="ti ti-timeline me-1 text-teal"></i> Trayectoria y
+                        Historial de Carrera</div>
+                      <div class="text-muted small">Registro cronológico inmutable (Arts. 52, 66 y 80 LCT)</div>
+                    </div>
+                    <div class="d-flex gap-1 flex-wrap ms-md-2">
+                      <span class="badge bg-teal-lt text-teal fw-bold px-2 py-1" id="emp-career-summary-hire">Ingreso: —</span>
+                      <span class="badge bg-azure-lt text-azure fw-bold px-2 py-1" id="emp-career-summary-seniority">Antig.: —</span>
+                      <span class="badge bg-indigo-lt text-indigo fw-bold px-2 py-1" id="emp-career-summary-events">0 mov.</span>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <select class="form-select form-select-sm" id="emp-career-filter-type" style="width: 215px;">
+                      <option value="ALL">Todos los eventos</option>
+                      <optgroup label="Contractuales y Salariales">
+                        <option value="INGRESO">Ingreso / Alta</option>
+                        <option value="CAMBIO_PUESTO_CATEGORIA">Puesto / Categoría</option>
+                        <option value="CAMBIO_SECTOR">Sector</option>
+                        <option value="CAMBIO_ESCALA_BASICO">Escala / Básico</option>
+                        <option value="AJUSTE_PARITARIO_ESCALA">Ajuste Paritario</option>
+                        <option value="CAMBIO_JORNADA">Jornada</option>
+                        <option value="CAMBIO_MODALIDAD">Modalidad ARCA</option>
+                        <option value="LICENCIA">Licencia / Reserva</option>
+                        <option value="REINGRESO">Reingreso / Reactivación</option>
+                        <option value="BAJA">Baja / Egreso</option>
+                        <option value="CAMBIO_MULTIPLE">Múltiple</option>
+                      </optgroup>
+                      <optgroup label="Cobertura y Afiliaciones">
+                        <option value="CAMBIO_OBRA_SOCIAL">Obra Social</option>
+                        <option value="AFILIACION_SINDICAL">Sindicato (Alta/Baja/Cambio)</option>
+                        <option value="AFILIACION_MUTUAL">Mutual (Alta/Baja/Cambio)</option>
+                      </optgroup>
+                      <optgroup label="Registros Manuales">
+                        <option value="CAPACITACION">Capacitación / Certificación</option>
+                        <option value="REGISTRO_HISTORICO">Hito Histórico Previo</option>
+                      </optgroup>
+                    </select>
+                    <label class="form-check form-check-inline mb-0 small text-muted"
+                      title="Ley 25.326 Art. 2°: la afiliación sindical es un dato sensible. Por defecto se excluye de las constancias destinadas a terceros.">
+                      <input class="form-check-input" type="checkbox" id="emp-career-print-include-affiliations" />
+                      <span class="form-check-label" style="font-size: 0.74rem;">Incluir Sindicato/Mutual en A4</span>
+                    </label>
+                    <button type="button" class="btn btn-outline-teal btn-sm" id="btn-emp-career-add-manual">
+                      <i class="ti ti-plus me-1"></i> Hito Histórico
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-emp-career-print">
+                      <i class="ti ti-printer me-1"></i> Imprimir A4
+                    </button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" id="btn-emp-career-pdf">
+                      <i class="ti ti-file-type-pdf me-1"></i> PDF A4 (Art. 80)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Subformulario colapsable para hito histórico manual (Opción 3A) -->
+                <div id="emp-career-manual-form-card" class="card border border-teal-subtle bg-light-subtle mb-2 d-none">
+                  <div class="card-body py-2 px-3">
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                      <span class="fw-bold small text-teal"><i class="ti ti-history-toggle me-1"></i>Registrar Capacitación o Hito Histórico Previo (Sin alterar legajo vigente)</span>
+                      <button type="button" class="btn-close btn-sm" id="btn-emp-career-manual-close" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="text-muted mb-2" style="font-size: 0.72rem;">
+                      <i class="ti ti-sparkles me-1 text-teal"></i>Los cambios contractuales, salariales, de jornada, licencias y afiliaciones (Obra Social, Sindicato y Mutual) se registran automáticamente al guardar. Usá este formulario solo para capacitaciones (Art. 80 LCT) o hitos anteriores a la carga en el sistema.
+                    </div>
+                    <div class="row g-2">
+                      <div class="col-md-2">
+                        <label class="form-label small fw-bold mb-1">Fecha Vigencia <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control form-control-sm" id="emp-career-manual-date" />
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label small fw-bold mb-1">Tipo de Registro</label>
+                        <select class="form-select form-select-sm" id="emp-career-manual-type">
+                          <option value="REGISTRO_HISTORICO">Hito Histórico Previo</option>
+                          <option value="CAPACITACION">Capacitación / Certificación (Art. 80 LCT)</option>
+                        </select>
+                      </div>
+                      <div class="col-md-3" id="emp-career-manual-subtype-wrap">
+                        <label class="form-label small fw-bold mb-1">Sub-naturaleza Histórica <span class="text-muted fw-normal">(Opcional)</span></label>
+                        <select class="form-select form-select-sm" id="emp-career-manual-subtype">
+                          <option value="">General / Documental</option>
+                          <option value="Ingreso Histórico">Ingreso Histórico</option>
+                          <option value="Cambio de Puesto / Categoría Previo">Puesto / Categoría Previo</option>
+                          <option value="Cambio de Sector Previo">Sector Previo</option>
+                          <option value="Ajuste Salarial Previo">Ajuste Salarial Previo</option>
+                          <option value="Cambio de Jornada Previo">Jornada Previa</option>
+                          <option value="Obra Social / Afiliación Previa">Obra Social / Afiliación Previa</option>
+                        </select>
+                      </div>
+                      <div class="col-md-2">
+                        <label class="form-label small fw-bold mb-1">Puesto / Categoría Ref.</label>
+                        <input type="text" class="form-control form-control-sm" id="emp-career-manual-job" placeholder="Ej. Auxiliar B" />
+                      </div>
+                      <div class="col-md-2">
+                        <label class="form-label small fw-bold mb-1">Básico Ref. ($)</label>
+                        <input type="number" step="0.01" min="0" class="form-control form-control-sm" id="emp-career-manual-salary" placeholder="0.00" />
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label small fw-bold mb-1">Sector / Entidad Ref.</label>
+                        <input type="text" class="form-control form-control-sm" id="emp-career-manual-dept" placeholder="Ej. Administración / Institución" />
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-bold mb-1">Motivo / Referencia Documental <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control form-control-sm" id="emp-career-manual-reason" maxlength="500"
+                          placeholder="Ej. Promoción previa a implementación o curso certificado (No incluir datos médicos — Ley 25.326)" />
+                      </div>
+                      <div class="col-md-3 d-flex align-items-end justify-content-end gap-2">
+                        <button type="button" class="btn btn-link btn-sm text-secondary" id="btn-emp-career-manual-cancel">Cancelar</button>
+                        <button type="button" class="btn btn-personnel btn-sm" id="btn-emp-career-manual-save">
+                          <i class="ti ti-device-floppy me-1"></i> Guardar Hito
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="table-responsive border rounded" style="max-height: 43vh; overflow-y: auto;">
+                  <table class="table table-vcenter table-sm card-table table-hover mb-0">
+                    <thead class="sticky-top bg-light">
+                      <tr>
+                        <th style="width: 100px;">Vigencia</th>
+                        <th style="width: 175px;">Evento / Origen</th>
+                        <th>Detalle del Cambio y Situación Resultante</th>
+                        <th style="width: 210px;">Motivo / Responsable</th>
+                        <th class="w-1 text-end">Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody id="emp-career-history-tbody">
+                      <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">
+                          Guarde el legajo primero o seleccione un colaborador para consultar su trayectoria laboral.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FRANJA CONTEXTUAL DE MOTIVO/VIGENCIA ANTE CAMBIO DE CARRERA (EDICIÓN) -->
+          <div id="employee-career-change-strip" class="bg-teal-lt border-top px-4 py-2 d-none flex-shrink-0">
+            <div class="row g-2 align-items-center">
+              <div class="col-md-3">
+                <div class="fw-bold text-teal small"><i class="ti ti-timeline me-1"></i>Cambio de Trayectoria Detectado</div>
+                <div class="text-muted" style="font-size: 0.7rem;" id="employee-career-change-summary">Se registrará automáticamente en Historial Laboral.</div>
+              </div>
+              <div class="col-md-3">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text">Vigencia</span>
+                  <input type="date" class="form-control form-control-sm" id="employee-input-career-effective-date" />
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text">Motivo</span>
+                  <input type="text" class="form-control form-control-sm" id="employee-input-career-reason" maxlength="500"
+                    list="emp-career-reasons-list"
+                    placeholder="Opcional: Ascenso, cambio de categoría, traslado... (No incluir datos de salud - Ley 25.326)" />
+                  <datalist id="emp-career-reasons-list">
+                    <option value="Ascenso / Promoción de categoría"></option>
+                    <option value="Reencuadramiento convencional (CCT)"></option>
+                    <option value="Reubicación de sector / área"></option>
+                    <option value="Modificación de jornada laboral acordada"></option>
+                    <option value="Actualización salarial / Acuerdo paritario"></option>
+                    <option value="Cambio de Obra Social por opción Mi SSSalud (Dto. 170/2024)"></option>
+                    <option value="Alta / baja de afiliación sindical"></option>
+                    <option value="Alta / baja de cuota mutual (con autorización expresa Art. 132 inc. c LCT)"></option>
+                    <option value="Otorgamiento de licencia / reserva de puesto"></option>
+                  </datalist>
+                </div>
+              </div>
+            </div>
+            <div id="employee-career-salary-decrease-alert" class="alert alert-warning py-1 px-2 mt-1 mb-0 small d-none" style="font-size: 0.72rem;">
+              <i class="ti ti-alert-triangle me-1"></i><strong>Atención (Arts. 12 y 66 L.C.T. — Intangibilidad Salarial):</strong> el sueldo básico ingresado es inferior al básico actual del legajo. Verificá que exista respaldo documental válido.
+            </div>
+            <div id="employee-career-mutual-consent-alert" class="alert alert-info py-1 px-2 mt-1 mb-0 small d-none" style="font-size: 0.72rem;">
+              <i class="ti ti-file-check me-1"></i><strong>Descuento de Cuota Mutual (Arts. 131 y 132 inc. c L.C.T.):</strong> asegurate de contar con la autorización expresa firmada por el colaborador para practicar la retención en recibo de haberes.
             </div>
           </div>
 
@@ -2232,12 +2448,22 @@
 
             <div class="row g-2">
               <div class="col-md-6">
-                <label class="form-label fw-bold">
-                  CUIL <span class="text-muted fw-normal small">(Opcional)</span>
-                </label>
+                <div class="d-flex align-items-center justify-content-between">
+                  <label class="form-label fw-bold mb-1">
+                    CUIL <span class="text-muted fw-normal small">(Opcional)</span>
+                  </label>
+                  <div class="btn-group btn-group-sm d-none" id="relative-cuil-suggest-bar" role="group">
+                    <button type="button" class="btn btn-link btn-sm p-0 me-2 text-teal" id="btn-rel-suggest-cuil-m"
+                      title="Sugerir CUIL Masculino (prefijo 20/23)">Sugerir M (20)</button>
+                    <button type="button" class="btn btn-link btn-sm p-0 text-teal" id="btn-rel-suggest-cuil-f"
+                      title="Sugerir CUIL Femenino (prefijo 27/23)">Sugerir F (27)</button>
+                  </div>
+                </div>
                 <input type="text" class="form-control font-monospace" id="relative-input-cuil"
                   placeholder="27-54123456-4" maxlength="13" />
-                <div class="form-hint">11 dígitos sin guiones.</div>
+                <div id="relative-cuil-feedback" class="form-hint">11 dígitos sin guiones.</div>
+                <div id="relative-cuil-mismatch-warning" class="alert alert-warning py-1 px-2 mt-1 mb-0 small d-none"
+                  style="font-size: 0.72rem;"></div>
               </div>
               <div class="col-md-6">
                 <label class="form-label required fw-bold">

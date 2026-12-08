@@ -21,7 +21,8 @@ export async function getById(req, res) {
 }
 
 export async function create(req, res) {
-  const employee = await employeeService.createEmployee(req.tenantPrisma, req.body);
+  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  const employee = await employeeService.createEmployee(req.tenantPrisma, req.body, actor);
   return res.status(201).json({
     data: employee,
     message: 'Empleado registrado exitosamente',
@@ -29,7 +30,8 @@ export async function create(req, res) {
 }
 
 export async function importEmployees(req, res) {
-  const result = await employeeService.importEmployees(req.tenantPrisma, req.body.employees);
+  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  const result = await employeeService.importEmployees(req.tenantPrisma, req.body.employees, actor);
   return res.status(200).json({
     data: result,
     message: result.createdCount > 0
@@ -39,20 +41,63 @@ export async function importEmployees(req, res) {
 }
 
 export async function update(req, res) {
+  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
   const employee = await employeeService.updateEmployee(
     req.tenantPrisma,
     req.params.id,
-    req.body
+    req.body,
+    actor
   );
 
   return res.status(200).json({
     data: employee,
+    warnings: employee.warnings || [],
     message: 'Empleado actualizado correctamente',
   });
 }
 
+export async function listCareerHistory(req, res) {
+  const result = await employeeService.listEmployeeCareerHistory(req.tenantPrisma, req.params.id, {
+    eventType: req.query.eventType,
+    includeVoided: req.query.includeVoided === 'true',
+    limit: req.query.limit,
+    offset: req.query.offset,
+  });
+  return res.status(200).json({ data: result });
+}
+
+export async function createCareerHistory(req, res) {
+  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  const item = await employeeService.createManualCareerHistoryEntry(
+    req.tenantPrisma,
+    req.params.id,
+    req.body,
+    actor
+  );
+  return res.status(201).json({
+    data: item,
+    message: 'Hito histórico laboral registrado correctamente',
+  });
+}
+
+export async function voidCareerHistory(req, res) {
+  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  const item = await employeeService.voidManualCareerHistoryEntry(
+    req.tenantPrisma,
+    req.params.id,
+    req.params.historyId,
+    req.body,
+    actor
+  );
+  return res.status(200).json({
+    data: item,
+    message: 'Registro histórico manual anulado correctamente',
+  });
+}
+
 export async function remove(req, res) {
-  await employeeService.deleteEmployee(req.tenantPrisma, req.params.id);
+  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  await employeeService.deleteEmployee(req.tenantPrisma, req.params.id, actor);
   return res.status(200).json({ message: 'Empleado dado de baja exitosamente' });
 }
 
@@ -137,7 +182,8 @@ export async function previewMassWageIncrease(req, res) {
 }
 
 export async function applyMassWageIncrease(req, res) {
-  const result = await employeeService.applyMassWageIncrease(req.tenantPrisma, req.body, false);
+  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  const result = await employeeService.applyMassWageIncrease(req.tenantPrisma, req.body, false, actor);
   return res.status(200).json({
     data: result,
     message: `Aumento generalizado aplicado con éxito sobre ${result.affectedCount} empleado(s)`,

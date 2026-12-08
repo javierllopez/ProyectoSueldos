@@ -6,7 +6,7 @@ import { ARCA_T03_ACTIVITIES, getArcaActivityInfo } from './utils/helpers.js';
 // Submódulos desacoplados de vistas
 import { registerAdminMethods } from './modules/admin.view.js?v=admin-2.1';
 import { registerCompanyProfileMethods } from './modules/companyProfile.view.js?v=profile-2.1';
-import { registerPersonnelMethods } from './modules/personnel.view.js?v=personnel-3.2';
+import { registerPersonnelMethods } from './modules/personnel.view.js?v=personnel-3.4';
 import { registerDisciplinaryMethods } from './modules/disciplinary.view.js?v=disciplinary-1.3';
 import { registerPayrollMethods } from './modules/payroll.view.js?v=payroll-5.7';
 import { registerSalaryScalesMethods } from './modules/salaryScales.view.js?v=scales-3.6';
@@ -103,7 +103,7 @@ class AppController {
     if (this._partialsLoaded) return;
     if (this._partialsPromise) return this._partialsPromise;
 
-    const PARTIALS_VERSION = 'partials-4.0';
+    const PARTIALS_VERSION = 'partials-4.2';
     const viewFiles = [
       '/partials/core-views.html',
       '/partials/personnel-view.html',

@@ -75,7 +75,8 @@ export async function importJobPositions(req, res) {
 }
 
 export async function updateJobPosition(req, res) {
-  const position = await organizationService.updateJobPosition(req.tenantPrisma, req.params.id, req.body);
+  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  const position = await organizationService.updateJobPosition(req.tenantPrisma, req.params.id, req.body, actor);
   return res.status(200).json({
     data: position,
     message: 'Puesto de trabajo actualizado exitosamente',
@@ -154,7 +155,8 @@ export async function createWorkShift(req, res) {
 }
 
 export async function updateWorkShift(req, res) {
-  const shift = await workShiftService.updateWorkShift(req.tenantPrisma, req.params.id, req.body);
+  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  const shift = await workShiftService.updateWorkShift(req.tenantPrisma, req.params.id, req.body, actor);
   return res.status(200).json({
     data: shift,
     message: 'Jornada de trabajo actualizada exitosamente',
