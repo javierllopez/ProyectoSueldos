@@ -140,6 +140,9 @@ exports.Prisma.CompanyProfileScalarFieldEnum = {
   artName: 'artName',
   bankName: 'bankName',
   bankCbu: 'bankCbu',
+  bankAccountNumber: 'bankAccountNumber',
+  bankBranchCode: 'bankBranchCode',
+  bankAgreementCode: 'bankAgreementCode',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -431,6 +434,7 @@ exports.Prisma.ConceptScalarFieldEnum = {
   appliesRegEspAporte: 'appliesRegEspAporte',
   appliesDetraccion: 'appliesDetraccion',
   isRepeatable: 'isRepeatable',
+  incomeTaxTreatment: 'incomeTaxTreatment',
   matrixId: 'matrixId',
   isEmbargo: 'isEmbargo',
   createdAt: 'createdAt',
@@ -829,6 +833,13 @@ exports.Prisma.IncomeTaxSettlementDetailScalarFieldEnum = {
   sacProjectedMonth: 'sacProjectedMonth',
   sacProjectedAccumulated: 'sacProjectedAccumulated',
   otherEmployersGross: 'otherEmployersGross',
+  nonHabitualGrossMonth: 'nonHabitualGrossMonth',
+  nonHabitualProratedAccumulated: 'nonHabitualProratedAccumulated',
+  nonHabitualDeferredBalance: 'nonHabitualDeferredBalance',
+  exemptGrossAccumulated: 'exemptGrossAccumulated',
+  actualSacAccumulated: 'actualSacAccumulated',
+  specialDeductionTwelfth: 'specialDeductionTwelfth',
+  conceptBreakdown: 'conceptBreakdown',
   legalDeductionsAccumulated: 'legalDeductionsAccumulated',
   generalDeductionsAccumulated: 'generalDeductionsAccumulated',
   personalDeductionsAccumulated: 'personalDeductionsAccumulated',
@@ -988,6 +999,34 @@ exports.Prisma.RetroactiveAdjustmentRunScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.BankAccreditationBatchScalarFieldEnum = {
+  id: 'id',
+  scope: 'scope',
+  payrollPeriodId: 'payrollPeriodId',
+  fiscalPeriodId: 'fiscalPeriodId',
+  periodLabel: 'periodLabel',
+  periodStatusSnapshot: 'periodStatusSnapshot',
+  bankChannel: 'bankChannel',
+  destinationBankFilter: 'destinationBankFilter',
+  accreditationDate: 'accreditationDate',
+  paymentConcept: 'paymentConcept',
+  sequenceNumber: 'sequenceNumber',
+  recordsCount: 'recordsCount',
+  excludedCount: 'excludedCount',
+  totalNetAmount: 'totalNetAmount',
+  excludedNetAmount: 'excludedNetAmount',
+  fileName: 'fileName',
+  fileEncoding: 'fileEncoding',
+  fileSha256: 'fileSha256',
+  allowCvuUsed: 'allowCvuUsed',
+  openPeriodConfirmed: 'openPeriodConfirmed',
+  companyBankSnapshot: 'companyBankSnapshot',
+  summaryPayload: 'summaryPayload',
+  createdBy: 'createdBy',
+  createdByName: 'createdByName',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1024,7 +1063,10 @@ exports.Prisma.CompanyProfileOrderByRelevanceFieldEnum = {
   activityDescription: 'activityDescription',
   artName: 'artName',
   bankName: 'bankName',
-  bankCbu: 'bankCbu'
+  bankCbu: 'bankCbu',
+  bankAccountNumber: 'bankAccountNumber',
+  bankBranchCode: 'bankBranchCode',
+  bankAgreementCode: 'bankAgreementCode'
 };
 
 exports.Prisma.DepartmentOrderByRelevanceFieldEnum = {
@@ -1208,6 +1250,7 @@ exports.Prisma.ConceptOrderByRelevanceFieldEnum = {
   formula: 'formula',
   matrixData: 'matrixData',
   arcaConceptCode: 'arcaConceptCode',
+  incomeTaxTreatment: 'incomeTaxTreatment',
   matrixId: 'matrixId'
 };
 
@@ -1489,6 +1532,23 @@ exports.Prisma.RetroactiveAdjustmentRunOrderByRelevanceFieldEnum = {
   createdByName: 'createdByName'
 };
 
+exports.Prisma.BankAccreditationBatchOrderByRelevanceFieldEnum = {
+  id: 'id',
+  scope: 'scope',
+  payrollPeriodId: 'payrollPeriodId',
+  fiscalPeriodId: 'fiscalPeriodId',
+  periodLabel: 'periodLabel',
+  periodStatusSnapshot: 'periodStatusSnapshot',
+  bankChannel: 'bankChannel',
+  destinationBankFilter: 'destinationBankFilter',
+  paymentConcept: 'paymentConcept',
+  fileName: 'fileName',
+  fileEncoding: 'fileEncoding',
+  fileSha256: 'fileSha256',
+  createdBy: 'createdBy',
+  createdByName: 'createdByName'
+};
+
 
 exports.Prisma.ModelName = {
   CompanyProfile: 'CompanyProfile',
@@ -1539,7 +1599,8 @@ exports.Prisma.ModelName = {
   SanctionIncidentLink: 'SanctionIncidentLink',
   PayrollSettlementType: 'PayrollSettlementType',
   FinalSettlementWorksheet: 'FinalSettlementWorksheet',
-  RetroactiveAdjustmentRun: 'RetroactiveAdjustmentRun'
+  RetroactiveAdjustmentRun: 'RetroactiveAdjustmentRun',
+  BankAccreditationBatch: 'BankAccreditationBatch'
 };
 
 /**

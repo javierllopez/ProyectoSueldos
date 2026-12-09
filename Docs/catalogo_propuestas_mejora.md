@@ -36,8 +36,8 @@ En cualquier conversación podés referenciar una propuesta por su **código**, 
 | `PROP-09` | III | Auditoría Inteligente de Variaciones Intermensuales (Comparador Mes Actual vs. Mes Anterior) | `IMPLEMENTADA` | Tablero comparador XL (`1A`) + Bloqueo Neto Negativo LSD (`2A-Block`) + Controles `15%/$10k/35%` y Excel 3 hojas/A4 (`3A`) + Art. 133 LCT & RG 4003 (`2026-12-08`) |
 | `PROP-10` | III | Simulador "Recibo en Vivo" y Depurador Paso a Paso en Editor de Fórmulas y Novedades | `PENDIENTE` | — |
 | `PROP-11` | III | Control Unificado de Topes Previsionales Mensuales (SIPA / OS / Detracción) entre Liquidaciones del Mes | `PENDIENTE` | — |
-| `PROP-12` | III | Tipificación Impositiva por Concepto para Ganancias 4ta Categoría (RG 4003) | `PENDIENTE` | — |
-| `PROP-13` | IV | Exportador de Archivos TXT de Acreditación Bancaria de Haberes (Multibanco e Interbanking) | `PENDIENTE` | — |
+| `PROP-12` | III | Tipificación Impositiva por Concepto para Ganancias 4ta Categoría (RG 4003) | `IMPLEMENTADA` | `incomeTaxTreatment` (`1A`) + Prorrateo No Habituales >= 20% + SAC Real sin doble cómputo + Ded. Esp. 1/12 Art. 30 Ley 27.743 (`2A`) + Batch O(1), F.1359 Reg. 03/04 y UI (`3A`) (`2026-12-08`) |
+| `PROP-13` | IV | Exportador de Archivos TXT de Acreditación Bancaria de Haberes (Multibanco e Interbanking) | `IMPLEMENTADA` | Motor 7 bancos (`INTERBANKING`, `GALICIA`, `SANTANDER`, `BBVA`, `MACRO`, `BNA`, `BAPRO`), pre-validación CBU/CVU/Art. 128 LCT (`1A`), consolidado mensual + params empresa (`2A`), tabla `bank_accreditation_batches` + Tesorería Excel/PDF A4 (`3A`) y botones 2 filas (`2026-12-08`) |
 | `PROP-14` | IV | Generador de Asiento Contable de Sueldos y Provisiones Mensuales por Centro de Costo (`departments`) | `PENDIENTE` | — |
 | `PROP-15` | IV | Tablero de Conciliación Previa del F.931 ARCA y Exportadores Sindicales por Convenio | `PENDIENTE` | — |
 
@@ -197,7 +197,7 @@ En cualquier conversación podés referenciar una propuesta por su **código**, 
 ---
 
 ### PROP-12 — Tipificación Impositiva por Concepto para Ganancias 4ta Categoría (Habitual, No Habitual Prorrateable, SAC, Exentos)
-- **Estado:** `PENDIENTE`
+- **Estado:** `IMPLEMENTADA`
 - **Eje:** III — Motor de Cálculo, Auditoría Pre-Cierre y Precisión Fiscal
 - **Diagnóstico actual:** El motor de Ganancias (`src/modules/income-tax/incomeTax.calculator.js`) calcula retenciones acumuladas y proyección de SAC, pero los registros de `concepts` no poseen una clasificación normativa explícita para el tratamiento de cada concepto frente a la RG 4003 y Ley de Impuesto a las Ganancias.
 - **Alcance propuesto:** Agregar en el ABM de Conceptos el atributo **Tratamiento Impositivo en Ganancias 4ta Categoría**:
@@ -207,22 +207,22 @@ En cualquier conversación podés referenciar una propuesta por su **código**, 
   - `EXENTO_O_NO_ALCANZADO` (indemnizaciones por antigüedad, reintegros documentados hasta topes legales, rubros exentos según normativa vigente).
 - **Fundamento detallado:** Automatiza el tratamiento diferencial de gratificaciones no habituales, liquidaciones finales y conceptos exentos, asegurando consistencia plena entre la retención mensual y la generación anual/final del F.1359.
 - **Trazabilidad:**
-  - *Fase 1 (Brainstorming):* `—`
-  - *Fase 2 (Ejecución):* `—`
+  - *Fase 1 (Brainstorming):* [`fase1_brainstorming_prop12_tipificacion_impositiva_conceptos_ganancias.md`](file:///C:/Users/javie/.gemini/antigravity/brain/1cfed17e-e045-4426-bd05-0a105f71fade/fase1_brainstorming_prop12_tipificacion_impositiva_conceptos_ganancias.md) (`2026-12-08` — aprobada con Opciones `1A`, `2A` y `3A`)
+  - *Fase 2 (Ejecución):* [`fase2_ejecucion_prop12_tipificacion_impositiva_conceptos_ganancias.md`](file:///C:/Users/javie/.gemini/antigravity/brain/1cfed17e-e045-4426-bd05-0a105f71fade/fase2_ejecucion_prop12_tipificacion_impositiva_conceptos_ganancias.md) (`2026-12-08` — Implementada y verificada `QA-01..QA-12`)
 
 ---
 
 ## Eje IV — Tesorería, Contabilidad y Entregables Post-Nómina
 
 ### PROP-13 — Exportador de Archivos TXT de Acreditación Bancaria de Haberes (Multibanco e Interbanking)
-- **Estado:** `PENDIENTE`
+- **Estado:** `IMPLEMENTADA`
 - **Eje:** IV — Tesorería, Contabilidad y Entregables Post-Nómina
 - **Diagnóstico actual:** Los legajos y `pay_slips` almacenan CBU, tipo de cuenta y banco, pero el sistema no genera los archivos TXT requeridos por los bancos para el pago masivo de haberes.
 - **Alcance propuesto:** Incorporar en la vista de Recibos / Liquidaciones el exportador **"Acreditación Bancaria"** con layouts parametrizados para **Interbanking (Datanet), Galicia, Santander, BBVA, Macro, Banco Nación y Banco Provincia**, ejecutando validación previa de CBUs faltantes o inválidos y emitiendo la planilla de control de netos a transferir (PDF/Excel) para Tesorería.
 - **Fundamento detallado:** Completa el circuito operativo desde la liquidación hasta el pago efectivo en banco, eliminando la carga manual o transformación riesgosa de archivos en planillas intermedias.
 - **Trazabilidad:**
-  - *Fase 1 (Brainstorming):* `—`
-  - *Fase 2 (Ejecución):* `—`
+  - *Fase 1 (Brainstorming):* [fase1_brainstorming_prop13_acreditacion_bancaria_haberes.md](file:///C:/Users/javie/.gemini/antigravity/brain/1cfed17e-e045-4426-bd05-0a105f71fade/fase1_brainstorming_prop13_acreditacion_bancaria_haberes.md)
+  - *Fase 2 (Ejecución):* [fase2_ejecucion_prop13_acreditacion_bancaria_haberes.md](file:///C:/Users/javie/.gemini/antigravity/brain/1cfed17e-e045-4426-bd05-0a105f71fade/fase2_ejecucion_prop13_acreditacion_bancaria_haberes.md) (`1A` + `2A` + `3A` + botones de liquidaciones en 2 filas — `2026-12-08`)
 
 ---
 

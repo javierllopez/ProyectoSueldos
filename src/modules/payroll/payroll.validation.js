@@ -141,6 +141,11 @@ export const updateSettingsSchema = z
   })
   .partial();
 
+import {
+  isValidIncomeTaxTreatmentForType,
+  resolveDefaultIncomeTaxTreatment,
+} from '../income-tax/incomeTaxClassification.calculator.js';
+
 export const VALID_CONCEPT_PREFIXES = new Set(['SU', 'QU', 'SA', 'VA', 'FI', 'AJ', 'GR']);
 
 export const conceptBaseSchema = z.object({
@@ -189,6 +194,16 @@ export const conceptBaseSchema = z.object({
   isRepeatable: z.boolean().default(false),
   isPersistent: z.boolean().default(true),
   isEmbargo: z.boolean().default(false),
+  incomeTaxTreatment: z
+    .enum([
+      'GRAVADO_HABITUAL',
+      'GRAVADO_NO_HABITUAL',
+      'SAC_REAL',
+      'EXENTO_O_NO_ALCANZADO',
+      'DEDUCCION_LEY_OBLIGATORIA',
+      'NO_COMPUTABLE_GANANCIAS',
+    ])
+    .optional(),
 });
 
 function validateConceptCodeRange(code, type, ctx) {
@@ -255,11 +270,25 @@ function validateConceptCodeRange(code, type, ctx) {
 
 export const createConceptSchema = conceptBaseSchema.superRefine((data, ctx) => {
   validateConceptCodeRange(data.code, data.type, ctx);
+  if (data.incomeTaxTreatment && !isValidIncomeTaxTreatmentForType(data.type, data.incomeTaxTreatment)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `El tratamiento impositivo "${data.incomeTaxTreatment}" no es compatible con conceptos de tipo "${data.type}".`,
+      path: ['incomeTaxTreatment'],
+    });
+  }
 });
 
 export const updateConceptSchema = conceptBaseSchema.partial().superRefine((data, ctx) => {
   if (data.code && data.type) {
     validateConceptCodeRange(data.code, data.type, ctx);
+  }
+  if (data.type && data.incomeTaxTreatment && !isValidIncomeTaxTreatmentForType(data.type, data.incomeTaxTreatment)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: `El tratamiento impositivo "${data.incomeTaxTreatment}" no es compatible con conceptos de tipo "${data.type}".`,
+      path: ['incomeTaxTreatment'],
+    });
   }
 });
 
@@ -618,4 +647,54 @@ export const debugFormulaSchema = z.object({
   periodId: z.string().trim().optional().nullable(),
   testUnits: z.coerce.number().optional().nullable(),
   testAmount: z.coerce.number().optional().nullable(),
+});
+
+const bankChannelEnum = z.enum([
+  'INTERBANKING',
+  'GALICIA',
+  'SANTANDER',
+  'BBVA',
+  'MACRO',
+  'BNA',
+  'BAPRO',
+]);
+
+const companyBankParamsSchema = z
+  .object({
+    bankName: z.string().trim().max(191).optional().nullable(),
+    bankCbu: z.string().trim().max(30).optional().nullable(),
+    bankAccountNumber: z.string().trim().max(30).optional().nullable(),
+    bankBranchCode: z.string().trim().max(15).optional().nullable(),
+    bankAgreementCode: z.string().trim().max(30).optional().nullable(),
+  })
+  .optional()
+  .default({});
+
+const bankAccreditationBaseSchema = z.object({
+  scope: z.enum(['PAYROLL_PERIOD', 'FISCAL_PERIOD']).optional().default('PAYROLL_PERIOD'),
+  periodId: z.string().trim().optional().nullable(),
+  fiscalPeriodId: z.string().trim().optional().nullable(),
+  selectedPeriodIds: z.array(z.string().trim().min(1)).max(50).optional().default([]),
+  bankChannel: bankChannelEnum.optional().default('INTERBANKING'),
+  accreditationDate: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'La fecha de acreditación debe tener formato AAAA-MM-DD')
+    .optional()
+    .nullable(),
+  paymentConcept: z.enum(['HAB', 'SAC', 'VAC', 'LIQ']).optional().nullable(),
+  destinationBankFilter: z.string().trim().max(25).optional().default('ALL'),
+  allowCvu: z.boolean().optional().default(false),
+  excludedEmployeeIds: z.array(z.string().trim().min(1)).max(5000).optional().default([]),
+  companyBankParams: companyBankParamsSchema,
+});
+
+export const bankAccreditationPreviewSchema = bankAccreditationBaseSchema;
+
+export const bankAccreditationExportSchema = bankAccreditationBaseSchema.extend({
+  sequenceNumber: z.coerce.number().int().min(1).max(9999).optional().default(1),
+  saveCompanyBankParams: z.boolean().optional().default(false),
+  openPeriodConfirmed: z.boolean().optional().default(false),
+  expectedCount: z.coerce.number().int().min(0).optional().nullable(),
+  expectedTotalCents: z.coerce.number().int().min(0).optional().nullable(),
 });

@@ -10,3 +10,4 @@ export * from './services/finalSettlement.service.js';
 export * from './services/retroactiveSettlement.service.js';
 export * from './services/payrollVarianceAudit.service.js';
 export * from './services/payrollSimulator.service.js';
+export * from './services/bankAccreditation.service.js';

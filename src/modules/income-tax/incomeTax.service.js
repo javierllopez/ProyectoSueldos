@@ -2,6 +2,10 @@ import crypto from 'crypto';
 import { ensureTenantIncomeTaxSchema } from '../../services/tenantProvisioner.service.js';
 import { calculateEmployeeIncomeTax } from './incomeTax.calculator.js';
 import {
+  aggregateEmployeeYearSlipsForIncomeTax,
+  round2,
+} from './incomeTaxClassification.calculator.js';
+import {
   seedIncomeTaxDefaultsForYear,
   getIncomeTaxTableByPeriod,
   listIncomeTaxScales,
@@ -17,7 +21,14 @@ import {
  */
 export async function calculateMonthlyIncomeTax(
   tenantPrisma,
-  { fiscalYear, month, settlementType = 'MONTHLY', employeeIds = null, description = null }
+  {
+    fiscalYear,
+    month,
+    settlementType = 'MONTHLY',
+    employeeIds = null,
+    description = null,
+    prorateNonHabitualUnder20 = false,
+  }
 ) {
   await ensureTenantIncomeTaxSchema(tenantPrisma);
 
@@ -98,106 +109,170 @@ export async function calculateMonthlyIncomeTax(
 
   const settlementTypeMap = await getSettlementTypeMap(tenantPrisma);
 
+  // Carga Batch O(1) de recibos con ítems, catálogo de conceptos, detalles previos, pluriempleo, deducciones y pagos a cuenta
+  const empIds = employees.map((e) => e.id);
+  const [
+    allConcepts,
+    allPaySlips,
+    allPriorDetails,
+    allOtherIncomes,
+    allEmployeeDeductions,
+    allPaymentsOnAccount,
+  ] = empIds.length > 0
+    ? await Promise.all([
+        tenantPrisma.concept.findMany({
+          select: {
+            id: true,
+            code: true,
+            name: true,
+            type: true,
+            periodType: true,
+            arcaConceptCode: true,
+            isEmbargo: true,
+            incomeTaxTreatment: true,
+          },
+        }),
+        tenantPrisma.paySlip.findMany({
+          where: {
+            employeeId: { in: empIds },
+            deletedAt: null,
+            payrollPeriod: {
+              year,
+              month: { lte: targetMonth },
+            },
+          },
+          include: {
+            payrollPeriod: true,
+            items: {
+              select: {
+                conceptId: true,
+                conceptCode: true,
+                conceptName: true,
+                type: true,
+                amount: true,
+                arcaConceptCode: true,
+              },
+            },
+          },
+          orderBy: [
+            { payrollPeriod: { month: 'asc' } },
+            { payrollPeriod: { settlementNumber: 'asc' } },
+          ],
+        }),
+        tenantPrisma.incomeTaxSettlementDetail.findMany({
+          where: {
+            employeeId: { in: empIds },
+            settlement: {
+              fiscalYear: year,
+              month: { lt: targetMonth },
+            },
+          },
+          include: { settlement: { select: { month: true, settlementType: true } } },
+          orderBy: { settlement: { month: 'asc' } },
+        }),
+        tenantPrisma.employeeOtherIncome.findMany({
+          where: {
+            employeeId: { in: empIds },
+            fiscalYear: year,
+          },
+        }),
+        tenantPrisma.employeeIncomeTaxDeduction.findMany({
+          where: {
+            employeeId: { in: empIds },
+            fiscalYear: year,
+          },
+        }),
+        tenantPrisma.employeeIncomeTaxPaymentOnAccount.findMany({
+          where: {
+            employeeId: { in: empIds },
+            fiscalYear: year,
+          },
+        }),
+      ])
+    : [[], [], [], [], [], []];
+
+  const conceptsById = new Map();
+  const conceptsByCode = new Map();
+  for (const c of allConcepts) {
+    conceptsById.set(c.id, c);
+    if (c.code) conceptsByCode.set(String(c.code).trim().toUpperCase(), c);
+  }
+
+  const groupByEmp = (list) => {
+    const map = new Map();
+    for (const row of list || []) {
+      if (!map.has(row.employeeId)) map.set(row.employeeId, []);
+      map.get(row.employeeId).push(row);
+    }
+    return map;
+  };
+
+  const slipsByEmp = groupByEmp(allPaySlips);
+  const priorDetailsByEmp = groupByEmp(allPriorDetails);
+  const otherIncomesByEmp = groupByEmp(allOtherIncomes);
+  const deductionsByEmp = groupByEmp(allEmployeeDeductions);
+  const paymentsByEmp = groupByEmp(allPaymentsOnAccount);
+
   let totalWithheldAmount = 0;
   let totalRefundAmount = 0;
   let totalEmployeesWithheld = 0;
   const calculatedDetails = [];
+  const detailsToCreate = [];
 
   for (const emp of employees) {
-    // A. Recibos de sueldo del año hasta el mes actual (solo recibos vigentes)
-    const paySlips = await tenantPrisma.paySlip.findMany({
-      where: {
-        employeeId: emp.id,
-        deletedAt: null,
-        payrollPeriod: {
-          year,
-          month: { lte: targetMonth },
-        },
-      },
-      include: {
-        payrollPeriod: true,
-      },
-      orderBy: {
-        payrollPeriod: { month: 'asc' },
-      },
+    const paySlips = slipsByEmp.get(emp.id) || [];
+    const termDate = emp.terminationDate ? new Date(emp.terminationDate) : null;
+    const terminatedInMonth = Boolean(
+      termDate &&
+      !isNaN(termDate.getTime()) &&
+      termDate.getUTCFullYear() === year &&
+      termDate.getUTCMonth() + 1 === targetMonth
+    );
+    const isFinalContext = settlementType === 'FINAL' || terminatedInMonth;
+
+    const agg = aggregateEmployeeYearSlipsForIncomeTax({
+      paySlips,
+      targetMonth,
+      conceptsById,
+      conceptsByCode,
+      settlementTypeMap,
+      prorateNonHabitualUnder20: Boolean(prorateNonHabitualUnder20),
+      isFinalTermination: isFinalContext,
     });
 
-    let currentMonthGross = 0;
-    let priorMonthsGross = 0;
-    let currentMonthLegalDeductions = 0;
-    let priorMonthsLegalDeductions = 0;
-    let actualSacAmount = 0;
+    let currentMonthGross = agg.currentMonthGross;
+    const priorMonthsGross = agg.priorMonthsGross;
+    let currentMonthLegalDeductions = agg.currentMonthLegalDeductions;
+    const priorMonthsLegalDeductions = agg.priorMonthsLegalDeductions;
+    let sacProjectedMonthOverride = agg.sacProjectedMonth;
+    let sacProjectedAccumulatedOverride = agg.sacProjectedAccumulated;
+    let sacProjectedLegalDeductionsOverride = agg.sacProjectedLegalDeductions;
 
-    for (const slip of paySlips) {
-      const pTypeCode = String(slip.payrollPeriod?.periodType || 'MONTHLY').trim().toUpperCase();
-      const stCfg = settlementTypeMap.get(pTypeCode);
-      // Excluir liquidaciones cuyo tipo no calcula cargas sociales ni Ganancias (ej. Anticipos Art. 130 LCT)
-      if (stCfg && stCfg.appliesStatutoryDeductions === false) {
-        continue;
-      }
-
-      const pMonth = slip.payrollPeriod.month;
-      const isSac = pTypeCode.startsWith('SAC');
-      const gross = Number(slip.remunerativeSalary || slip.grossSalary || 0);
-      const deductions = Number(slip.totalDeductions || 0);
-
-      if (pMonth === targetMonth) {
-        if (isSac) {
-          actualSacAmount += gross;
-        } else {
-          currentMonthGross += gross;
-          currentMonthLegalDeductions += deductions;
-        }
-      } else {
-        priorMonthsGross += gross;
-        priorMonthsLegalDeductions += deductions;
-      }
-    }
-
-    // Si aún no se corrió el período de sueldos del mes actual, estimar con el básico
-    if (currentMonthGross === 0 && paySlips.length === 0) {
+    // Si aún no se corrió ningún recibo en el año, estimar con el sueldo básico del legajo
+    if (currentMonthGross === 0 && agg.eligibleSlipsCount === 0) {
       const basic = Number(emp.basicSalary || emp.salaryScale?.amount || 0);
       currentMonthGross = basic;
-      // 17% aportes de ley (11% jubilación, 3% INSSJyP, 3% obra social)
       currentMonthLegalDeductions = Math.round(basic * 0.17 * 100) / 100;
+      sacProjectedMonthOverride = Math.round((basic / 12) * 100) / 100;
+      sacProjectedAccumulatedOverride = sacProjectedMonthOverride;
+      sacProjectedLegalDeductionsOverride = Math.round((currentMonthLegalDeductions / 12) * 100) / 100;
     }
 
-    // B. Doceava parte acumulada en liquidaciones de ganancias previas
-    const priorDetails = await tenantPrisma.incomeTaxSettlementDetail.findMany({
-      where: {
-        employeeId: emp.id,
-        settlement: {
-          fiscalYear: year,
-          month: { lt: targetMonth },
-        },
-      },
-      include: { settlement: true },
-      orderBy: { settlement: { month: 'asc' } },
-    });
-
-    let priorSacProjectedAccumulated = 0;
+    // B. Retenciones ya practicadas en meses previos (priorizando MONTHLY para no duplicar si existieran corridas paralelas)
+    const priorDetails = priorDetailsByEmp.get(emp.id) || [];
     let priorMonthsWithheldTax = 0;
-
     for (const pd of priorDetails) {
-      priorSacProjectedAccumulated += Number(pd.sacProjectedMonth || 0);
-      priorMonthsWithheldTax += Number(pd.netMonthlyWithholding || 0);
+      const sType = String(pd.settlement?.settlementType || 'MONTHLY').toUpperCase();
+      if (sType === 'MONTHLY' || sType === String(settlementType).toUpperCase()) {
+        priorMonthsWithheldTax += Number(pd.netMonthlyWithholding || 0);
+      }
     }
 
     // C. Otros ingresos (pluriempleo)
-    const otherIncomes = await tenantPrisma.employeeOtherIncome.findMany({
-      where: {
-        employeeId: emp.id,
-        fiscalYear: year,
-      },
-    });
+    const otherIncomes = otherIncomesByEmp.get(emp.id) || [];
 
     // D. Deducciones Generales y Cargas Familiares del Ejercicio Fiscal
-    const allDeductions = await tenantPrisma.employeeIncomeTaxDeduction.findMany({
-      where: {
-        employeeId: emp.id,
-        fiscalYear: year,
-      },
-    });
+    const allDeductions = deductionsByEmp.get(emp.id) || [];
 
     const generalDeductions = [];
     const empRelatives = [...(emp.relatives || [])];
@@ -231,12 +306,7 @@ export async function calculateMonthlyIncomeTax(
     }
 
     // E. Pagos a Cuenta
-    const paymentsOnAccount = await tenantPrisma.employeeIncomeTaxPaymentOnAccount.findMany({
-      where: {
-        employeeId: emp.id,
-        fiscalYear: year,
-      },
-    });
+    const paymentsOnAccount = paymentsByEmp.get(emp.id) || [];
 
     // Ejecutar cálculo del motor
     const calcResult = calculateEmployeeIncomeTax({
@@ -247,8 +317,19 @@ export async function calculateMonthlyIncomeTax(
       priorMonthsGross,
       currentMonthLegalDeductions,
       priorMonthsLegalDeductions,
-      actualSacAmount,
-      priorSacProjectedAccumulated,
+      actualSacAmount: agg.actualSacAccumulated,
+      priorSacProjectedAccumulated: 0,
+      nonHabitualGrossMonth: agg.nonHabitualGrossMonth,
+      nonHabitualProratedAccumulated: agg.nonHabitualProratedAccumulated,
+      nonHabitualDeferredBalance: agg.nonHabitualDeferredBalance,
+      exemptGrossAccumulated: agg.exemptGrossAccumulated,
+      actualSacFirstSemester: agg.actualSacFirstSemester,
+      actualSacSecondSemester: agg.actualSacSecondSemester,
+      actualSacAccumulated: agg.actualSacAccumulated,
+      sacProjectedMonthOverride,
+      sacProjectedAccumulatedOverride,
+      sacProjectedLegalDeductionsOverride,
+      applySpecialDeductionTwelfth: true,
       otherIncomes,
       generalDeductions,
       paymentsOnAccount,
@@ -258,33 +339,41 @@ export async function calculateMonthlyIncomeTax(
       priorMonthsWithheldTax,
     });
 
-    // Guardar detalle individual
-    const detail = await tenantPrisma.incomeTaxSettlementDetail.create({
-      data: {
-        id: crypto.randomUUID(),
-        settlementId: settlement.id,
-        employeeId: emp.id,
-        currentMonthGross: calcResult.currentMonthGross,
-        accumulatedGross: calcResult.accumulatedGross,
-        sacProjectedMonth: calcResult.sacProjectedMonth,
-        sacProjectedAccumulated: calcResult.sacProjectedAccumulated,
-        otherEmployersGross: calcResult.otherEmployersGross,
-        legalDeductionsAccumulated: calcResult.legalDeductionsAccumulated,
-        generalDeductionsAccumulated: calcResult.generalDeductionsAccumulated,
-        personalDeductionsAccumulated: calcResult.personalDeductionsAccumulated,
-        familyDeductionDetails: calcResult.familyDeductionDetails,
-        netTaxableIncomeAccumulated: calcResult.netTaxableIncomeAccumulated,
-        determinedTaxAccumulated: calcResult.determinedTaxAccumulated,
-        paymentsOnAccountAccumulated: calcResult.paymentsOnAccountAccumulated,
-        priorMonthsWithheldTax: calcResult.priorMonthsWithheldTax,
-        netMonthlyWithholding: calcResult.netMonthlyWithholding,
-        isExportedToPayroll: false,
-        notes: calcResult.isWithholding
-          ? `Retención del período: $${calcResult.withholdingAmount}`
-          : calcResult.isRefund
-          ? `Saldo a favor del contribuyente (reintegro): $${calcResult.refundAmount}`
-          : 'Sin saldo a retener ni reintegrar',
-      },
+    const detailId = crypto.randomUUID();
+    const persistedAccumulatedHabitual =
+      agg.eligibleSlipsCount > 0 ? agg.accumulatedHabitualGross : calcResult.accumulatedGross;
+
+    detailsToCreate.push({
+      id: detailId,
+      settlementId: settlement.id,
+      employeeId: emp.id,
+      currentMonthGross: calcResult.currentMonthGross,
+      accumulatedGross: persistedAccumulatedHabitual,
+      sacProjectedMonth: calcResult.sacProjectedMonth,
+      sacProjectedAccumulated: calcResult.sacProjectedAccumulated,
+      otherEmployersGross: calcResult.otherEmployersGross,
+      nonHabitualGrossMonth: calcResult.nonHabitualGrossMonth,
+      nonHabitualProratedAccumulated: calcResult.nonHabitualProratedAccumulated,
+      nonHabitualDeferredBalance: calcResult.nonHabitualDeferredBalance,
+      exemptGrossAccumulated: calcResult.exemptGrossAccumulated,
+      actualSacAccumulated: calcResult.actualSacAccumulated,
+      specialDeductionTwelfth: calcResult.specialDeductionTwelfth,
+      conceptBreakdown: agg.conceptBreakdown,
+      legalDeductionsAccumulated: calcResult.legalDeductionsAccumulated,
+      generalDeductionsAccumulated: calcResult.generalDeductionsAccumulated,
+      personalDeductionsAccumulated: calcResult.personalDeductionsAccumulated,
+      familyDeductionDetails: calcResult.familyDeductionDetails,
+      netTaxableIncomeAccumulated: calcResult.netTaxableIncomeAccumulated,
+      determinedTaxAccumulated: calcResult.determinedTaxAccumulated,
+      paymentsOnAccountAccumulated: calcResult.paymentsOnAccountAccumulated,
+      priorMonthsWithheldTax: calcResult.priorMonthsWithheldTax,
+      netMonthlyWithholding: calcResult.netMonthlyWithholding,
+      isExportedToPayroll: false,
+      notes: calcResult.isWithholding
+        ? `Retención del período: $${calcResult.withholdingAmount}`
+        : calcResult.isRefund
+        ? `Saldo a favor del contribuyente (reintegro): $${calcResult.refundAmount}`
+        : 'Sin saldo a retener ni reintegrar',
     });
 
     if (calcResult.isWithholding) {
@@ -296,9 +385,17 @@ export async function calculateMonthlyIncomeTax(
 
     calculatedDetails.push({
       ...calcResult,
-      detailId: detail.id,
+      accumulatedHabitualGross: persistedAccumulatedHabitual,
+      detailId,
+      conceptBreakdown: agg.conceptBreakdown,
       employeeName: `${emp.lastName}, ${emp.firstName}`,
       employeeCuil: emp.cuil,
+    });
+  }
+
+  if (detailsToCreate.length > 0) {
+    await tenantPrisma.incomeTaxSettlementDetail.createMany({
+      data: detailsToCreate,
     });
   }
 

@@ -34,6 +34,17 @@ export function calculateEmployeeIncomeTax({
   priorMonthsLegalDeductions = 0,
   actualSacAmount = 0,
   priorSacProjectedAccumulated = 0,
+  nonHabitualGrossMonth = 0,
+  nonHabitualProratedAccumulated = 0,
+  nonHabitualDeferredBalance = 0,
+  exemptGrossAccumulated = 0,
+  actualSacFirstSemester = 0,
+  actualSacSecondSemester = 0,
+  actualSacAccumulated = null,
+  sacProjectedMonthOverride = null,
+  sacProjectedAccumulatedOverride = null,
+  sacProjectedLegalDeductionsOverride = null,
+  applySpecialDeductionTwelfth = true,
   otherIncomes = [],
   generalDeductions = [],
   paymentsOnAccount = [],
@@ -44,17 +55,26 @@ export function calculateEmployeeIncomeTax({
 }) {
   const isSacMonth = month === 6 || month === 12;
 
-  // 1. Ganancia Bruta del Empleo Principal
-  const accumulatedGrossPrincipal = priorMonthsGross + currentMonthGross;
+  // 1. Ganancia Bruta del Empleo Principal (Habitual + No Habitual Imputado)
+  const accumulatedGrossPrincipal = Math.round((priorMonthsGross + currentMonthGross) * 100) / 100;
 
-  // Prorrateo doceava parte de SAC (Art. 30 RG 4003)
+  // Prorrateo doceava parte de SAC vs SAC Real sin doble cómputo (RG 4003 Anexo II Ap. C)
   let sacProjectedMonth = 0;
   let sacProjectedAccumulated = 0;
 
-  if (isSacMonth) {
-    // En mes de SAC, se computa el SAC real percibido y se ajusta la proyección
+  if (sacProjectedAccumulatedOverride !== null && sacProjectedAccumulatedOverride !== undefined) {
+    sacProjectedAccumulated = Math.round(Number(sacProjectedAccumulatedOverride || 0) * 100) / 100;
+    sacProjectedMonth =
+      sacProjectedMonthOverride !== null && sacProjectedMonthOverride !== undefined
+        ? Math.round(Number(sacProjectedMonthOverride || 0) * 100) / 100
+        : Math.round((currentMonthGross / 12) * 100) / 100;
+  } else if (isSacMonth) {
+    // En mes de SAC real, sustituye la proyección 1/12 del semestre correspondiente
     sacProjectedMonth = actualSacAmount;
-    sacProjectedAccumulated = priorSacProjectedAccumulated + actualSacAmount;
+    sacProjectedAccumulated =
+      actualSacAmount > 0 && month === 6
+        ? actualSacAmount
+        : priorSacProjectedAccumulated + actualSacAmount;
   } else {
     // En meses normales, se adiciona la doceava parte del mes
     sacProjectedMonth = Math.round((currentMonthGross / 12) * 100) / 100;
@@ -81,12 +101,13 @@ export function calculateEmployeeIncomeTax({
   const totalGrossAccumulated =
     accumulatedGrossPrincipal + sacProjectedAccumulated + otherEmployersGross;
 
-  // 3. Deducciones de Ley (Seguridad Social)
+  // 3. Deducciones de Ley (Seguridad Social depuradas)
   const principalLegalDeductions = priorMonthsLegalDeductions + currentMonthLegalDeductions;
-  // Prorrateo 1/12 de aportes sobre SAC proyectado para aparejar
-  const sacProjectedLegalDeductions = !isSacMonth
-    ? Math.round((currentMonthLegalDeductions / 12) * 100) / 100
-    : 0;
+  // Prorrateo 1/12 de aportes sobre SAC proyectado (solo para semestres sin SAC real abonado)
+  const sacProjectedLegalDeductions =
+    sacProjectedLegalDeductionsOverride !== null && sacProjectedLegalDeductionsOverride !== undefined
+      ? Math.round(Number(sacProjectedLegalDeductionsOverride || 0) * 100) / 100
+      : (!isSacMonth ? Math.round((currentMonthLegalDeductions / 12) * 100) / 100 : 0);
 
   const totalLegalDeductions =
     principalLegalDeductions +
@@ -231,12 +252,26 @@ export function calculateEmployeeIncomeTax({
   }
 
   const specialDeductionAmount = Number(taxTable?.specialDeduction || 0);
+  // Deducción Especial Adicional Doceava Parte (Art. 30 LIG reformado por Ley 27.743)
+  const specialDeductionTwelfth =
+    applySpecialDeductionTwelfth && specialDeductionAmount > 0
+      ? Math.round(
+          ((mniAccumulated +
+            specialDeductionAmount +
+            spouseDeductionAmount +
+            childDeductionAmount +
+            disabledChildDeductionAmount) /
+            12) *
+            100
+        ) / 100
+      : 0;
   const totalPersonalDeductions =
     mniAccumulated +
     specialDeductionAmount +
     spouseDeductionAmount +
     childDeductionAmount +
-    disabledChildDeductionAmount;
+    disabledChildDeductionAmount +
+    specialDeductionTwelfth;
 
   // 6. Base Imponible Acumulada
   const netTaxableIncomeAccumulated = Math.max(
@@ -295,6 +330,17 @@ export function calculateEmployeeIncomeTax({
     accumulatedGross: Math.round(accumulatedGrossPrincipal * 100) / 100,
     sacProjectedMonth,
     sacProjectedAccumulated: Math.round(sacProjectedAccumulated * 100) / 100,
+    nonHabitualGrossMonth: Math.round(Number(nonHabitualGrossMonth || 0) * 100) / 100,
+    nonHabitualProratedAccumulated: Math.round(Number(nonHabitualProratedAccumulated || 0) * 100) / 100,
+    nonHabitualDeferredBalance: Math.round(Number(nonHabitualDeferredBalance || 0) * 100) / 100,
+    exemptGrossAccumulated: Math.round(Number(exemptGrossAccumulated || 0) * 100) / 100,
+    actualSacFirstSemester: Math.round(Number(actualSacFirstSemester || 0) * 100) / 100,
+    actualSacSecondSemester: Math.round(Number(actualSacSecondSemester || 0) * 100) / 100,
+    actualSacAccumulated:
+      actualSacAccumulated !== null && actualSacAccumulated !== undefined
+        ? Math.round(Number(actualSacAccumulated || 0) * 100) / 100
+        : Math.round((Number(actualSacFirstSemester || 0) + Number(actualSacSecondSemester || 0)) * 100) / 100,
+    specialDeductionTwelfth,
     otherEmployersGross: Math.round(otherEmployersGross * 100) / 100,
     totalGrossAccumulated: Math.round(totalGrossAccumulated * 100) / 100,
     legalDeductionsAccumulated: Math.round(totalLegalDeductions * 100) / 100,

@@ -495,3 +495,41 @@ export async function listRetroactiveRuns(req, res) {
   return res.status(200).json({ data });
 }
 
+// --- ACREDITACIÓN BANCARIA DE HABERES MULTIBANCO E INTERBANKING (PROP-13) ---
+
+export async function previewBankAccreditation(req, res) {
+  const data = await payrollService.previewBankAccreditation(req.tenantPrisma, req.body, req.company || {});
+  return res.status(200).json({ data });
+}
+
+export async function exportBankAccreditation(req, res) {
+  const result = await payrollService.exportBankAccreditation(
+    req.tenantPrisma,
+    req.body,
+    req.company || {},
+    req.user || null
+  );
+  res.setHeader(
+    'Access-Control-Expose-Headers',
+    'Content-Disposition, X-Batch-Id, X-Batch-Sequence, X-Batch-Sha256, X-Batch-Records, X-Batch-Total-Cents'
+  );
+  res.setHeader('Content-Type', result.mimeType);
+  res.setHeader('Content-Disposition', `attachment; filename="${result.fileName}"`);
+  res.setHeader('Content-Length', result.buffer.length);
+  res.setHeader('X-Batch-Id', result.batch.id);
+  res.setHeader('X-Batch-Sequence', String(result.sequenceNumber));
+  res.setHeader('X-Batch-Sha256', result.sha256);
+  res.setHeader('X-Batch-Records', String(result.recordsCount));
+  res.setHeader('X-Batch-Total-Cents', String(result.totalCents));
+  return res.status(200).send(result.buffer);
+}
+
+export async function listBankAccreditationBatches(req, res) {
+  const data = await payrollService.listBankAccreditationBatches(req.tenantPrisma, {
+    payrollPeriodId: req.query.payrollPeriodId || null,
+    fiscalPeriodId: req.query.fiscalPeriodId || null,
+    limit: req.query.limit,
+  });
+  return res.status(200).json({ data });
+}
+

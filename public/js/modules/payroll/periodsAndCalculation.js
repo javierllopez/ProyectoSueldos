@@ -429,6 +429,18 @@ class MixinMethods {
     if (btnBatchPrint) {
       btnBatchPrint.addEventListener('click', () => this.printBatchSlips());
     }
+    const btnBankAccFromSlips = document.getElementById('btn-open-bank-accreditation-from-slips');
+    if (btnBankAccFromSlips) {
+      btnBankAccFromSlips.addEventListener('click', () => {
+        const periodId = document.getElementById('slips-period-select')?.value || this.activePayrollPeriodId;
+        const periodLabel = document.getElementById('slips-period-context-title')?.textContent?.trim() || '';
+        this.openBankAccreditationModal?.({
+          scope: 'PAYROLL_PERIOD',
+          id: periodId,
+          label: periodLabel !== 'Sin liquidación seleccionada' ? periodLabel : '',
+        });
+      });
+    }
 
     // --- Print Modal Button & Print Lifecycle ---
     const btnPrintPayslip = document.getElementById('btn-print-payslip');
@@ -549,6 +561,13 @@ class MixinMethods {
     const conceptsPersistentFilter = document.getElementById('concepts-persistent-filter');
     if (conceptsPersistentFilter) {
       conceptsPersistentFilter.addEventListener('change', () => {
+        this.payrollConceptsPage = 1;
+        this.loadPayrollConcepts();
+      });
+    }
+    const conceptsIncomeTaxFilter = document.getElementById('concepts-income-tax-filter');
+    if (conceptsIncomeTaxFilter) {
+      conceptsIncomeTaxFilter.addEventListener('change', () => {
         this.payrollConceptsPage = 1;
         this.loadPayrollConcepts();
       });
@@ -1068,7 +1087,16 @@ class MixinMethods {
             <td class="text-end font-monospace fw-bold text-success py-2">$${netSum.toLocaleString('es-AR', { minimumFractionDigits: 2 })}</td>
             <td class="text-center py-2"></td>
             <td class="text-end py-2">
-              <div class="d-inline-flex align-items-center gap-1 justify-content-end">
+              <div class="d-inline-flex flex-wrap align-items-center gap-1 justify-content-end">
+                <button type="button"
+                  class="btn btn-sm btn-outline-teal btn-bank-accreditation-fiscal-period text-nowrap"
+                  data-fiscal-id="${escapeHtml(active.id || groupKey)}"
+                  data-period-key="${escapeHtml(groupKey)}"
+                  data-label="${escapeHtml(`${monthName} ${active.year} (Consolidado)`)}"
+                  ${canShowSummary ? '' : 'disabled'}
+                  title="${canShowSummary ? `Generar TXT de Acreditación Bancaria consolidado para ${monthStr}/${active.year}` : 'No hay liquidaciones con recibos en este período todavía'}">
+                  <i class="ti ti-building-bank me-1"></i> Acreditación
+                </button>
                 <button type="button"
                   class="btn btn-sm btn-outline-purple btn-variance-fiscal-period text-nowrap"
                   data-fiscal-id="${escapeHtml(active.id || groupKey)}"
@@ -1104,11 +1132,11 @@ class MixinMethods {
         const headerRow = tbody.querySelector('tr.period-group-header-row');
         if (headerRow) {
           headerRow.addEventListener('click', (e) => {
-            if (e.target.closest('.btn-summary-fiscal-period, .btn-variance-fiscal-period')) return;
+            if (e.target.closest('.btn-summary-fiscal-period, .btn-variance-fiscal-period, .btn-bank-accreditation-fiscal-period')) return;
             this.togglePeriodGroup(headerRow.dataset.periodGroup);
           });
           headerRow.addEventListener('keydown', (e) => {
-            if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.btn-summary-fiscal-period, .btn-variance-fiscal-period')) {
+            if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.btn-summary-fiscal-period, .btn-variance-fiscal-period, .btn-bank-accreditation-fiscal-period')) {
               e.preventDefault();
               this.togglePeriodGroup(headerRow.dataset.periodGroup);
             }
@@ -1129,6 +1157,17 @@ class MixinMethods {
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             this.openFiscalPeriodSummaryModal(btn.dataset.fiscalId || btn.dataset.periodKey);
+          });
+        });
+
+        tbody.querySelectorAll('.btn-bank-accreditation-fiscal-period:not([disabled])').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.openBankAccreditationModal?.({
+              scope: 'FISCAL_PERIOD',
+              id: btn.dataset.fiscalId || btn.dataset.periodKey,
+              label: btn.dataset.label || '',
+            });
           });
         });
 
@@ -1258,7 +1297,16 @@ class MixinMethods {
           <td class="text-end font-monospace fw-bold text-success py-2">$${groupNet.toLocaleString('es-AR', { minimumFractionDigits: 2 })}</td>
           <td class="text-center py-2"></td>
           <td class="text-end py-2">
-            <div class="d-inline-flex align-items-center gap-1 justify-content-end">
+            <div class="d-inline-flex flex-wrap align-items-center gap-1 justify-content-end">
+              <button type="button"
+                class="btn btn-sm btn-outline-teal btn-bank-accreditation-fiscal-period text-nowrap"
+                data-fiscal-id="${escapeHtml(group.fiscalPeriodId || group.key)}"
+                data-period-key="${escapeHtml(group.key)}"
+                data-label="${escapeHtml(`${group.monthName || group.monthStr} ${group.year} (Consolidado)`)}"
+                ${groupSlips > 0 ? '' : 'disabled'}
+                title="Generar TXT de Acreditación Bancaria consolidado del período ${group.monthStr}/${group.year}">
+                <i class="ti ti-building-bank me-1"></i> Acreditación
+              </button>
               <button type="button"
                 class="btn btn-sm btn-outline-purple btn-variance-fiscal-period text-nowrap"
                 data-fiscal-id="${escapeHtml(group.fiscalPeriodId || group.key)}"
@@ -1304,52 +1352,59 @@ class MixinMethods {
             <td class="text-end font-monospace fw-bold text-success">$${net}</td>
             <td class="text-center">${statusBadges[p.status] || p.status}</td>
             <td class="text-end">
-              <div class="btn-group btn-group-sm">
-                ${
-                  !isClosed && this.isTerminalSettlementType?.(p.periodType)
-                    ? `
-                  <button type="button" class="btn btn-outline-danger btn-final-assistant-period" data-id="${p.id}" title="Asistente de Liquidación Final e Indemnizaciones">
-                    <i class="ti ti-scale"></i>
+              <div class="d-inline-flex flex-column align-items-end gap-1">
+                <div class="btn-group btn-group-sm">
+                  ${
+                    !isClosed && this.isTerminalSettlementType?.(p.periodType)
+                      ? `
+                    <button type="button" class="btn btn-outline-danger btn-final-assistant-period" data-id="${p.id}" title="Asistente de Liquidación Final e Indemnizaciones">
+                      <i class="ti ti-scale"></i>
+                    </button>
+                  `
+                      : ''
+                  }
+                  ${
+                    !isClosed
+                      ? `
+                    <button type="button" class="btn btn-outline-primary btn-calc-period" data-id="${p.id}" title="Cargar novedades y calcular">
+                      <i class="ti ti-calculator"></i>
+                    </button>
+                  `
+                      : ''
+                  }
+                  <button type="button" class="btn btn-outline-success btn-view-period-slips" data-id="${p.id}" title="Ver recibos generados">
+                    <i class="ti ti-receipt-2"></i>
                   </button>
-                `
-                    : ''
-                }
-                ${
-                  !isClosed
-                    ? `
-                  <button type="button" class="btn btn-outline-primary btn-calc-period" data-id="${p.id}" title="Cargar novedades y calcular">
-                    <i class="ti ti-calculator"></i>
+                  <button type="button" class="btn btn-outline-teal btn-bank-accreditation-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName || 'Liquidación')}" ${count > 0 ? '' : 'disabled'} title="Acreditación Bancaria de Haberes (TXT + Tesorería)">
+                    <i class="ti ti-building-bank"></i>
                   </button>
-                `
-                    : ''
-                }
-                <button type="button" class="btn btn-outline-success btn-view-period-slips" data-id="${p.id}" title="Ver recibos generados">
-                  <i class="ti ti-receipt-2"></i>
-                </button>
-                <button type="button" class="btn btn-outline-purple btn-variance-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName || 'Liquidación')}" ${count > 0 ? '' : 'disabled'} title="Auditar variaciones intermensuales">
-                  <i class="ti ti-activity"></i>
-                </button>
-                <button type="button" class="btn btn-outline-info btn-summary-period" data-id="${p.id}" title="Informe Resumen de Liquidación">
-                  <i class="ti ti-file-analytics"></i>
-                </button>
-                ${
-                  !isClosed && this.canClosePayrollPeriods()
-                    ? `
-                  <button type="button" class="btn btn-outline-warning btn-close-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName)}" title="Cerrar liquidación (inmutabilidad, depura novedades y aplica bajas si es Final)">
-                    <i class="ti ti-lock-check"></i>
+                </div>
+                <div class="btn-group btn-group-sm">
+                  <button type="button" class="btn btn-outline-purple btn-variance-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName || 'Liquidación')}" ${count > 0 ? '' : 'disabled'} title="Auditar variaciones intermensuales">
+                    <i class="ti ti-activity"></i>
                   </button>
-                `
-                    : ''
-                }
-                ${
-                  !isClosed
-                    ? `
-                  <button type="button" class="btn btn-outline-danger btn-del-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName)}" title="Eliminar liquidación">
-                    <i class="ti ti-trash"></i>
+                  <button type="button" class="btn btn-outline-info btn-summary-period" data-id="${p.id}" title="Informe Resumen de Liquidación">
+                    <i class="ti ti-file-analytics"></i>
                   </button>
-                `
-                    : ''
-                }
+                  ${
+                    !isClosed && this.canClosePayrollPeriods()
+                      ? `
+                    <button type="button" class="btn btn-outline-warning btn-close-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName)}" title="Cerrar liquidación (inmutabilidad, depura novedades y aplica bajas si es Final)">
+                      <i class="ti ti-lock-check"></i>
+                    </button>
+                  `
+                      : ''
+                  }
+                  ${
+                    !isClosed
+                      ? `
+                    <button type="button" class="btn btn-outline-danger btn-del-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName)}" title="Eliminar liquidación">
+                      <i class="ti ti-trash"></i>
+                    </button>
+                  `
+                      : ''
+                  }
+                </div>
               </div>
             </td>
           </tr>
@@ -1362,11 +1417,11 @@ class MixinMethods {
     // Listeners de colapso tipo menú y botones de acción
     tbody.querySelectorAll('tr.period-group-header-row').forEach((headerRow) => {
       headerRow.addEventListener('click', (e) => {
-        if (e.target.closest('.btn-summary-fiscal-period, .btn-variance-fiscal-period')) return;
+        if (e.target.closest('.btn-summary-fiscal-period, .btn-variance-fiscal-period, .btn-bank-accreditation-fiscal-period')) return;
         this.togglePeriodGroup(headerRow.dataset.periodGroup);
       });
       headerRow.addEventListener('keydown', (e) => {
-        if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.btn-summary-fiscal-period, .btn-variance-fiscal-period')) {
+        if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.btn-summary-fiscal-period, .btn-variance-fiscal-period, .btn-bank-accreditation-fiscal-period')) {
           e.preventDefault();
           this.togglePeriodGroup(headerRow.dataset.periodGroup);
         }
@@ -1377,6 +1432,17 @@ class MixinMethods {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         this.openFiscalPeriodSummaryModal(btn.dataset.fiscalId || btn.dataset.periodKey);
+      });
+    });
+
+    tbody.querySelectorAll('.btn-bank-accreditation-fiscal-period:not([disabled])').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.openBankAccreditationModal?.({
+          scope: 'FISCAL_PERIOD',
+          id: btn.dataset.fiscalId || btn.dataset.periodKey,
+          label: btn.dataset.label || '',
+        });
       });
     });
 
@@ -1419,6 +1485,16 @@ class MixinMethods {
         this.payrollSlipsPage = 1;
         this.syncPayrollPeriodSelectors(periodId);
         this.switchPayrollPane('#pane-payroll-slips');
+      });
+    });
+
+    tbody.querySelectorAll('.btn-bank-accreditation-period:not([disabled])').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.openBankAccreditationModal?.({
+          scope: 'PAYROLL_PERIOD',
+          id: btn.dataset.id,
+          label: btn.dataset.name || '',
+        });
       });
     });
 
@@ -2909,6 +2985,7 @@ class MixinMethods {
     const typeFilter = document.getElementById('concepts-type-filter');
     const periodTypeFilter = document.getElementById('concepts-period-type-filter');
     const persistentFilter = document.getElementById('concepts-persistent-filter');
+    const incomeTaxFilter = document.getElementById('concepts-income-tax-filter');
 
     const query = new URLSearchParams({
       page: String(this.payrollConceptsPage),
@@ -2918,6 +2995,7 @@ class MixinMethods {
     if (typeFilter?.value && typeFilter.value !== 'ALL') query.append('type', typeFilter.value);
     if (periodTypeFilter?.value && periodTypeFilter.value !== 'ALL') query.append('periodType', periodTypeFilter.value);
     if (persistentFilter?.value && persistentFilter.value !== 'ALL') query.append('isPersistent', persistentFilter.value);
+    if (incomeTaxFilter?.value && incomeTaxFilter.value !== 'ALL') query.append('incomeTaxTreatment', incomeTaxFilter.value);
 
     try {
       const [res] = await Promise.all([

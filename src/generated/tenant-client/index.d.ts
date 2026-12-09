@@ -258,6 +258,11 @@ export type FinalSettlementWorksheet = $Result.DefaultSelection<Prisma.$FinalSet
  * 
  */
 export type RetroactiveAdjustmentRun = $Result.DefaultSelection<Prisma.$RetroactiveAdjustmentRunPayload>
+/**
+ * Model BankAccreditationBatch
+ * 
+ */
+export type BankAccreditationBatch = $Result.DefaultSelection<Prisma.$BankAccreditationBatchPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -866,6 +871,16 @@ export class PrismaClient<
     * ```
     */
   get retroactiveAdjustmentRun(): Prisma.RetroactiveAdjustmentRunDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.bankAccreditationBatch`: Exposes CRUD operations for the **BankAccreditationBatch** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BankAccreditationBatches
+    * const bankAccreditationBatches = await prisma.bankAccreditationBatch.findMany()
+    * ```
+    */
+  get bankAccreditationBatch(): Prisma.BankAccreditationBatchDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1355,7 +1370,8 @@ export namespace Prisma {
     SanctionIncidentLink: 'SanctionIncidentLink',
     PayrollSettlementType: 'PayrollSettlementType',
     FinalSettlementWorksheet: 'FinalSettlementWorksheet',
-    RetroactiveAdjustmentRun: 'RetroactiveAdjustmentRun'
+    RetroactiveAdjustmentRun: 'RetroactiveAdjustmentRun',
+    BankAccreditationBatch: 'BankAccreditationBatch'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1374,7 +1390,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "companyProfile" | "department" | "jobPosition" | "workShift" | "workShiftDetail" | "healthInsurance" | "union" | "unionConcept" | "mutual" | "mutualConcept" | "employee" | "paymentMethod" | "employeeCareerHistory" | "salaryScale" | "salaryScalePeriod" | "kinship" | "employeeRelative" | "concept" | "employeeConcept" | "payrollMatrix" | "payrollFixedValue" | "payrollFiscalPeriod" | "payrollPeriod" | "paySlip" | "paySlipItem" | "payrollClosingAudit" | "paySlipBasis" | "payrollSetting" | "periodNovelty" | "employeeEmbargo" | "employeeEmbargoConcept" | "incomeTaxTable" | "incomeTaxScale" | "incomeTaxGeneralDeductionLimit" | "employeeIncomeTaxDeduction" | "employeeOtherIncome" | "employeeIncomeTaxPaymentOnAccount" | "siradigImport" | "incomeTaxSettlement" | "incomeTaxSettlementDetail" | "reportTemplate" | "incidentType" | "sanctionType" | "employeeIncident" | "employeeSanction" | "sanctionIncidentLink" | "payrollSettlementType" | "finalSettlementWorksheet" | "retroactiveAdjustmentRun"
+      modelProps: "companyProfile" | "department" | "jobPosition" | "workShift" | "workShiftDetail" | "healthInsurance" | "union" | "unionConcept" | "mutual" | "mutualConcept" | "employee" | "paymentMethod" | "employeeCareerHistory" | "salaryScale" | "salaryScalePeriod" | "kinship" | "employeeRelative" | "concept" | "employeeConcept" | "payrollMatrix" | "payrollFixedValue" | "payrollFiscalPeriod" | "payrollPeriod" | "paySlip" | "paySlipItem" | "payrollClosingAudit" | "paySlipBasis" | "payrollSetting" | "periodNovelty" | "employeeEmbargo" | "employeeEmbargoConcept" | "incomeTaxTable" | "incomeTaxScale" | "incomeTaxGeneralDeductionLimit" | "employeeIncomeTaxDeduction" | "employeeOtherIncome" | "employeeIncomeTaxPaymentOnAccount" | "siradigImport" | "incomeTaxSettlement" | "incomeTaxSettlementDetail" | "reportTemplate" | "incidentType" | "sanctionType" | "employeeIncident" | "employeeSanction" | "sanctionIncidentLink" | "payrollSettlementType" | "finalSettlementWorksheet" | "retroactiveAdjustmentRun" | "bankAccreditationBatch"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4612,6 +4628,72 @@ export namespace Prisma {
           }
         }
       }
+      BankAccreditationBatch: {
+        payload: Prisma.$BankAccreditationBatchPayload<ExtArgs>
+        fields: Prisma.BankAccreditationBatchFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BankAccreditationBatchFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankAccreditationBatchPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BankAccreditationBatchFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankAccreditationBatchPayload>
+          }
+          findFirst: {
+            args: Prisma.BankAccreditationBatchFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankAccreditationBatchPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BankAccreditationBatchFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankAccreditationBatchPayload>
+          }
+          findMany: {
+            args: Prisma.BankAccreditationBatchFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankAccreditationBatchPayload>[]
+          }
+          create: {
+            args: Prisma.BankAccreditationBatchCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankAccreditationBatchPayload>
+          }
+          createMany: {
+            args: Prisma.BankAccreditationBatchCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.BankAccreditationBatchDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankAccreditationBatchPayload>
+          }
+          update: {
+            args: Prisma.BankAccreditationBatchUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankAccreditationBatchPayload>
+          }
+          deleteMany: {
+            args: Prisma.BankAccreditationBatchDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BankAccreditationBatchUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.BankAccreditationBatchUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankAccreditationBatchPayload>
+          }
+          aggregate: {
+            args: Prisma.BankAccreditationBatchAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBankAccreditationBatch>
+          }
+          groupBy: {
+            args: Prisma.BankAccreditationBatchGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BankAccreditationBatchGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BankAccreditationBatchCountArgs<ExtArgs>
+            result: $Utils.Optional<BankAccreditationBatchCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4757,6 +4839,7 @@ export namespace Prisma {
     payrollSettlementType?: PayrollSettlementTypeOmit
     finalSettlementWorksheet?: FinalSettlementWorksheetOmit
     retroactiveAdjustmentRun?: RetroactiveAdjustmentRunOmit
+    bankAccreditationBatch?: BankAccreditationBatchOmit
   }
 
   /* Types for Logging */
@@ -5741,6 +5824,9 @@ export namespace Prisma {
     artName: string | null
     bankName: string | null
     bankCbu: string | null
+    bankAccountNumber: string | null
+    bankBranchCode: string | null
+    bankAgreementCode: string | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -5765,6 +5851,9 @@ export namespace Prisma {
     artName: string | null
     bankName: string | null
     bankCbu: string | null
+    bankAccountNumber: string | null
+    bankBranchCode: string | null
+    bankAgreementCode: string | null
     createdAt: Date | null
     updatedAt: Date | null
     deletedAt: Date | null
@@ -5789,6 +5878,9 @@ export namespace Prisma {
     artName: number
     bankName: number
     bankCbu: number
+    bankAccountNumber: number
+    bankBranchCode: number
+    bankAgreementCode: number
     createdAt: number
     updatedAt: number
     deletedAt: number
@@ -5815,6 +5907,9 @@ export namespace Prisma {
     artName?: true
     bankName?: true
     bankCbu?: true
+    bankAccountNumber?: true
+    bankBranchCode?: true
+    bankAgreementCode?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -5839,6 +5934,9 @@ export namespace Prisma {
     artName?: true
     bankName?: true
     bankCbu?: true
+    bankAccountNumber?: true
+    bankBranchCode?: true
+    bankAgreementCode?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -5863,6 +5961,9 @@ export namespace Prisma {
     artName?: true
     bankName?: true
     bankCbu?: true
+    bankAccountNumber?: true
+    bankBranchCode?: true
+    bankAgreementCode?: true
     createdAt?: true
     updatedAt?: true
     deletedAt?: true
@@ -5960,6 +6061,9 @@ export namespace Prisma {
     artName: string | null
     bankName: string | null
     bankCbu: string | null
+    bankAccountNumber: string | null
+    bankBranchCode: string | null
+    bankAgreementCode: string | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -6001,6 +6105,9 @@ export namespace Prisma {
     artName?: boolean
     bankName?: boolean
     bankCbu?: boolean
+    bankAccountNumber?: boolean
+    bankBranchCode?: boolean
+    bankAgreementCode?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
@@ -6027,12 +6134,15 @@ export namespace Prisma {
     artName?: boolean
     bankName?: boolean
     bankCbu?: boolean
+    bankAccountNumber?: boolean
+    bankBranchCode?: boolean
+    bankAgreementCode?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     deletedAt?: boolean
   }
 
-  export type CompanyProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "legalName" | "tradeName" | "cuit" | "taxCondition" | "grossIncomeNumber" | "address" | "city" | "province" | "postalCode" | "phone" | "email" | "activityStart" | "activityCode" | "activityDescription" | "artName" | "bankName" | "bankCbu" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["companyProfile"]>
+  export type CompanyProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "legalName" | "tradeName" | "cuit" | "taxCondition" | "grossIncomeNumber" | "address" | "city" | "province" | "postalCode" | "phone" | "email" | "activityStart" | "activityCode" | "activityDescription" | "artName" | "bankName" | "bankCbu" | "bankAccountNumber" | "bankBranchCode" | "bankAgreementCode" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["companyProfile"]>
 
   export type $CompanyProfilePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "CompanyProfile"
@@ -6056,6 +6166,9 @@ export namespace Prisma {
       artName: string | null
       bankName: string | null
       bankCbu: string | null
+      bankAccountNumber: string | null
+      bankBranchCode: string | null
+      bankAgreementCode: string | null
       createdAt: Date
       updatedAt: Date
       deletedAt: Date | null
@@ -6446,6 +6559,9 @@ export namespace Prisma {
     readonly artName: FieldRef<"CompanyProfile", 'String'>
     readonly bankName: FieldRef<"CompanyProfile", 'String'>
     readonly bankCbu: FieldRef<"CompanyProfile", 'String'>
+    readonly bankAccountNumber: FieldRef<"CompanyProfile", 'String'>
+    readonly bankBranchCode: FieldRef<"CompanyProfile", 'String'>
+    readonly bankAgreementCode: FieldRef<"CompanyProfile", 'String'>
     readonly createdAt: FieldRef<"CompanyProfile", 'DateTime'>
     readonly updatedAt: FieldRef<"CompanyProfile", 'DateTime'>
     readonly deletedAt: FieldRef<"CompanyProfile", 'DateTime'>
@@ -24310,6 +24426,7 @@ export namespace Prisma {
     appliesRegEspAporte: boolean | null
     appliesDetraccion: boolean | null
     isRepeatable: boolean | null
+    incomeTaxTreatment: string | null
     matrixId: string | null
     isEmbargo: boolean | null
     createdAt: Date | null
@@ -24351,6 +24468,7 @@ export namespace Prisma {
     appliesRegEspAporte: boolean | null
     appliesDetraccion: boolean | null
     isRepeatable: boolean | null
+    incomeTaxTreatment: string | null
     matrixId: string | null
     isEmbargo: boolean | null
     createdAt: Date | null
@@ -24392,6 +24510,7 @@ export namespace Prisma {
     appliesRegEspAporte: number
     appliesDetraccion: number
     isRepeatable: number
+    incomeTaxTreatment: number
     matrixId: number
     isEmbargo: number
     createdAt: number
@@ -24445,6 +24564,7 @@ export namespace Prisma {
     appliesRegEspAporte?: true
     appliesDetraccion?: true
     isRepeatable?: true
+    incomeTaxTreatment?: true
     matrixId?: true
     isEmbargo?: true
     createdAt?: true
@@ -24486,6 +24606,7 @@ export namespace Prisma {
     appliesRegEspAporte?: true
     appliesDetraccion?: true
     isRepeatable?: true
+    incomeTaxTreatment?: true
     matrixId?: true
     isEmbargo?: true
     createdAt?: true
@@ -24527,6 +24648,7 @@ export namespace Prisma {
     appliesRegEspAporte?: true
     appliesDetraccion?: true
     isRepeatable?: true
+    incomeTaxTreatment?: true
     matrixId?: true
     isEmbargo?: true
     createdAt?: true
@@ -24655,6 +24777,7 @@ export namespace Prisma {
     appliesRegEspAporte: boolean
     appliesDetraccion: boolean
     isRepeatable: boolean
+    incomeTaxTreatment: string
     matrixId: string | null
     isEmbargo: boolean
     createdAt: Date
@@ -24715,6 +24838,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: boolean
     matrixId?: boolean
     isEmbargo?: boolean
     createdAt?: boolean
@@ -24767,6 +24891,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: boolean
     matrixId?: boolean
     isEmbargo?: boolean
     createdAt?: boolean
@@ -24774,7 +24899,7 @@ export namespace Prisma {
     deletedAt?: boolean
   }
 
-  export type ConceptOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "type" | "calculationType" | "periodType" | "scope" | "defaultValue" | "noveltyDataType" | "quantitySource" | "calculationOrder" | "formula" | "matrixData" | "isActive" | "isPersistent" | "arcaConceptCode" | "appliesSipaAporte" | "appliesSipaContrib" | "appliesInssjypAporte" | "appliesInssjypContrib" | "appliesOsAporte" | "appliesOsContrib" | "appliesFsrAporte" | "appliesFsrContrib" | "appliesRenatreAporte" | "appliesRenatreContrib" | "appliesAaffContrib" | "appliesFneContrib" | "appliesLrtContrib" | "appliesRegDifAporte" | "appliesRegEspAporte" | "appliesDetraccion" | "isRepeatable" | "matrixId" | "isEmbargo" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["concept"]>
+  export type ConceptOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "type" | "calculationType" | "periodType" | "scope" | "defaultValue" | "noveltyDataType" | "quantitySource" | "calculationOrder" | "formula" | "matrixData" | "isActive" | "isPersistent" | "arcaConceptCode" | "appliesSipaAporte" | "appliesSipaContrib" | "appliesInssjypAporte" | "appliesInssjypContrib" | "appliesOsAporte" | "appliesOsContrib" | "appliesFsrAporte" | "appliesFsrContrib" | "appliesRenatreAporte" | "appliesRenatreContrib" | "appliesAaffContrib" | "appliesFneContrib" | "appliesLrtContrib" | "appliesRegDifAporte" | "appliesRegEspAporte" | "appliesDetraccion" | "isRepeatable" | "incomeTaxTreatment" | "matrixId" | "isEmbargo" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["concept"]>
   export type ConceptInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     matrix?: boolean | Concept$matrixArgs<ExtArgs>
     assignedEmployees?: boolean | Concept$assignedEmployeesArgs<ExtArgs>
@@ -24833,6 +24958,7 @@ export namespace Prisma {
       appliesRegEspAporte: boolean
       appliesDetraccion: boolean
       isRepeatable: boolean
+      incomeTaxTreatment: string
       matrixId: string | null
       isEmbargo: boolean
       createdAt: Date
@@ -25248,6 +25374,7 @@ export namespace Prisma {
     readonly appliesRegEspAporte: FieldRef<"Concept", 'Boolean'>
     readonly appliesDetraccion: FieldRef<"Concept", 'Boolean'>
     readonly isRepeatable: FieldRef<"Concept", 'Boolean'>
+    readonly incomeTaxTreatment: FieldRef<"Concept", 'String'>
     readonly matrixId: FieldRef<"Concept", 'String'>
     readonly isEmbargo: FieldRef<"Concept", 'Boolean'>
     readonly createdAt: FieldRef<"Concept", 'DateTime'>
@@ -48731,6 +48858,12 @@ export namespace Prisma {
     sacProjectedMonth: Decimal | null
     sacProjectedAccumulated: Decimal | null
     otherEmployersGross: Decimal | null
+    nonHabitualGrossMonth: Decimal | null
+    nonHabitualProratedAccumulated: Decimal | null
+    nonHabitualDeferredBalance: Decimal | null
+    exemptGrossAccumulated: Decimal | null
+    actualSacAccumulated: Decimal | null
+    specialDeductionTwelfth: Decimal | null
     legalDeductionsAccumulated: Decimal | null
     generalDeductionsAccumulated: Decimal | null
     personalDeductionsAccumulated: Decimal | null
@@ -48747,6 +48880,12 @@ export namespace Prisma {
     sacProjectedMonth: Decimal | null
     sacProjectedAccumulated: Decimal | null
     otherEmployersGross: Decimal | null
+    nonHabitualGrossMonth: Decimal | null
+    nonHabitualProratedAccumulated: Decimal | null
+    nonHabitualDeferredBalance: Decimal | null
+    exemptGrossAccumulated: Decimal | null
+    actualSacAccumulated: Decimal | null
+    specialDeductionTwelfth: Decimal | null
     legalDeductionsAccumulated: Decimal | null
     generalDeductionsAccumulated: Decimal | null
     personalDeductionsAccumulated: Decimal | null
@@ -48766,6 +48905,12 @@ export namespace Prisma {
     sacProjectedMonth: Decimal | null
     sacProjectedAccumulated: Decimal | null
     otherEmployersGross: Decimal | null
+    nonHabitualGrossMonth: Decimal | null
+    nonHabitualProratedAccumulated: Decimal | null
+    nonHabitualDeferredBalance: Decimal | null
+    exemptGrossAccumulated: Decimal | null
+    actualSacAccumulated: Decimal | null
+    specialDeductionTwelfth: Decimal | null
     legalDeductionsAccumulated: Decimal | null
     generalDeductionsAccumulated: Decimal | null
     personalDeductionsAccumulated: Decimal | null
@@ -48789,6 +48934,12 @@ export namespace Prisma {
     sacProjectedMonth: Decimal | null
     sacProjectedAccumulated: Decimal | null
     otherEmployersGross: Decimal | null
+    nonHabitualGrossMonth: Decimal | null
+    nonHabitualProratedAccumulated: Decimal | null
+    nonHabitualDeferredBalance: Decimal | null
+    exemptGrossAccumulated: Decimal | null
+    actualSacAccumulated: Decimal | null
+    specialDeductionTwelfth: Decimal | null
     legalDeductionsAccumulated: Decimal | null
     generalDeductionsAccumulated: Decimal | null
     personalDeductionsAccumulated: Decimal | null
@@ -48812,6 +48963,13 @@ export namespace Prisma {
     sacProjectedMonth: number
     sacProjectedAccumulated: number
     otherEmployersGross: number
+    nonHabitualGrossMonth: number
+    nonHabitualProratedAccumulated: number
+    nonHabitualDeferredBalance: number
+    exemptGrossAccumulated: number
+    actualSacAccumulated: number
+    specialDeductionTwelfth: number
+    conceptBreakdown: number
     legalDeductionsAccumulated: number
     generalDeductionsAccumulated: number
     personalDeductionsAccumulated: number
@@ -48835,6 +48993,12 @@ export namespace Prisma {
     sacProjectedMonth?: true
     sacProjectedAccumulated?: true
     otherEmployersGross?: true
+    nonHabitualGrossMonth?: true
+    nonHabitualProratedAccumulated?: true
+    nonHabitualDeferredBalance?: true
+    exemptGrossAccumulated?: true
+    actualSacAccumulated?: true
+    specialDeductionTwelfth?: true
     legalDeductionsAccumulated?: true
     generalDeductionsAccumulated?: true
     personalDeductionsAccumulated?: true
@@ -48851,6 +49015,12 @@ export namespace Prisma {
     sacProjectedMonth?: true
     sacProjectedAccumulated?: true
     otherEmployersGross?: true
+    nonHabitualGrossMonth?: true
+    nonHabitualProratedAccumulated?: true
+    nonHabitualDeferredBalance?: true
+    exemptGrossAccumulated?: true
+    actualSacAccumulated?: true
+    specialDeductionTwelfth?: true
     legalDeductionsAccumulated?: true
     generalDeductionsAccumulated?: true
     personalDeductionsAccumulated?: true
@@ -48870,6 +49040,12 @@ export namespace Prisma {
     sacProjectedMonth?: true
     sacProjectedAccumulated?: true
     otherEmployersGross?: true
+    nonHabitualGrossMonth?: true
+    nonHabitualProratedAccumulated?: true
+    nonHabitualDeferredBalance?: true
+    exemptGrossAccumulated?: true
+    actualSacAccumulated?: true
+    specialDeductionTwelfth?: true
     legalDeductionsAccumulated?: true
     generalDeductionsAccumulated?: true
     personalDeductionsAccumulated?: true
@@ -48893,6 +49069,12 @@ export namespace Prisma {
     sacProjectedMonth?: true
     sacProjectedAccumulated?: true
     otherEmployersGross?: true
+    nonHabitualGrossMonth?: true
+    nonHabitualProratedAccumulated?: true
+    nonHabitualDeferredBalance?: true
+    exemptGrossAccumulated?: true
+    actualSacAccumulated?: true
+    specialDeductionTwelfth?: true
     legalDeductionsAccumulated?: true
     generalDeductionsAccumulated?: true
     personalDeductionsAccumulated?: true
@@ -48916,6 +49098,13 @@ export namespace Prisma {
     sacProjectedMonth?: true
     sacProjectedAccumulated?: true
     otherEmployersGross?: true
+    nonHabitualGrossMonth?: true
+    nonHabitualProratedAccumulated?: true
+    nonHabitualDeferredBalance?: true
+    exemptGrossAccumulated?: true
+    actualSacAccumulated?: true
+    specialDeductionTwelfth?: true
+    conceptBreakdown?: true
     legalDeductionsAccumulated?: true
     generalDeductionsAccumulated?: true
     personalDeductionsAccumulated?: true
@@ -49027,6 +49216,13 @@ export namespace Prisma {
     sacProjectedMonth: Decimal
     sacProjectedAccumulated: Decimal
     otherEmployersGross: Decimal
+    nonHabitualGrossMonth: Decimal
+    nonHabitualProratedAccumulated: Decimal
+    nonHabitualDeferredBalance: Decimal
+    exemptGrossAccumulated: Decimal
+    actualSacAccumulated: Decimal
+    specialDeductionTwelfth: Decimal
+    conceptBreakdown: JsonValue | null
     legalDeductionsAccumulated: Decimal
     generalDeductionsAccumulated: Decimal
     personalDeductionsAccumulated: Decimal
@@ -49070,6 +49266,13 @@ export namespace Prisma {
     sacProjectedMonth?: boolean
     sacProjectedAccumulated?: boolean
     otherEmployersGross?: boolean
+    nonHabitualGrossMonth?: boolean
+    nonHabitualProratedAccumulated?: boolean
+    nonHabitualDeferredBalance?: boolean
+    exemptGrossAccumulated?: boolean
+    actualSacAccumulated?: boolean
+    specialDeductionTwelfth?: boolean
+    conceptBreakdown?: boolean
     legalDeductionsAccumulated?: boolean
     generalDeductionsAccumulated?: boolean
     personalDeductionsAccumulated?: boolean
@@ -49098,6 +49301,13 @@ export namespace Prisma {
     sacProjectedMonth?: boolean
     sacProjectedAccumulated?: boolean
     otherEmployersGross?: boolean
+    nonHabitualGrossMonth?: boolean
+    nonHabitualProratedAccumulated?: boolean
+    nonHabitualDeferredBalance?: boolean
+    exemptGrossAccumulated?: boolean
+    actualSacAccumulated?: boolean
+    specialDeductionTwelfth?: boolean
+    conceptBreakdown?: boolean
     legalDeductionsAccumulated?: boolean
     generalDeductionsAccumulated?: boolean
     personalDeductionsAccumulated?: boolean
@@ -49113,7 +49323,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type IncomeTaxSettlementDetailOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "settlementId" | "employeeId" | "currentMonthGross" | "accumulatedGross" | "sacProjectedMonth" | "sacProjectedAccumulated" | "otherEmployersGross" | "legalDeductionsAccumulated" | "generalDeductionsAccumulated" | "personalDeductionsAccumulated" | "familyDeductionDetails" | "netTaxableIncomeAccumulated" | "determinedTaxAccumulated" | "paymentsOnAccountAccumulated" | "priorMonthsWithheldTax" | "netMonthlyWithholding" | "isExportedToPayroll" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["incomeTaxSettlementDetail"]>
+  export type IncomeTaxSettlementDetailOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "settlementId" | "employeeId" | "currentMonthGross" | "accumulatedGross" | "sacProjectedMonth" | "sacProjectedAccumulated" | "otherEmployersGross" | "nonHabitualGrossMonth" | "nonHabitualProratedAccumulated" | "nonHabitualDeferredBalance" | "exemptGrossAccumulated" | "actualSacAccumulated" | "specialDeductionTwelfth" | "conceptBreakdown" | "legalDeductionsAccumulated" | "generalDeductionsAccumulated" | "personalDeductionsAccumulated" | "familyDeductionDetails" | "netTaxableIncomeAccumulated" | "determinedTaxAccumulated" | "paymentsOnAccountAccumulated" | "priorMonthsWithheldTax" | "netMonthlyWithholding" | "isExportedToPayroll" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["incomeTaxSettlementDetail"]>
   export type IncomeTaxSettlementDetailInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     settlement?: boolean | IncomeTaxSettlementDefaultArgs<ExtArgs>
     employee?: boolean | EmployeeDefaultArgs<ExtArgs>
@@ -49134,6 +49344,13 @@ export namespace Prisma {
       sacProjectedMonth: Prisma.Decimal
       sacProjectedAccumulated: Prisma.Decimal
       otherEmployersGross: Prisma.Decimal
+      nonHabitualGrossMonth: Prisma.Decimal
+      nonHabitualProratedAccumulated: Prisma.Decimal
+      nonHabitualDeferredBalance: Prisma.Decimal
+      exemptGrossAccumulated: Prisma.Decimal
+      actualSacAccumulated: Prisma.Decimal
+      specialDeductionTwelfth: Prisma.Decimal
+      conceptBreakdown: Prisma.JsonValue | null
       legalDeductionsAccumulated: Prisma.Decimal
       generalDeductionsAccumulated: Prisma.Decimal
       personalDeductionsAccumulated: Prisma.Decimal
@@ -49526,6 +49743,13 @@ export namespace Prisma {
     readonly sacProjectedMonth: FieldRef<"IncomeTaxSettlementDetail", 'Decimal'>
     readonly sacProjectedAccumulated: FieldRef<"IncomeTaxSettlementDetail", 'Decimal'>
     readonly otherEmployersGross: FieldRef<"IncomeTaxSettlementDetail", 'Decimal'>
+    readonly nonHabitualGrossMonth: FieldRef<"IncomeTaxSettlementDetail", 'Decimal'>
+    readonly nonHabitualProratedAccumulated: FieldRef<"IncomeTaxSettlementDetail", 'Decimal'>
+    readonly nonHabitualDeferredBalance: FieldRef<"IncomeTaxSettlementDetail", 'Decimal'>
+    readonly exemptGrossAccumulated: FieldRef<"IncomeTaxSettlementDetail", 'Decimal'>
+    readonly actualSacAccumulated: FieldRef<"IncomeTaxSettlementDetail", 'Decimal'>
+    readonly specialDeductionTwelfth: FieldRef<"IncomeTaxSettlementDetail", 'Decimal'>
+    readonly conceptBreakdown: FieldRef<"IncomeTaxSettlementDetail", 'Json'>
     readonly legalDeductionsAccumulated: FieldRef<"IncomeTaxSettlementDetail", 'Decimal'>
     readonly generalDeductionsAccumulated: FieldRef<"IncomeTaxSettlementDetail", 'Decimal'>
     readonly personalDeductionsAccumulated: FieldRef<"IncomeTaxSettlementDetail", 'Decimal'>
@@ -59276,6 +59500,1150 @@ export namespace Prisma {
 
 
   /**
+   * Model BankAccreditationBatch
+   */
+
+  export type AggregateBankAccreditationBatch = {
+    _count: BankAccreditationBatchCountAggregateOutputType | null
+    _avg: BankAccreditationBatchAvgAggregateOutputType | null
+    _sum: BankAccreditationBatchSumAggregateOutputType | null
+    _min: BankAccreditationBatchMinAggregateOutputType | null
+    _max: BankAccreditationBatchMaxAggregateOutputType | null
+  }
+
+  export type BankAccreditationBatchAvgAggregateOutputType = {
+    sequenceNumber: number | null
+    recordsCount: number | null
+    excludedCount: number | null
+    totalNetAmount: Decimal | null
+    excludedNetAmount: Decimal | null
+  }
+
+  export type BankAccreditationBatchSumAggregateOutputType = {
+    sequenceNumber: number | null
+    recordsCount: number | null
+    excludedCount: number | null
+    totalNetAmount: Decimal | null
+    excludedNetAmount: Decimal | null
+  }
+
+  export type BankAccreditationBatchMinAggregateOutputType = {
+    id: string | null
+    scope: string | null
+    payrollPeriodId: string | null
+    fiscalPeriodId: string | null
+    periodLabel: string | null
+    periodStatusSnapshot: string | null
+    bankChannel: string | null
+    destinationBankFilter: string | null
+    accreditationDate: Date | null
+    paymentConcept: string | null
+    sequenceNumber: number | null
+    recordsCount: number | null
+    excludedCount: number | null
+    totalNetAmount: Decimal | null
+    excludedNetAmount: Decimal | null
+    fileName: string | null
+    fileEncoding: string | null
+    fileSha256: string | null
+    allowCvuUsed: boolean | null
+    openPeriodConfirmed: boolean | null
+    createdBy: string | null
+    createdByName: string | null
+    createdAt: Date | null
+  }
+
+  export type BankAccreditationBatchMaxAggregateOutputType = {
+    id: string | null
+    scope: string | null
+    payrollPeriodId: string | null
+    fiscalPeriodId: string | null
+    periodLabel: string | null
+    periodStatusSnapshot: string | null
+    bankChannel: string | null
+    destinationBankFilter: string | null
+    accreditationDate: Date | null
+    paymentConcept: string | null
+    sequenceNumber: number | null
+    recordsCount: number | null
+    excludedCount: number | null
+    totalNetAmount: Decimal | null
+    excludedNetAmount: Decimal | null
+    fileName: string | null
+    fileEncoding: string | null
+    fileSha256: string | null
+    allowCvuUsed: boolean | null
+    openPeriodConfirmed: boolean | null
+    createdBy: string | null
+    createdByName: string | null
+    createdAt: Date | null
+  }
+
+  export type BankAccreditationBatchCountAggregateOutputType = {
+    id: number
+    scope: number
+    payrollPeriodId: number
+    fiscalPeriodId: number
+    periodLabel: number
+    periodStatusSnapshot: number
+    bankChannel: number
+    destinationBankFilter: number
+    accreditationDate: number
+    paymentConcept: number
+    sequenceNumber: number
+    recordsCount: number
+    excludedCount: number
+    totalNetAmount: number
+    excludedNetAmount: number
+    fileName: number
+    fileEncoding: number
+    fileSha256: number
+    allowCvuUsed: number
+    openPeriodConfirmed: number
+    companyBankSnapshot: number
+    summaryPayload: number
+    createdBy: number
+    createdByName: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type BankAccreditationBatchAvgAggregateInputType = {
+    sequenceNumber?: true
+    recordsCount?: true
+    excludedCount?: true
+    totalNetAmount?: true
+    excludedNetAmount?: true
+  }
+
+  export type BankAccreditationBatchSumAggregateInputType = {
+    sequenceNumber?: true
+    recordsCount?: true
+    excludedCount?: true
+    totalNetAmount?: true
+    excludedNetAmount?: true
+  }
+
+  export type BankAccreditationBatchMinAggregateInputType = {
+    id?: true
+    scope?: true
+    payrollPeriodId?: true
+    fiscalPeriodId?: true
+    periodLabel?: true
+    periodStatusSnapshot?: true
+    bankChannel?: true
+    destinationBankFilter?: true
+    accreditationDate?: true
+    paymentConcept?: true
+    sequenceNumber?: true
+    recordsCount?: true
+    excludedCount?: true
+    totalNetAmount?: true
+    excludedNetAmount?: true
+    fileName?: true
+    fileEncoding?: true
+    fileSha256?: true
+    allowCvuUsed?: true
+    openPeriodConfirmed?: true
+    createdBy?: true
+    createdByName?: true
+    createdAt?: true
+  }
+
+  export type BankAccreditationBatchMaxAggregateInputType = {
+    id?: true
+    scope?: true
+    payrollPeriodId?: true
+    fiscalPeriodId?: true
+    periodLabel?: true
+    periodStatusSnapshot?: true
+    bankChannel?: true
+    destinationBankFilter?: true
+    accreditationDate?: true
+    paymentConcept?: true
+    sequenceNumber?: true
+    recordsCount?: true
+    excludedCount?: true
+    totalNetAmount?: true
+    excludedNetAmount?: true
+    fileName?: true
+    fileEncoding?: true
+    fileSha256?: true
+    allowCvuUsed?: true
+    openPeriodConfirmed?: true
+    createdBy?: true
+    createdByName?: true
+    createdAt?: true
+  }
+
+  export type BankAccreditationBatchCountAggregateInputType = {
+    id?: true
+    scope?: true
+    payrollPeriodId?: true
+    fiscalPeriodId?: true
+    periodLabel?: true
+    periodStatusSnapshot?: true
+    bankChannel?: true
+    destinationBankFilter?: true
+    accreditationDate?: true
+    paymentConcept?: true
+    sequenceNumber?: true
+    recordsCount?: true
+    excludedCount?: true
+    totalNetAmount?: true
+    excludedNetAmount?: true
+    fileName?: true
+    fileEncoding?: true
+    fileSha256?: true
+    allowCvuUsed?: true
+    openPeriodConfirmed?: true
+    companyBankSnapshot?: true
+    summaryPayload?: true
+    createdBy?: true
+    createdByName?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type BankAccreditationBatchAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BankAccreditationBatch to aggregate.
+     */
+    where?: BankAccreditationBatchWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankAccreditationBatches to fetch.
+     */
+    orderBy?: BankAccreditationBatchOrderByWithRelationInput | BankAccreditationBatchOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BankAccreditationBatchWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankAccreditationBatches from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankAccreditationBatches.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BankAccreditationBatches
+    **/
+    _count?: true | BankAccreditationBatchCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BankAccreditationBatchAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BankAccreditationBatchSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BankAccreditationBatchMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BankAccreditationBatchMaxAggregateInputType
+  }
+
+  export type GetBankAccreditationBatchAggregateType<T extends BankAccreditationBatchAggregateArgs> = {
+        [P in keyof T & keyof AggregateBankAccreditationBatch]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBankAccreditationBatch[P]>
+      : GetScalarType<T[P], AggregateBankAccreditationBatch[P]>
+  }
+
+
+
+
+  export type BankAccreditationBatchGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BankAccreditationBatchWhereInput
+    orderBy?: BankAccreditationBatchOrderByWithAggregationInput | BankAccreditationBatchOrderByWithAggregationInput[]
+    by: BankAccreditationBatchScalarFieldEnum[] | BankAccreditationBatchScalarFieldEnum
+    having?: BankAccreditationBatchScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BankAccreditationBatchCountAggregateInputType | true
+    _avg?: BankAccreditationBatchAvgAggregateInputType
+    _sum?: BankAccreditationBatchSumAggregateInputType
+    _min?: BankAccreditationBatchMinAggregateInputType
+    _max?: BankAccreditationBatchMaxAggregateInputType
+  }
+
+  export type BankAccreditationBatchGroupByOutputType = {
+    id: string
+    scope: string
+    payrollPeriodId: string | null
+    fiscalPeriodId: string | null
+    periodLabel: string
+    periodStatusSnapshot: string
+    bankChannel: string
+    destinationBankFilter: string | null
+    accreditationDate: Date
+    paymentConcept: string
+    sequenceNumber: number
+    recordsCount: number
+    excludedCount: number
+    totalNetAmount: Decimal
+    excludedNetAmount: Decimal
+    fileName: string
+    fileEncoding: string
+    fileSha256: string
+    allowCvuUsed: boolean
+    openPeriodConfirmed: boolean
+    companyBankSnapshot: JsonValue | null
+    summaryPayload: JsonValue | null
+    createdBy: string | null
+    createdByName: string | null
+    createdAt: Date
+    _count: BankAccreditationBatchCountAggregateOutputType | null
+    _avg: BankAccreditationBatchAvgAggregateOutputType | null
+    _sum: BankAccreditationBatchSumAggregateOutputType | null
+    _min: BankAccreditationBatchMinAggregateOutputType | null
+    _max: BankAccreditationBatchMaxAggregateOutputType | null
+  }
+
+  type GetBankAccreditationBatchGroupByPayload<T extends BankAccreditationBatchGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BankAccreditationBatchGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BankAccreditationBatchGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BankAccreditationBatchGroupByOutputType[P]>
+            : GetScalarType<T[P], BankAccreditationBatchGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BankAccreditationBatchSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    scope?: boolean
+    payrollPeriodId?: boolean
+    fiscalPeriodId?: boolean
+    periodLabel?: boolean
+    periodStatusSnapshot?: boolean
+    bankChannel?: boolean
+    destinationBankFilter?: boolean
+    accreditationDate?: boolean
+    paymentConcept?: boolean
+    sequenceNumber?: boolean
+    recordsCount?: boolean
+    excludedCount?: boolean
+    totalNetAmount?: boolean
+    excludedNetAmount?: boolean
+    fileName?: boolean
+    fileEncoding?: boolean
+    fileSha256?: boolean
+    allowCvuUsed?: boolean
+    openPeriodConfirmed?: boolean
+    companyBankSnapshot?: boolean
+    summaryPayload?: boolean
+    createdBy?: boolean
+    createdByName?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["bankAccreditationBatch"]>
+
+
+
+  export type BankAccreditationBatchSelectScalar = {
+    id?: boolean
+    scope?: boolean
+    payrollPeriodId?: boolean
+    fiscalPeriodId?: boolean
+    periodLabel?: boolean
+    periodStatusSnapshot?: boolean
+    bankChannel?: boolean
+    destinationBankFilter?: boolean
+    accreditationDate?: boolean
+    paymentConcept?: boolean
+    sequenceNumber?: boolean
+    recordsCount?: boolean
+    excludedCount?: boolean
+    totalNetAmount?: boolean
+    excludedNetAmount?: boolean
+    fileName?: boolean
+    fileEncoding?: boolean
+    fileSha256?: boolean
+    allowCvuUsed?: boolean
+    openPeriodConfirmed?: boolean
+    companyBankSnapshot?: boolean
+    summaryPayload?: boolean
+    createdBy?: boolean
+    createdByName?: boolean
+    createdAt?: boolean
+  }
+
+  export type BankAccreditationBatchOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "scope" | "payrollPeriodId" | "fiscalPeriodId" | "periodLabel" | "periodStatusSnapshot" | "bankChannel" | "destinationBankFilter" | "accreditationDate" | "paymentConcept" | "sequenceNumber" | "recordsCount" | "excludedCount" | "totalNetAmount" | "excludedNetAmount" | "fileName" | "fileEncoding" | "fileSha256" | "allowCvuUsed" | "openPeriodConfirmed" | "companyBankSnapshot" | "summaryPayload" | "createdBy" | "createdByName" | "createdAt", ExtArgs["result"]["bankAccreditationBatch"]>
+
+  export type $BankAccreditationBatchPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BankAccreditationBatch"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      scope: string
+      payrollPeriodId: string | null
+      fiscalPeriodId: string | null
+      periodLabel: string
+      periodStatusSnapshot: string
+      bankChannel: string
+      destinationBankFilter: string | null
+      accreditationDate: Date
+      paymentConcept: string
+      sequenceNumber: number
+      recordsCount: number
+      excludedCount: number
+      totalNetAmount: Prisma.Decimal
+      excludedNetAmount: Prisma.Decimal
+      fileName: string
+      fileEncoding: string
+      fileSha256: string
+      allowCvuUsed: boolean
+      openPeriodConfirmed: boolean
+      companyBankSnapshot: Prisma.JsonValue | null
+      summaryPayload: Prisma.JsonValue | null
+      createdBy: string | null
+      createdByName: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["bankAccreditationBatch"]>
+    composites: {}
+  }
+
+  type BankAccreditationBatchGetPayload<S extends boolean | null | undefined | BankAccreditationBatchDefaultArgs> = $Result.GetResult<Prisma.$BankAccreditationBatchPayload, S>
+
+  type BankAccreditationBatchCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BankAccreditationBatchFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BankAccreditationBatchCountAggregateInputType | true
+    }
+
+  export interface BankAccreditationBatchDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BankAccreditationBatch'], meta: { name: 'BankAccreditationBatch' } }
+    /**
+     * Find zero or one BankAccreditationBatch that matches the filter.
+     * @param {BankAccreditationBatchFindUniqueArgs} args - Arguments to find a BankAccreditationBatch
+     * @example
+     * // Get one BankAccreditationBatch
+     * const bankAccreditationBatch = await prisma.bankAccreditationBatch.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BankAccreditationBatchFindUniqueArgs>(args: SelectSubset<T, BankAccreditationBatchFindUniqueArgs<ExtArgs>>): Prisma__BankAccreditationBatchClient<$Result.GetResult<Prisma.$BankAccreditationBatchPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BankAccreditationBatch that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BankAccreditationBatchFindUniqueOrThrowArgs} args - Arguments to find a BankAccreditationBatch
+     * @example
+     * // Get one BankAccreditationBatch
+     * const bankAccreditationBatch = await prisma.bankAccreditationBatch.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BankAccreditationBatchFindUniqueOrThrowArgs>(args: SelectSubset<T, BankAccreditationBatchFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BankAccreditationBatchClient<$Result.GetResult<Prisma.$BankAccreditationBatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BankAccreditationBatch that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankAccreditationBatchFindFirstArgs} args - Arguments to find a BankAccreditationBatch
+     * @example
+     * // Get one BankAccreditationBatch
+     * const bankAccreditationBatch = await prisma.bankAccreditationBatch.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BankAccreditationBatchFindFirstArgs>(args?: SelectSubset<T, BankAccreditationBatchFindFirstArgs<ExtArgs>>): Prisma__BankAccreditationBatchClient<$Result.GetResult<Prisma.$BankAccreditationBatchPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BankAccreditationBatch that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankAccreditationBatchFindFirstOrThrowArgs} args - Arguments to find a BankAccreditationBatch
+     * @example
+     * // Get one BankAccreditationBatch
+     * const bankAccreditationBatch = await prisma.bankAccreditationBatch.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BankAccreditationBatchFindFirstOrThrowArgs>(args?: SelectSubset<T, BankAccreditationBatchFindFirstOrThrowArgs<ExtArgs>>): Prisma__BankAccreditationBatchClient<$Result.GetResult<Prisma.$BankAccreditationBatchPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BankAccreditationBatches that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankAccreditationBatchFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BankAccreditationBatches
+     * const bankAccreditationBatches = await prisma.bankAccreditationBatch.findMany()
+     * 
+     * // Get first 10 BankAccreditationBatches
+     * const bankAccreditationBatches = await prisma.bankAccreditationBatch.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const bankAccreditationBatchWithIdOnly = await prisma.bankAccreditationBatch.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BankAccreditationBatchFindManyArgs>(args?: SelectSubset<T, BankAccreditationBatchFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankAccreditationBatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BankAccreditationBatch.
+     * @param {BankAccreditationBatchCreateArgs} args - Arguments to create a BankAccreditationBatch.
+     * @example
+     * // Create one BankAccreditationBatch
+     * const BankAccreditationBatch = await prisma.bankAccreditationBatch.create({
+     *   data: {
+     *     // ... data to create a BankAccreditationBatch
+     *   }
+     * })
+     * 
+     */
+    create<T extends BankAccreditationBatchCreateArgs>(args: SelectSubset<T, BankAccreditationBatchCreateArgs<ExtArgs>>): Prisma__BankAccreditationBatchClient<$Result.GetResult<Prisma.$BankAccreditationBatchPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BankAccreditationBatches.
+     * @param {BankAccreditationBatchCreateManyArgs} args - Arguments to create many BankAccreditationBatches.
+     * @example
+     * // Create many BankAccreditationBatches
+     * const bankAccreditationBatch = await prisma.bankAccreditationBatch.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BankAccreditationBatchCreateManyArgs>(args?: SelectSubset<T, BankAccreditationBatchCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a BankAccreditationBatch.
+     * @param {BankAccreditationBatchDeleteArgs} args - Arguments to delete one BankAccreditationBatch.
+     * @example
+     * // Delete one BankAccreditationBatch
+     * const BankAccreditationBatch = await prisma.bankAccreditationBatch.delete({
+     *   where: {
+     *     // ... filter to delete one BankAccreditationBatch
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BankAccreditationBatchDeleteArgs>(args: SelectSubset<T, BankAccreditationBatchDeleteArgs<ExtArgs>>): Prisma__BankAccreditationBatchClient<$Result.GetResult<Prisma.$BankAccreditationBatchPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BankAccreditationBatch.
+     * @param {BankAccreditationBatchUpdateArgs} args - Arguments to update one BankAccreditationBatch.
+     * @example
+     * // Update one BankAccreditationBatch
+     * const bankAccreditationBatch = await prisma.bankAccreditationBatch.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BankAccreditationBatchUpdateArgs>(args: SelectSubset<T, BankAccreditationBatchUpdateArgs<ExtArgs>>): Prisma__BankAccreditationBatchClient<$Result.GetResult<Prisma.$BankAccreditationBatchPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BankAccreditationBatches.
+     * @param {BankAccreditationBatchDeleteManyArgs} args - Arguments to filter BankAccreditationBatches to delete.
+     * @example
+     * // Delete a few BankAccreditationBatches
+     * const { count } = await prisma.bankAccreditationBatch.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BankAccreditationBatchDeleteManyArgs>(args?: SelectSubset<T, BankAccreditationBatchDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BankAccreditationBatches.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankAccreditationBatchUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BankAccreditationBatches
+     * const bankAccreditationBatch = await prisma.bankAccreditationBatch.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BankAccreditationBatchUpdateManyArgs>(args: SelectSubset<T, BankAccreditationBatchUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one BankAccreditationBatch.
+     * @param {BankAccreditationBatchUpsertArgs} args - Arguments to update or create a BankAccreditationBatch.
+     * @example
+     * // Update or create a BankAccreditationBatch
+     * const bankAccreditationBatch = await prisma.bankAccreditationBatch.upsert({
+     *   create: {
+     *     // ... data to create a BankAccreditationBatch
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BankAccreditationBatch we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BankAccreditationBatchUpsertArgs>(args: SelectSubset<T, BankAccreditationBatchUpsertArgs<ExtArgs>>): Prisma__BankAccreditationBatchClient<$Result.GetResult<Prisma.$BankAccreditationBatchPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BankAccreditationBatches.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankAccreditationBatchCountArgs} args - Arguments to filter BankAccreditationBatches to count.
+     * @example
+     * // Count the number of BankAccreditationBatches
+     * const count = await prisma.bankAccreditationBatch.count({
+     *   where: {
+     *     // ... the filter for the BankAccreditationBatches we want to count
+     *   }
+     * })
+    **/
+    count<T extends BankAccreditationBatchCountArgs>(
+      args?: Subset<T, BankAccreditationBatchCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BankAccreditationBatchCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BankAccreditationBatch.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankAccreditationBatchAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BankAccreditationBatchAggregateArgs>(args: Subset<T, BankAccreditationBatchAggregateArgs>): Prisma.PrismaPromise<GetBankAccreditationBatchAggregateType<T>>
+
+    /**
+     * Group by BankAccreditationBatch.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankAccreditationBatchGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BankAccreditationBatchGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BankAccreditationBatchGroupByArgs['orderBy'] }
+        : { orderBy?: BankAccreditationBatchGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BankAccreditationBatchGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBankAccreditationBatchGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BankAccreditationBatch model
+   */
+  readonly fields: BankAccreditationBatchFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BankAccreditationBatch.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BankAccreditationBatchClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BankAccreditationBatch model
+   */
+  interface BankAccreditationBatchFieldRefs {
+    readonly id: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly scope: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly payrollPeriodId: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly fiscalPeriodId: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly periodLabel: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly periodStatusSnapshot: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly bankChannel: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly destinationBankFilter: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly accreditationDate: FieldRef<"BankAccreditationBatch", 'DateTime'>
+    readonly paymentConcept: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly sequenceNumber: FieldRef<"BankAccreditationBatch", 'Int'>
+    readonly recordsCount: FieldRef<"BankAccreditationBatch", 'Int'>
+    readonly excludedCount: FieldRef<"BankAccreditationBatch", 'Int'>
+    readonly totalNetAmount: FieldRef<"BankAccreditationBatch", 'Decimal'>
+    readonly excludedNetAmount: FieldRef<"BankAccreditationBatch", 'Decimal'>
+    readonly fileName: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly fileEncoding: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly fileSha256: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly allowCvuUsed: FieldRef<"BankAccreditationBatch", 'Boolean'>
+    readonly openPeriodConfirmed: FieldRef<"BankAccreditationBatch", 'Boolean'>
+    readonly companyBankSnapshot: FieldRef<"BankAccreditationBatch", 'Json'>
+    readonly summaryPayload: FieldRef<"BankAccreditationBatch", 'Json'>
+    readonly createdBy: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly createdByName: FieldRef<"BankAccreditationBatch", 'String'>
+    readonly createdAt: FieldRef<"BankAccreditationBatch", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BankAccreditationBatch findUnique
+   */
+  export type BankAccreditationBatchFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankAccreditationBatch
+     */
+    select?: BankAccreditationBatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankAccreditationBatch
+     */
+    omit?: BankAccreditationBatchOmit<ExtArgs> | null
+    /**
+     * Filter, which BankAccreditationBatch to fetch.
+     */
+    where: BankAccreditationBatchWhereUniqueInput
+  }
+
+  /**
+   * BankAccreditationBatch findUniqueOrThrow
+   */
+  export type BankAccreditationBatchFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankAccreditationBatch
+     */
+    select?: BankAccreditationBatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankAccreditationBatch
+     */
+    omit?: BankAccreditationBatchOmit<ExtArgs> | null
+    /**
+     * Filter, which BankAccreditationBatch to fetch.
+     */
+    where: BankAccreditationBatchWhereUniqueInput
+  }
+
+  /**
+   * BankAccreditationBatch findFirst
+   */
+  export type BankAccreditationBatchFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankAccreditationBatch
+     */
+    select?: BankAccreditationBatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankAccreditationBatch
+     */
+    omit?: BankAccreditationBatchOmit<ExtArgs> | null
+    /**
+     * Filter, which BankAccreditationBatch to fetch.
+     */
+    where?: BankAccreditationBatchWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankAccreditationBatches to fetch.
+     */
+    orderBy?: BankAccreditationBatchOrderByWithRelationInput | BankAccreditationBatchOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BankAccreditationBatches.
+     */
+    cursor?: BankAccreditationBatchWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankAccreditationBatches from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankAccreditationBatches.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BankAccreditationBatches.
+     */
+    distinct?: BankAccreditationBatchScalarFieldEnum | BankAccreditationBatchScalarFieldEnum[]
+  }
+
+  /**
+   * BankAccreditationBatch findFirstOrThrow
+   */
+  export type BankAccreditationBatchFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankAccreditationBatch
+     */
+    select?: BankAccreditationBatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankAccreditationBatch
+     */
+    omit?: BankAccreditationBatchOmit<ExtArgs> | null
+    /**
+     * Filter, which BankAccreditationBatch to fetch.
+     */
+    where?: BankAccreditationBatchWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankAccreditationBatches to fetch.
+     */
+    orderBy?: BankAccreditationBatchOrderByWithRelationInput | BankAccreditationBatchOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BankAccreditationBatches.
+     */
+    cursor?: BankAccreditationBatchWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankAccreditationBatches from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankAccreditationBatches.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BankAccreditationBatches.
+     */
+    distinct?: BankAccreditationBatchScalarFieldEnum | BankAccreditationBatchScalarFieldEnum[]
+  }
+
+  /**
+   * BankAccreditationBatch findMany
+   */
+  export type BankAccreditationBatchFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankAccreditationBatch
+     */
+    select?: BankAccreditationBatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankAccreditationBatch
+     */
+    omit?: BankAccreditationBatchOmit<ExtArgs> | null
+    /**
+     * Filter, which BankAccreditationBatches to fetch.
+     */
+    where?: BankAccreditationBatchWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankAccreditationBatches to fetch.
+     */
+    orderBy?: BankAccreditationBatchOrderByWithRelationInput | BankAccreditationBatchOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BankAccreditationBatches.
+     */
+    cursor?: BankAccreditationBatchWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankAccreditationBatches from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankAccreditationBatches.
+     */
+    skip?: number
+    distinct?: BankAccreditationBatchScalarFieldEnum | BankAccreditationBatchScalarFieldEnum[]
+  }
+
+  /**
+   * BankAccreditationBatch create
+   */
+  export type BankAccreditationBatchCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankAccreditationBatch
+     */
+    select?: BankAccreditationBatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankAccreditationBatch
+     */
+    omit?: BankAccreditationBatchOmit<ExtArgs> | null
+    /**
+     * The data needed to create a BankAccreditationBatch.
+     */
+    data: XOR<BankAccreditationBatchCreateInput, BankAccreditationBatchUncheckedCreateInput>
+  }
+
+  /**
+   * BankAccreditationBatch createMany
+   */
+  export type BankAccreditationBatchCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BankAccreditationBatches.
+     */
+    data: BankAccreditationBatchCreateManyInput | BankAccreditationBatchCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BankAccreditationBatch update
+   */
+  export type BankAccreditationBatchUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankAccreditationBatch
+     */
+    select?: BankAccreditationBatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankAccreditationBatch
+     */
+    omit?: BankAccreditationBatchOmit<ExtArgs> | null
+    /**
+     * The data needed to update a BankAccreditationBatch.
+     */
+    data: XOR<BankAccreditationBatchUpdateInput, BankAccreditationBatchUncheckedUpdateInput>
+    /**
+     * Choose, which BankAccreditationBatch to update.
+     */
+    where: BankAccreditationBatchWhereUniqueInput
+  }
+
+  /**
+   * BankAccreditationBatch updateMany
+   */
+  export type BankAccreditationBatchUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BankAccreditationBatches.
+     */
+    data: XOR<BankAccreditationBatchUpdateManyMutationInput, BankAccreditationBatchUncheckedUpdateManyInput>
+    /**
+     * Filter which BankAccreditationBatches to update
+     */
+    where?: BankAccreditationBatchWhereInput
+    /**
+     * Limit how many BankAccreditationBatches to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BankAccreditationBatch upsert
+   */
+  export type BankAccreditationBatchUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankAccreditationBatch
+     */
+    select?: BankAccreditationBatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankAccreditationBatch
+     */
+    omit?: BankAccreditationBatchOmit<ExtArgs> | null
+    /**
+     * The filter to search for the BankAccreditationBatch to update in case it exists.
+     */
+    where: BankAccreditationBatchWhereUniqueInput
+    /**
+     * In case the BankAccreditationBatch found by the `where` argument doesn't exist, create a new BankAccreditationBatch with this data.
+     */
+    create: XOR<BankAccreditationBatchCreateInput, BankAccreditationBatchUncheckedCreateInput>
+    /**
+     * In case the BankAccreditationBatch was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BankAccreditationBatchUpdateInput, BankAccreditationBatchUncheckedUpdateInput>
+  }
+
+  /**
+   * BankAccreditationBatch delete
+   */
+  export type BankAccreditationBatchDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankAccreditationBatch
+     */
+    select?: BankAccreditationBatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankAccreditationBatch
+     */
+    omit?: BankAccreditationBatchOmit<ExtArgs> | null
+    /**
+     * Filter which BankAccreditationBatch to delete.
+     */
+    where: BankAccreditationBatchWhereUniqueInput
+  }
+
+  /**
+   * BankAccreditationBatch deleteMany
+   */
+  export type BankAccreditationBatchDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BankAccreditationBatches to delete
+     */
+    where?: BankAccreditationBatchWhereInput
+    /**
+     * Limit how many BankAccreditationBatches to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BankAccreditationBatch without action
+   */
+  export type BankAccreditationBatchDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankAccreditationBatch
+     */
+    select?: BankAccreditationBatchSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankAccreditationBatch
+     */
+    omit?: BankAccreditationBatchOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -59308,6 +60676,9 @@ export namespace Prisma {
     artName: 'artName',
     bankName: 'bankName',
     bankCbu: 'bankCbu',
+    bankAccountNumber: 'bankAccountNumber',
+    bankBranchCode: 'bankBranchCode',
+    bankAgreementCode: 'bankAgreementCode',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     deletedAt: 'deletedAt'
@@ -59650,6 +61021,7 @@ export namespace Prisma {
     appliesRegEspAporte: 'appliesRegEspAporte',
     appliesDetraccion: 'appliesDetraccion',
     isRepeatable: 'isRepeatable',
+    incomeTaxTreatment: 'incomeTaxTreatment',
     matrixId: 'matrixId',
     isEmbargo: 'isEmbargo',
     createdAt: 'createdAt',
@@ -60114,6 +61486,13 @@ export namespace Prisma {
     sacProjectedMonth: 'sacProjectedMonth',
     sacProjectedAccumulated: 'sacProjectedAccumulated',
     otherEmployersGross: 'otherEmployersGross',
+    nonHabitualGrossMonth: 'nonHabitualGrossMonth',
+    nonHabitualProratedAccumulated: 'nonHabitualProratedAccumulated',
+    nonHabitualDeferredBalance: 'nonHabitualDeferredBalance',
+    exemptGrossAccumulated: 'exemptGrossAccumulated',
+    actualSacAccumulated: 'actualSacAccumulated',
+    specialDeductionTwelfth: 'specialDeductionTwelfth',
+    conceptBreakdown: 'conceptBreakdown',
     legalDeductionsAccumulated: 'legalDeductionsAccumulated',
     generalDeductionsAccumulated: 'generalDeductionsAccumulated',
     personalDeductionsAccumulated: 'personalDeductionsAccumulated',
@@ -60303,6 +61682,37 @@ export namespace Prisma {
   export type RetroactiveAdjustmentRunScalarFieldEnum = (typeof RetroactiveAdjustmentRunScalarFieldEnum)[keyof typeof RetroactiveAdjustmentRunScalarFieldEnum]
 
 
+  export const BankAccreditationBatchScalarFieldEnum: {
+    id: 'id',
+    scope: 'scope',
+    payrollPeriodId: 'payrollPeriodId',
+    fiscalPeriodId: 'fiscalPeriodId',
+    periodLabel: 'periodLabel',
+    periodStatusSnapshot: 'periodStatusSnapshot',
+    bankChannel: 'bankChannel',
+    destinationBankFilter: 'destinationBankFilter',
+    accreditationDate: 'accreditationDate',
+    paymentConcept: 'paymentConcept',
+    sequenceNumber: 'sequenceNumber',
+    recordsCount: 'recordsCount',
+    excludedCount: 'excludedCount',
+    totalNetAmount: 'totalNetAmount',
+    excludedNetAmount: 'excludedNetAmount',
+    fileName: 'fileName',
+    fileEncoding: 'fileEncoding',
+    fileSha256: 'fileSha256',
+    allowCvuUsed: 'allowCvuUsed',
+    openPeriodConfirmed: 'openPeriodConfirmed',
+    companyBankSnapshot: 'companyBankSnapshot',
+    summaryPayload: 'summaryPayload',
+    createdBy: 'createdBy',
+    createdByName: 'createdByName',
+    createdAt: 'createdAt'
+  };
+
+  export type BankAccreditationBatchScalarFieldEnum = (typeof BankAccreditationBatchScalarFieldEnum)[keyof typeof BankAccreditationBatchScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -60351,7 +61761,10 @@ export namespace Prisma {
     activityDescription: 'activityDescription',
     artName: 'artName',
     bankName: 'bankName',
-    bankCbu: 'bankCbu'
+    bankCbu: 'bankCbu',
+    bankAccountNumber: 'bankAccountNumber',
+    bankBranchCode: 'bankBranchCode',
+    bankAgreementCode: 'bankAgreementCode'
   };
 
   export type CompanyProfileOrderByRelevanceFieldEnum = (typeof CompanyProfileOrderByRelevanceFieldEnum)[keyof typeof CompanyProfileOrderByRelevanceFieldEnum]
@@ -60586,6 +61999,7 @@ export namespace Prisma {
     formula: 'formula',
     matrixData: 'matrixData',
     arcaConceptCode: 'arcaConceptCode',
+    incomeTaxTreatment: 'incomeTaxTreatment',
     matrixId: 'matrixId'
   };
 
@@ -60969,6 +62383,26 @@ export namespace Prisma {
   export type RetroactiveAdjustmentRunOrderByRelevanceFieldEnum = (typeof RetroactiveAdjustmentRunOrderByRelevanceFieldEnum)[keyof typeof RetroactiveAdjustmentRunOrderByRelevanceFieldEnum]
 
 
+  export const BankAccreditationBatchOrderByRelevanceFieldEnum: {
+    id: 'id',
+    scope: 'scope',
+    payrollPeriodId: 'payrollPeriodId',
+    fiscalPeriodId: 'fiscalPeriodId',
+    periodLabel: 'periodLabel',
+    periodStatusSnapshot: 'periodStatusSnapshot',
+    bankChannel: 'bankChannel',
+    destinationBankFilter: 'destinationBankFilter',
+    paymentConcept: 'paymentConcept',
+    fileName: 'fileName',
+    fileEncoding: 'fileEncoding',
+    fileSha256: 'fileSha256',
+    createdBy: 'createdBy',
+    createdByName: 'createdByName'
+  };
+
+  export type BankAccreditationBatchOrderByRelevanceFieldEnum = (typeof BankAccreditationBatchOrderByRelevanceFieldEnum)[keyof typeof BankAccreditationBatchOrderByRelevanceFieldEnum]
+
+
   /**
    * Field references
    */
@@ -61055,6 +62489,9 @@ export namespace Prisma {
     artName?: StringNullableFilter<"CompanyProfile"> | string | null
     bankName?: StringNullableFilter<"CompanyProfile"> | string | null
     bankCbu?: StringNullableFilter<"CompanyProfile"> | string | null
+    bankAccountNumber?: StringNullableFilter<"CompanyProfile"> | string | null
+    bankBranchCode?: StringNullableFilter<"CompanyProfile"> | string | null
+    bankAgreementCode?: StringNullableFilter<"CompanyProfile"> | string | null
     createdAt?: DateTimeFilter<"CompanyProfile"> | Date | string
     updatedAt?: DateTimeFilter<"CompanyProfile"> | Date | string
     deletedAt?: DateTimeNullableFilter<"CompanyProfile"> | Date | string | null
@@ -61079,6 +62516,9 @@ export namespace Prisma {
     artName?: SortOrderInput | SortOrder
     bankName?: SortOrderInput | SortOrder
     bankCbu?: SortOrderInput | SortOrder
+    bankAccountNumber?: SortOrderInput | SortOrder
+    bankBranchCode?: SortOrderInput | SortOrder
+    bankAgreementCode?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
@@ -61107,6 +62547,9 @@ export namespace Prisma {
     artName?: StringNullableFilter<"CompanyProfile"> | string | null
     bankName?: StringNullableFilter<"CompanyProfile"> | string | null
     bankCbu?: StringNullableFilter<"CompanyProfile"> | string | null
+    bankAccountNumber?: StringNullableFilter<"CompanyProfile"> | string | null
+    bankBranchCode?: StringNullableFilter<"CompanyProfile"> | string | null
+    bankAgreementCode?: StringNullableFilter<"CompanyProfile"> | string | null
     createdAt?: DateTimeFilter<"CompanyProfile"> | Date | string
     updatedAt?: DateTimeFilter<"CompanyProfile"> | Date | string
     deletedAt?: DateTimeNullableFilter<"CompanyProfile"> | Date | string | null
@@ -61131,6 +62574,9 @@ export namespace Prisma {
     artName?: SortOrderInput | SortOrder
     bankName?: SortOrderInput | SortOrder
     bankCbu?: SortOrderInput | SortOrder
+    bankAccountNumber?: SortOrderInput | SortOrder
+    bankBranchCode?: SortOrderInput | SortOrder
+    bankAgreementCode?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
@@ -61161,6 +62607,9 @@ export namespace Prisma {
     artName?: StringNullableWithAggregatesFilter<"CompanyProfile"> | string | null
     bankName?: StringNullableWithAggregatesFilter<"CompanyProfile"> | string | null
     bankCbu?: StringNullableWithAggregatesFilter<"CompanyProfile"> | string | null
+    bankAccountNumber?: StringNullableWithAggregatesFilter<"CompanyProfile"> | string | null
+    bankBranchCode?: StringNullableWithAggregatesFilter<"CompanyProfile"> | string | null
+    bankAgreementCode?: StringNullableWithAggregatesFilter<"CompanyProfile"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"CompanyProfile"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"CompanyProfile"> | Date | string
     deletedAt?: DateTimeNullableWithAggregatesFilter<"CompanyProfile"> | Date | string | null
@@ -62822,6 +64271,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFilter<"Concept"> | boolean
     appliesDetraccion?: BoolFilter<"Concept"> | boolean
     isRepeatable?: BoolFilter<"Concept"> | boolean
+    incomeTaxTreatment?: StringFilter<"Concept"> | string
     matrixId?: StringNullableFilter<"Concept"> | string | null
     isEmbargo?: BoolFilter<"Concept"> | boolean
     createdAt?: DateTimeFilter<"Concept"> | Date | string
@@ -62871,6 +64321,7 @@ export namespace Prisma {
     appliesRegEspAporte?: SortOrder
     appliesDetraccion?: SortOrder
     isRepeatable?: SortOrder
+    incomeTaxTreatment?: SortOrder
     matrixId?: SortOrderInput | SortOrder
     isEmbargo?: SortOrder
     createdAt?: SortOrder
@@ -62924,6 +64375,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFilter<"Concept"> | boolean
     appliesDetraccion?: BoolFilter<"Concept"> | boolean
     isRepeatable?: BoolFilter<"Concept"> | boolean
+    incomeTaxTreatment?: StringFilter<"Concept"> | string
     matrixId?: StringNullableFilter<"Concept"> | string | null
     isEmbargo?: BoolFilter<"Concept"> | boolean
     createdAt?: DateTimeFilter<"Concept"> | Date | string
@@ -62973,6 +64425,7 @@ export namespace Prisma {
     appliesRegEspAporte?: SortOrder
     appliesDetraccion?: SortOrder
     isRepeatable?: SortOrder
+    incomeTaxTreatment?: SortOrder
     matrixId?: SortOrderInput | SortOrder
     isEmbargo?: SortOrder
     createdAt?: SortOrder
@@ -63022,6 +64475,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolWithAggregatesFilter<"Concept"> | boolean
     appliesDetraccion?: BoolWithAggregatesFilter<"Concept"> | boolean
     isRepeatable?: BoolWithAggregatesFilter<"Concept"> | boolean
+    incomeTaxTreatment?: StringWithAggregatesFilter<"Concept"> | string
     matrixId?: StringNullableWithAggregatesFilter<"Concept"> | string | null
     isEmbargo?: BoolWithAggregatesFilter<"Concept"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Concept"> | Date | string
@@ -65352,6 +66806,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: JsonNullableFilter<"IncomeTaxSettlementDetail">
     legalDeductionsAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
@@ -65378,6 +66839,13 @@ export namespace Prisma {
     sacProjectedMonth?: SortOrder
     sacProjectedAccumulated?: SortOrder
     otherEmployersGross?: SortOrder
+    nonHabitualGrossMonth?: SortOrder
+    nonHabitualProratedAccumulated?: SortOrder
+    nonHabitualDeferredBalance?: SortOrder
+    exemptGrossAccumulated?: SortOrder
+    actualSacAccumulated?: SortOrder
+    specialDeductionTwelfth?: SortOrder
+    conceptBreakdown?: SortOrderInput | SortOrder
     legalDeductionsAccumulated?: SortOrder
     generalDeductionsAccumulated?: SortOrder
     personalDeductionsAccumulated?: SortOrder
@@ -65409,6 +66877,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: JsonNullableFilter<"IncomeTaxSettlementDetail">
     legalDeductionsAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
@@ -65435,6 +66910,13 @@ export namespace Prisma {
     sacProjectedMonth?: SortOrder
     sacProjectedAccumulated?: SortOrder
     otherEmployersGross?: SortOrder
+    nonHabitualGrossMonth?: SortOrder
+    nonHabitualProratedAccumulated?: SortOrder
+    nonHabitualDeferredBalance?: SortOrder
+    exemptGrossAccumulated?: SortOrder
+    actualSacAccumulated?: SortOrder
+    specialDeductionTwelfth?: SortOrder
+    conceptBreakdown?: SortOrderInput | SortOrder
     legalDeductionsAccumulated?: SortOrder
     generalDeductionsAccumulated?: SortOrder
     personalDeductionsAccumulated?: SortOrder
@@ -65467,6 +66949,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalWithAggregatesFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalWithAggregatesFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalWithAggregatesFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalWithAggregatesFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalWithAggregatesFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalWithAggregatesFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalWithAggregatesFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalWithAggregatesFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalWithAggregatesFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: JsonNullableWithAggregatesFilter<"IncomeTaxSettlementDetail">
     legalDeductionsAccumulated?: DecimalWithAggregatesFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalWithAggregatesFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalWithAggregatesFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
@@ -66368,6 +67857,161 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"RetroactiveAdjustmentRun"> | Date | string
   }
 
+  export type BankAccreditationBatchWhereInput = {
+    AND?: BankAccreditationBatchWhereInput | BankAccreditationBatchWhereInput[]
+    OR?: BankAccreditationBatchWhereInput[]
+    NOT?: BankAccreditationBatchWhereInput | BankAccreditationBatchWhereInput[]
+    id?: StringFilter<"BankAccreditationBatch"> | string
+    scope?: StringFilter<"BankAccreditationBatch"> | string
+    payrollPeriodId?: StringNullableFilter<"BankAccreditationBatch"> | string | null
+    fiscalPeriodId?: StringNullableFilter<"BankAccreditationBatch"> | string | null
+    periodLabel?: StringFilter<"BankAccreditationBatch"> | string
+    periodStatusSnapshot?: StringFilter<"BankAccreditationBatch"> | string
+    bankChannel?: StringFilter<"BankAccreditationBatch"> | string
+    destinationBankFilter?: StringNullableFilter<"BankAccreditationBatch"> | string | null
+    accreditationDate?: DateTimeFilter<"BankAccreditationBatch"> | Date | string
+    paymentConcept?: StringFilter<"BankAccreditationBatch"> | string
+    sequenceNumber?: IntFilter<"BankAccreditationBatch"> | number
+    recordsCount?: IntFilter<"BankAccreditationBatch"> | number
+    excludedCount?: IntFilter<"BankAccreditationBatch"> | number
+    totalNetAmount?: DecimalFilter<"BankAccreditationBatch"> | Decimal | DecimalJsLike | number | string
+    excludedNetAmount?: DecimalFilter<"BankAccreditationBatch"> | Decimal | DecimalJsLike | number | string
+    fileName?: StringFilter<"BankAccreditationBatch"> | string
+    fileEncoding?: StringFilter<"BankAccreditationBatch"> | string
+    fileSha256?: StringFilter<"BankAccreditationBatch"> | string
+    allowCvuUsed?: BoolFilter<"BankAccreditationBatch"> | boolean
+    openPeriodConfirmed?: BoolFilter<"BankAccreditationBatch"> | boolean
+    companyBankSnapshot?: JsonNullableFilter<"BankAccreditationBatch">
+    summaryPayload?: JsonNullableFilter<"BankAccreditationBatch">
+    createdBy?: StringNullableFilter<"BankAccreditationBatch"> | string | null
+    createdByName?: StringNullableFilter<"BankAccreditationBatch"> | string | null
+    createdAt?: DateTimeFilter<"BankAccreditationBatch"> | Date | string
+  }
+
+  export type BankAccreditationBatchOrderByWithRelationInput = {
+    id?: SortOrder
+    scope?: SortOrder
+    payrollPeriodId?: SortOrderInput | SortOrder
+    fiscalPeriodId?: SortOrderInput | SortOrder
+    periodLabel?: SortOrder
+    periodStatusSnapshot?: SortOrder
+    bankChannel?: SortOrder
+    destinationBankFilter?: SortOrderInput | SortOrder
+    accreditationDate?: SortOrder
+    paymentConcept?: SortOrder
+    sequenceNumber?: SortOrder
+    recordsCount?: SortOrder
+    excludedCount?: SortOrder
+    totalNetAmount?: SortOrder
+    excludedNetAmount?: SortOrder
+    fileName?: SortOrder
+    fileEncoding?: SortOrder
+    fileSha256?: SortOrder
+    allowCvuUsed?: SortOrder
+    openPeriodConfirmed?: SortOrder
+    companyBankSnapshot?: SortOrderInput | SortOrder
+    summaryPayload?: SortOrderInput | SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdByName?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _relevance?: BankAccreditationBatchOrderByRelevanceInput
+  }
+
+  export type BankAccreditationBatchWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: BankAccreditationBatchWhereInput | BankAccreditationBatchWhereInput[]
+    OR?: BankAccreditationBatchWhereInput[]
+    NOT?: BankAccreditationBatchWhereInput | BankAccreditationBatchWhereInput[]
+    scope?: StringFilter<"BankAccreditationBatch"> | string
+    payrollPeriodId?: StringNullableFilter<"BankAccreditationBatch"> | string | null
+    fiscalPeriodId?: StringNullableFilter<"BankAccreditationBatch"> | string | null
+    periodLabel?: StringFilter<"BankAccreditationBatch"> | string
+    periodStatusSnapshot?: StringFilter<"BankAccreditationBatch"> | string
+    bankChannel?: StringFilter<"BankAccreditationBatch"> | string
+    destinationBankFilter?: StringNullableFilter<"BankAccreditationBatch"> | string | null
+    accreditationDate?: DateTimeFilter<"BankAccreditationBatch"> | Date | string
+    paymentConcept?: StringFilter<"BankAccreditationBatch"> | string
+    sequenceNumber?: IntFilter<"BankAccreditationBatch"> | number
+    recordsCount?: IntFilter<"BankAccreditationBatch"> | number
+    excludedCount?: IntFilter<"BankAccreditationBatch"> | number
+    totalNetAmount?: DecimalFilter<"BankAccreditationBatch"> | Decimal | DecimalJsLike | number | string
+    excludedNetAmount?: DecimalFilter<"BankAccreditationBatch"> | Decimal | DecimalJsLike | number | string
+    fileName?: StringFilter<"BankAccreditationBatch"> | string
+    fileEncoding?: StringFilter<"BankAccreditationBatch"> | string
+    fileSha256?: StringFilter<"BankAccreditationBatch"> | string
+    allowCvuUsed?: BoolFilter<"BankAccreditationBatch"> | boolean
+    openPeriodConfirmed?: BoolFilter<"BankAccreditationBatch"> | boolean
+    companyBankSnapshot?: JsonNullableFilter<"BankAccreditationBatch">
+    summaryPayload?: JsonNullableFilter<"BankAccreditationBatch">
+    createdBy?: StringNullableFilter<"BankAccreditationBatch"> | string | null
+    createdByName?: StringNullableFilter<"BankAccreditationBatch"> | string | null
+    createdAt?: DateTimeFilter<"BankAccreditationBatch"> | Date | string
+  }, "id">
+
+  export type BankAccreditationBatchOrderByWithAggregationInput = {
+    id?: SortOrder
+    scope?: SortOrder
+    payrollPeriodId?: SortOrderInput | SortOrder
+    fiscalPeriodId?: SortOrderInput | SortOrder
+    periodLabel?: SortOrder
+    periodStatusSnapshot?: SortOrder
+    bankChannel?: SortOrder
+    destinationBankFilter?: SortOrderInput | SortOrder
+    accreditationDate?: SortOrder
+    paymentConcept?: SortOrder
+    sequenceNumber?: SortOrder
+    recordsCount?: SortOrder
+    excludedCount?: SortOrder
+    totalNetAmount?: SortOrder
+    excludedNetAmount?: SortOrder
+    fileName?: SortOrder
+    fileEncoding?: SortOrder
+    fileSha256?: SortOrder
+    allowCvuUsed?: SortOrder
+    openPeriodConfirmed?: SortOrder
+    companyBankSnapshot?: SortOrderInput | SortOrder
+    summaryPayload?: SortOrderInput | SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdByName?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: BankAccreditationBatchCountOrderByAggregateInput
+    _avg?: BankAccreditationBatchAvgOrderByAggregateInput
+    _max?: BankAccreditationBatchMaxOrderByAggregateInput
+    _min?: BankAccreditationBatchMinOrderByAggregateInput
+    _sum?: BankAccreditationBatchSumOrderByAggregateInput
+  }
+
+  export type BankAccreditationBatchScalarWhereWithAggregatesInput = {
+    AND?: BankAccreditationBatchScalarWhereWithAggregatesInput | BankAccreditationBatchScalarWhereWithAggregatesInput[]
+    OR?: BankAccreditationBatchScalarWhereWithAggregatesInput[]
+    NOT?: BankAccreditationBatchScalarWhereWithAggregatesInput | BankAccreditationBatchScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"BankAccreditationBatch"> | string
+    scope?: StringWithAggregatesFilter<"BankAccreditationBatch"> | string
+    payrollPeriodId?: StringNullableWithAggregatesFilter<"BankAccreditationBatch"> | string | null
+    fiscalPeriodId?: StringNullableWithAggregatesFilter<"BankAccreditationBatch"> | string | null
+    periodLabel?: StringWithAggregatesFilter<"BankAccreditationBatch"> | string
+    periodStatusSnapshot?: StringWithAggregatesFilter<"BankAccreditationBatch"> | string
+    bankChannel?: StringWithAggregatesFilter<"BankAccreditationBatch"> | string
+    destinationBankFilter?: StringNullableWithAggregatesFilter<"BankAccreditationBatch"> | string | null
+    accreditationDate?: DateTimeWithAggregatesFilter<"BankAccreditationBatch"> | Date | string
+    paymentConcept?: StringWithAggregatesFilter<"BankAccreditationBatch"> | string
+    sequenceNumber?: IntWithAggregatesFilter<"BankAccreditationBatch"> | number
+    recordsCount?: IntWithAggregatesFilter<"BankAccreditationBatch"> | number
+    excludedCount?: IntWithAggregatesFilter<"BankAccreditationBatch"> | number
+    totalNetAmount?: DecimalWithAggregatesFilter<"BankAccreditationBatch"> | Decimal | DecimalJsLike | number | string
+    excludedNetAmount?: DecimalWithAggregatesFilter<"BankAccreditationBatch"> | Decimal | DecimalJsLike | number | string
+    fileName?: StringWithAggregatesFilter<"BankAccreditationBatch"> | string
+    fileEncoding?: StringWithAggregatesFilter<"BankAccreditationBatch"> | string
+    fileSha256?: StringWithAggregatesFilter<"BankAccreditationBatch"> | string
+    allowCvuUsed?: BoolWithAggregatesFilter<"BankAccreditationBatch"> | boolean
+    openPeriodConfirmed?: BoolWithAggregatesFilter<"BankAccreditationBatch"> | boolean
+    companyBankSnapshot?: JsonNullableWithAggregatesFilter<"BankAccreditationBatch">
+    summaryPayload?: JsonNullableWithAggregatesFilter<"BankAccreditationBatch">
+    createdBy?: StringNullableWithAggregatesFilter<"BankAccreditationBatch"> | string | null
+    createdByName?: StringNullableWithAggregatesFilter<"BankAccreditationBatch"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"BankAccreditationBatch"> | Date | string
+  }
+
   export type CompanyProfileCreateInput = {
     id?: string
     legalName: string
@@ -66387,6 +68031,9 @@ export namespace Prisma {
     artName?: string | null
     bankName?: string | null
     bankCbu?: string | null
+    bankAccountNumber?: string | null
+    bankBranchCode?: string | null
+    bankAgreementCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -66411,6 +68058,9 @@ export namespace Prisma {
     artName?: string | null
     bankName?: string | null
     bankCbu?: string | null
+    bankAccountNumber?: string | null
+    bankBranchCode?: string | null
+    bankAgreementCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -66435,6 +68085,9 @@ export namespace Prisma {
     artName?: NullableStringFieldUpdateOperationsInput | string | null
     bankName?: NullableStringFieldUpdateOperationsInput | string | null
     bankCbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bankBranchCode?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAgreementCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -66459,6 +68112,9 @@ export namespace Prisma {
     artName?: NullableStringFieldUpdateOperationsInput | string | null
     bankName?: NullableStringFieldUpdateOperationsInput | string | null
     bankCbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bankBranchCode?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAgreementCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -66483,6 +68139,9 @@ export namespace Prisma {
     artName?: string | null
     bankName?: string | null
     bankCbu?: string | null
+    bankAccountNumber?: string | null
+    bankBranchCode?: string | null
+    bankAgreementCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
@@ -66507,6 +68166,9 @@ export namespace Prisma {
     artName?: NullableStringFieldUpdateOperationsInput | string | null
     bankName?: NullableStringFieldUpdateOperationsInput | string | null
     bankCbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bankBranchCode?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAgreementCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -66531,6 +68193,9 @@ export namespace Prisma {
     artName?: NullableStringFieldUpdateOperationsInput | string | null
     bankName?: NullableStringFieldUpdateOperationsInput | string | null
     bankCbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bankBranchCode?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAgreementCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -68419,6 +70084,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     isEmbargo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -68467,6 +70133,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     matrixId?: string | null
     isEmbargo?: boolean
     createdAt?: Date | string
@@ -68515,6 +70182,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -68563,6 +70231,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     matrixId?: NullableStringFieldUpdateOperationsInput | string | null
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -68611,6 +70280,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     matrixId?: string | null
     isEmbargo?: boolean
     createdAt?: Date | string
@@ -68652,6 +70322,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -68692,6 +70363,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     matrixId?: NullableStringFieldUpdateOperationsInput | string | null
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -71404,6 +73076,13 @@ export namespace Prisma {
     sacProjectedMonth?: Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: Decimal | DecimalJsLike | number | string
     otherEmployersGross?: Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
@@ -71430,6 +73109,13 @@ export namespace Prisma {
     sacProjectedMonth?: Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: Decimal | DecimalJsLike | number | string
     otherEmployersGross?: Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
@@ -71452,6 +73138,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -71478,6 +73171,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -71502,6 +73202,13 @@ export namespace Prisma {
     sacProjectedMonth?: Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: Decimal | DecimalJsLike | number | string
     otherEmployersGross?: Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
@@ -71524,6 +73231,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -71548,6 +73262,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -72578,6 +74299,202 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type BankAccreditationBatchCreateInput = {
+    id?: string
+    scope: string
+    payrollPeriodId?: string | null
+    fiscalPeriodId?: string | null
+    periodLabel: string
+    periodStatusSnapshot: string
+    bankChannel: string
+    destinationBankFilter?: string | null
+    accreditationDate: Date | string
+    paymentConcept?: string
+    sequenceNumber?: number
+    recordsCount?: number
+    excludedCount?: number
+    totalNetAmount?: Decimal | DecimalJsLike | number | string
+    excludedNetAmount?: Decimal | DecimalJsLike | number | string
+    fileName: string
+    fileEncoding?: string
+    fileSha256: string
+    allowCvuUsed?: boolean
+    openPeriodConfirmed?: boolean
+    companyBankSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    summaryPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdBy?: string | null
+    createdByName?: string | null
+    createdAt?: Date | string
+  }
+
+  export type BankAccreditationBatchUncheckedCreateInput = {
+    id?: string
+    scope: string
+    payrollPeriodId?: string | null
+    fiscalPeriodId?: string | null
+    periodLabel: string
+    periodStatusSnapshot: string
+    bankChannel: string
+    destinationBankFilter?: string | null
+    accreditationDate: Date | string
+    paymentConcept?: string
+    sequenceNumber?: number
+    recordsCount?: number
+    excludedCount?: number
+    totalNetAmount?: Decimal | DecimalJsLike | number | string
+    excludedNetAmount?: Decimal | DecimalJsLike | number | string
+    fileName: string
+    fileEncoding?: string
+    fileSha256: string
+    allowCvuUsed?: boolean
+    openPeriodConfirmed?: boolean
+    companyBankSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    summaryPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdBy?: string | null
+    createdByName?: string | null
+    createdAt?: Date | string
+  }
+
+  export type BankAccreditationBatchUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    payrollPeriodId?: NullableStringFieldUpdateOperationsInput | string | null
+    fiscalPeriodId?: NullableStringFieldUpdateOperationsInput | string | null
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    periodStatusSnapshot?: StringFieldUpdateOperationsInput | string
+    bankChannel?: StringFieldUpdateOperationsInput | string
+    destinationBankFilter?: NullableStringFieldUpdateOperationsInput | string | null
+    accreditationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentConcept?: StringFieldUpdateOperationsInput | string
+    sequenceNumber?: IntFieldUpdateOperationsInput | number
+    recordsCount?: IntFieldUpdateOperationsInput | number
+    excludedCount?: IntFieldUpdateOperationsInput | number
+    totalNetAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    excludedNetAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileEncoding?: StringFieldUpdateOperationsInput | string
+    fileSha256?: StringFieldUpdateOperationsInput | string
+    allowCvuUsed?: BoolFieldUpdateOperationsInput | boolean
+    openPeriodConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    companyBankSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    summaryPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BankAccreditationBatchUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    payrollPeriodId?: NullableStringFieldUpdateOperationsInput | string | null
+    fiscalPeriodId?: NullableStringFieldUpdateOperationsInput | string | null
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    periodStatusSnapshot?: StringFieldUpdateOperationsInput | string
+    bankChannel?: StringFieldUpdateOperationsInput | string
+    destinationBankFilter?: NullableStringFieldUpdateOperationsInput | string | null
+    accreditationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentConcept?: StringFieldUpdateOperationsInput | string
+    sequenceNumber?: IntFieldUpdateOperationsInput | number
+    recordsCount?: IntFieldUpdateOperationsInput | number
+    excludedCount?: IntFieldUpdateOperationsInput | number
+    totalNetAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    excludedNetAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileEncoding?: StringFieldUpdateOperationsInput | string
+    fileSha256?: StringFieldUpdateOperationsInput | string
+    allowCvuUsed?: BoolFieldUpdateOperationsInput | boolean
+    openPeriodConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    companyBankSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    summaryPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BankAccreditationBatchCreateManyInput = {
+    id?: string
+    scope: string
+    payrollPeriodId?: string | null
+    fiscalPeriodId?: string | null
+    periodLabel: string
+    periodStatusSnapshot: string
+    bankChannel: string
+    destinationBankFilter?: string | null
+    accreditationDate: Date | string
+    paymentConcept?: string
+    sequenceNumber?: number
+    recordsCount?: number
+    excludedCount?: number
+    totalNetAmount?: Decimal | DecimalJsLike | number | string
+    excludedNetAmount?: Decimal | DecimalJsLike | number | string
+    fileName: string
+    fileEncoding?: string
+    fileSha256: string
+    allowCvuUsed?: boolean
+    openPeriodConfirmed?: boolean
+    companyBankSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    summaryPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdBy?: string | null
+    createdByName?: string | null
+    createdAt?: Date | string
+  }
+
+  export type BankAccreditationBatchUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    payrollPeriodId?: NullableStringFieldUpdateOperationsInput | string | null
+    fiscalPeriodId?: NullableStringFieldUpdateOperationsInput | string | null
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    periodStatusSnapshot?: StringFieldUpdateOperationsInput | string
+    bankChannel?: StringFieldUpdateOperationsInput | string
+    destinationBankFilter?: NullableStringFieldUpdateOperationsInput | string | null
+    accreditationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentConcept?: StringFieldUpdateOperationsInput | string
+    sequenceNumber?: IntFieldUpdateOperationsInput | number
+    recordsCount?: IntFieldUpdateOperationsInput | number
+    excludedCount?: IntFieldUpdateOperationsInput | number
+    totalNetAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    excludedNetAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileEncoding?: StringFieldUpdateOperationsInput | string
+    fileSha256?: StringFieldUpdateOperationsInput | string
+    allowCvuUsed?: BoolFieldUpdateOperationsInput | boolean
+    openPeriodConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    companyBankSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    summaryPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BankAccreditationBatchUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    scope?: StringFieldUpdateOperationsInput | string
+    payrollPeriodId?: NullableStringFieldUpdateOperationsInput | string | null
+    fiscalPeriodId?: NullableStringFieldUpdateOperationsInput | string | null
+    periodLabel?: StringFieldUpdateOperationsInput | string
+    periodStatusSnapshot?: StringFieldUpdateOperationsInput | string
+    bankChannel?: StringFieldUpdateOperationsInput | string
+    destinationBankFilter?: NullableStringFieldUpdateOperationsInput | string | null
+    accreditationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentConcept?: StringFieldUpdateOperationsInput | string
+    sequenceNumber?: IntFieldUpdateOperationsInput | number
+    recordsCount?: IntFieldUpdateOperationsInput | number
+    excludedCount?: IntFieldUpdateOperationsInput | number
+    totalNetAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    excludedNetAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileEncoding?: StringFieldUpdateOperationsInput | string
+    fileSha256?: StringFieldUpdateOperationsInput | string
+    allowCvuUsed?: BoolFieldUpdateOperationsInput | boolean
+    openPeriodConfirmed?: BoolFieldUpdateOperationsInput | boolean
+    companyBankSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    summaryPayload?: NullableJsonNullValueInput | InputJsonValue
+    createdBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -72660,6 +74577,9 @@ export namespace Prisma {
     artName?: SortOrder
     bankName?: SortOrder
     bankCbu?: SortOrder
+    bankAccountNumber?: SortOrder
+    bankBranchCode?: SortOrder
+    bankAgreementCode?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -72684,6 +74604,9 @@ export namespace Prisma {
     artName?: SortOrder
     bankName?: SortOrder
     bankCbu?: SortOrder
+    bankAccountNumber?: SortOrder
+    bankBranchCode?: SortOrder
+    bankAgreementCode?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -72708,6 +74631,9 @@ export namespace Prisma {
     artName?: SortOrder
     bankName?: SortOrder
     bankCbu?: SortOrder
+    bankAccountNumber?: SortOrder
+    bankBranchCode?: SortOrder
+    bankAgreementCode?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
@@ -74185,6 +76111,7 @@ export namespace Prisma {
     appliesRegEspAporte?: SortOrder
     appliesDetraccion?: SortOrder
     isRepeatable?: SortOrder
+    incomeTaxTreatment?: SortOrder
     matrixId?: SortOrder
     isEmbargo?: SortOrder
     createdAt?: SortOrder
@@ -74231,6 +76158,7 @@ export namespace Prisma {
     appliesRegEspAporte?: SortOrder
     appliesDetraccion?: SortOrder
     isRepeatable?: SortOrder
+    incomeTaxTreatment?: SortOrder
     matrixId?: SortOrder
     isEmbargo?: SortOrder
     createdAt?: SortOrder
@@ -74272,6 +76200,7 @@ export namespace Prisma {
     appliesRegEspAporte?: SortOrder
     appliesDetraccion?: SortOrder
     isRepeatable?: SortOrder
+    incomeTaxTreatment?: SortOrder
     matrixId?: SortOrder
     isEmbargo?: SortOrder
     createdAt?: SortOrder
@@ -76151,6 +78080,13 @@ export namespace Prisma {
     sacProjectedMonth?: SortOrder
     sacProjectedAccumulated?: SortOrder
     otherEmployersGross?: SortOrder
+    nonHabitualGrossMonth?: SortOrder
+    nonHabitualProratedAccumulated?: SortOrder
+    nonHabitualDeferredBalance?: SortOrder
+    exemptGrossAccumulated?: SortOrder
+    actualSacAccumulated?: SortOrder
+    specialDeductionTwelfth?: SortOrder
+    conceptBreakdown?: SortOrder
     legalDeductionsAccumulated?: SortOrder
     generalDeductionsAccumulated?: SortOrder
     personalDeductionsAccumulated?: SortOrder
@@ -76172,6 +78108,12 @@ export namespace Prisma {
     sacProjectedMonth?: SortOrder
     sacProjectedAccumulated?: SortOrder
     otherEmployersGross?: SortOrder
+    nonHabitualGrossMonth?: SortOrder
+    nonHabitualProratedAccumulated?: SortOrder
+    nonHabitualDeferredBalance?: SortOrder
+    exemptGrossAccumulated?: SortOrder
+    actualSacAccumulated?: SortOrder
+    specialDeductionTwelfth?: SortOrder
     legalDeductionsAccumulated?: SortOrder
     generalDeductionsAccumulated?: SortOrder
     personalDeductionsAccumulated?: SortOrder
@@ -76191,6 +78133,12 @@ export namespace Prisma {
     sacProjectedMonth?: SortOrder
     sacProjectedAccumulated?: SortOrder
     otherEmployersGross?: SortOrder
+    nonHabitualGrossMonth?: SortOrder
+    nonHabitualProratedAccumulated?: SortOrder
+    nonHabitualDeferredBalance?: SortOrder
+    exemptGrossAccumulated?: SortOrder
+    actualSacAccumulated?: SortOrder
+    specialDeductionTwelfth?: SortOrder
     legalDeductionsAccumulated?: SortOrder
     generalDeductionsAccumulated?: SortOrder
     personalDeductionsAccumulated?: SortOrder
@@ -76214,6 +78162,12 @@ export namespace Prisma {
     sacProjectedMonth?: SortOrder
     sacProjectedAccumulated?: SortOrder
     otherEmployersGross?: SortOrder
+    nonHabitualGrossMonth?: SortOrder
+    nonHabitualProratedAccumulated?: SortOrder
+    nonHabitualDeferredBalance?: SortOrder
+    exemptGrossAccumulated?: SortOrder
+    actualSacAccumulated?: SortOrder
+    specialDeductionTwelfth?: SortOrder
     legalDeductionsAccumulated?: SortOrder
     generalDeductionsAccumulated?: SortOrder
     personalDeductionsAccumulated?: SortOrder
@@ -76234,6 +78188,12 @@ export namespace Prisma {
     sacProjectedMonth?: SortOrder
     sacProjectedAccumulated?: SortOrder
     otherEmployersGross?: SortOrder
+    nonHabitualGrossMonth?: SortOrder
+    nonHabitualProratedAccumulated?: SortOrder
+    nonHabitualDeferredBalance?: SortOrder
+    exemptGrossAccumulated?: SortOrder
+    actualSacAccumulated?: SortOrder
+    specialDeductionTwelfth?: SortOrder
     legalDeductionsAccumulated?: SortOrder
     generalDeductionsAccumulated?: SortOrder
     personalDeductionsAccumulated?: SortOrder
@@ -76826,6 +78786,108 @@ export namespace Prisma {
     totalNonRemunerative?: SortOrder
     totalSacDelta?: SortOrder
     grandTotal?: SortOrder
+  }
+
+  export type BankAccreditationBatchOrderByRelevanceInput = {
+    fields: BankAccreditationBatchOrderByRelevanceFieldEnum | BankAccreditationBatchOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type BankAccreditationBatchCountOrderByAggregateInput = {
+    id?: SortOrder
+    scope?: SortOrder
+    payrollPeriodId?: SortOrder
+    fiscalPeriodId?: SortOrder
+    periodLabel?: SortOrder
+    periodStatusSnapshot?: SortOrder
+    bankChannel?: SortOrder
+    destinationBankFilter?: SortOrder
+    accreditationDate?: SortOrder
+    paymentConcept?: SortOrder
+    sequenceNumber?: SortOrder
+    recordsCount?: SortOrder
+    excludedCount?: SortOrder
+    totalNetAmount?: SortOrder
+    excludedNetAmount?: SortOrder
+    fileName?: SortOrder
+    fileEncoding?: SortOrder
+    fileSha256?: SortOrder
+    allowCvuUsed?: SortOrder
+    openPeriodConfirmed?: SortOrder
+    companyBankSnapshot?: SortOrder
+    summaryPayload?: SortOrder
+    createdBy?: SortOrder
+    createdByName?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BankAccreditationBatchAvgOrderByAggregateInput = {
+    sequenceNumber?: SortOrder
+    recordsCount?: SortOrder
+    excludedCount?: SortOrder
+    totalNetAmount?: SortOrder
+    excludedNetAmount?: SortOrder
+  }
+
+  export type BankAccreditationBatchMaxOrderByAggregateInput = {
+    id?: SortOrder
+    scope?: SortOrder
+    payrollPeriodId?: SortOrder
+    fiscalPeriodId?: SortOrder
+    periodLabel?: SortOrder
+    periodStatusSnapshot?: SortOrder
+    bankChannel?: SortOrder
+    destinationBankFilter?: SortOrder
+    accreditationDate?: SortOrder
+    paymentConcept?: SortOrder
+    sequenceNumber?: SortOrder
+    recordsCount?: SortOrder
+    excludedCount?: SortOrder
+    totalNetAmount?: SortOrder
+    excludedNetAmount?: SortOrder
+    fileName?: SortOrder
+    fileEncoding?: SortOrder
+    fileSha256?: SortOrder
+    allowCvuUsed?: SortOrder
+    openPeriodConfirmed?: SortOrder
+    createdBy?: SortOrder
+    createdByName?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BankAccreditationBatchMinOrderByAggregateInput = {
+    id?: SortOrder
+    scope?: SortOrder
+    payrollPeriodId?: SortOrder
+    fiscalPeriodId?: SortOrder
+    periodLabel?: SortOrder
+    periodStatusSnapshot?: SortOrder
+    bankChannel?: SortOrder
+    destinationBankFilter?: SortOrder
+    accreditationDate?: SortOrder
+    paymentConcept?: SortOrder
+    sequenceNumber?: SortOrder
+    recordsCount?: SortOrder
+    excludedCount?: SortOrder
+    totalNetAmount?: SortOrder
+    excludedNetAmount?: SortOrder
+    fileName?: SortOrder
+    fileEncoding?: SortOrder
+    fileSha256?: SortOrder
+    allowCvuUsed?: SortOrder
+    openPeriodConfirmed?: SortOrder
+    createdBy?: SortOrder
+    createdByName?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BankAccreditationBatchSumOrderByAggregateInput = {
+    sequenceNumber?: SortOrder
+    recordsCount?: SortOrder
+    excludedCount?: SortOrder
+    totalNetAmount?: SortOrder
+    excludedNetAmount?: SortOrder
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -80657,6 +82719,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     isEmbargo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -80704,6 +82767,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     matrixId?: string | null
     isEmbargo?: boolean
     createdAt?: Date | string
@@ -80917,6 +82981,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80964,6 +83029,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     matrixId?: NullableStringFieldUpdateOperationsInput | string | null
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -81080,6 +83146,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     isEmbargo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -81127,6 +83194,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     matrixId?: string | null
     isEmbargo?: boolean
     createdAt?: Date | string
@@ -81223,6 +83291,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -81270,6 +83339,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     matrixId?: NullableStringFieldUpdateOperationsInput | string | null
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -81317,6 +83387,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     isEmbargo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -81364,6 +83435,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     matrixId?: string | null
     isEmbargo?: boolean
     createdAt?: Date | string
@@ -81577,6 +83649,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -81624,6 +83697,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     matrixId?: NullableStringFieldUpdateOperationsInput | string | null
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -81740,6 +83814,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     isEmbargo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -81787,6 +83862,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     matrixId?: string | null
     isEmbargo?: boolean
     createdAt?: Date | string
@@ -81883,6 +83959,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -81930,6 +84007,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     matrixId?: NullableStringFieldUpdateOperationsInput | string | null
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -82580,6 +84658,13 @@ export namespace Prisma {
     sacProjectedMonth?: Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: Decimal | DecimalJsLike | number | string
     otherEmployersGross?: Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
@@ -82604,6 +84689,13 @@ export namespace Prisma {
     sacProjectedMonth?: Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: Decimal | DecimalJsLike | number | string
     otherEmployersGross?: Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
@@ -83471,6 +85563,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: JsonNullableFilter<"IncomeTaxSettlementDetail">
     legalDeductionsAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalFilter<"IncomeTaxSettlementDetail"> | Decimal | DecimalJsLike | number | string
@@ -85293,6 +87392,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     isEmbargo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -85340,6 +87440,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     matrixId?: string | null
     isEmbargo?: boolean
     createdAt?: Date | string
@@ -85532,6 +87633,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -85579,6 +87681,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     matrixId?: NullableStringFieldUpdateOperationsInput | string | null
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -85626,6 +87729,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     isEmbargo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -85673,6 +87777,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     isEmbargo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -85749,6 +87854,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFilter<"Concept"> | boolean
     appliesDetraccion?: BoolFilter<"Concept"> | boolean
     isRepeatable?: BoolFilter<"Concept"> | boolean
+    incomeTaxTreatment?: StringFilter<"Concept"> | string
     matrixId?: StringNullableFilter<"Concept"> | string | null
     isEmbargo?: BoolFilter<"Concept"> | boolean
     createdAt?: DateTimeFilter<"Concept"> | Date | string
@@ -87480,6 +89586,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     isEmbargo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -87527,6 +89634,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     matrixId?: string | null
     isEmbargo?: boolean
     createdAt?: Date | string
@@ -87786,6 +89894,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -87833,6 +89942,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     matrixId?: NullableStringFieldUpdateOperationsInput | string | null
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -88215,6 +90325,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     isEmbargo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -88262,6 +90373,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     matrixId?: string | null
     isEmbargo?: boolean
     createdAt?: Date | string
@@ -88376,6 +90488,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -88423,6 +90536,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     matrixId?: NullableStringFieldUpdateOperationsInput | string | null
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89199,6 +91313,13 @@ export namespace Prisma {
     sacProjectedMonth?: Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: Decimal | DecimalJsLike | number | string
     otherEmployersGross?: Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
@@ -89223,6 +91344,13 @@ export namespace Prisma {
     sacProjectedMonth?: Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: Decimal | DecimalJsLike | number | string
     otherEmployersGross?: Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
@@ -92604,6 +94732,13 @@ export namespace Prisma {
     sacProjectedMonth?: Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: Decimal | DecimalJsLike | number | string
     otherEmployersGross?: Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
@@ -93187,6 +95322,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -93211,6 +95353,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -93234,6 +95383,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -94360,6 +96516,7 @@ export namespace Prisma {
     appliesRegEspAporte?: boolean
     appliesDetraccion?: boolean
     isRepeatable?: boolean
+    incomeTaxTreatment?: string
     isEmbargo?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -94400,6 +96557,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -94447,6 +96605,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -94494,6 +96653,7 @@ export namespace Prisma {
     appliesRegEspAporte?: BoolFieldUpdateOperationsInput | boolean
     appliesDetraccion?: BoolFieldUpdateOperationsInput | boolean
     isRepeatable?: BoolFieldUpdateOperationsInput | boolean
+    incomeTaxTreatment?: StringFieldUpdateOperationsInput | string
     isEmbargo?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -95152,6 +97312,13 @@ export namespace Prisma {
     sacProjectedMonth?: Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: Decimal | DecimalJsLike | number | string
     otherEmployersGross?: Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated: Decimal | DecimalJsLike | number | string
@@ -95174,6 +97341,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -95198,6 +97372,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -95221,6 +97402,13 @@ export namespace Prisma {
     sacProjectedMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     sacProjectedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     otherEmployersGross?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualGrossMonth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualProratedAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonHabitualDeferredBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exemptGrossAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    actualSacAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    specialDeductionTwelfth?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    conceptBreakdown?: NullableJsonNullValueInput | InputJsonValue
     legalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     generalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     personalDeductionsAccumulated?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string

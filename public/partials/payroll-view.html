@@ -1309,8 +1309,12 @@
                             <input type="text" id="slips-search-input" class="form-control form-control-sm"
                               placeholder="Legajo, Nombre, CUIL..." />
                           </div>
-                          <div class="col-md-3 text-end d-flex align-items-end pt-3">
-                            <button type="button" class="btn btn-outline-primary btn-sm w-100"
+                          <div class="col-md-3 text-end d-flex align-items-end justify-content-end gap-2 pt-3">
+                            <button type="button" class="btn btn-outline-teal btn-sm text-nowrap"
+                              id="btn-open-bank-accreditation-from-slips" title="Generar TXT de Acreditación Bancaria de Haberes y Planilla para Tesorería">
+                              <i class="ti ti-building-bank me-1"></i> Acreditación Bancaria
+                            </button>
+                            <button type="button" class="btn btn-outline-primary btn-sm text-nowrap"
                               id="btn-export-slips-batch" title="Imprimir / Exportar lote de recibos">
                               <i class="ti ti-printer me-1"></i> Imprimir Lote
                             </button>
@@ -1471,14 +1475,14 @@
                     <div class="card shadow-xs mb-3 card-payroll-accent">
                       <div class="card-body py-3">
                         <div class="row g-2 align-items-center">
-                          <div class="col-md-3">
+                          <div class="col-md-2">
                             <div class="input-icon">
                               <span class="input-icon-addon"><i class="ti ti-search text-primary"></i></span>
                               <input type="text" id="concepts-search-input" class="form-control"
-                                placeholder="Buscar por código, nombre o código ARCA..." />
+                                placeholder="Buscar código o ARCA..." />
                             </div>
                           </div>
-                          <div class="col-md-3">
+                          <div class="col-md-2">
                             <select id="concepts-type-filter" class="form-select">
                               <option value="ALL">Todos los Tipos</option>
                               <option value="REMUNERATIVE">Remunerativo</option>
@@ -1507,7 +1511,18 @@
                               <option value="false">No Persistentes</option>
                             </select>
                           </div>
-                          <div class="col-md-2 d-flex justify-content-end gap-2">
+                          <div class="col-md-2">
+                            <select id="concepts-income-tax-filter" class="form-select" title="Filtrar por tratamiento en Ganancias 4ta Categoría">
+                              <option value="ALL">Todo Ganancias 4ta</option>
+                              <option value="GRAVADO_HABITUAL">Gravado Habitual</option>
+                              <option value="GRAVADO_NO_HABITUAL">Gravado No Habitual</option>
+                              <option value="SAC_REAL">SAC Real</option>
+                              <option value="EXENTO_O_NO_ALCANZADO">Exento / No Alcanzado</option>
+                              <option value="DEDUCCION_LEY_OBLIGATORIA">Deducción Ley Oblig.</option>
+                              <option value="NO_COMPUTABLE_GANANCIAS">No Computable</option>
+                            </select>
+                          </div>
+                          <div class="col-md-2 d-flex justify-content-end gap-1">
                             <button type="button" class="btn btn-outline-primary text-nowrap"
                               id="btn-open-mass-assign-concept" title="Asignación Masiva de Concepto a Nómina">
                               <i class="ti ti-users-plus me-1"></i> Asignar
@@ -1533,6 +1548,7 @@
                               <th style="width: 80px;">Código</th>
                               <th>Denominación</th>
                               <th>Tipo</th>
+                              <th>Ganancias 4ta</th>
                               <th>Alcance</th>
                               <th>Liquidación</th>
                               <th>Persistencia</th>

@@ -933,6 +933,26 @@
               </div>
             </div>
 
+            <!-- TIPIFICACIÓN IMPOSITIVA GANANCIAS 4TA CATEGORÍA (PROP-12 / RG 4003 / LEY 27.743) -->
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-bold d-flex align-items-center gap-1" for="concept-input-income-tax-treatment">
+                  <i class="ti ti-receipt-tax text-indigo"></i> Tratamiento Ganancias 4ta Cat. (RG 4003 / Ley 27.743)
+                </label>
+                <select class="form-select" id="concept-input-income-tax-treatment">
+                  <option value="GRAVADO_HABITUAL">Gravado Habitual (Base 1/12 SAC — Art. 82 LIG)</option>
+                  <option value="GRAVADO_NO_HABITUAL">Gravado No Habitual (Prorrateo hasta Dic. si &ge; 20%)</option>
+                  <option value="SAC_REAL">SAC Real (Aguinaldo 1ª/2ª cuota / Prop.)</option>
+                  <option value="EXENTO_O_NO_ALCANZADO">Exento / No Alcanzado (Art. 245 LCT / Asig. Fam. — F.1359 Reg. 04)</option>
+                </select>
+              </div>
+              <div class="col-md-6 d-flex align-items-end">
+                <div class="alert alert-info py-2 px-3 small mb-0 w-100" id="concept-income-tax-hint">
+                  Determina si el concepto integra remuneración habitual, prorrateo RG 4003, SAC real o Reg. 04 exento F.1359.
+                </div>
+              </div>
+            </div>
+
             <!-- DISEÑADOR DE FÓRMULA AVANZADO -->
             <div id="concept-formula-box" class="card bg-light-subtle border mb-3">
               <div class="card-body p-3">
@@ -4865,6 +4885,314 @@
             </button>
           </div>
           <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PROP-13: EXPORTADOR DE ACREDITACIÓN BANCARIA DE HABERES (MULTIBANCO E INTERBANKING) -->
+  <div class="modal modal-blur fade" id="modal-bank-accreditation" tabindex="-1" role="dialog" aria-hidden="true" style="z-index: 1068;">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable" role="document">
+      <div class="modal-content shadow-lg d-flex flex-column flex-grow-1 m-0" style="min-height: 0; overflow: hidden;">
+        <div class="modal-header border-bottom bg-teal-lt flex-shrink-0">
+          <div class="d-flex align-items-center gap-2">
+            <div class="bg-teal text-white rounded-2 p-2 d-flex align-items-center justify-content-center">
+              <i class="ti ti-building-bank fs-4"></i>
+            </div>
+            <div>
+              <h5 class="modal-title fw-bold text-teal mb-0" id="bank-acc-modal-title">Acreditación Bancaria de Haberes</h5>
+              <div class="text-muted small" id="bank-acc-modal-subtitle">Generación de archivos TXT multibanco/Interbanking, pre-validación CBU (BCRA) y planilla de control para Tesorería</div>
+            </div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body flex-grow-1 overflow-y-auto p-3" style="min-height: 0;">
+          <!-- Paso 1: Parámetros del Lote y Cuenta Ordenante -->
+          <div class="card border bg-light mb-2">
+            <div class="card-body py-2 px-3">
+              <div class="row g-2 align-items-end">
+                <div class="col-md-4">
+                  <label class="form-label small fw-bold mb-1" for="bank-acc-channel">Canal / Layout Bancario</label>
+                  <select id="bank-acc-channel" class="form-select form-select-sm">
+                    <option value="INTERBANKING">Interbanking (Datanet Multibanco - 240 chars)</option>
+                    <option value="GALICIA">Banco Galicia (Office Banking / Cash Management)</option>
+                    <option value="SANTANDER">Banco Santander (Online Banking Empresas)</option>
+                    <option value="BBVA">BBVA Argentina (Net Cash Haberes)</option>
+                    <option value="MACRO">Banco Macro (BIE Plan Sueldo - Tabulado UTF-8)</option>
+                    <option value="BNA">Banco Nación (BNA.net / Plataforma GT - 200 chars)</option>
+                    <option value="BAPRO">Banco Provincia (BIP Empresas Haberes)</option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-2">
+                  <label class="form-label small fw-bold mb-1" for="bank-acc-date">Fecha Acreditación</label>
+                  <input type="date" id="bank-acc-date" class="form-control form-control-sm" />
+                </div>
+                <div class="col-6 col-md-2">
+                  <label class="form-label small fw-bold mb-1" for="bank-acc-concept">Concepto</label>
+                  <select id="bank-acc-concept" class="form-select form-select-sm">
+                    <option value="HAB">HAB (Haberes)</option>
+                    <option value="SAC">SAC (Aguinaldo)</option>
+                    <option value="VAC">VAC (Vacaciones)</option>
+                    <option value="LIQ">LIQ (Liq. Final)</option>
+                  </select>
+                </div>
+                <div class="col-8 col-md-2">
+                  <label class="form-label small fw-bold mb-1" for="bank-acc-dest-filter">Banco Destino</label>
+                  <select id="bank-acc-dest-filter" class="form-select form-select-sm">
+                    <option value="ALL">Todos los bancos</option>
+                  </select>
+                </div>
+                <div class="col-4 col-md-2">
+                  <label class="form-label small fw-bold mb-1" for="bank-acc-sequence">N° Envío / Lote</label>
+                  <div class="input-group input-group-sm">
+                    <input type="number" id="bank-acc-sequence" class="form-control text-end" min="1" max="9999" value="1" />
+                    <button type="button" class="btn btn-teal" id="btn-bank-acc-reload" title="Recalcular pre-validación">
+                      <i class="ti ti-refresh"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Selector de liquidaciones a consolidar (solo visible cuando scope === FISCAL_PERIOD) -->
+              <div id="bank-acc-settlements-wrap" class="border-top mt-2 pt-2 d-none">
+                <div class="small fw-bold text-dark mb-1"><i class="ti ti-layers-intersect me-1 text-teal"></i>Liquidaciones del mes incluidas en el lote consolidado:</div>
+                <div id="bank-acc-settlements-list" class="d-flex flex-wrap gap-2"></div>
+              </div>
+
+              <!-- Configuración Cuenta Ordenante / Convenio de la Empresa -->
+              <div class="border-top mt-2 pt-2">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                  <span class="small fw-bold text-dark"><i class="ti ti-building me-1 text-teal"></i>Cuenta Débito / Convenio de la Empresa Ordenante</span>
+                  <div class="d-flex flex-wrap align-items-center gap-3">
+                    <label class="form-check form-switch mb-0 small" title="Art. 124 LCT / Ley 27.802 exige cuenta bancaria CBU para trabajadores en relación de dependencia">
+                      <input type="checkbox" class="form-check-input" id="bank-acc-allow-cvu" />
+                      <span class="form-check-label text-muted">Permitir CVU (000...) excepcionalmente</span>
+                    </label>
+                    <label class="form-check mb-0 small">
+                      <input type="checkbox" class="form-check-input" id="bank-acc-save-company-params" checked />
+                      <span class="form-check-label text-dark fw-semibold">Guardar datos bancarios en Empresa</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="row g-2">
+                  <div class="col-md-4">
+                    <input type="text" id="bank-acc-company-cbu" class="form-control form-control-sm font-monospace" maxlength="22" placeholder="CBU Ordenante (22 dígitos)" />
+                  </div>
+                  <div class="col-6 col-md-2">
+                    <input type="text" id="bank-acc-company-account" class="form-control form-control-sm font-monospace" maxlength="30" placeholder="Cta. Débito (opcional)" />
+                  </div>
+                  <div class="col-6 col-md-2">
+                    <input type="text" id="bank-acc-company-branch" class="form-control form-control-sm font-monospace" maxlength="15" placeholder="Sucursal (opc.)" />
+                  </div>
+                  <div class="col-6 col-md-2">
+                    <input type="text" id="bank-acc-company-agreement" class="form-control form-control-sm font-monospace" maxlength="30" placeholder="Convenio / Acuerdo" />
+                  </div>
+                  <div class="col-6 col-md-2">
+                    <input type="text" id="bank-acc-company-bankname" class="form-control form-control-sm" maxlength="100" placeholder="Banco Ordenante" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="bank-acc-loading" class="text-center py-5 d-none">
+            <div class="spinner-border text-teal" role="status"></div>
+            <div class="text-muted small mt-2">Validando CBUs BCRA Com. "A" 2622, netos a acreditar e historial de lotes...</div>
+          </div>
+
+          <div id="bank-acc-content" class="d-none">
+            <!-- Alertas Normativas LCT / Anti-Doble Pago / Estado Liquidación -->
+            <div id="bank-acc-alerts-container" class="mb-2"></div>
+
+            <!-- Confirmación explícita cuando hay liquidaciones abiertas -->
+            <div id="bank-acc-open-confirm-wrap" class="alert alert-warning py-2 px-3 mb-2 d-none">
+              <label class="form-check mb-0 small fw-bold">
+                <input type="checkbox" class="form-check-input" id="bank-acc-confirm-open-period" />
+                <span class="form-check-label">Confirmo que esta liquidación aún está abierta (DRAFT/CALCULATED) y autorizo emitir el lote bajo control de Tesorería.</span>
+              </label>
+            </div>
+
+            <!-- 4 KPIs de Conciliación Matemática Exacta -->
+            <div class="row g-2 mb-3">
+              <div class="col-6 col-md-3">
+                <div class="card card-sm bg-light border">
+                  <div class="card-body py-2 px-3">
+                    <div class="text-muted small">Neto Total Liquidación</div>
+                    <div class="h4 fw-bold mb-0 font-monospace" id="bank-acc-kpi-total-net">$0,00</div>
+                    <div class="small text-muted" id="bank-acc-kpi-total-emps">0 legajos</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="card card-sm border border-success bg-success-lt">
+                  <div class="card-body py-2 px-3">
+                    <div class="text-dark small fw-bold">Neto Lote TXT a Transferir</div>
+                    <div class="h4 fw-bold mb-0 text-success font-monospace" id="bank-acc-kpi-ready-net">$0,00</div>
+                    <div class="small text-dark" id="bank-acc-kpi-ready-count">0 transferencias</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="card card-sm border border-danger bg-danger-lt">
+                  <div class="card-body py-2 px-3">
+                    <div class="text-dark small fw-bold">Neto Excluidos / Observados</div>
+                    <div class="h4 fw-bold mb-0 text-danger font-monospace" id="bank-acc-kpi-excluded-net">$0,00</div>
+                    <div class="small text-dark" id="bank-acc-kpi-excluded-count">0 excluidos</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="card card-sm bg-light border">
+                  <div class="card-body py-2 px-3">
+                    <div class="text-muted small">Conciliación / Lotes Previos</div>
+                    <div class="h4 fw-bold mb-0 font-monospace" id="bank-acc-kpi-reconciliation">OK</div>
+                    <div class="small text-muted" id="bank-acc-kpi-batches-count">0 lotes emitidos</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pestañas de Inspección -->
+            <ul class="nav nav-tabs mb-2" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link active fw-bold small" id="bank-acc-tab-btn-ready" data-bs-toggle="tab" data-bs-target="#bank-acc-tab-ready" role="tab">
+                  <i class="ti ti-circle-check me-1 text-success"></i> Listos para Acreditar <span class="badge bg-success-lt text-success ms-1" id="bank-acc-badge-ready">0</span>
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link fw-bold small" id="bank-acc-tab-btn-excluded" data-bs-toggle="tab" data-bs-target="#bank-acc-tab-excluded" role="tab">
+                  <i class="ti ti-alert-triangle me-1 text-danger"></i> Excluidos y Observaciones <span class="badge bg-danger-lt text-danger ms-1" id="bank-acc-badge-excluded">0</span>
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link fw-bold small" id="bank-acc-tab-btn-banks" data-bs-toggle="tab" data-bs-target="#bank-acc-tab-banks" role="tab">
+                  <i class="ti ti-building-bank me-1 text-teal"></i> Resumen por Banco <span class="badge bg-teal-lt text-teal ms-1" id="bank-acc-badge-banks">0</span>
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button type="button" class="nav-link fw-bold small" id="bank-acc-tab-btn-batches" data-bs-toggle="tab" data-bs-target="#bank-acc-tab-batches" role="tab">
+                  <i class="ti ti-history me-1 text-azure"></i> Historial de Lotes <span class="badge bg-azure-lt text-azure ms-1" id="bank-acc-badge-batches">0</span>
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content">
+              <!-- TAB 1: LISTOS PARA ACREDITAR -->
+              <div class="tab-pane fade show active" id="bank-acc-tab-ready" role="tabpanel">
+                <div class="input-icon mb-2">
+                  <span class="input-icon-addon"><i class="ti ti-search text-teal"></i></span>
+                  <input type="text" id="bank-acc-search-input" class="form-control form-control-sm" placeholder="Buscar por legajo, nombre, CUIL, CBU o banco destino..." />
+                </div>
+                <div class="card border">
+                  <div class="card-body p-0">
+                    <div class="table-responsive" style="max-height: 280px; overflow: auto;">
+                      <table class="table table-sm table-vcenter table-hover mb-0">
+                        <thead class="table-light sticky-top" style="z-index: 2;">
+                          <tr>
+                            <th style="width: 34px;" class="text-center" title="Incluir/excluir del lote">Inc.</th>
+                            <th>Legajo</th>
+                            <th>Colaborador / CUIL</th>
+                            <th>Banco Destino</th>
+                            <th>CBU (22 dígitos)</th>
+                            <th class="text-end text-nowrap">Neto a Transferir</th>
+                            <th>Observaciones</th>
+                          </tr>
+                        </thead>
+                        <tbody id="bank-acc-tbody-ready"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 2: EXCLUIDOS -->
+              <div class="tab-pane fade" id="bank-acc-tab-excluded" role="tabpanel">
+                <div class="card border">
+                  <div class="card-body p-0">
+                    <div class="table-responsive" style="max-height: 300px; overflow: auto;">
+                      <table class="table table-sm table-vcenter table-hover mb-0">
+                        <thead class="table-light sticky-top" style="z-index: 2;">
+                          <tr>
+                            <th>Legajo</th>
+                            <th>Colaborador / CUIL</th>
+                            <th>CBU Registrada</th>
+                            <th class="text-end text-nowrap">Neto</th>
+                            <th>Motivo de Exclusión</th>
+                            <th class="text-center">Acción</th>
+                          </tr>
+                        </thead>
+                        <tbody id="bank-acc-tbody-excluded"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: RESUMEN POR BANCO -->
+              <div class="tab-pane fade" id="bank-acc-tab-banks" role="tabpanel">
+                <div class="card border">
+                  <div class="card-body p-0">
+                    <div class="table-responsive" style="max-height: 300px; overflow: auto;">
+                      <table class="table table-sm table-vcenter table-hover mb-0">
+                        <thead class="table-light sticky-top" style="z-index: 2;">
+                          <tr>
+                            <th>Código BCRA</th>
+                            <th>Entidad Bancaria Destino</th>
+                            <th class="text-center">Cantidad</th>
+                            <th class="text-end">Total a Transferir</th>
+                            <th class="text-end">% del Lote</th>
+                          </tr>
+                        </thead>
+                        <tbody id="bank-acc-tbody-banks"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 4: HISTORIAL DE LOTES -->
+              <div class="tab-pane fade" id="bank-acc-tab-batches" role="tabpanel">
+                <div class="card border">
+                  <div class="card-body p-0">
+                    <div class="table-responsive" style="max-height: 300px; overflow: auto;">
+                      <table class="table table-sm table-vcenter table-hover mb-0">
+                        <thead class="table-light sticky-top" style="z-index: 2;">
+                          <tr>
+                            <th>Fecha / Hora</th>
+                            <th>Canal / Archivo</th>
+                            <th class="text-center">Sec.</th>
+                            <th>F. Acred.</th>
+                            <th class="text-center">Reg.</th>
+                            <th class="text-end">Total Transferido</th>
+                            <th>SHA-256 / Usuario</th>
+                          </tr>
+                        </thead>
+                        <tbody id="bank-acc-tbody-batches"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer bg-light flex-shrink-0 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-success btn-sm" id="btn-bank-acc-export-excel">
+              <i class="ti ti-file-spreadsheet me-1"></i> Planilla Tesorería (Excel)
+            </button>
+            <button type="button" class="btn btn-outline-danger btn-sm" id="btn-bank-acc-print-a4">
+              <i class="ti ti-printer me-1"></i> Planilla Tesorería (PDF A4)
+            </button>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar</button>
+            <button type="button" class="btn btn-teal fw-bold" id="btn-bank-acc-download-txt" disabled>
+              <i class="ti ti-download me-1"></i> Descargar TXT Bancario
+            </button>
+          </div>
         </div>
       </div>
     </div>

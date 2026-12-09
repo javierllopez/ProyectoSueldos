@@ -6,6 +6,10 @@ import {
 } from '../../../services/provisioner/defaultCatalogs.js';
 import { validateConceptFormula } from '../formulaValidator.js';
 import { hoursToDecimal, decimalToHours } from '../../../utils/timeFormat.js';
+import {
+  isValidIncomeTaxTreatmentForType,
+  resolveDefaultIncomeTaxTreatment,
+} from '../../income-tax/incomeTaxClassification.calculator.js';
 
 // --- TIPOS DE LIQUIDACIÓN (ABM) ---
 
@@ -492,7 +496,7 @@ export async function updatePayrollSettings(tenantPrisma, data) {
 
 // --- CONCEPTOS ---
 
-export async function getConcepts(tenantPrisma, { search = '', page = 1, limit = 5, type, periodType, isPersistent, scope, excludeCalculated } = {}) {
+export async function getConcepts(tenantPrisma, { search = '', page = 1, limit = 5, type, periodType, isPersistent, scope, excludeCalculated, incomeTaxTreatment } = {}) {
   await ensureTenantPayrollSchema(tenantPrisma);
 
   const take = Math.max(1, Math.min(Number(limit) || 5, 1000));
@@ -501,6 +505,7 @@ export async function getConcepts(tenantPrisma, { search = '', page = 1, limit =
   const where = { deletedAt: null };
   if (type && type !== 'ALL') where.type = type;
   if (periodType && periodType !== 'ALL') where.periodType = periodType;
+  if (incomeTaxTreatment && incomeTaxTreatment !== 'ALL') where.incomeTaxTreatment = incomeTaxTreatment;
   if (isPersistent !== undefined && isPersistent !== null && isPersistent !== 'ALL' && isPersistent !== '') {
     where.isPersistent = isPersistent === true || isPersistent === 'true';
   }
@@ -683,6 +688,20 @@ export async function createConcept(tenantPrisma, data) {
   // Regla estricta ARCA LSD: Deducciones y conceptos vinculados a códigos 8xxxxx (ej. 820000 Crédito/Débito)
   // deben registrar todos los subsistemas F.931 en false (0)
   const forceZeroSubsystems = data.type === 'DEDUCTION' || String(normalizedArca || '').trim().startsWith('8');
+  const resolvedTaxTreatment = data.incomeTaxTreatment
+    ? data.incomeTaxTreatment
+    : resolveDefaultIncomeTaxTreatment({
+        code: cleanCode,
+        type: data.type,
+        periodType: stType.code,
+        arcaConceptCode: normalizedArca,
+        isEmbargo: Boolean(data.isEmbargo),
+      });
+  if (!isValidIncomeTaxTreatmentForType(data.type, resolvedTaxTreatment)) {
+    const err = new Error(`Tratamiento impositivo "${resolvedTaxTreatment}" incompatible con el tipo de concepto "${data.type}".`);
+    err.status = 400;
+    throw err;
+  }
 
   return tenantPrisma.concept.create({
     data: {
@@ -701,6 +720,7 @@ export async function createConcept(tenantPrisma, data) {
       matrixData: data.matrixData || null,
       matrixId: data.matrixId || null,
       arcaConceptCode: normalizedArca,
+      incomeTaxTreatment: resolvedTaxTreatment,
       appliesSipaAporte: forceZeroSubsystems ? false : Boolean(data.appliesSipaAporte),
       appliesSipaContrib: forceZeroSubsystems ? false : Boolean(data.appliesSipaContrib),
       appliesInssjypAporte: forceZeroSubsystems ? false : Boolean(data.appliesInssjypAporte),
@@ -795,6 +815,24 @@ export async function updateConcept(tenantPrisma, conceptId, data) {
 
   const finalArcaCode = data.arcaConceptCode !== undefined ? normalizedArca : concept.arcaConceptCode;
   const forceZeroSubsystems = effectiveType === 'DEDUCTION' || String(finalArcaCode || '').trim().startsWith('8');
+  const nextIsEmbargo = data.isEmbargo !== undefined ? Boolean(data.isEmbargo) : concept.isEmbargo;
+  let nextIncomeTaxTreatment = data.incomeTaxTreatment !== undefined
+    ? data.incomeTaxTreatment
+    : concept.incomeTaxTreatment;
+  if (!nextIncomeTaxTreatment || !isValidIncomeTaxTreatmentForType(effectiveType, nextIncomeTaxTreatment)) {
+    if (data.incomeTaxTreatment !== undefined) {
+      const err = new Error(`Tratamiento impositivo "${data.incomeTaxTreatment}" incompatible con el tipo de concepto "${effectiveType}".`);
+      err.status = 400;
+      throw err;
+    }
+    nextIncomeTaxTreatment = resolveDefaultIncomeTaxTreatment({
+      code: concept.code,
+      type: effectiveType,
+      periodType: stType.code,
+      arcaConceptCode: finalArcaCode,
+      isEmbargo: nextIsEmbargo,
+    });
+  }
 
   return tenantPrisma.concept.update({
     where: { id: conceptId },
@@ -813,6 +851,7 @@ export async function updateConcept(tenantPrisma, conceptId, data) {
       matrixData: data.matrixData !== undefined ? data.matrixData : concept.matrixData,
       matrixId: data.matrixId !== undefined ? (data.matrixId || null) : concept.matrixId,
       arcaConceptCode: data.arcaConceptCode !== undefined ? normalizedArca : concept.arcaConceptCode,
+      incomeTaxTreatment: nextIncomeTaxTreatment,
       appliesSipaAporte: forceZeroSubsystems ? false : (data.appliesSipaAporte !== undefined ? Boolean(data.appliesSipaAporte) : concept.appliesSipaAporte),
       appliesSipaContrib: forceZeroSubsystems ? false : (data.appliesSipaContrib !== undefined ? Boolean(data.appliesSipaContrib) : concept.appliesSipaContrib),
       appliesInssjypAporte: forceZeroSubsystems ? false : (data.appliesInssjypAporte !== undefined ? Boolean(data.appliesInssjypAporte) : concept.appliesInssjypAporte),

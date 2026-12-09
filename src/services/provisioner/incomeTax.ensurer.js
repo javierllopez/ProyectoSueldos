@@ -187,6 +187,13 @@ export async function ensureTenantIncomeTaxSchema(tenantClient, { force = false 
         \`sac_projected_month\` DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
         \`sac_projected_accumulated\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
         \`other_employers_gross\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+        \`non_habitual_gross_month\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+        \`non_habitual_prorated_accumulated\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+        \`non_habitual_deferred_balance\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+        \`exempt_gross_accumulated\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+        \`actual_sac_accumulated\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+        \`special_deduction_twelfth\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+        \`concept_breakdown\` JSON NULL,
         \`legal_deductions_accumulated\` DECIMAL(14, 2) NOT NULL,
         \`general_deductions_accumulated\` DECIMAL(14, 2) NOT NULL,
         \`personal_deductions_accumulated\` DECIMAL(14, 2) NOT NULL,
@@ -206,6 +213,62 @@ export async function ensureTenantIncomeTaxSchema(tenantClient, { force = false 
         CONSTRAINT \`income_tax_settlement_details_employee_id_fkey\` FOREIGN KEY (\`employee_id\`) REFERENCES \`employees\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
+
+    const detailCols = [
+      { name: 'non_habitual_gross_month', def: 'DECIMAL(14, 2) NOT NULL DEFAULT 0.00' },
+      { name: 'non_habitual_prorated_accumulated', def: 'DECIMAL(14, 2) NOT NULL DEFAULT 0.00' },
+      { name: 'non_habitual_deferred_balance', def: 'DECIMAL(14, 2) NOT NULL DEFAULT 0.00' },
+      { name: 'exempt_gross_accumulated', def: 'DECIMAL(14, 2) NOT NULL DEFAULT 0.00' },
+      { name: 'actual_sac_accumulated', def: 'DECIMAL(14, 2) NOT NULL DEFAULT 0.00' },
+      { name: 'special_deduction_twelfth', def: 'DECIMAL(14, 2) NOT NULL DEFAULT 0.00' },
+      { name: 'concept_breakdown', def: 'JSON NULL' },
+    ];
+    const existingDetailCols = await tenantClient.$queryRawUnsafe(
+      `SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'income_tax_settlement_details'`
+    );
+    const existingDetailSet = new Set(existingDetailCols.map((c) => (c.COLUMN_NAME || c.column_name || '').toLowerCase()));
+    for (const col of detailCols) {
+      if (!existingDetailSet.has(col.name.toLowerCase())) {
+        await tenantClient.$executeRawUnsafe(
+          `ALTER TABLE \`income_tax_settlement_details\` ADD COLUMN \`${col.name}\` ${col.def};`
+        );
+      }
+    }
+
+    // Garantizar que concepts.income_tax_treatment exista antes de consultar Concept via Prisma
+    const conceptTaxCol = await tenantClient.$queryRawUnsafe(
+      `SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'concepts' AND COLUMN_NAME = 'income_tax_treatment'`
+    );
+    if (!conceptTaxCol || conceptTaxCol.length === 0) {
+      await tenantClient.$executeRawUnsafe(
+        `ALTER TABLE \`concepts\` ADD COLUMN \`income_tax_treatment\` VARCHAR(40) NOT NULL DEFAULT 'GRAVADO_HABITUAL';`
+      );
+      await tenantClient.$executeRawUnsafe(`
+        UPDATE \`concepts\`
+        SET \`income_tax_treatment\` = CASE
+          WHEN \`type\` = 'AUXILIARY' THEN 'NO_COMPUTABLE_GANANCIAS'
+          WHEN \`type\` = 'DEDUCTION' AND (
+            \`is_embargo\` = 1
+            OR \`arca_concept_code\` IN ('810012', '820000')
+            OR (
+              COALESCE(\`arca_concept_code\`, '') NOT IN ('810000', '810001', '810002', '810004', '810009')
+              AND \`code\` NOT REGEXP '(6001|6002|6003|6004|6009)$'
+            )
+          ) THEN 'NO_COMPUTABLE_GANANCIAS'
+          WHEN \`type\` = 'DEDUCTION' THEN 'DEDUCCION_LEY_OBLIGATORIA'
+          WHEN \`type\` = 'REMUNERATIVE' AND (
+            \`arca_concept_code\` IN ('120000', '120001', '120002', '120003')
+            OR UPPER(COALESCE(\`period_type\`, '')) IN ('SAC', 'SAC_1', 'SAC_2')
+          ) THEN 'SAC_REAL'
+          WHEN \`type\` = 'NON_REMUNERATIVE' AND (
+            \`arca_concept_code\` IN ('520011', '520014', '550000', '551000', '520002', '820000')
+            OR \`code\` IN ('FI4010', 'FI4011', 'FI5014', 'FI5011', 'AN4001', 'SU5200', 'SU1001', 'SU4002')
+          ) THEN 'EXENTO_O_NO_ALCANZADO'
+          WHEN \`type\` = 'NON_REMUNERATIVE' THEN 'GRAVADO_NO_HABITUAL'
+          ELSE 'GRAVADO_HABITUAL'
+        END
+      `);
+    }
 
     // 2. Asegurar conceptos de Ganancias SU8200 y SU5200 en la base de datos
     const incomeTaxConcepts = [
@@ -238,6 +301,7 @@ export async function ensureTenantIncomeTaxSchema(tenantClient, { force = false 
         appliesFneContrib: false,
         appliesLrtContrib: false,
         isRepeatable: false,
+        incomeTaxTreatment: 'NO_COMPUTABLE_GANANCIAS',
       },
       {
         code: 'SU5200',
@@ -268,6 +332,7 @@ export async function ensureTenantIncomeTaxSchema(tenantClient, { force = false 
         appliesFneContrib: false,
         appliesLrtContrib: false,
         isRepeatable: false,
+        incomeTaxTreatment: 'EXENTO_O_NO_ALCANZADO',
       },
     ];
 

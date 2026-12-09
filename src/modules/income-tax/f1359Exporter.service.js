@@ -115,41 +115,86 @@ export async function generateF1359File(tenantPrisma, { fiscalYear, settlementTy
     ].join('');
     lines.push(empRecord);
 
-    // REGISTRO 03: Ganancias Brutas
-    // 03 + CUIL (11) + BRUTO_HABITUAL (15) + SAC (15) + OTROS_EMPLEOS (15) + TOTAL_BRUTO (15)
+    // REGISTRO 03: Ganancias Brutas Gravadas (Habitual + No Habitual + SAC 1ª/2ª cuota + Otros Empleos)
+    // 03 + CUIL (11) + BRUTO_HABITUAL (15) + NO_HABITUAL (15) + SAC_1 (15) + SAC_2 (15) + OTROS_EMPLEOS (15) + TOTAL_GRAVADO (15)
+    const breakdown = detail.conceptBreakdown && typeof detail.conceptBreakdown === 'object'
+      ? detail.conceptBreakdown
+      : {};
+    const summaryBd = breakdown.summary || {};
+    const exemptBuckets = breakdown.exemptBuckets || {};
+
+    const brutoHabitual = Number(summaryBd.accumulatedHabitualGross ?? detail.accumulatedGross ?? 0);
+    const brutoNoHabitual = Number(detail.nonHabitualProratedAccumulated || 0);
+    const sac1 = Number(summaryBd.actualSacFirstSemester || 0);
+    const sac2 = Number(summaryBd.actualSacSecondSemester || 0);
+    const totalSacF1359 =
+      sac1 + sac2 > 0
+        ? sac1 + sac2
+        : Number(detail.actualSacAccumulated || detail.sacProjectedAccumulated || 0);
+    const sac1Out = sac1 > 0 ? sac1 : Math.round((totalSacF1359 / 2) * 100) / 100;
+    const sac2Out = sac2 > 0 ? sac2 : Math.round((totalSacF1359 - sac1Out) * 100) / 100;
+    const otrosEmpleos = Number(detail.otherEmployersGross || 0);
+    const totalGravadoF1359 =
+      Math.round((brutoHabitual + brutoNoHabitual + totalSacF1359 + otrosEmpleos) * 100) / 100;
+
     const grossRecord = [
       '03',
       cleanCuil,
-      formatAmount(detail.accumulatedGross),
-      formatAmount(detail.sacProjectedAccumulated),
-      formatAmount(detail.otherEmployersGross),
-      formatAmount(detail.currentMonthGross),
+      formatAmount(brutoHabitual),
+      formatAmount(brutoNoHabitual),
+      formatAmount(sac1Out),
+      formatAmount(sac2Out),
+      formatAmount(otrosEmpleos),
+      formatAmount(totalGravadoF1359),
     ].join('');
     lines.push(grossRecord);
 
-    // REGISTRO 04: Deducciones Generales y de Ley
-    // 04 + CUIL (11) + DEDUC_LEY (15) + DEDUC_GENERALES (15)
-    const deductionsRecord = [
+    // REGISTRO 04: Remuneraciones Exentas o No Alcanzadas (Art. 26 LIG / RG 4003)
+    // 04 + CUIL (11) + INDEMNIZACIONES_245 (15) + ASIG_FAMILIARES (15) + INDUMENTARIA_CAP (15) + OTROS_EXENTOS (15) + TOTAL_EXENTO (15)
+    const totalExento = Number(detail.exemptGrossAccumulated || 0);
+    const exIndemnizaciones = Number(exemptBuckets.INDEMNIZACIONES || 0);
+    const exAsigFam = Number(exemptBuckets.ASIGNACIONES_FAMILIARES || 0);
+    const exIndumentaria = Number(exemptBuckets.INDUMENTARIA_Y_CAPACITACION || 0);
+    const exOtros =
+      exemptBuckets.OTROS_EXENTOS !== undefined
+        ? Number(exemptBuckets.OTROS_EXENTOS || 0)
+        : Math.max(0, Math.round((totalExento - exIndemnizaciones - exAsigFam - exIndumentaria) * 100) / 100);
+
+    const exemptRecord = [
       '04',
+      cleanCuil,
+      formatAmount(exIndemnizaciones),
+      formatAmount(exAsigFam),
+      formatAmount(exIndumentaria),
+      formatAmount(exOtros),
+      formatAmount(totalExento),
+    ].join('');
+    lines.push(exemptRecord);
+
+    // REGISTRO 05: Deducciones Generales y de Ley Depuradas
+    // 05 + CUIL (11) + DEDUC_LEY (15) + DEDUC_GENERALES (15)
+    const deductionsRecord = [
+      '05',
       cleanCuil,
       formatAmount(detail.legalDeductionsAccumulated),
       formatAmount(detail.generalDeductionsAccumulated),
     ].join('');
     lines.push(deductionsRecord);
 
-    // REGISTRO 05: Deducciones Personales Art. 30
-    // 05 + CUIL (11) + TOTAL_ART30 (15)
+    // REGISTRO 06: Deducciones Personales Art. 30 (incluyendo Deducción Especial 1/12 Ley 27.743)
+    // 06 + CUIL (11) + TOTAL_ART30 (15) + DEDUCCION_ESPECIAL_12AVA (15)
     const personalRecord = [
-      '05',
+      '06',
       cleanCuil,
       formatAmount(detail.personalDeductionsAccumulated),
+      formatAmount(detail.specialDeductionTwelfth || 0),
     ].join('');
     lines.push(personalRecord);
 
-    // REGISTRO 06: Determinación del Impuesto y Saldos
-    // 06 + CUIL (11) + BASE_IMPONIBLE (15) + IMPUESTO_DETERMINADO (15) + PAGOS_CUENTA (15) + RETENCIONES_PREVIAS (15) + SALDO_FINAL (15)
+    // REGISTRO 08: Determinación del Impuesto y Saldos
+    // 08 + CUIL (11) + BASE_IMPONIBLE (15) + IMPUESTO_DETERMINADO (15) + PAGOS_CUENTA (15) + RETENCIONES_PREVIAS (15) + SALDO_FINAL (15)
     const taxRecord = [
-      '06',
+      '08',
       cleanCuil,
       formatAmount(detail.netTaxableIncomeAccumulated),
       formatAmount(detail.determinedTaxAccumulated),

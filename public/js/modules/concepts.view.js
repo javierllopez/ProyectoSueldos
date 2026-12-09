@@ -32,7 +32,7 @@ class ConceptsMethods {
     if (!tbody) return;
 
     if (concepts.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">No se encontraron conceptos registrados.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-muted">No se encontraron conceptos registrados.</td></tr>';
       return;
     }
 
@@ -62,6 +62,15 @@ class ConceptsMethods {
       MATRIX: '<span class="badge bg-azure-lt"><i class="ti ti-table me-1"></i>Matriz</span>',
     };
 
+    const incomeTaxBadges = {
+      GRAVADO_HABITUAL: '<span class="badge bg-indigo-lt text-indigo" title="Base bruta habitual + 1/12 SAC (Art. 82 LIG)">Habitual</span>',
+      GRAVADO_NO_HABITUAL: '<span class="badge bg-orange-lt text-orange" title="Prorrateo hasta diciembre si >= 20% (RG 4003)">No Habitual</span>',
+      SAC_REAL: '<span class="badge bg-purple-lt text-purple" title="SAC real: reemplaza 1/12 proyectado">SAC Real</span>',
+      EXENTO_O_NO_ALCANZADO: '<span class="badge bg-green-lt text-green" title="Exento / No alcanzado (F.1359 Reg. 04)">Exento</span>',
+      DEDUCCION_LEY_OBLIGATORIA: '<span class="badge bg-teal-lt text-teal" title="Aporte obligatorio deducible de Ganancias">Ded. Ley</span>',
+      NO_COMPUTABLE_GANANCIAS: '<span class="badge bg-secondary-lt text-muted" title="No deducible / No computable en ganancia bruta">No Comp.</span>',
+    };
+
     tbody.innerHTML = concepts
       .map((c) => {
         const persistentBadge = (c.isPersistent !== false && c.isPersistent !== 0)
@@ -87,6 +96,7 @@ class ConceptsMethods {
               ${noveltyBadge} ${embargoBadge}
             </td>
             <td>${typeBadges[c.type] || c.type}</td>
+            <td>${incomeTaxBadges[c.incomeTaxTreatment] || '<span class="badge bg-indigo-lt text-indigo">Habitual</span>'}</td>
             <td>${scopeBadge}</td>
             <td>${periodTypeBadges[c.periodType] || `<span class="badge bg-indigo-lt">${escapeHtml(this.getSettlementTypeLabel ? this.getSettlementTypeLabel(c.periodType) : (c.periodType || 'Todas'))}</span>`}</td>
             <td>${persistentBadge}</td>
@@ -470,6 +480,7 @@ class ConceptsMethods {
 
     this.applyArcaSubsystemsSuggestion('');
     this.updateConceptArcaRequirementUI();
+    this.syncIncomeTaxTreatmentOptions?.();
     this.updateFormulaAccumulatorsFilter();
     this.updateFormulaNoveltiesFilter();
 
@@ -601,6 +612,7 @@ class ConceptsMethods {
 
     this.updateArcaSubsystemsUiState(c.arcaConceptCode);
     this.updateConceptArcaRequirementUI();
+    this.syncIncomeTaxTreatmentOptions?.(c.incomeTaxTreatment);
 
     this.updateFormulaAccumulatorsFilter();
     this.updateFormulaNoveltiesFilter();
@@ -685,6 +697,7 @@ class ConceptsMethods {
       matrixData: calcType === 'MATRIX' ? document.getElementById('concept-input-matrix').value.trim() : null,
       matrixId: matrixId,
       arcaConceptCode: document.getElementById('concept-input-arca-code').value.trim() || null,
+      incomeTaxTreatment: document.getElementById('concept-input-income-tax-treatment')?.value || undefined,
       appliesSipaAporte: document.getElementById('subsys-r1')?.checked || false,
       appliesSipaContrib: document.getElementById('subsys-r2')?.checked || false,
       appliesInssjypAporte: document.getElementById('subsys-r5')?.checked || false,
@@ -780,7 +793,97 @@ class ConceptsMethods {
     }
   }
 
+  syncIncomeTaxTreatmentOptions(preferredValue = null) {
+    const sel = document.getElementById('concept-input-income-tax-treatment');
+    const hintEl = document.getElementById('concept-income-tax-hint');
+    if (!sel) return;
+
+    const cType = document.getElementById('concept-input-type')?.value || 'REMUNERATIVE';
+    const arca = document.getElementById('concept-input-arca-code')?.value?.trim() || '';
+    const periodType = document.getElementById('concept-input-period-type')?.value || 'MONTHLY';
+    const isEmbargo = Boolean(document.getElementById('concept-input-is-embargo')?.checked);
+
+    let options = [];
+    if (cType === 'DEDUCTION') {
+      options = [
+        { value: 'DEDUCCION_LEY_OBLIGATORIA', label: 'Deducción de Ley Obligatoria (SIPA / INSSJyP / OS / Sindicato)' },
+        { value: 'NO_COMPUTABLE_GANANCIAS', label: 'No Computable en Ganancia Bruta (Embargos / Ganancias / Anticipos)' },
+      ];
+    } else if (cType === 'AUXILIARY') {
+      options = [{ value: 'NO_COMPUTABLE_GANANCIAS', label: 'No Computable (Concepto Auxiliar)' }];
+    } else {
+      options = [
+        { value: 'GRAVADO_HABITUAL', label: 'Gravado Habitual (Base 1/12 SAC — Art. 82 LIG)' },
+        { value: 'GRAVADO_NO_HABITUAL', label: 'Gravado No Habitual (Prorrateo hasta Dic. si >= 20%)' },
+        { value: 'SAC_REAL', label: 'SAC Real (Aguinaldo 1ª/2ª cuota / Prop.)' },
+        { value: 'EXENTO_O_NO_ALCANZADO', label: 'Exento / No Alcanzado (Art. 245 LCT / Asig. Fam. — F.1359 Reg. 04)' },
+      ];
+    }
+
+    const currentVal = preferredValue || sel.value;
+    sel.innerHTML = options.map((o) => `<option value="${o.value}">${escapeHtml(o.label)}</option>`).join('');
+
+    const validValues = new Set(options.map((o) => o.value));
+    if (currentVal && validValues.has(currentVal)) {
+      sel.value = currentVal;
+    } else if (cType === 'DEDUCTION') {
+      const statutoryArca = new Set(['810000', '810001', '810002', '810004', '810009']);
+      sel.value = !isEmbargo && statutoryArca.has(arca) ? 'DEDUCCION_LEY_OBLIGATORIA' : 'NO_COMPUTABLE_GANANCIAS';
+    } else if (cType === 'AUXILIARY') {
+      sel.value = 'NO_COMPUTABLE_GANANCIAS';
+    } else if (['120000', '120001', '120002', '120003'].includes(arca) || periodType.startsWith('SAC')) {
+      sel.value = 'SAC_REAL';
+    } else if (['520011', '520014', '550000', '551000', '520002', '820000'].includes(arca)) {
+      sel.value = 'EXENTO_O_NO_ALCANZADO';
+    } else if (cType === 'NON_REMUNERATIVE') {
+      sel.value = 'GRAVADO_NO_HABITUAL';
+    } else {
+      sel.value = 'GRAVADO_HABITUAL';
+    }
+
+    if (hintEl) {
+      const chosen = sel.value;
+      if (chosen === 'EXENTO_O_NO_ALCANZADO') {
+        hintEl.className = 'alert alert-warning py-2 px-3 small mb-0 w-100';
+        hintEl.innerHTML =
+          '<strong>Ley 27.743:</strong> Horas extras, bonos productividad, fallo de caja y guardias perdieron su exención y tributan Ganancias. Art. 245 LCT exento hasta tope legal / 67% Vizzoti.';
+      } else if (chosen === 'GRAVADO_NO_HABITUAL') {
+        hintEl.className = 'alert alert-info py-2 px-3 small mb-0 w-100';
+        hintEl.textContent =
+          'RG 4003 Ap. B: si supera el 20% del bruto habitual del mes, se prorratea automáticamente en cuotas hasta diciembre (salvo dic. o baja final).';
+      } else if (chosen === 'NO_COMPUTABLE_GANANCIAS') {
+        hintEl.className = 'alert alert-secondary py-2 px-3 small mb-0 w-100';
+        hintEl.textContent =
+          'Excluido de deducciones de ley en Ganancias (correcto para Embargos, Anticipos y Retención 820000).';
+      } else {
+        hintEl.className = 'alert alert-info py-2 px-3 small mb-0 w-100';
+        hintEl.textContent =
+          'Integra el cálculo acumulativo de Ganancias 4ta Cat. y la exportación al Formulario F.1359.';
+      }
+    }
+  }
+
   setupFormulaDesigner() {
+    const typeSel = document.getElementById('concept-input-type');
+    const arcaSel = document.getElementById('concept-input-arca-code');
+    const embargoChk = document.getElementById('concept-input-is-embargo');
+    const taxTreatSel = document.getElementById('concept-input-income-tax-treatment');
+    if (typeSel && typeSel.dataset.prop12Bound !== '1') {
+      typeSel.dataset.prop12Bound = '1';
+      typeSel.addEventListener('change', () => this.syncIncomeTaxTreatmentOptions());
+    }
+    if (arcaSel && arcaSel.dataset.prop12Bound !== '1') {
+      arcaSel.dataset.prop12Bound = '1';
+      arcaSel.addEventListener('change', () => this.syncIncomeTaxTreatmentOptions());
+    }
+    if (embargoChk && embargoChk.dataset.prop12Bound !== '1') {
+      embargoChk.dataset.prop12Bound = '1';
+      embargoChk.addEventListener('change', () => this.syncIncomeTaxTreatmentOptions());
+    }
+    if (taxTreatSel && taxTreatSel.dataset.prop12Bound !== '1') {
+      taxTreatSel.dataset.prop12Bound = '1';
+      taxTreatSel.addEventListener('change', () => this.syncIncomeTaxTreatmentOptions(taxTreatSel.value));
+    }
     const btnInsertConcept = document.getElementById('btn-insert-concept-token');
     const btnInsertMetric = document.getElementById('btn-insert-metric-token');
     const conceptSelect = document.getElementById('formula-select-concept');

@@ -6,6 +6,7 @@ export const calculateSettlementSchema = z.object({
   settlementType: z.enum(['MONTHLY', 'ANNUAL', 'FINAL']).optional().default('MONTHLY'),
   employeeIds: z.array(z.string()).optional().nullable(),
   description: z.string().trim().max(191).optional().nullable(),
+  prorateNonHabitualUnder20: z.boolean().optional().default(false),
 });
 
 export const exportToPayrollSchema = z

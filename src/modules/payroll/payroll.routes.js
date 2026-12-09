@@ -26,6 +26,8 @@ import {
   retroactiveApplySchema,
   simulateEmployeePaySlipSchema,
   debugFormulaSchema,
+  bankAccreditationPreviewSchema,
+  bankAccreditationExportSchema,
 } from './payroll.validation.js';
 import {
   createSalaryScaleSchema,
@@ -382,5 +384,24 @@ router.get('/lsd/monthly-periods', payrollController.getMonthlyLsdPeriods);
 router.get('/lsd/monthly/:year/:month/preview', payrollController.getMonthlyLsdPreview);
 router.get('/lsd/monthly/:year/:month/validate', payrollController.validateMonthlyLsd);
 router.get('/lsd/monthly/:year/:month/export', payrollController.exportMonthlyLsdPayroll);
+
+// --- Acreditación Bancaria de Haberes (Multibanco e Interbanking — PROP-13) ---
+router.post(
+  '/bank-accreditation/preview',
+  requireCompanyRole('ADMIN', 'OPERATOR'),
+  validate(bankAccreditationPreviewSchema),
+  payrollController.previewBankAccreditation
+);
+router.post(
+  '/bank-accreditation/export',
+  requireCompanyRole('ADMIN', 'OPERATOR'),
+  validate(bankAccreditationExportSchema),
+  payrollController.exportBankAccreditation
+);
+router.get(
+  '/bank-accreditation/batches',
+  requireCompanyRole('ADMIN', 'OPERATOR'),
+  payrollController.listBankAccreditationBatches
+);
 
 export default router;

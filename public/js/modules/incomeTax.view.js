@@ -633,12 +633,14 @@ export function registerIncomeTaxMethods(proto) {
             </td>
             <td class="text-end">
               <div class="font-monospace fw-semibold text-dark text-nowrap">${formatCurrency(d.accumulatedGross)}</div>
-              <div class="text-muted font-monospace small text-nowrap" style="font-size: 0.70rem;" title="SAC Proyectado Acumulado">
+              <div class="text-muted font-monospace small text-nowrap" style="font-size: 0.70rem;" title="SAC Real o Proyectado (1/12)">
                 + SAC: ${formatCurrency(d.sacProjectedAccumulated)}
               </div>
+              ${Number(d.nonHabitualProratedAccumulated || 0) !== 0 ? `<div class="text-orange font-monospace small text-nowrap" style="font-size: 0.68rem;" title="No Habitual Imputado (Diferido: ${formatCurrency(d.nonHabitualDeferredBalance)})">+ NH: ${formatCurrency(d.nonHabitualProratedAccumulated)}</div>` : ''}
+              ${Number(d.exemptGrossAccumulated || 0) > 0 ? `<div class="text-green font-monospace small text-nowrap" style="font-size: 0.68rem;" title="Exento / No Alcanzado F.1359 Reg. 04">Ex: ${formatCurrency(d.exemptGrossAccumulated)}</div>` : ''}
             </td>
             <td class="text-end">
-              <div class="font-monospace text-muted text-nowrap" title="Aportes de Ley Acumulados (17%)">
+              <div class="font-monospace text-muted text-nowrap" title="Aportes de Ley Obligatorios Depurados">
                 Ley: ${formatCurrency(d.legalDeductionsAccumulated)}
               </div>
               <div class="font-monospace text-muted small text-nowrap" style="font-size: 0.70rem;" title="Deducciones Generales SiRADIG">
@@ -646,10 +648,12 @@ export function registerIncomeTaxMethods(proto) {
               </div>
             </td>
             <td class="text-end">
-              <div class="font-monospace text-muted text-nowrap" title="MNI + Deducción Especial + Cargas de Familia">
+              <div class="font-monospace text-muted text-nowrap" title="MNI + Deducción Especial + 1/12 Art. 30 + Cargas">
                 ${formatCurrency(d.personalDeductionsAccumulated)}
               </div>
-              <div class="text-muted small text-nowrap" style="font-size: 0.70rem;">MNI + Esp + Fam</div>
+              <div class="text-muted small text-nowrap" style="font-size: 0.70rem;">
+                MNI + Esp + Fam${Number(d.specialDeductionTwelfth || 0) > 0 ? ' + 1/12' : ''}
+              </div>
             </td>
             <td class="text-end">
               <div class="font-monospace fw-bold text-nowrap ${Number(d.netTaxableIncomeAccumulated) > 0 ? 'text-primary' : 'text-muted'}">
@@ -807,19 +811,31 @@ export function registerIncomeTaxMethods(proto) {
             </thead>
             <tbody>
               <tr>
-                <td class="fw-bold"><i class="ti ti-coin me-1 text-primary"></i> Remuneración Bruta Acumulada</td>
+                <td class="fw-bold"><i class="ti ti-coin me-1 text-primary"></i> Remuneración Bruta Habitual Acumulada</td>
                 <td class="text-end font-monospace fw-bold">${formatCurrency(d.accumulatedGross)}</td>
-                <td class="small text-muted">Haberes computables devengados meses 1 a ${settlement.month}</td>
+                <td class="small text-muted">Haberes habituales gravados devengados meses 1 a ${settlement.month}</td>
               </tr>
+              ${Number(d.nonHabitualProratedAccumulated || 0) !== 0 || Number(d.nonHabitualDeferredBalance || 0) !== 0 ? `
               <tr>
-                <td><i class="ti ti-calendar-event me-1 text-muted"></i> SAC Proyectado Acumulado (1/12)</td>
+                <td><i class="ti ti-calendar-plus me-1 text-orange"></i> Remuneraciones No Habituales Imputadas (RG 4003)</td>
+                <td class="text-end font-monospace text-orange">${formatCurrency(d.nonHabitualProratedAccumulated)}</td>
+                <td class="small text-muted">Mes actual: ${formatCurrency(d.nonHabitualGrossMonth)} · Saldo diferido a dic.: <strong>${formatCurrency(d.nonHabitualDeferredBalance)}</strong></td>
+              </tr>` : ''}
+              <tr>
+                <td><i class="ti ti-calendar-event me-1 text-muted"></i> SAC Computado (${Number(d.actualSacAccumulated || 0) > 0 ? 'Real + 1/12 sem. abierto' : 'Proyectado 1/12'})</td>
                 <td class="text-end font-monospace">${formatCurrency(d.sacProjectedAccumulated)}</td>
-                <td class="small text-muted">Art. 30 RG 4003/2017 (Prorrateo doceava parte)</td>
+                <td class="small text-muted">RG 4003 Ap. C (SAC real pagado: ${formatCurrency(d.actualSacAccumulated)})</td>
               </tr>
+              ${Number(d.exemptGrossAccumulated || 0) > 0 ? `
               <tr>
-                <td><i class="ti ti-receipt-refund me-1 text-danger"></i> Deducciones de Ley Acumuladas</td>
+                <td><i class="ti ti-shield-check me-1 text-green"></i> Haberes Exentos / No Alcanzados (F.1359 Reg. 04)</td>
+                <td class="text-end font-monospace text-green">${formatCurrency(d.exemptGrossAccumulated)}</td>
+                <td class="small text-muted">No integran base imponible (Art. 245 LCT / Asig. Fam. / Otros exentos)</td>
+              </tr>` : ''}
+              <tr>
+                <td><i class="ti ti-receipt-refund me-1 text-danger"></i> Deducciones de Ley Obligatorias Depuradas</td>
                 <td class="text-end font-monospace text-danger">- ${formatCurrency(d.legalDeductionsAccumulated)}</td>
-                <td class="small text-muted">Aportes jubilación (11%), ley 19.032 (3%) y obra social (3%)</td>
+                <td class="small text-muted">Solo aportes obligatorios (excluye embargos y retenciones Ganancias)</td>
               </tr>
               <tr>
                 <td><i class="ti ti-receipt me-1 text-teal"></i> Deducciones Generales Acumuladas</td>
@@ -827,9 +843,9 @@ export function registerIncomeTaxMethods(proto) {
                 <td class="small text-muted">Alquileres, prepaga, donaciones declaradas en SiRADIG</td>
               </tr>
               <tr>
-                <td><i class="ti ti-users me-1 text-indigo"></i> Deducciones Personales Art. 30</td>
+                <td><i class="ti ti-users me-1 text-indigo"></i> Deducciones Personales Art. 30 (incl. 1/12 Ley 27.743)</td>
                 <td class="text-end font-monospace text-indigo">- ${formatCurrency(d.personalDeductionsAccumulated)}</td>
-                <td class="small text-muted">MNI, Deducción Especial y Cargas de Familia computables</td>
+                <td class="small text-muted">MNI, Cargas y Esp. + 1/12 adicional (${formatCurrency(d.specialDeductionTwelfth)})</td>
               </tr>
               <tr class="table-primary fw-bold">
                 <td><i class="ti ti-calculator me-1"></i> Ganancia Neta Sujeta a Impuesto (Base)</td>
@@ -854,6 +870,40 @@ export function registerIncomeTaxMethods(proto) {
             </tbody>
           </table>
         </div>
+        ${Array.isArray(d.conceptBreakdown?.items) && d.conceptBreakdown.items.length > 0 ? `
+        <div class="card border">
+          <div class="card-header py-2 px-3 bg-light d-flex justify-content-between align-items-center">
+            <span class="fw-bold small text-uppercase text-muted"><i class="ti ti-list-details me-1 text-indigo"></i>Desglose Impositivo por Concepto Liquidadado</span>
+            <span class="badge bg-indigo-lt">${d.conceptBreakdown.items.length} concepto(s)</span>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive" style="max-height: 220px; overflow: auto;">
+              <table class="table table-sm table-vcenter table-striped mb-0 small">
+                <thead class="table-light" style="position: sticky; top: 0; z-index: 2;">
+                  <tr>
+                    <th>Código</th>
+                    <th>Concepto</th>
+                    <th>Tratamiento</th>
+                    <th class="text-end">Pagado Año</th>
+                    <th class="text-end">Imputado</th>
+                    <th class="text-end">Diferido</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${d.conceptBreakdown.items.map((it) => `
+                  <tr>
+                    <td class="font-monospace fw-bold">${escapeHtml(it.code)}</td>
+                    <td>${escapeHtml(it.name)}</td>
+                    <td><span class="badge bg-light text-dark border">${escapeHtml(it.treatment)}</span></td>
+                    <td class="text-end font-monospace text-nowrap">${formatCurrency(it.totalPaid)}</td>
+                    <td class="text-end font-monospace text-nowrap fw-semibold">${formatCurrency(it.imputedToTarget)}</td>
+                    <td class="text-end font-monospace text-nowrap text-muted">${formatCurrency(it.deferredBalance)}</td>
+                  </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>` : ''}
       `;
     }
 
@@ -1089,24 +1139,36 @@ export function registerIncomeTaxMethods(proto) {
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. Remuneraciones Brutas Computables Acumuladas</strong></td>
+              <td><strong>1. Remuneraciones Brutas Habituales Acumuladas</strong></td>
               <td class="text-end font-mono"><strong>${formatCurrency(d.accumulatedGross)}</strong></td>
-              <td style="color: #64748b;">Haberes remunerativos y no remunerativos gravados devengados acumulados</td>
+              <td style="color: #64748b;">Haberes habituales gravados devengados acumulados</td>
             </tr>
+            ${Number(d.nonHabitualProratedAccumulated || 0) !== 0 ? `
             <tr>
-              <td>2. SAC Proyectado Acumulado (1/12 parte)</td>
+              <td>1b. Remuneraciones No Habituales Imputadas (RG 4003)</td>
+              <td class="text-end font-mono">${formatCurrency(d.nonHabitualProratedAccumulated)}</td>
+              <td style="color: #64748b;">Prorrateo vigente hasta diciembre (Diferido: ${formatCurrency(d.nonHabitualDeferredBalance)})</td>
+            </tr>` : ''}
+            <tr>
+              <td>2. SAC Computado (Real / Proyectado 1/12 parte)</td>
               <td class="text-end font-mono">${formatCurrency(d.sacProjectedAccumulated)}</td>
-              <td style="color: #64748b;">Art. 30 RG 4003/2017 (Adición mensual de la doceava parte del SAC)</td>
+              <td style="color: #64748b;">Art. 30 RG 4003 Ap. C (SAC real percibido: ${formatCurrency(d.actualSacAccumulated)})</td>
             </tr>
+            ${Number(d.exemptGrossAccumulated || 0) > 0 ? `
+            <tr>
+              <td>2b. Remuneraciones Exentas / No Alcanzadas (F.1359 Reg. 04)</td>
+              <td class="text-end font-mono" style="color: #15803d;">${formatCurrency(d.exemptGrossAccumulated)}</td>
+              <td style="color: #64748b;">Rubros exentos Art. 26 LIG / Art. 245 LCT / Asig. Familiares</td>
+            </tr>` : ''}
             <tr class="row-highlight">
-              <td><strong>Total Haberes Computables Acumulados</strong></td>
-              <td class="text-end font-mono"><strong>${formatCurrency(Number(d.accumulatedGross || 0) + Number(d.sacProjectedAccumulated || 0))}</strong></td>
-              <td style="color: #64748b;">Base bruta total previa a deducciones</td>
+              <td><strong>Total Haberes Gravados Computables Acumulados</strong></td>
+              <td class="text-end font-mono"><strong>${formatCurrency(Number(d.accumulatedGross || 0) + Number(d.nonHabitualProratedAccumulated || 0) + Number(d.sacProjectedAccumulated || 0))}</strong></td>
+              <td style="color: #64748b;">Base bruta gravada previa a deducciones</td>
             </tr>
             <tr>
-              <td>3. Deducciones Obligatorias de Ley Acumuladas (17%)</td>
+              <td>3. Deducciones Obligatorias de Ley Depuradas</td>
               <td class="text-end font-mono" style="color: #dc2626;">- ${formatCurrency(d.legalDeductionsAccumulated)}</td>
-              <td style="color: #64748b;">Jubilación (11%), Ley 19.032 (3%) y Obra Social (3%) acumuladas</td>
+              <td style="color: #64748b;">Aportes obligatorios SIPA, INSSJyP, Obra Social y Sindicato</td>
             </tr>
             <tr>
               <td>4. Deducciones Generales SiRADIG Acumuladas (Art. 85)</td>
@@ -1114,9 +1176,9 @@ export function registerIncomeTaxMethods(proto) {
               <td style="color: #64748b;">Alquileres, medicina prepaga, donaciones y conceptos F. 572 Web</td>
             </tr>
             <tr>
-              <td>5. Deducciones Personales Art. 30 (MNI + Esp + Fam)</td>
+              <td>5. Deducciones Personales Art. 30 (incl. 1/12 Ley 27.743)</td>
               <td class="text-end font-mono" style="color: #4f46e5;">- ${formatCurrency(d.personalDeductionsAccumulated)}</td>
-              <td style="color: #64748b;">Ganancia No Imponible, Deducción Especial y Cargas de Familia computables</td>
+              <td style="color: #64748b;">GNI, Deducción Especial, Cargas y 1/12 Art. 30 (${formatCurrency(d.specialDeductionTwelfth)})</td>
             </tr>
             <tr class="row-highlight">
               <td><strong>6. Ganancia Neta Sujeta a Impuesto Acumulada (Base)</strong></td>

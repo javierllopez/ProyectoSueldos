@@ -35,6 +35,9 @@ export async function ensureTenantProfileSchema(tenantClient, { force = false } 
       { name: 'art_name', def: 'VARCHAR(191) NULL' },
       { name: 'bank_name', def: 'VARCHAR(191) NULL' },
       { name: 'bank_cbu', def: 'VARCHAR(22) NULL' },
+      { name: 'bank_account_number', def: 'VARCHAR(30) NULL' },
+      { name: 'bank_branch_code', def: 'VARCHAR(15) NULL' },
+      { name: 'bank_agreement_code', def: 'VARCHAR(30) NULL' },
     ];
 
     try {

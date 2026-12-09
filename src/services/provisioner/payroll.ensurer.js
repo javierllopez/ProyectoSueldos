@@ -425,15 +425,45 @@ export async function ensureTenantPayrollSchema(tenantClient, { force = false } 
       { name: 'applies_detraccion', def: 'BOOLEAN NOT NULL DEFAULT FALSE' },
       { name: 'is_repeatable', def: 'BOOLEAN NOT NULL DEFAULT FALSE' },
       { name: 'is_embargo', def: 'BOOLEAN NOT NULL DEFAULT FALSE' },
+      { name: 'income_tax_treatment', def: "VARCHAR(40) NOT NULL DEFAULT 'GRAVADO_HABITUAL'" },
     ];
     const existingConceptCols = await tenantClient.$queryRawUnsafe(
       `SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'concepts'`
     );
     const existingConceptSet = new Set(existingConceptCols.map((c) => (c.COLUMN_NAME || c.column_name || '').toLowerCase()));
+    const hadIncomeTaxTreatmentCol = existingConceptSet.has('income_tax_treatment');
     for (const col of conceptCols) {
       if (!existingConceptSet.has(col.name.toLowerCase())) {
         await tenantClient.$executeRawUnsafe(`ALTER TABLE \`concepts\` ADD COLUMN \`${col.name}\` ${col.def};`);
       }
+    }
+    if (!hadIncomeTaxTreatmentCol) {
+      // Backfill normativo inicial (una sola vez al crear la columna en el tenant)
+      await tenantClient.$executeRawUnsafe(`
+        UPDATE \`concepts\`
+        SET \`income_tax_treatment\` = CASE
+          WHEN \`type\` = 'AUXILIARY' THEN 'NO_COMPUTABLE_GANANCIAS'
+          WHEN \`type\` = 'DEDUCTION' AND (
+            \`is_embargo\` = 1
+            OR \`arca_concept_code\` IN ('810012', '820000')
+            OR (
+              COALESCE(\`arca_concept_code\`, '') NOT IN ('810000', '810001', '810002', '810004', '810009')
+              AND \`code\` NOT REGEXP '(6001|6002|6003|6004|6009)$'
+            )
+          ) THEN 'NO_COMPUTABLE_GANANCIAS'
+          WHEN \`type\` = 'DEDUCTION' THEN 'DEDUCCION_LEY_OBLIGATORIA'
+          WHEN \`type\` = 'REMUNERATIVE' AND (
+            \`arca_concept_code\` IN ('120000', '120001', '120002', '120003')
+            OR UPPER(COALESCE(\`period_type\`, '')) IN ('SAC', 'SAC_1', 'SAC_2')
+          ) THEN 'SAC_REAL'
+          WHEN \`type\` = 'NON_REMUNERATIVE' AND (
+            \`arca_concept_code\` IN ('520011', '520014', '550000', '551000', '520002', '820000')
+            OR \`code\` IN ('FI4010', 'FI4011', 'FI5014', 'FI5011', 'AN4001', 'SU5200', 'SU1001', 'SU4002')
+          ) THEN 'EXENTO_O_NO_ALCANZADO'
+          WHEN \`type\` = 'NON_REMUNERATIVE' THEN 'GRAVADO_NO_HABITUAL'
+          ELSE 'GRAVADO_HABITUAL'
+        END
+      `);
     }
     // Asegurar que quantity_source tenga capacidad de hasta 255 caracteres para fórmulas
     try {
@@ -975,6 +1005,41 @@ export async function ensureTenantPayrollSchema(tenantClient, { force = false } 
         INDEX \`idx_final_ws_emp\` (\`employee_id\`),
         CONSTRAINT \`fk_final_ws_period\` FOREIGN KEY (\`payroll_period_id\`) REFERENCES \`payroll_periods\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE,
         CONSTRAINT \`fk_final_ws_emp\` FOREIGN KEY (\`employee_id\`) REFERENCES \`employees\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    // 15. Tabla de Lotes de Acreditación Bancaria de Haberes (PROP-13)
+    await tenantClient.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS \`bank_accreditation_batches\` (
+        \`id\` VARCHAR(191) NOT NULL PRIMARY KEY,
+        \`scope\` VARCHAR(25) NOT NULL,
+        \`payroll_period_id\` VARCHAR(191) NULL,
+        \`fiscal_period_id\` VARCHAR(191) NULL,
+        \`period_label\` VARCHAR(191) NOT NULL,
+        \`period_status_snapshot\` VARCHAR(30) NOT NULL,
+        \`bank_channel\` VARCHAR(40) NOT NULL,
+        \`destination_bank_filter\` VARCHAR(20) NULL,
+        \`accreditation_date\` DATETIME(3) NOT NULL,
+        \`payment_concept\` VARCHAR(20) NOT NULL DEFAULT 'HAB',
+        \`sequence_number\` INT NOT NULL DEFAULT 1,
+        \`records_count\` INT NOT NULL DEFAULT 0,
+        \`excluded_count\` INT NOT NULL DEFAULT 0,
+        \`total_net_amount\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+        \`excluded_net_amount\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+        \`file_name\` VARCHAR(191) NOT NULL,
+        \`file_encoding\` VARCHAR(30) NOT NULL DEFAULT 'windows-1252',
+        \`file_sha256\` VARCHAR(64) NOT NULL,
+        \`allow_cvu_used\` BOOLEAN NOT NULL DEFAULT FALSE,
+        \`open_period_confirmed\` BOOLEAN NOT NULL DEFAULT FALSE,
+        \`company_bank_snapshot\` JSON NULL,
+        \`summary_payload\` JSON NULL,
+        \`created_by\` VARCHAR(191) NULL,
+        \`created_by_name\` VARCHAR(191) NULL,
+        \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+        INDEX \`idx_bank_acc_period\` (\`payroll_period_id\`),
+        INDEX \`idx_bank_acc_fiscal\` (\`fiscal_period_id\`),
+        INDEX \`idx_bank_acc_channel_date\` (\`bank_channel\`, \`accreditation_date\`),
+        INDEX \`idx_bank_acc_created_at\` (\`created_at\`)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 
