@@ -2,6 +2,7 @@ import app from './app.js';
 import env from './config/env.js';
 import prisma from './config/prisma.js';
 import tenantConnectionManager from './services/tenantConnectionManager.js';
+import { getManualStatus } from './routes/manual.routes.js';
 
 async function bootstrap() {
   try {
@@ -13,6 +14,14 @@ async function bootstrap() {
     const server = app.listen(env.PORT, () => {
       console.log(`🚀 Servidor ejecutándose en http://localhost:${env.PORT}`);
       console.log(`📡 Endpoints disponibles bajo http://localhost:${env.PORT}/api/v1`);
+      const manualStatus = getManualStatus();
+      if (manualStatus.externalUrl) {
+        console.log(`📘 Manual de Usuario redirigido a ${manualStatus.externalUrl}`);
+      } else if (manualStatus.exists) {
+        console.log(`📘 Manual de Usuario disponible en http://localhost:${env.PORT}/manual/`);
+      } else {
+        console.warn('⚠️  Manual de Usuario aún no compilado (.vitepress/dist inexistente). Ejecutá: npm run docs:build');
+      }
       console.log(`🌍 Entorno: ${env.NODE_ENV}`);
     });
 

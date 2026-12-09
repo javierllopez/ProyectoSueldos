@@ -2,6 +2,7 @@ import { apiRequest, storage, showToast, escapeHtml } from './api.js?v=2.1';
 import { logout } from './auth.js?v=2.1';
 import { formatCuit } from './utils/helpers.js';
 import { ARCA_T03_ACTIVITIES, getArcaActivityInfo } from './utils/helpers.js';
+import { initContextualHelp } from './utils/helpContext.js?v=help-2.0';
 
 // Submódulos desacoplados de vistas
 import { registerAdminMethods } from './modules/admin.view.js?v=admin-2.1';
@@ -103,7 +104,7 @@ class AppController {
     if (this._partialsLoaded) return;
     if (this._partialsPromise) return this._partialsPromise;
 
-    const PARTIALS_VERSION = 'partials-4.7';
+    const PARTIALS_VERSION = 'partials-4.9';
     const viewFiles = [
       '/partials/core-views.html',
       '/partials/personnel-view.html',
@@ -186,6 +187,7 @@ class AppController {
       this.setupDisciplinaryModals?.();
       this.setupPayrollModals();
       this.setupPayrollNavigation();
+      initContextualHelp();
 
       // 5. Cargar vista inicial
       this.showView('dashboard');
@@ -452,6 +454,8 @@ class AppController {
     } else if (viewName === 'account') {
       this.renderAccountView();
     }
+
+    document.dispatchEvent(new CustomEvent('app:context-changed', { detail: { source: 'view', viewName } }));
   }
 
   refreshCurrentView() {

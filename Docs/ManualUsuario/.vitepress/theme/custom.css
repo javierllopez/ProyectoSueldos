@@ -1,0 +1,37 @@
+/* Estilos del Manual de Usuario ProyectoSueldos */
+
+/* Imágenes reales 2x de botones de acción dentro de párrafos, listas y tablas */
+.vp-doc img[src*='/img/buttons/'] {
+  display: inline-block;
+  vertical-align: middle;
+  height: 26px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 3px 2px 2px;
+  border-radius: 5px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+}
+
+.vp-doc td img[src*='/img/buttons/'],
+.vp-doc li img[src*='/img/buttons/'] {
+  height: 24px;
+}
+
+/* Imágenes panorámicas de cada interfaz (datos 100% sintéticos) */
+.vp-doc img[src*='/img/screens/'] {
+  display: block;
+  width: 100%;
+  max-width: 980px;
+  margin: 14px auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.10);
+}
+
+/* Ajuste compacto para visualización dentro del Offcanvas lateral (680px) */
+@media (max-width: 720px) {
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+  }
+}

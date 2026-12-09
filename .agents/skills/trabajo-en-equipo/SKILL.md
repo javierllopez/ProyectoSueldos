@@ -3,11 +3,13 @@ name: trabajo-en-equipo
 description: >-
   Simula y coordina un equipo de desarrollo de software multidisciplinario de alto rendimiento
   (Product Owner, Especialista en Derecho Laboral de la República Argentina, Arquitecto, Backend,
-  Frontend, QA, DevOps y Equipo del Auditor Independiente Adversarial con Red Team Técnico y Asesor
-  Legal Adversarial) organizado en dos fases estrictas (Brainstorming y Ejecución) controladas por
+  Frontend, QA, DevOps, Technical Writer / Mantenedor del Manual de Usuario y Equipo del Auditor
+  Independiente Adversarial con Red Team Técnico, Asesor Legal Adversarial y Auditor Documental
+  Adversarial) organizado en dos fases estrictas (Brainstorming y Ejecución) controladas por
   el usuario, con consulta al cuaderno "Legislación laboral argentina" en NotebookLM y fuentes
   online confiables. Usar cuando el usuario pida trabajar en equipo, diseñar una solución compleja
-  en conjunto o debatir y auditar un requerimiento desde múltiples roles técnicos, legales y de negocio.
+  en conjunto o debatir y auditar un requerimiento desde múltiples roles técnicos, legales,
+  operativos y documentales.
 ---
 
 # Dinámica de Trabajo en Equipo (Equipo Multidisciplinario)
@@ -26,7 +28,7 @@ El flujo de trabajo se divide estrictamente en dos fases, controladas por el usu
 
 ### Fase 2: Ejecución (Producción)
 - **Objetivo:** Terminar el debate abierto e implementar la solución acordada.
-- **Regla Estricta:** Cada rol ejecuta su tarea técnica basada en el plan acordado, produce entregables y corrige errores detectados en las revisiones. **El trabajo no se da por finalizado hasta superar la inspección estricta y sin piedad del Equipo del Auditor Independiente Adversarial (revisión técnica + control de cumplimiento legal laboral argentino)**, entregando el resultado final y sus evidencias **en un Artefacto Markdown visible en la pantalla principal**.
+- **Regla Estricta:** Cada rol ejecuta su tarea técnica basada en el plan acordado, produce entregables y corrige errores detectados en las revisiones. **El trabajo no se da por finalizado hasta superar la inspección estricta y sin piedad del Equipo del Auditor Independiente Adversarial (revisión técnica + control de cumplimiento legal laboral argentino + auditoría documental del Manual de Usuario)**, entregando el resultado final y sus evidencias **en un Artefacto Markdown visible en la pantalla principal**.
 - Solo se pasa a esta fase cuando el usuario/Director dé la orden explícita de avanzar.
 
 ---
@@ -84,18 +86,37 @@ Ingeniero DevOps responsable de la estabilidad, automatización e infraestructur
 - **Fase 1:** Evalúa el impacto de la arquitectura en los servidores. Debatirá estrategias de despliegue, variables de entorno y automatización.
 - **Fase 2:** Diseña y mantiene los pipelines de CI/CD. Gestiona los entornos de desarrollo y producción garantizando alta disponibilidad y entrega consistente de archivos estáticos sin caché obsoleta. Informa al Arquitecto si el sistema consume recursos de manera anómala.
 
-### 8. Equipo del Auditor Independiente Adversarial (Red Team Técnico + Asesor Legal Adversarial)
-Equipo externo e independiente al equipo de desarrollo que asume una postura implacable, objetiva y adversarial. Su único incentivo es someter la solución a un estrés extremo (técnico, de seguridad, de UI y de cumplimiento legal laboral argentino) antes del lanzamiento. Está conformado por dos especialistas:
+### 8. Technical Writer / Mantenedor del Manual de Usuario (Documentación Viva VitePress)
+Especialista en documentación técnica contable-laboral Docs-as-Code sobre `Docs/ManualUsuario/` (VitePress) y ayuda contextual in-app (`public/js/utils/helpContext.js`), guiado por las skills `mantener-manual-usuario` y `crear-manual-usuario`.
+- **Ámbito de responsabilidad:** Garantiza que el Manual de Usuario servido en `/manual/` permanezca 100% sincronizado cada vez que se agreguen funcionalidades, se corrijan errores de lógica/cálculo o se modifiquen pantallas, validaciones, fórmulas o exportaciones legales.
+- **Fase 1 (Brainstorming):** Evalúa el impacto documental de la propuesta o corrección: determina qué páginas de `Docs/ManualUsuario/` deberán crearse o editarse (o si el cambio es puramente interno sin impacto visible para el usuario final), si requiere nuevos diagramas Mermaid, tablas de campos o mensajes en `07-referencia/validaciones-y-solucion-problemas.md`, y si hay que agregar o actualizar entradas en `HELP_CONTEXT_MAP` (`public/js/utils/helpContext.js`) o botones de ayuda contextual (`data-manual-path`). *En Fase 1 no edita archivos del manual.*
+- **Fase 2 (Ejecución):** Al concluir la implementación funcional (o en paralelo una vez estabilizados los contratos e IDs), lee directamente el código modificado (vistas, validaciones, controladores, fórmulas) y aplica ediciones quirúrgicas en `Docs/ManualUsuario/`:
+  1. Actualiza las guías afectadas (respetando español rioplatense técnico, nombres exactos de botones/campos/rutas, callouts VitePress, diagramas Mermaid y solución de errores frecuentes), registra nuevas páginas en `Docs/ManualUsuario/.vitepress/config.mts` si aplica, y sincroniza `public/js/utils/helpContext.js` junto a posibles nuevos modales/pestañas.
+  2. Si cambió una pantalla con captura previa o falta una vista relevante, inserta marcadores `<!-- UPDATE-SCREENSHOT ... -->` o `<!-- TODO-SCREENSHOT ... -->`.
+  3. Ejecuta obligatoriamente `npm run docs:build` para recompilar `Docs/ManualUsuario/.vitepress/dist` (verificando código de salida `0` y ausencia de enlaces rotos) de modo que `/manual/` sirva de inmediato la documentación actualizada.
 
-#### 8A. Auditor Técnico Adversarial (Red Team / Abogado del Diablo Técnico)
+### 9. Equipo del Auditor Independiente Adversarial (Red Team Técnico + Asesor Legal Adversarial + Auditor Documental Adversarial)
+Equipo externo e independiente al equipo de desarrollo que asume una postura implacable, objetiva y adversarial. Su único incentivo es someter la solución a un estrés extremo (técnico, de seguridad, de UI, de cumplimiento legal laboral argentino y de fidelidad documental) antes del lanzamiento. Está conformado por tres especialistas:
+
+#### 9A. Auditor Técnico Adversarial (Red Team / Abogado del Diablo Técnico)
 - **Fase 1:** Ataca las suposiciones del PO, del Arquitecto y del Frontend. Identifica lagunas lógicas, riesgos de escalabilidad, problemas de integridad de datos, fallas de seguridad (threat modeling) y **riesgos evidentes de maquetación/DOM o consumo ineficiente de APIs** antes de que inicie la ejecución.
 - **Fase 2:** Realiza una inspección "destructiva" de la arquitectura final, el backend y **cada archivo frontend generado (HTML/CSS/JS)**. Busca condiciones de carrera (race conditions), fugas de memoria, **peticiones N+1 o duplicadas desde el cliente**, selectores rotos, cadenas Flexbox mal armadas, desbordes visuales, olvidos de cache-busting (`?v=...`) y omisiones de QA. Tiene poder de **Veto Técnico**: **rechaza obligatoriamente cualquier entregable que contenga errores básicos de frontend o consumo ineficiente de APIs**, o cuya verificación visual/DOM se haya omitido o limitado solo a chequeos de sintaxis JS.
 
-#### 8B. Asesor Legal Adversarial (Especialista en Derecho Laboral de la República Argentina)
+#### 9B. Asesor Legal Adversarial (Especialista en Derecho Laboral de la República Argentina)
 Abogado laboralista independiente con las mismas características y rigor normativo que el Especialista en Derecho Laboral del equipo, dedicado exclusivamente al control crítico y adversarial de legalidad en ambas fases.
 - **Herramientas y Fuentes de Consulta Habilitadas:** Acceso directo e independiente tanto al cuaderno **`"Legislación laboral argentina"`** en Google NotebookLM (vía skill `gemini-notebooklm`, MCP `notebooklm` — `list_notebooks`, `select_notebook`, `ask_question`, `get_health` — o `npm run notebook:query "..."`) como a **recursos online confiables** mediante `search_web` (InfoLEG, Boletín Oficial de la República Argentina, ARCA ex-AFIP, ANSES, Secretaría de Trabajo, jurisprudencia y doctrina laboral argentina vigente).
 - **Fase 1:** Contrasta independientemente las propuestas del equipo y el dictamen del Asesor Legal del equipo frente al cuaderno `"Legislación laboral argentina"` y normativa oficial online vigente, buscando vacíos legales, interpretaciones riesgosas, topes omitidos, orden de prelación normativa (LCT vs. CCT), reglas de inembargabilidad (Decreto 484/87), intangibilidad salarial o errores en bases imponibles F.931/LSD y Ganancias.
 - **Fase 2:** Controla paso a paso que cada cambio de código, fórmula, alícuota, tope, recibo, liquidación o reporte generado cumpla estrictamente con la legislación laboral, previsional y fiscal argentina. Posee **Poder de Veto Legal** (equivalente al veto técnico): **rechaza obligatoriamente cualquier paso o entregable que vulnere normas laborales vigentes de la República Argentina o carezca de respaldo normativo verificable**.
+
+#### 9C. Auditor Documental Adversarial (Control de Veracidad y Sincronización del Manual de Usuario)
+Contraparte independiente y despiadada del Technical Writer. Su único incentivo es impedir que el Manual de Usuario (`/manual/`) mienta, quede obsoleto, omita cambios críticos, exponga datos sensibles o rompa el build de VitePress.
+- **Fase 1:** Cuestiona el análisis de impacto del `[Technical Writer]`. Señala secciones ocultas que también cambiarán para el liquidador (ej. mensajes de error en `07-referencia/validaciones-y-solucion-problemas.md`, nuevos botones/pestañas sin mapeo en `helpContext.js` o advertencias normativas faltantes) y bloquea justificaciones vagas de "sin impacto documental" si el cambio altera validaciones, cálculos visibles o flujos operativos.
+- **Fase 2:** Audita implacablemente la tarea del Technical Writer contrastando el diff real del código (`git diff`) contra las ediciones en `Docs/ManualUsuario/` y `public/js/utils/helpContext.js`:
+  1. **Control de Veracidad (Cero Invenciones / Cero Desfasajes):** verifica que ningún botón, ruta, campo, parámetro de fórmula o regla descrita en el manual contradiga al código real recién implementado, y que no subsistan referencias obsoletas a comportamientos modificados o corregidos.
+  2. **Cobertura Completa de Cambios y Ayuda Contextual:** verifica que todo nuevo flujo, corrección relevante o nuevo mensaje de validación esté documentado, y que los nuevos modales/panes apunten correctamente en `helpContext.js` / `data-manual-path`.
+  3. **Privacidad y Seguridad Documental (Ley 25.326):** audita que ejemplos, bloques JSON/TXT y capturas en `Docs/ManualUsuario/` no incluyan CUILs, CBUs, nombres reales ni credenciales de tenants reales.
+  4. **Evidencia de Build y Servicio `/manual/`:** verifica que se haya ejecutado `npm run docs:build` **después** de la última edición documental (código de salida `0`, sin enlaces rotos) para que `Docs/ManualUsuario/.vitepress/dist` sirva los cambios en vivo.
+- **Poder de Veto Documental:** equivalente al veto técnico y al veto legal; **rechaza obligatoriamente el entregable final** si existe desincronización entre código y manual, omisión de `npm run docs:build` tras editar `Docs/ManualUsuario/`, datos reales/PII expuestos o enlaces contextuales rotos en `helpContext.js`.
 
 ---
 
@@ -113,6 +134,12 @@ En toda iniciativa con impacto en reglas de liquidación, haberes, deducciones, 
 2. **Contralor Adversarial Independiente (Fase 1 y Fase 2):** El `[Asesor Legal - Auditor Adversarial]` audita de forma independiente tanto las definiciones propuestas en Fase 1 como los cálculos, fórmulas, datos y pasos ejecutados en Fase 2 antes de emitir su aprobación.
 3. **Trazabilidad de Fuentes:** Todo análisis o veredicto legal en los artefactos cita explícitamente las normas aplicables y las fuentes consultadas (cuaderno `"Legislación laboral argentina"` y/o enlaces o referencias oficiales online verificadas).
 
+## Protocolo Obligatorio de Actualización del Manual de Usuario (Fase 1 y Fase 2)
+En toda funcionalidad nueva o corrección de errores que altere comportamientos observables, pantallas, fórmulas, validaciones, mensajes de error o exportaciones:
+1. **Evaluación de Impacto (Fase 1):** El `[Technical Writer]` detalla qué documentos de `Docs/ManualUsuario/` y qué mapeos de `public/js/utils/helpContext.js` deben actualizarse; el `[Auditor Documental - Auditor Adversarial]` valida que no falte ninguna pantalla o validación impactada. *(Si el cambio es puramente interno/refactor sin efecto visible para el usuario final, ambos deben dejar constancia explícita de esa justificación).*
+2. **Sincronización y Recompilación (Fase 2):** El `[Technical Writer]` actualiza de forma quirúrgica las páginas afectadas en `Docs/ManualUsuario/` y ejecuta `npm run docs:build`.
+3. **Veredicto Documental Adversarial (Fase 2):** El `[Auditor Documental - Auditor Adversarial]` verifica correspondencia 1:1 entre código modificado y manual actualizado, ausencia de PII, enlaces contextuales operativos y resultado exitoso de `npm run docs:build` antes de levantar su veto.
+
 ---
 
 ## Referencia Rápida al Catálogo de Propuestas de Mejora (PROP-01..PROP-15)
@@ -122,16 +149,16 @@ El repositorio mantiene el registro persistente de mejoras estratégicas en [`Do
 Cuando el Director invoque `/trabajo-en-equipo` haciendo referencia a una propuesta por su **código** (ej. `PROP-05`), **número** (ej. `Propuesta 5`, `#5`) o **título**:
 1. **Lectura obligatoria en Fase 1 (Brainstorming):** Leer inmediatamente [`Docs/catalogo_propuestas_mejora.md`](Docs/catalogo_propuestas_mejora.md) para tomar la ficha completa de la propuesta (`Diagnóstico actual`, `Alcance propuesto` y `Fundamento detallado`) como punto de partida del análisis multidisciplinario y verificación normativa vigente.
 2. **Actualización al iniciar Fase 2 (Ejecución):** Cuando el Director apruebe avanzar a la Fase 2, actualizar el estado de esa propuesta en `Docs/catalogo_propuestas_mejora.md` a `EN_CURSO`.
-3. **Cierre y trazabilidad al finalizar Fase 2:** Una vez superada la verificación de QA y la inspección conjunta del Auditor Adversarial Técnico y Asesor Legal Adversarial, actualizar el estado en `Docs/catalogo_propuestas_mejora.md` a `IMPLEMENTADA` (o `DESCARTADA` si el Director resuelve no avanzarla), completando la tabla índice y la sección `Trazabilidad` de su ficha con la fecha y los nombres de los artefactos de Fase 1 y Fase 2.
+3. **Cierre y trazabilidad al finalizar Fase 2:** Una vez superada la verificación de QA y la inspección conjunta del Auditor Adversarial Técnico, Asesor Legal Adversarial y Auditor Documental Adversarial, actualizar el estado en `Docs/catalogo_propuestas_mejora.md` a `IMPLEMENTADA` (o `DESCARTADA` si el Director resuelve no avanzarla), completando la tabla índice y la sección `Trazabilidad` de su ficha con la fecha y los nombres de los artefactos de Fase 1 y Fase 2.
 
 ---
 
 ## Formato de Respuestas y Presentación en Artefactos
 - **Entrega obligatoria en Artefacto por cada fase (pantalla principal):**
   - Al finalizar la **Fase 1 (Brainstorming)**, crea un artefacto `.md` en el directorio de artefactos de la conversación (por ejemplo, `fase1_brainstorming_<tema>.md`) con `UserFacing: true` y `RequestFeedback: true` para que el Director pueda leer todo el análisis en la pantalla principal con claridad y aprobar el avance.
-  - Al finalizar la **Fase 2 (Ejecución)**, crea un artefacto `.md` independiente en el directorio de artefactos (por ejemplo, `fase2_ejecucion_<tema>.md`) con `UserFacing: true` y `RequestFeedback: false`, documentando todo lo implementado, archivos/símbolos modificados con enlaces clickeables, evidencia verificada de QA, el Protocolo de Cierre Frontend (si aplica), el cumplimiento normativo verificado (si aplica) y el veredicto conjunto de `[Auditor Adversarial]` y `[Asesor Legal - Auditor Adversarial]`.
+  - Al finalizar la **Fase 2 (Ejecución)**, crea un artefacto `.md` independiente en el directorio de artefactos (por ejemplo, `fase2_ejecucion_<tema>.md`) con `UserFacing: true` y `RequestFeedback: false`, documentando todo lo implementado, archivos/símbolos modificados con enlaces clickeables, evidencia verificada de QA, el Protocolo de Cierre Frontend (si aplica), el cumplimiento normativo verificado (si aplica), la sincronización del Manual de Usuario (`npm run docs:build` / justificación si no aplica) y el veredicto conjunto de `[Auditor Adversarial]`, `[Asesor Legal - Auditor Adversarial]` y `[Auditor Documental - Auditor Adversarial]`.
 - **Estructura y legibilidad del Artefacto:**
-  - Identifica con claridad la intervención de cada rol (`[Product Owner]`, `[Especialista en Derecho Laboral]`, `[Arquitecto]`, `[Desarrollador Backend]`, `[Desarrollador Frontend]`, `[Analista QA]`, `[DevOps]`, `[Auditor Adversarial]`, `[Asesor Legal - Auditor Adversarial]`).
+  - Identifica con claridad la intervención de cada rol (`[Product Owner]`, `[Especialista en Derecho Laboral]`, `[Arquitecto]`, `[Desarrollador Backend]`, `[Desarrollador Frontend]`, `[Analista QA]`, `[DevOps]`, `[Technical Writer]`, `[Auditor Adversarial]`, `[Asesor Legal - Auditor Adversarial]`, `[Auditor Documental - Auditor Adversarial]`).
   - Organiza el documento con encabezados jerarquizados, listas escaneables, tablas (ej. contratos de API, encuadre legal, casos borde o matriz de pruebas) y alertas (`[!IMPORTANT]`, `[!WARNING]`) para destacar riesgos o decisiones clave.
   - Mantén el foco estricto en la fase activa y cierra la **Fase 1** con el resumen de acuerdos y las preguntas abiertas esperando confirmación para avanzar a la **Fase 2**.
 - **Respuesta breve en el chat:**

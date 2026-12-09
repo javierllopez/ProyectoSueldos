@@ -2,6 +2,7 @@ import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import routes from './routes/index.js';
+import manualRoutes from './routes/manual.routes.js';
 import errorHandler from './middlewares/errorHandler.js';
 import env from './config/env.js';
 
@@ -36,6 +37,9 @@ app.use('/vendor/xlsx', express.static(path.join(import.meta.dirname, '../node_m
 
 // Montaje de rutas con prefijo versionado
 app.use('/api/v1', routes);
+
+// Manual de Usuario (VitePress compilado same-origin)
+app.use('/manual', manualRoutes);
 
 // Manejo de 404 para rutas inexistentes
 app.use((req, res) => {

@@ -13,6 +13,7 @@ const envSchema = z.object({
   JWT_EXPIRES_IN: z.string().default('8h'),
   JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
   CORS_ORIGIN: z.string().default('*'),
+  MANUAL_BASE_URL: z.string().trim().optional().default(''),
 });
 
 const parsed = envSchema.safeParse(process.env);

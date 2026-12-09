@@ -132,6 +132,10 @@ class MixinMethods {
       this.renderReportsRunnerView();
       this.renderReportsBuilderView(null);
     }
+
+    document.dispatchEvent(
+      new CustomEvent('app:context-changed', { detail: { source: 'payroll-pane', targetPaneId: cleanId } })
+    );
   }
 
   setupPayrollNavigation() {

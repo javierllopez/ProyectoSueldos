@@ -1,10 +1,4 @@
 ---
-
-### Skill 2: Mantenimiento y sincronización continua
-Guardá este archivo en `.agents/skills/mantener-manual-usuario/SKILL.md`.
-
-```markdown
----
 name: mantener-manual-usuario
 description: Mantiene actualizado el Manual de Usuario en Docs/ManualUsuario/ (VitePress), sincronizando cambios del código fuente, corrigiendo desfasajes, actualizando diagramas y auditando enlaces o capturas obsoletas.
 ---

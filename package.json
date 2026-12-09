@@ -19,7 +19,10 @@
     "notebook:status": "node src/scripts/notebooklm/status.js",
     "notebook:auth": "node src/scripts/notebooklm/auth.js",
     "notebook:add": "node src/scripts/notebooklm/add.js",
-    "notebook:query": "node src/scripts/notebooklm/query.js"
+    "notebook:query": "node src/scripts/notebooklm/query.js",
+    "docs:dev": "npm --prefix Docs/ManualUsuario run docs:dev",
+    "docs:build": "npm --prefix Docs/ManualUsuario run docs:build",
+    "build": "npm run prisma:generate && npm run docs:build"
   },
   "keywords": [
     "saas",
