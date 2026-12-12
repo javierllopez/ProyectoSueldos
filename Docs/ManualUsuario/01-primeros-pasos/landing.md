@@ -9,13 +9,13 @@ Esta pantalla presenta las capacidades de **ProyectoSueldos** para estudios cont
 ## Barra de Navegación Superior y Acciones Principales
 
 | Control / Botón | Ubicación | Función exacta |
-| :--- | :--- | :--- |
+|:--- |:--- |:--- |
 | Logo **PS ProyectoSueldos** | Izquierda de barra | Recarga la página principal (`/`). |
 | Enlaces de sección (`Vistas Reales`, `Características`, `Arquitectura Multi-Tenant`, `Auditoría Fórmulas`, `Planes`, `Preguntas Frecuentes`) | Barra central | Desplaza suavemente el scroll hacia la sección informativa correspondiente. En móviles se abre con el ícono de menú hamburguesa. |
 | Enlace **Manual de Usuario** | Barra central / Pie de página | Abre `/manual/` en una nueva pestaña del navegador (`target="_blank"`). |
 | ![Botón Iniciar Sesión](/img/buttons/btn-landing-login.png) **Iniciar Sesión** | Barra derecha | Redirige a [`/login.html`](/01-primeros-pasos/ingreso) para ingresar con usuario y contraseña. |
 | ![Botón Comenzar Gratis](/img/buttons/btn-landing-start.png) **Comenzar Gratis** | Barra derecha y tarjetas de planes | Redirige a [`/register.html`](/01-primeros-pasos/registro) para crear una cuenta nueva con 14 días de evaluación. |
-| ![Botón Explorar Sistema en Vivo](/img/buttons/btn-landing-explore.png) **Explorar Sistema en Vivo** | Sección Hero | Desplaza hacia la galería interactiva de **Vistas Reales** (`#vistas-reales`). |
+| ![Botón Explorar Sistema en Vivo](/img/buttons/btn-landing-explore.png) **Explorar Sistema en Vivo** | Sección Hero | Desplaza hacia la galería interactiva de **Vistas Reales**. |
 
 ## Galería Interactiva de Vistas Reales y Secciones Informativas
 

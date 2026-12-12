@@ -32,7 +32,7 @@ features:
   - title: "5. Liquidación, Recibos y Bancos"
     details: "Ciclo completo de períodos, liquidación individual/lote/general, cierre definitivo, recibos A4 y TXT bancario."
     link: /05-liquidacion/periodos-y-liquidaciones
-  - title: "6. Ganancias 4ta Categoría y ARCA LSD"
+  - title: "6. Ganancias 4ta Cat. y ARCA LSD"
     details: "Resumen mensual, legajo fiscal 360°, SiRADIG F.572, tablas Art. 94/30, F.1359 anual y exportación LSD F.931."
     link: /06-impuestos-y-lsd/ganancias-mensual
   - title: "7. Motor de Fórmulas y Reportes"

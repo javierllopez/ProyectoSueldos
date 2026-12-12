@@ -202,14 +202,14 @@ class MixinMethods {
             <td class="text-nowrap">${hireDateFormatted}</td>
             <td>${statusBadge}</td>
             <td class="text-end text-nowrap">
-              <div class="d-inline-flex gap-1 justify-content-end align-items-center">
-                <button type="button" class="pers-action-btn pers-action-btn-edit btn-edit-employee" data-id="${emp.id}" data-bs-toggle="tooltip" data-bs-placement="top" title="Modificar Ficha" aria-label="Modificar Ficha">
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn pers-action-btn pers-action-btn-edit btn-edit-employee" data-id="${emp.id}" data-bs-toggle="tooltip" data-bs-placement="top" title="Modificar Ficha" aria-label="Modificar Ficha">
                   <i class="ti ti-edit"></i>
                 </button>
                 ${
                   emp.status === 'ACTIVE'
                     ? `
-                  <button type="button" class="pers-action-btn pers-action-btn-delete btn-delete-employee" data-id="${emp.id}" data-name="${escapeHtml(emp.lastName)}, ${escapeHtml(emp.firstName)}" data-bs-toggle="tooltip" data-bs-placement="top" title="Dar de Baja" aria-label="Dar de Baja">
+                  <button type="button" class="ui-row-btn ui-row-btn--danger pers-action-btn pers-action-btn-delete btn-delete-employee" data-id="${emp.id}" data-name="${escapeHtml(emp.lastName)}, ${escapeHtml(emp.firstName)}" data-bs-toggle="tooltip" data-bs-placement="top" title="Dar de Baja" aria-label="Dar de Baja">
                     <i class="ti ti-user-x"></i>
                   </button>
                 `
@@ -456,11 +456,11 @@ class MixinMethods {
                 : ''}
             </td>
             <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button type="button" class="btn btn-sm btn-icon btn-outline-primary btn-edit-relative" data-index="${idx}" title="Editar familiar">
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-edit-relative" data-index="${idx}" title="Editar familiar">
                   <i class="ti ti-edit"></i>
                 </button>
-                <button type="button" class="btn btn-sm btn-icon btn-outline-danger btn-delete-relative" data-index="${idx}" title="Eliminar familiar">
+                <button type="button" class="ui-row-btn ui-row-btn--danger btn-delete-relative" data-index="${idx}" title="Eliminar familiar">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -707,11 +707,11 @@ class MixinMethods {
             <td class="small text-muted">${vigencia}</td>
             <td class="text-center">${statusBadge}</td>
             <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button type="button" class="btn btn-sm btn-icon btn-outline-teal btn-edit-emp-concept" data-index="${idx}" title="Editar asignación">
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-edit-emp-concept" data-index="${idx}" title="Editar asignación">
                   <i class="ti ti-edit"></i>
                 </button>
-                <button type="button" class="btn btn-sm btn-icon btn-outline-danger btn-delete-emp-concept" data-index="${idx}" title="Eliminar asignación">
+                <button type="button" class="ui-row-btn ui-row-btn--danger btn-delete-emp-concept" data-index="${idx}" title="Eliminar asignación">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -946,7 +946,18 @@ class MixinMethods {
   // --- Aumentos Generalizados / Masivos ---
 
 
-  populateEmployeeSelects(selectedDept = '', selectedJob = '', selectedHi = '', selectedUnion = '', selectedMutual = '', selectedContractModality = '', selectedSalaryScale = '', selectedWorkShift = '', selectedPaymentMethod = '') {
+  populateEmployeeSelects(
+    selectedDept = '',
+    selectedJob = '',
+    selectedHi = '',
+    selectedUnion = '',
+    selectedMutual = '',
+    selectedContractModality = '',
+    selectedSalaryScale = '',
+    selectedWorkShift = '',
+    selectedPaymentMethod = '',
+    selectedCategoryCode = ''
+  ) {
     const deptSelect = document.getElementById('employee-input-department');
     if (deptSelect) {
       const optsHtml =
@@ -1046,6 +1057,10 @@ class MixinMethods {
       this.updateEmployeePaymentMethodDesc(pmSelect.value);
     }
 
+    this.updateEmployeeCategoryOptions(selectedJob, selectedCategoryCode, {
+      isUserJobChange: false,
+    });
+
     this.updateSalaryScaleOptions(selectedContractModality, selectedSalaryScale, {
       selectedJobPositionId: selectedJob,
       isUserJobChange: false,
@@ -1125,8 +1140,127 @@ class MixinMethods {
   }
 
   /**
+   * Restringe dinámicamente el selector de Categoría Profesional del empleado a las categorías
+   * configuradas en el puesto laboral seleccionado (auto-selecciona si existe exactamente una).
+   */
+  updateEmployeeCategoryOptions(selectedJobPositionId, selectedCategoryCode = '', options = {}) {
+    const catSelect = document.getElementById('employee-input-category-code');
+    if (!catSelect) return '';
+
+    const { isUserJobChange = false } = options || {};
+    const jobId =
+      selectedJobPositionId !== undefined && selectedJobPositionId !== null
+        ? String(selectedJobPositionId)
+        : (document.getElementById('employee-input-job-position')?.value || '');
+    const job = (this.jobPositions || []).find((p) => p.id === jobId) || null;
+
+    const allowedCats = job
+      ? (Array.isArray(job.categories) && job.categories.length > 0
+          ? job.categories
+          : (job.categoryCode
+              ? [job.category || { code: job.categoryCode, name: job.categoryCode }]
+              : []))
+      : [];
+
+    const reqStar = document.getElementById('employee-category-required-star');
+    const countBadge = document.getElementById('employee-category-count-badge');
+    const hintEl = document.getElementById('employee-category-hint');
+
+    let targetSelection =
+      selectedCategoryCode !== undefined && selectedCategoryCode !== null
+        ? String(selectedCategoryCode).trim()
+        : (catSelect.value || '').trim();
+
+    let legacyCat = null;
+    if (targetSelection && !allowedCats.some((c) => c.code === targetSelection)) {
+      if (!isUserJobChange) {
+        const foundArca = (this.arcaCategories || []).find((c) => c.code === targetSelection);
+        legacyCat = foundArca || { code: targetSelection, name: targetSelection };
+      } else {
+        targetSelection = '';
+      }
+    }
+
+    if (!targetSelection && allowedCats.length === 1) {
+      targetSelection = allowedCats[0].code;
+    }
+
+    if (!job) {
+      catSelect.innerHTML = '<option value="">Seleccioná primero un Puesto de Trabajo...</option>';
+      catSelect.disabled = true;
+      catSelect.required = false;
+      if (reqStar) reqStar.classList.add('d-none');
+      if (countBadge) {
+        countBadge.className = 'badge bg-secondary-lt text-muted';
+        countBadge.textContent = 'Sin puesto';
+      }
+      if (hintEl) hintEl.textContent = 'Seleccioná un Puesto de Trabajo para habilitar sus categorías profesionales.';
+      this.updateEmployeeEncuadrePreview(jobId, '');
+      return '';
+    }
+
+    if (allowedCats.length === 0 && !legacyCat) {
+      catSelect.innerHTML = '<option value="">-- Este puesto no tiene categorías asignadas --</option>';
+      catSelect.value = '';
+      catSelect.disabled = true;
+      catSelect.required = false;
+      if (reqStar) reqStar.classList.add('d-none');
+      if (countBadge) {
+        countBadge.className = 'badge bg-warning-lt text-warning';
+        countBadge.textContent = '0 categorías';
+      }
+      if (hintEl) {
+        hintEl.innerHTML = `<span class="text-warning"><i class="ti ti-alert-triangle me-1"></i>El puesto <strong>${escapeHtml(job.name)}</strong> no tiene categorías asignadas en Puestos de Trabajo.</span>`;
+      }
+      this.updateEmployeeEncuadrePreview(jobId, '');
+      return '';
+    }
+
+    let optsHtml = '';
+    if (allowedCats.length > 1 || (allowedCats.length === 0 && legacyCat)) {
+      optsHtml += '<option value="">-- Seleccionar Categoría Profesional --</option>';
+    }
+    optsHtml += allowedCats
+      .map(
+        (c) =>
+          `<option value="${escapeHtml(c.code)}" ${c.code === targetSelection ? 'selected' : ''}>${escapeHtml(c.code)} - ${escapeHtml(c.name || c.code)}</option>`
+      )
+      .join('');
+
+    if (legacyCat) {
+      optsHtml += `<optgroup label="Categoría actual (fuera de las habilitadas en el puesto)">`;
+      optsHtml += `<option value="${escapeHtml(legacyCat.code)}" selected>${escapeHtml(legacyCat.code)} - ${escapeHtml(legacyCat.name || legacyCat.code)}</option>`;
+      optsHtml += '</optgroup>';
+    }
+
+    catSelect.innerHTML = optsHtml;
+    catSelect.value = targetSelection || '';
+    catSelect.disabled = false;
+    catSelect.required = allowedCats.length > 0;
+    if (reqStar) reqStar.classList.toggle('d-none', allowedCats.length === 0);
+
+    if (countBadge) {
+      countBadge.className = 'badge bg-azure-lt text-azure';
+      countBadge.textContent = `${allowedCats.length} ${allowedCats.length === 1 ? 'categoría en puesto' : 'categorías en puesto'}`;
+    }
+
+    if (hintEl) {
+      if (legacyCat) {
+        hintEl.innerHTML = `<span class="text-warning fw-bold"><i class="ti ti-alert-triangle me-1"></i>La categoría actual (${escapeHtml(legacyCat.code)}) no pertenece al puesto "${escapeHtml(job.name)}". Podés regularizarla aquí.</span>`;
+      } else if (allowedCats.length === 1) {
+        hintEl.textContent = `Única categoría habilitada para "${job.name}" (asignada automáticamente).`;
+      } else {
+        hintEl.textContent = `Elegí una de las ${allowedCats.length} categorías habilitadas para el puesto "${job.name}".`;
+      }
+    }
+
+    this.updateEmployeeEncuadrePreview(jobId, catSelect.value || '');
+    return catSelect.value || '';
+  }
+
+  /**
    * Filtra y actualiza dinámicamente las opciones del selector de nómina según la modalidad de contrato
-   * (pasantes Mod. 27/51, directores Mod. 099 o estándar) y el Convenio Colectivo (CCT) del puesto laboral asignado.
+   * (pasantes Mod. 27/51, directores Mod. 099 o estándar) y las nóminas habilitadas del puesto laboral (Decisiones 1A y 3A).
    */
   updateSalaryScaleOptions(selectedContractModality, selectedSalaryScale, options = {}) {
     const scaleSelect = document.getElementById('employee-select-salary-scale');
@@ -1147,11 +1281,26 @@ class MixinMethods {
           : allScales.filter((s) => !s.isInternOnly && !s.isDirectorOnly));
 
     const { job, cctCode: jobCctCode, cctName: jobCctName } = this.getSelectedEmployeeJobCct(selectedJobPositionId);
+    const jobAssignedScales = Array.isArray(job?.salaryScales) ? job.salaryScales : [];
 
     let filteredScales = modalityScales;
     let filterMode = 'STANDARD';
 
-    if (!isInternMod && !isDirectorMod) {
+    if (job && jobAssignedScales.length > 0) {
+      const assignedIds = new Set(jobAssignedScales.map((s) => s.id));
+      const jobMatched = modalityScales.filter((s) => assignedIds.has(s.id));
+
+      if (!isInternMod && !isDirectorMod) {
+        filteredScales = jobMatched;
+        filterMode = jobMatched.length > 0 ? 'JOB_EXACT' : 'JOB_EMPTY';
+      } else if (jobMatched.length > 0) {
+        filteredScales = jobMatched;
+        filterMode = 'JOB_EXACT_SPECIAL';
+      } else {
+        filteredScales = modalityScales;
+        filterMode = 'MODALITY_FALLBACK';
+      }
+    } else if (!isInternMod && !isDirectorMod) {
       if (jobCctCode) {
         const cctMatched = modalityScales.filter((s) => s.cctCode === jobCctCode);
         if (cctMatched.length > 0) {
@@ -1188,6 +1337,10 @@ class MixinMethods {
       }
     }
 
+    if (!targetSelection && filteredScales.length === 1 && (filterMode === 'JOB_EXACT' || filterMode === 'JOB_EXACT_SPECIAL')) {
+      targetSelection = filteredScales[0].id;
+    }
+
     // Actualizar títulos e indicaciones visuales
     const cardTitle = document.getElementById('employee-scale-card-title');
     const selectLabel = document.getElementById('employee-scale-select-label');
@@ -1206,7 +1359,11 @@ class MixinMethods {
         : (isInternMod ? 'Nómina de Pasante Asignada <span class="text-danger">*</span>' : 'Nómina / Básico Asignado <span class="text-danger">*</span>');
     }
     if (cctBadge) {
-      if (isInternMod || isDirectorMod) {
+      if (filterMode === 'JOB_EXACT' || filterMode === 'JOB_EXACT_SPECIAL' || filterMode === 'JOB_EMPTY') {
+        cctBadge.className = 'badge bg-teal-lt text-teal';
+        cctBadge.textContent = `Filtrado por Puesto (${filteredScales.length} nómina${filteredScales.length === 1 ? '' : 's'})`;
+        cctBadge.title = job?.name ? `Nóminas asignadas al puesto ${job.name}` : '';
+      } else if (isInternMod || isDirectorMod) {
         cctBadge.classList.add('d-none');
       } else if (jobCctCode) {
         cctBadge.className = 'badge bg-indigo-lt text-indigo';
@@ -1214,7 +1371,7 @@ class MixinMethods {
         cctBadge.title = jobCctName || `Convenio ${jobCctCode}`;
       } else if (job) {
         cctBadge.className = 'badge bg-secondary-lt text-muted';
-        cctBadge.textContent = 'Puesto sin CCT (todas las nóminas)';
+        cctBadge.textContent = 'Puesto sin restricción de nóminas';
         cctBadge.title = '';
       } else {
         cctBadge.className = 'badge bg-secondary-lt text-muted';
@@ -1223,22 +1380,26 @@ class MixinMethods {
       }
     }
     if (selectHint) {
-      if (isDirectorMod) {
+      if (legacyOutOfCctScale) {
+        selectHint.innerHTML = `<span class="text-warning fw-bold"><i class="ti ti-alert-triangle me-1"></i>La nómina actual (${escapeHtml(legacyOutOfCctScale.name)}) no está habilitada para el puesto "${escapeHtml(job?.name || '')}". Podés regularizarla aquí.</span>`;
+      } else if (filterMode === 'JOB_EXACT' || filterMode === 'JOB_EXACT_SPECIAL') {
+        selectHint.textContent = `Mostrando únicamente ${filteredScales.length} nómina(s) asignada(s) al puesto "${job?.name || ''}".`;
+      } else if (filterMode === 'JOB_EMPTY') {
+        selectHint.innerHTML = `<span class="text-danger">Las nóminas asignadas al puesto "${escapeHtml(job?.name || '')}" no corresponden al régimen general. Editá las nóminas en Puestos de Trabajo.</span>`;
+      } else if (isDirectorMod) {
         selectHint.textContent = 'Nómina exclusiva para Directores / Autoridades con cobertura ART (exentos de aportes y contribuciones SUSS).';
       } else if (isInternMod) {
         selectHint.textContent = 'Nómina exclusiva de asignación estímulo para pasantes educativos (Ley 26.427).';
-      } else if (legacyOutOfCctScale) {
-        selectHint.innerHTML = `<span class="text-warning fw-bold"><i class="ti ti-alert-triangle me-1"></i>La nómina actual (${escapeHtml(legacyOutOfCctScale.name)}) no pertenece al convenio ${escapeHtml(jobCctCode || 'del puesto')}. Podés actualizarla aquí.</span>`;
       } else if (filterMode === 'CCT_EXACT') {
-        selectHint.textContent = `Mostrando ${filteredScales.length} nómina(s) correspondientes al convenio ${jobCctCode}${jobCctName ? ` (${jobCctName})` : ''}.`;
+        selectHint.textContent = `Puesto sin nóminas específicas configuradas; se muestran ${filteredScales.length} nómina(s) del convenio ${jobCctCode}${jobCctName ? ` (${jobCctName})` : ''}.`;
       } else if (filterMode === 'CCT_FALLBACK_GENERAL') {
         selectHint.innerHTML = `<span class="text-muted">No hay nóminas específicas cargadas para CCT <strong>${escapeHtml(jobCctCode)}</strong>; se muestran nóminas generales sin convenio asignado.</span>`;
       } else if (filterMode === 'CCT_EMPTY') {
         selectHint.innerHTML = `<span class="text-danger">No existen nóminas cargadas para CCT <strong>${escapeHtml(jobCctCode)}</strong>. Podés crearlas en Haberes → Nómina.</span>`;
       } else if (filterMode === 'JOB_NO_CCT') {
-        selectHint.textContent = 'El puesto asignado no tiene CCT configurado; se muestran todas las nóminas disponibles.';
+        selectHint.textContent = 'El puesto asignado no tiene nóminas ni CCT configurado; se muestran todas las nóminas disponibles.';
       } else {
-        selectHint.textContent = 'Seleccioná un Puesto de Trabajo en "2. Laboral y Cobertura" para filtrar automáticamente por convenio laboral.';
+        selectHint.textContent = 'Seleccioná un Puesto de Trabajo en "2. Laboral y Encuadre" para filtrar automáticamente las nóminas habilitadas.';
       }
     }
     if (amountLabel) {
@@ -1251,7 +1412,9 @@ class MixinMethods {
       ? '-- Seleccionar Nómina de Director --'
       : (isInternMod
           ? '-- Seleccionar Nómina de Pasante --'
-          : (jobCctCode ? `-- Seleccionar Nómina (CCT ${jobCctCode}) --` : '-- Seleccionar Nómina --'));
+          : ((filterMode === 'JOB_EXACT' || filterMode === 'JOB_EMPTY')
+              ? `-- Seleccionar Nómina del Puesto --`
+              : (jobCctCode ? `-- Seleccionar Nómina (CCT ${jobCctCode}) --` : '-- Seleccionar Nómina --')));
 
     const formatOptionLabel = (s, includeCctPrefix = false) => {
       const prefix = includeCctPrefix ? (s.cctCode ? `[${s.cctCode}] ` : '[General] ') : '';
@@ -1274,7 +1437,7 @@ class MixinMethods {
     }
 
     if (legacyOutOfCctScale) {
-      optsHtml += `<optgroup label="Nómina actual asignada (fuera del CCT del puesto)">`;
+      optsHtml += `<optgroup label="Nómina actual asignada (fuera de las habilitadas en el puesto)">`;
       optsHtml += `<option value="${legacyOutOfCctScale.id}" data-amount="${legacyOutOfCctScale.amount}" selected>${escapeHtml(formatOptionLabel(legacyOutOfCctScale, true))}</option>`;
       optsHtml += '</optgroup>';
     }
@@ -1305,14 +1468,6 @@ class MixinMethods {
     const cctDescEl = document.getElementById('emp-preview-cct-desc');
     const cctBadge = document.getElementById('emp-preview-cct-badge');
 
-    const catEl = document.getElementById('emp-preview-category');
-    const catDescEl = document.getElementById('emp-preview-category-desc');
-    const catBadge = document.getElementById('emp-preview-category-badge');
-
-    const jobEl = document.getElementById('emp-preview-job-position');
-    const jobDescEl = document.getElementById('emp-preview-job-desc');
-    const jobBadge = document.getElementById('emp-preview-job-badge');
-
     const actEl = document.getElementById('emp-preview-company-activity');
     const actDescEl = document.getElementById('emp-preview-company-desc');
     const actBadge = document.getElementById('emp-preview-company-badge');
@@ -1329,11 +1484,11 @@ class MixinMethods {
     if (actEl) {
       if (actCode || actDesc) {
         actEl.textContent = actCode && actDesc ? `${actCode} - ${actDesc}` : (actDesc || actCode);
-        if (actDescEl) actDescEl.textContent = 'Actividad económica principal declarada en Ficha de Empresa';
+        if (actDescEl) actDescEl.textContent = 'Declarada en Ficha de Empresa';
         if (actBadge) actBadge.textContent = actCode ? `CLAE ${actCode}` : 'CLAE';
       } else {
         actEl.textContent = 'Sin actividad económica registrada';
-        if (actDescEl) actDescEl.textContent = 'Podés registrar el CLAE en Empresa > Ficha de Empresa';
+        if (actDescEl) actDescEl.textContent = 'Podés registrar el CLAE en Mi Empresa';
         if (actBadge) actBadge.textContent = 'Sin CLAE';
       }
     }
@@ -1342,41 +1497,16 @@ class MixinMethods {
     const job = (this.jobPositions || []).find((p) => p.id === selectedJobPositionId);
     if (!job) {
       if (cctEl) cctEl.textContent = 'Sin puesto seleccionado';
-      if (cctDescEl) cctDescEl.textContent = 'Seleccioná un Puesto en "2. Laboral y Cobertura"';
+      if (cctDescEl) cctDescEl.textContent = 'Seleccioná un Puesto en "2. Laboral y Encuadre"';
       if (cctBadge) cctBadge.textContent = 'CCT';
-
-      if (catEl) catEl.textContent = 'Sin puesto seleccionado';
-      if (catDescEl) catDescEl.textContent = 'Seleccioná un Puesto en "2. Laboral y Cobertura"';
-      if (catBadge) catBadge.textContent = 'Categoría';
-
-      if (jobEl) jobEl.textContent = 'Sin puesto seleccionado';
-      if (jobDescEl) jobDescEl.textContent = 'Seleccioná un Puesto en "2. Laboral y Cobertura"';
-      if (jobBadge) jobBadge.textContent = 'Puesto';
 
       const actWorkerEl = document.getElementById('emp-preview-activity');
       const actWorkerDescEl = document.getElementById('emp-preview-activity-desc');
       const actWorkerBadge = document.getElementById('emp-preview-activity-badge');
       if (actWorkerEl) actWorkerEl.textContent = 'Sin puesto seleccionado';
-      if (actWorkerDescEl) actWorkerDescEl.textContent = 'Seleccioná un Puesto en "2. Laboral y Cobertura"';
+      if (actWorkerDescEl) actWorkerDescEl.textContent = 'Seleccioná un Puesto en "2. Laboral y Encuadre"';
       if (actWorkerBadge) actWorkerBadge.textContent = 'T03';
       return;
-    }
-
-    // Puesto
-    if (jobEl) {
-      jobEl.textContent = job.name || 'Puesto sin nombre';
-      const posCode = job.positionCode || job.arcaPosition?.code;
-      const arcaPos = job.arcaPosition || (this.arcaPositions || []).find((p) => p.code === posCode);
-      if (posCode && arcaPos?.name) {
-        if (jobDescEl) jobDescEl.textContent = `Puesto Oficial ARCA: ${posCode} - ${arcaPos.name}`;
-        if (jobBadge) jobBadge.textContent = `ARCA ${posCode}`;
-      } else if (job.code) {
-        if (jobDescEl) jobDescEl.textContent = `Código interno: ${job.code}`;
-        if (jobBadge) jobBadge.textContent = job.code;
-      } else {
-        if (jobDescEl) jobDescEl.textContent = 'Puesto registrado en la empresa';
-        if (jobBadge) jobBadge.textContent = 'Puesto';
-      }
     }
 
     // CCT
@@ -1400,21 +1530,6 @@ class MixinMethods {
       }
     }
 
-    // Categoría
-    if (catEl) {
-      const catCode = job.categoryCode || job.category?.code;
-      const cat = job.category || (this.arcaCategories || []).find((c) => c.code === catCode);
-      if (catCode) {
-        catEl.textContent = cat?.name ? `${cat.name} (${catCode})` : `Código ${catCode}`;
-        if (catDescEl) catDescEl.textContent = cat?.description || 'Categoría laboral del CCT';
-        if (catBadge) catBadge.textContent = `Cat. ${catCode}`;
-      } else {
-        catEl.textContent = 'No especificada en el puesto';
-        if (catDescEl) catDescEl.textContent = 'El puesto no tiene categoría vinculada';
-        if (catBadge) catBadge.textContent = 'Sin Categoría';
-      }
-    }
-
     // Actividad Previsional del Trabajador (ARCA T03)
     const actWorkerEl = document.getElementById('emp-preview-activity');
     const actWorkerDescEl = document.getElementById('emp-preview-activity-desc');
@@ -1422,7 +1537,7 @@ class MixinMethods {
     if (actWorkerEl) {
       const actInfo = getArcaActivityInfo(job.activityCode || '049');
       actWorkerEl.textContent = `${actInfo.code} - ${actInfo.name}`;
-      if (actWorkerDescEl) actWorkerDescEl.textContent = actInfo.description || 'Régimen previsional para SICOSS / Libro de Sueldos Digital';
+      if (actWorkerDescEl) actWorkerDescEl.textContent = actInfo.description || 'Régimen SICOSS / Libro de Sueldos Digital';
       if (actWorkerBadge) actWorkerBadge.textContent = `T03 ${actInfo.code}`;
     }
   }
@@ -1588,9 +1703,9 @@ class MixinMethods {
     this.renderEmployeeConceptsTable();
     this.updateEmployeeJornadaBadge();
 
-    this.populateEmployeeSelects('', '', '', '', '', '8', '', '', '');
+    this.populateEmployeeSelects('', '', '', '', '', '8', '', '', '', '');
     this.handleEmployeeWorkShiftChange('');
-    this.updateEmployeeEncuadrePreview('');
+    this.updateEmployeeEncuadrePreview('', '');
     this.updateEmployeeMapPreview();
     this.resetEmployeeDisciplinaryHistoryTab?.();
     this.captureInitialCareerSnapshot?.(null);
@@ -1735,6 +1850,7 @@ class MixinMethods {
 
     const empShiftId = fullEmp.workShiftId || fullEmp.workShift?.id || '';
     const empPaymentMethodId = fullEmp.paymentMethodId || fullEmp.paymentMethod?.id || '';
+    const empCategoryCode = fullEmp.categoryCode || fullEmp.category?.code || '';
     this.populateEmployeeSelects(
       fullEmp.departmentId,
       fullEmp.jobPositionId,
@@ -1744,10 +1860,11 @@ class MixinMethods {
       fullEmp.contractModalityCode || '8',
       fullEmp.salaryScaleId || fullEmp.salaryScale?.id || '',
       empShiftId,
-      empPaymentMethodId
+      empPaymentMethodId,
+      empCategoryCode
     );
     this.handleEmployeeWorkShiftChange(empShiftId);
-    this.updateEmployeeEncuadrePreview(fullEmp.jobPositionId);
+    this.updateEmployeeEncuadrePreview(fullEmp.jobPositionId, empCategoryCode);
     this.updateEmployeeMapPreview();
     this.loadEmployeeDisciplinaryHistoryTab?.(fullEmp.id);
     this.captureInitialCareerSnapshot?.(fullEmp);

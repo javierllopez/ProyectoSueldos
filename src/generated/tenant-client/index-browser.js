@@ -171,6 +171,20 @@ exports.Prisma.JobPositionScalarFieldEnum = {
   deletedAt: 'deletedAt'
 };
 
+exports.Prisma.JobPositionCategoryScalarFieldEnum = {
+  id: 'id',
+  jobPositionId: 'jobPositionId',
+  categoryCode: 'categoryCode',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.JobPositionSalaryScaleScalarFieldEnum = {
+  id: 'id',
+  jobPositionId: 'jobPositionId',
+  salaryScaleId: 'salaryScaleId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.WorkShiftScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -274,6 +288,7 @@ exports.Prisma.EmployeeScalarFieldEnum = {
   terminationReason: 'terminationReason',
   departmentId: 'departmentId',
   jobPositionId: 'jobPositionId',
+  categoryCode: 'categoryCode',
   healthInsuranceId: 'healthInsuranceId',
   unionId: 'unionId',
   mutualId: 'mutualId',
@@ -1086,6 +1101,18 @@ exports.Prisma.JobPositionOrderByRelevanceFieldEnum = {
   activityCode: 'activityCode'
 };
 
+exports.Prisma.JobPositionCategoryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  jobPositionId: 'jobPositionId',
+  categoryCode: 'categoryCode'
+};
+
+exports.Prisma.JobPositionSalaryScaleOrderByRelevanceFieldEnum = {
+  id: 'id',
+  jobPositionId: 'jobPositionId',
+  salaryScaleId: 'salaryScaleId'
+};
+
 exports.Prisma.WorkShiftOrderByRelevanceFieldEnum = {
   id: 'id',
   name: 'name',
@@ -1158,6 +1185,7 @@ exports.Prisma.EmployeeOrderByRelevanceFieldEnum = {
   terminationReason: 'terminationReason',
   departmentId: 'departmentId',
   jobPositionId: 'jobPositionId',
+  categoryCode: 'categoryCode',
   healthInsuranceId: 'healthInsuranceId',
   unionId: 'unionId',
   mutualId: 'mutualId',
@@ -1554,6 +1582,8 @@ exports.Prisma.ModelName = {
   CompanyProfile: 'CompanyProfile',
   Department: 'Department',
   JobPosition: 'JobPosition',
+  JobPositionCategory: 'JobPositionCategory',
+  JobPositionSalaryScale: 'JobPositionSalaryScale',
   WorkShift: 'WorkShift',
   WorkShiftDetail: 'WorkShiftDetail',
   HealthInsurance: 'HealthInsurance',

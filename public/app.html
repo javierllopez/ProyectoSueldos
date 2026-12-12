@@ -9,11 +9,12 @@
   <link rel="stylesheet" href="/vendor/tabler/css/tabler.min.css">
   <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css">
   <link rel="stylesheet" href="/vendor/tabler/libs/tom-select/dist/css/tom-select.bootstrap5.min.css">
-  <link rel="stylesheet" href="/css/custom.css?v=custom-2.7">
-  <link rel="stylesheet" href="/css/dashboard.css">
-  <link rel="stylesheet" href="/css/personnel.css?v=personnel-2.4">
-  <link rel="stylesheet" href="/css/admin.css?v=admin-1.0">
-  <link rel="stylesheet" href="/css/payroll.css?v=payroll-2.1">
+  <link rel="stylesheet" href="/css/custom.css?v=custom-2.12">
+  <link rel="stylesheet" href="/css/dashboard.css?v=dashboard-1.1">
+  <link rel="stylesheet" href="/css/personnel.css?v=personnel-2.6">
+  <link rel="stylesheet" href="/css/admin.css?v=admin-1.2">
+  <link rel="stylesheet" href="/css/payroll.css?v=payroll-2.5">
+  <link rel="stylesheet" href="/css/buttons.css?v=buttons-1.0">
 </head>
 
 <body>
@@ -188,25 +189,30 @@
           <div id="manual-context-badge" class="small text-muted text-truncate" style="font-size: 0.72rem;">Portada del Manual</div>
         </div>
       </div>
-      <div class="d-flex align-items-center gap-1 flex-shrink-0">
-        <label class="form-check form-switch m-0 me-1 d-flex align-items-center gap-1" title="Actualizar automáticamente el manual al cambiar de pantalla, pestaña o modal">
-          <input class="form-check-input m-0" type="checkbox" id="toggle-manual-follow-nav" checked>
-          <span class="small fw-medium text-muted d-none d-sm-inline">Seguir</span>
+      <div class="manual-header-toolbar">
+        <label class="form-check form-switch manual-follow-pill" title="Actualizar automáticamente el manual al cambiar de pantalla, pestaña o modal">
+          <input class="form-check-input" type="checkbox" id="toggle-manual-follow-nav" checked>
+          <span class="d-none d-sm-inline">Seguir</span>
         </label>
-        <button type="button" class="btn btn-sm btn-outline-teal text-nowrap" id="btn-manual-sync-context" title="Ir a la ayuda de la pantalla actual">
-          <i class="ti ti-target-arrow me-1"></i><span class="d-none d-sm-inline">Sincronizar</span>
+        <div class="manual-header-btn-group" role="group" aria-label="Acciones del manual">
+          <button type="button" class="btn manual-header-btn" id="btn-manual-sync-context" title="Sincronizar con la pantalla actual" aria-label="Sincronizar con la pantalla actual">
+            <i class="ti ti-target-arrow"></i>
+          </button>
+          <button type="button" class="btn manual-header-btn" id="btn-manual-nav-home" title="Ir a la portada del manual" aria-label="Ir a la portada del manual">
+            <i class="ti ti-home"></i>
+          </button>
+          <button type="button" class="btn manual-header-btn" id="btn-manual-nav-errors" title="Validaciones y Solución de Problemas" aria-label="Validaciones y Solución de Problemas">
+            <i class="ti ti-lifebuoy"></i>
+          </button>
+          <a href="/manual/" target="_blank" rel="noopener noreferrer" id="btn-manual-open-new-tab"
+            class="btn manual-header-btn" title="Abrir esta guía en una nueva pestaña" aria-label="Abrir esta guía en una nueva pestaña">
+            <i class="ti ti-external-link"></i>
+          </a>
+        </div>
+        <span class="manual-header-divider" aria-hidden="true"></span>
+        <button type="button" class="btn manual-header-close" data-bs-dismiss="offcanvas" title="Cerrar panel de ayuda" aria-label="Cerrar panel de ayuda">
+          <i class="ti ti-x"></i>
         </button>
-        <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-manual-nav-home" title="Ir a la portada del manual">
-          <i class="ti ti-home"></i>
-        </button>
-        <button type="button" class="btn btn-sm btn-outline-warning" id="btn-manual-nav-errors" title="Ir a Validaciones y Solución de Problemas">
-          <i class="ti ti-lifebuoy"></i>
-        </button>
-        <a href="/manual/" target="_blank" rel="noopener noreferrer" id="btn-manual-open-new-tab"
-          class="btn btn-sm btn-outline-primary text-nowrap" title="Abrir esta guía en una nueva pestaña">
-          <i class="ti ti-external-link me-1"></i><span class="d-none d-sm-inline">Nueva pestaña</span>
-        </a>
-        <button type="button" class="btn-close ms-1" data-bs-dismiss="offcanvas" aria-label="Cerrar panel de ayuda"></button>
       </div>
     </div>
     <div class="offcanvas-body p-0 d-flex flex-column" style="overflow: hidden;">
@@ -228,7 +234,7 @@
       window.bootstrap = window.tabler.bootstrap || window.tabler;
     }
   </script>
-  <script type="module" src="/js/app.js?v=app-6.9"></script>
+  <script type="module" src="/js/app.js?v=app-6.10"></script>
 </body>
 
 </html>

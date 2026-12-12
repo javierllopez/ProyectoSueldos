@@ -146,6 +146,64 @@ async function main() {
         if (!hasBtn) errors.push(`[${rel}.md] Falta referencia con imagen real /img/buttons/...`);
       }
     }
+
+    // 4B. Lenguaje orientado al usuario final (0 IDs #... visibles, 0 columnas ID, 0 tecnicismos internos)
+    const lines = info.content.split(/\r?\n/);
+    lines.forEach((line, idx) => {
+      const noAnchorsOrUrls = line.replace(/\{#[a-zA-Z0-9_-]+\}/g, '').replace(/\]\([^)]*\)/g, ']');
+      const noHeadingHashes = noAnchorsOrUrls.replace(/^\s{0,3}#{1,6}\s+/, '');
+      for (const hm of noHeadingHashes.matchAll(/#[a-zA-Z][a-zA-Z0-9_-]{2,}/g)) {
+        errors.push(`[${rel}.md:${idx + 1}] Identificador técnico visible prohibido: ${hm[0]}`);
+      }
+      if (/^\s*\|/.test(line)) {
+        const cells = line
+          .trim()
+          .slice(1, -1)
+          .split('|')
+          .map((c) => c.trim());
+        if (cells.some((c) => /^(?:ID|ID\s*\/\s*Tipo|Identificador DOM)$/i.test(c))) {
+          errors.push(`[${rel}.md:${idx + 1}] Columna técnica de ID prohibida en tabla`);
+        }
+      }
+      if (/\(\s*\)/.test(noAnchorsOrUrls)) {
+        errors.push(`[${rel}.md:${idx + 1}] Paréntesis vacíos residuales "()"`);
+      }
+      if (/(?:POST|PUT|PATCH|DELETE)\s+\/api\/v1\/|\b(?:incomeTaxTreatment|calculationOrder|formulaExplanation|employee_other_incomes|Identificador DOM)\b/.test(noAnchorsOrUrls)) {
+        errors.push(`[${rel}.md:${idx + 1}] Tecnicismo interno expuesto al usuario final`);
+      }
+    });
+  }
+
+  // 4C. Verificación opcional sobre el HTML compilado en .vitepress/dist (--check-dist)
+  let distPagesChecked = 0;
+  if (process.argv.includes('--check-dist')) {
+    const distDir = path.join(MANUAL_DIR, '.vitepress/dist');
+    if (!fs.existsSync(distDir)) {
+      errors.push('Falta .vitepress/dist para --check-dist (ejecutá npm run docs:build primero).');
+    } else {
+      const stack = [distDir];
+      while (stack.length) {
+        const cur = stack.pop();
+        for (const entry of fs.readdirSync(cur, { withFileTypes: true })) {
+          const full = path.join(cur, entry.name);
+          if (entry.isDirectory()) stack.push(full);
+          else if (entry.name.endsWith('.html')) {
+            distPagesChecked++;
+            const html = fs.readFileSync(full, 'utf8');
+            const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+            const scope = (mainMatch ? mainMatch[1] : html)
+              .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+              .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+              .replace(/<[^>]+>/g, ' ')
+              .replace(/&[a-z0-9#]+;/gi, ' ');
+            const relHtml = path.relative(distDir, full).replace(/\\/g, '/');
+            for (const m of scope.matchAll(/#[a-zA-Z][a-zA-Z0-9_-]{2,}/g)) {
+              errors.push(`[dist/${relHtml}] Identificador visible en HTML compilado: ${m[0]}`);
+            }
+          }
+        }
+      }
+    }
   }
 
   // 5. Resumen
@@ -153,6 +211,9 @@ async function main() {
   console.log(`Vistas DOM mapeadas: ${foundViews.size} | Panes: ${foundPanes.size} | Subpanes: ${foundSubpanes.size} | Modales: ${foundModals.size}`);
   console.log(`Archivos Markdown: ${mdFiles.length}`);
   console.log(`Referencias verificadas -> Botones PNG: ${buttonRefs} | Capturas pantalla: ${screenRefs}`);
+  if (process.argv.includes('--check-dist')) {
+    console.log(`HTML compilados verificados (--check-dist): ${distPagesChecked}`);
+  }
   if (warnings.length) {
     console.warn(`Advertencias (${warnings.length}):\n - ` + warnings.join('\n - '));
   }

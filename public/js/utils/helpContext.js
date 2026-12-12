@@ -33,11 +33,7 @@ const MODAL_HELP_MAP = {
       },
       'tab-pane-emp-job': {
         path: '03-personal/colaboradores#tab-pane-emp-job',
-        label: 'Legajo: Datos Laborales',
-      },
-      'tab-pane-emp-contract': {
-        path: '03-personal/colaboradores#tab-pane-emp-contract',
-        label: 'Legajo: Previsional y Contratación',
+        label: 'Legajo: Laboral y Encuadre',
       },
       'tab-pane-emp-contact': {
         path: '03-personal/colaboradores#tab-pane-emp-contact',

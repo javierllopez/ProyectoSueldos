@@ -2,18 +2,18 @@ import { apiRequest, storage, showToast, escapeHtml } from './api.js?v=2.1';
 import { logout } from './auth.js?v=2.1';
 import { formatCuit } from './utils/helpers.js';
 import { ARCA_T03_ACTIVITIES, getArcaActivityInfo } from './utils/helpers.js';
-import { initContextualHelp } from './utils/helpContext.js?v=help-2.0';
+import { initContextualHelp } from './utils/helpContext.js?v=help-2.1';
 
 // Submódulos desacoplados de vistas
-import { registerAdminMethods } from './modules/admin.view.js?v=admin-2.1';
+import { registerAdminMethods } from './modules/admin.view.js?v=admin-2.2';
 import { registerCompanyProfileMethods } from './modules/companyProfile.view.js?v=profile-2.1';
-import { registerPersonnelMethods } from './modules/personnel.view.js?v=personnel-3.4';
-import { registerDisciplinaryMethods } from './modules/disciplinary.view.js?v=disciplinary-1.3';
-import { registerPayrollMethods } from './modules/payroll.view.js?v=payroll-5.13';
-import { registerSalaryScalesMethods } from './modules/salaryScales.view.js?v=scales-3.6';
-import { registerConceptsMethods } from './modules/concepts.view.js?v=concepts-2.6';
-import { registerMatricesAndSettingsMethods } from './modules/matricesAndSettings.view.js?v=matrices-2.6';
-import { registerEmbargoesMethods } from './modules/embargoes.view.js?v=embargoes-2.1';
+import { registerPersonnelMethods } from './modules/personnel.view.js?v=personnel-3.8';
+import { registerDisciplinaryMethods } from './modules/disciplinary.view.js?v=disciplinary-1.4';
+import { registerPayrollMethods } from './modules/payroll.view.js?v=payroll-5.15';
+import { registerSalaryScalesMethods } from './modules/salaryScales.view.js?v=scales-3.8';
+import { registerConceptsMethods } from './modules/concepts.view.js?v=concepts-2.8';
+import { registerMatricesAndSettingsMethods } from './modules/matricesAndSettings.view.js?v=matrices-2.7';
+import { registerEmbargoesMethods } from './modules/embargoes.view.js?v=embargoes-2.2';
 import { registerIncomeTaxMethods } from './modules/incomeTax.view.js?v=payroll-2.9';
 import { registerReportsMethods } from './modules/reports.view.js?v=reports-2.6';
 
@@ -409,6 +409,9 @@ class AppController {
 
   showView(viewName) {
     this.currentView = viewName;
+
+    const DARK_VIEWS = new Set(['dashboard', 'companies', 'users', 'account', 'company-profile']);
+    document.body.classList.toggle('dark-view-active', DARK_VIEWS.has(viewName));
 
     // Actualizar clases activas en navegación
     document.querySelectorAll('[data-view-target]').forEach((link) => {

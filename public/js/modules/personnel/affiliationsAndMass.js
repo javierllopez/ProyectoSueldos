@@ -107,8 +107,8 @@ class MixinMethods {
 
         const empBadge =
           (h.employeeCount || 0) > 0
-            ? `<button class="btn btn-sm btn-outline-teal btn-filter-hi-employees py-0 px-2" data-id="${h.id}" title="Ver empleados afiliados">
-                <i class="ti ti-users me-1"></i><strong>${h.employeeCount}</strong> ${h.employeeCount === 1 ? 'afiliado' : 'afiliados'}
+            ? `<button class="ui-row-btn ui-row-btn--label btn-filter-hi-employees" data-id="${h.id}" title="Ver empleados afiliados">
+                <i class="ti ti-users"></i><strong>${h.employeeCount}</strong> ${h.employeeCount === 1 ? 'afiliado' : 'afiliados'}
                </button>`
             : `<span class="badge bg-light text-muted border"><i class="ti ti-user-x me-1"></i>0 afiliados</span>`;
 
@@ -125,11 +125,11 @@ class MixinMethods {
             </td>
             <td class="text-center">${empBadge}</td>
             <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button class="btn btn-sm btn-outline-primary btn-edit-hi" data-id="${h.id}" title="Editar Obra Social">
-                  <i class="ti ti-edit me-1"></i>Editar
+              <div class="ui-row-actions">
+                <button class="ui-row-btn ui-row-btn--label btn-edit-hi" data-id="${h.id}" title="Editar Obra Social">
+                  <i class="ti ti-edit"></i>Editar
                 </button>
-                <button class="btn btn-sm btn-outline-danger btn-delete-hi" data-id="${h.id}" data-name="${escapeHtml(h.name)}" data-count="${h.employeeCount || 0}" title="Eliminar Obra Social">
+                <button class="ui-row-btn ui-row-btn--danger btn-delete-hi" data-id="${h.id}" data-name="${escapeHtml(h.name)}" data-count="${h.employeeCount || 0}" title="Eliminar Obra Social">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -260,8 +260,8 @@ class MixinMethods {
 
         const empBadge =
           (u.employeeCount || 0) > 0
-            ? `<button class="btn btn-sm btn-outline-teal btn-filter-union-employees py-0 px-2" data-id="${u.id}" title="Ver empleados afiliados">
-                <i class="ti ti-users me-1"></i><strong>${u.employeeCount}</strong> ${u.employeeCount === 1 ? 'afiliado' : 'afiliados'}
+            ? `<button class="ui-row-btn ui-row-btn--label btn-filter-union-employees" data-id="${u.id}" title="Ver empleados afiliados">
+                <i class="ti ti-users"></i><strong>${u.employeeCount}</strong> ${u.employeeCount === 1 ? 'afiliado' : 'afiliados'}
                </button>`
             : `<span class="badge bg-light text-muted border"><i class="ti ti-user-x me-1"></i>0 afiliados</span>`;
 
@@ -279,11 +279,11 @@ class MixinMethods {
             <td>${conceptBadge}</td>
             <td class="text-center">${empBadge}</td>
             <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button class="btn btn-sm btn-outline-primary btn-edit-union" data-id="${u.id}" title="Editar Sindicato">
-                  <i class="ti ti-edit me-1"></i>Editar
+              <div class="ui-row-actions">
+                <button class="ui-row-btn ui-row-btn--label btn-edit-union" data-id="${u.id}" title="Editar Sindicato">
+                  <i class="ti ti-edit"></i>Editar
                 </button>
-                <button class="btn btn-sm btn-outline-danger btn-delete-union" data-id="${u.id}" data-name="${escapeHtml(u.name)}" data-count="${u.employeeCount || 0}" title="Eliminar Sindicato">
+                <button class="ui-row-btn ui-row-btn--danger btn-delete-union" data-id="${u.id}" data-name="${escapeHtml(u.name)}" data-count="${u.employeeCount || 0}" title="Eliminar Sindicato">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -414,8 +414,8 @@ class MixinMethods {
 
         const empBadge =
           (m.employeeCount || 0) > 0
-            ? `<button class="btn btn-sm btn-outline-teal btn-filter-mutual-employees py-0 px-2" data-id="${m.id}" title="Ver empleados afiliados">
-                <i class="ti ti-users me-1"></i><strong>${m.employeeCount}</strong> ${m.employeeCount === 1 ? 'afiliado' : 'afiliados'}
+            ? `<button class="ui-row-btn ui-row-btn--label btn-filter-mutual-employees" data-id="${m.id}" title="Ver empleados afiliados">
+                <i class="ti ti-users"></i><strong>${m.employeeCount}</strong> ${m.employeeCount === 1 ? 'afiliado' : 'afiliados'}
                </button>`
             : `<span class="badge bg-light text-muted border"><i class="ti ti-user-x me-1"></i>0 afiliados</span>`;
 
@@ -433,11 +433,11 @@ class MixinMethods {
             <td>${conceptBadge}</td>
             <td class="text-center">${empBadge}</td>
             <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button class="btn btn-sm btn-outline-primary btn-edit-mutual" data-id="${m.id}" title="Editar Mutual">
-                  <i class="ti ti-edit me-1"></i>Editar
+              <div class="ui-row-actions">
+                <button class="ui-row-btn ui-row-btn--label btn-edit-mutual" data-id="${m.id}" title="Editar Mutual">
+                  <i class="ti ti-edit"></i>Editar
                 </button>
-                <button class="btn btn-sm btn-outline-danger btn-delete-mutual" data-id="${m.id}" data-name="${escapeHtml(m.name)}" data-count="${m.employeeCount || 0}" title="Eliminar Mutual">
+                <button class="ui-row-btn ui-row-btn--danger btn-delete-mutual" data-id="${m.id}" data-name="${escapeHtml(m.name)}" data-count="${m.employeeCount || 0}" title="Eliminar Mutual">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -563,11 +563,11 @@ class MixinMethods {
             </td>
             <td class="text-center">${relBadge}</td>
             <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button class="btn btn-sm btn-outline-primary btn-edit-kinship" data-id="${k.id}" title="Editar Parentesco">
-                  <i class="ti ti-edit me-1"></i>Editar
+              <div class="ui-row-actions">
+                <button class="ui-row-btn ui-row-btn--label btn-edit-kinship" data-id="${k.id}" title="Editar Parentesco">
+                  <i class="ti ti-edit"></i>Editar
                 </button>
-                <button class="btn btn-sm btn-outline-danger btn-delete-kinship" data-id="${k.id}" data-name="${escapeHtml(k.name)}" data-count="${k.relativeCount || 0}" title="Eliminar Parentesco">
+                <button class="ui-row-btn ui-row-btn--danger btn-delete-kinship" data-id="${k.id}" data-name="${escapeHtml(k.name)}" data-count="${k.relativeCount || 0}" title="Eliminar Parentesco">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>

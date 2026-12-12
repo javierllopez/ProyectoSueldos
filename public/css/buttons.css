@@ -1,0 +1,719 @@
+/* ==========================================================================
+   PROYECTOSUELDOS — SISTEMA UNIFICADO DE BOTONES (G1–G6)
+   Estándar oficial (Opciones 1A + 2A + 3A):
+   - G1 Encabezados de vista / pane:        36px, radio 8px
+   - G2 Barras de herramientas / filtros:   32px, radio 6px
+   - G3 Renglones de browse / tablas:       28px (28x28 solo ícono), radio 6px
+     (Excepción tabla densa Períodos:      26x26px)
+   - G4 Pies de modal y formularios:        36px, radio 8px
+   - G5 Controles embebidos / .btn-xs:      26–28px, radio 6px
+   - Paleta heredada automáticamente por módulo vía CSS Custom Properties
+   ========================================================================== */
+
+:root {
+  /* Escala ergonómica ERP Desktop (Opción 1A) */
+  --ui-btn-h-header: 36px;
+  --ui-btn-h-toolbar: 32px;
+  --ui-btn-h-row: 28px;
+  --ui-btn-h-row-dense: 26px;
+  --ui-btn-h-footer: 36px;
+  --ui-btn-h-inline: 26px;
+  --ui-btn-r-lg: 8px;
+  --ui-btn-r-md: 6px;
+
+  /* Valores por defecto (Índigo / Royal Slate sobre claro) */
+  --ui-accent-start: #4f46e5;
+  --ui-accent-end: #4338ca;
+  --ui-accent-border: #3730a3;
+  --ui-accent-text: #4338ca;
+  --ui-accent-soft: #eef2ff;
+  --ui-accent-soft-border: #818cf8;
+  --ui-accent-glow: rgba(79, 70, 229, 0.24);
+  --ui-focus-ring: rgba(99, 102, 241, 0.38);
+
+  /* Superficie Crisp para botones de renglón y secundarios (Opción 2A) */
+  --ui-row-bg: #ffffff;
+  --ui-row-border: #cbd5e1;
+  --ui-row-color: var(--ui-accent-text);
+  --ui-row-hover-bg: var(--ui-accent-soft);
+  --ui-row-hover-border: var(--ui-accent-soft-border);
+  --ui-row-hover-color: var(--ui-accent-border);
+
+  --ui-outline-bg: #ffffff;
+  --ui-outline-border: var(--ui-accent-border);
+  --ui-outline-color: var(--ui-accent-text);
+  --ui-outline-hover-bg: var(--ui-accent-soft);
+  --ui-outline-hover-border: var(--ui-accent-border);
+  --ui-outline-hover-color: var(--ui-accent-border);
+
+  --ui-cancel-color: #475569;
+  --ui-cancel-hover-bg: #f1f5f9;
+  --ui-cancel-hover-color: #0f172a;
+
+  /* Semántica estricta WCAG AA (>= 4.5:1) */
+  --ui-success-text: #047857;
+  --ui-success-bg: #ecfdf5;
+  --ui-success-border: #6ee7b7;
+  --ui-success-solid: #059669;
+  --ui-success-solid-hover: #047857;
+
+  --ui-warn-text: #b45309;
+  --ui-warn-bg: #fef3c7;
+  --ui-warn-border: #fbbf24;
+
+  --ui-danger-text: #b91c1c;
+  --ui-danger-bg: #fef2f2;
+  --ui-danger-border: #fca5a5;
+  --ui-danger-solid: #dc2626;
+  --ui-danger-solid-hover: #b91c1c;
+}
+
+/* ==========================================================================
+   1. SCOPES DE COLOR POR MÓDULO (Opción 3A)
+   ========================================================================== */
+
+/* Administración / Empresa / Usuarios (Obsidian Glass Oscuro — Azul Real) */
+#view-companies,
+#view-users,
+#view-company-profile,
+#view-account,
+#modal-company-form,
+#modal-user-form,
+[data-ui-module="admin"] {
+  --ui-accent-start: #2563eb;
+  --ui-accent-end: #1d4ed8;
+  --ui-accent-border: #1e40af;
+  --ui-accent-text: #93c5fd;
+  --ui-accent-soft: rgba(37, 99, 235, 0.24);
+  --ui-accent-soft-border: rgba(96, 165, 250, 0.52);
+  --ui-accent-glow: rgba(37, 99, 235, 0.34);
+  --ui-focus-ring: rgba(56, 189, 248, 0.45);
+
+  --ui-row-bg: rgba(255, 255, 255, 0.06);
+  --ui-row-border: rgba(255, 255, 255, 0.18);
+  --ui-row-color: #cbd5e1;
+  --ui-row-hover-bg: rgba(37, 99, 235, 0.28);
+  --ui-row-hover-border: rgba(96, 165, 250, 0.55);
+  --ui-row-hover-color: #ffffff;
+
+  --ui-outline-bg: rgba(255, 255, 255, 0.06);
+  --ui-outline-border: rgba(255, 255, 255, 0.22);
+  --ui-outline-color: #e2e8f0;
+  --ui-outline-hover-bg: rgba(255, 255, 255, 0.14);
+  --ui-outline-hover-border: rgba(255, 255, 255, 0.36);
+  --ui-outline-hover-color: #ffffff;
+
+  --ui-cancel-color: #cbd5e1;
+  --ui-cancel-hover-bg: rgba(255, 255, 255, 0.1);
+  --ui-cancel-hover-color: #ffffff;
+}
+
+/* Personal y Disciplinario (Emerald Titanium Claro — Esmeralda) */
+#view-employees,
+#modal-employee-form,
+#modal-department-form,
+#modal-work-shift-form,
+#modal-import-departments,
+#modal-import-departments-summary,
+#modal-import-job-positions,
+#modal-import-job-positions-summary,
+#modal-import-employees,
+#modal-import-employees-summary,
+#modal-job-position-form,
+#modal-health-insurance-form,
+#modal-union-form,
+#modal-mutual-form,
+#modal-kinship-form,
+#modal-employee-relative-form,
+#modal-assign-employee-concept,
+#modal-disc-incident-type,
+#modal-disc-sanction-type,
+#modal-disc-incident,
+#modal-disc-sanction,
+#modal-disc-attachments,
+[data-ui-module="personnel"] {
+  --ui-accent-start: #059669;
+  --ui-accent-end: #047857;
+  --ui-accent-border: #065f46;
+  --ui-accent-text: #047857;
+  --ui-accent-soft: #ecfdf5;
+  --ui-accent-soft-border: #34d399;
+  --ui-accent-glow: rgba(5, 150, 105, 0.24);
+  --ui-focus-ring: rgba(16, 185, 129, 0.36);
+
+  --ui-row-bg: #ffffff;
+  --ui-row-border: #cbd5e1;
+  --ui-row-color: #047857;
+  --ui-row-hover-bg: #ecfdf5;
+  --ui-row-hover-border: #34d399;
+  --ui-row-hover-color: #064e3b;
+
+  --ui-outline-bg: #ffffff;
+  --ui-outline-border: #059669;
+  --ui-outline-color: #065f46;
+  --ui-outline-hover-bg: #ecfdf5;
+  --ui-outline-hover-border: #047857;
+  --ui-outline-hover-color: #064e3b;
+}
+
+/* Sueldos, Liquidaciones, Ganancias y Reportes (Royal Indigo Claro — Índigo) */
+#view-payroll,
+.modal-payroll,
+#modal-mass-wage-increase,
+#modal-salary-scale,
+#modal-mass-scale-increase,
+#modal-mass-assign-concept,
+#modal-fiscal-period-form,
+#modal-payroll-period-form,
+#modal-concept-form,
+#modal-matrix-form,
+#modal-fixed-value-form,
+#modal-delete-fixed-value-confirm,
+#modal-view-payslip,
+#modal-period-novelty-form,
+#modal-assign-persistent-concept,
+#modal-import-pers-concept-excel,
+#modal-assign-pers-concept-cct,
+#modal-payroll-embargo-form,
+#modal-payroll-embargo-history,
+#modal-payroll-period-summary,
+#modal-novelty-batch-sheet,
+#modal-simulate-payslip,
+#modal-omitted-employees,
+#modal-lsd-audit-confirm,
+#modal-lsd-audit-errors,
+#modal-confirm-general-settlement,
+#modal-income-tax-export-payroll,
+#modal-income-tax-row-detail,
+#modal-income-tax-profile-detail,
+#modal-income-tax-adjust-ipc,
+#modal-siradig-unregistered-relatives,
+#modal-payroll-close-confirm,
+#modal-closing-audits,
+#modal-settlement-type-form,
+#modal-final-settlement-wizard,
+#modal-nov-carryover,
+#modal-novelties-import-matrix-excel,
+#modal-retroactive-settlement,
+#modal-retroactive-ignore-inactive-confirm,
+#modal-payroll-variance-audit,
+#modal-bank-accreditation,
+#modal-report-wizard,
+#modal-report-runner-params,
+[data-ui-module="payroll"] {
+  --ui-accent-start: #4f46e5;
+  --ui-accent-end: #4338ca;
+  --ui-accent-border: #3730a3;
+  --ui-accent-text: #4338ca;
+  --ui-accent-soft: #eef2ff;
+  --ui-accent-soft-border: #818cf8;
+  --ui-accent-glow: rgba(79, 70, 229, 0.24);
+  --ui-focus-ring: rgba(99, 102, 241, 0.38);
+
+  --ui-row-bg: #ffffff;
+  --ui-row-border: #cbd5e1;
+  --ui-row-color: #4338ca;
+  --ui-row-hover-bg: #eef2ff;
+  --ui-row-hover-border: #818cf8;
+  --ui-row-hover-color: #312e81;
+
+  --ui-outline-bg: #ffffff;
+  --ui-outline-border: #4f46e5;
+  --ui-outline-color: #3730a3;
+  --ui-outline-hover-bg: #eef2ff;
+  --ui-outline-hover-border: #3730a3;
+  --ui-outline-hover-color: #1e1b4b;
+}
+
+/* ==========================================================================
+   2. G1 — BOTONES PRIMARIOS Y SECUNDARIOS DE ENCABEZADO / ACCIÓN PRINCIPAL (36px)
+   ========================================================================== */
+.ui-btn-primary,
+.btn-pers-primary,
+.btn-personnel,
+.btn-payroll,
+.adm-btn-primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: var(--ui-btn-h-header) !important;
+  min-height: var(--ui-btn-h-header) !important;
+  padding: 0 16px !important;
+  border-radius: var(--ui-btn-r-lg) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  background: linear-gradient(135deg, var(--ui-accent-start) 0%, var(--ui-accent-end) 100%) !important;
+  border: 1px solid var(--ui-accent-border) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px var(--ui-accent-glow) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease !important;
+  text-decoration: none !important;
+}
+
+.ui-btn-primary:hover,
+.btn-pers-primary:hover,
+.btn-personnel:hover,
+.btn-payroll:hover,
+.adm-btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--ui-accent-glow) !important;
+  color: #ffffff !important;
+}
+
+.ui-btn-secondary,
+.btn-pers-outline,
+.btn-outline-personnel,
+.btn-outline-payroll,
+.adm-btn-secondary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: var(--ui-btn-h-header) !important;
+  min-height: var(--ui-btn-h-header) !important;
+  padding: 0 14px !important;
+  border-radius: var(--ui-btn-r-lg) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  background: var(--ui-outline-bg) !important;
+  border: 1px solid var(--ui-outline-border) !important;
+  color: var(--ui-outline-color) !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+  text-decoration: none !important;
+}
+
+.ui-btn-secondary:hover,
+.btn-pers-outline:hover,
+.btn-outline-personnel:hover,
+.btn-outline-payroll:hover,
+.adm-btn-secondary:hover {
+  background: var(--ui-outline-hover-bg) !important;
+  border-color: var(--ui-outline-hover-border) !important;
+  color: var(--ui-outline-hover-color) !important;
+}
+
+.ui-btn-primary:focus-visible,
+.ui-btn-secondary:focus-visible,
+.btn-pers-primary:focus-visible,
+.btn-personnel:focus-visible,
+.btn-payroll:focus-visible,
+.adm-btn-primary:focus-visible,
+.btn-pers-outline:focus-visible,
+.btn-outline-personnel:focus-visible,
+.btn-outline-payroll:focus-visible,
+.adm-btn-secondary:focus-visible {
+  outline: 2px solid var(--ui-focus-ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   3. G2 — BOTONES DE BARRAS DE HERRAMIENTAS, FILTROS Y TARJETAS (32px)
+   ========================================================================== */
+#view-employees .btn.btn-sm:not(.ui-row-btn):not(.btn-token-formula):not(.btn-close),
+#view-payroll .btn.btn-sm:not(.ui-row-btn):not(.period-row-action-btn):not(.period-fiscal-action-btn):not(.btn-token-formula):not(.btn-close),
+#view-companies .btn.btn-sm:not(.ui-row-btn):not(.btn-close),
+#view-users .btn.btn-sm:not(.ui-row-btn):not(.btn-close),
+#view-company-profile .btn.btn-sm:not(.ui-row-btn):not(.btn-close),
+.modal .modal-body .btn.btn-sm:not(.ui-row-btn):not(.btn-token-formula):not(.btn-close),
+.ui-btn-toolbar {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: var(--ui-btn-h-toolbar) !important;
+  min-height: var(--ui-btn-h-toolbar) !important;
+  padding: 0 12px !important;
+  border-radius: var(--ui-btn-r-md) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+#view-employees .btn.btn-sm.btn-icon:not(.ui-row-btn),
+#view-payroll .btn.btn-sm.btn-icon:not(.ui-row-btn):not(.period-row-action-btn):not(.period-fiscal-action-btn),
+.modal .btn.btn-sm.btn-icon:not(.ui-row-btn):not(.btn-token-formula),
+.btn-payroll-icon,
+.btn-pers-icon {
+  width: var(--ui-btn-h-toolbar) !important;
+  min-width: var(--ui-btn-h-toolbar) !important;
+  height: var(--ui-btn-h-toolbar) !important;
+  min-height: var(--ui-btn-h-toolbar) !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: var(--ui-btn-r-md) !important;
+}
+
+.btn-payroll-icon i,
+.btn-pers-icon i,
+.btn.btn-sm.btn-icon i {
+  font-size: 1rem !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+
+/* Botón estándar en tarjetas o toolbars sin .btn-sm */
+#view-employees .card-header .btn:not(.btn-sm):not(.ui-row-btn):not(.btn-close),
+#view-payroll .card-header .btn:not(.btn-sm):not(.ui-row-btn):not(.btn-close):not(.period-fiscal-action-btn) {
+  height: var(--ui-btn-h-toolbar) !important;
+  min-height: var(--ui-btn-h-toolbar) !important;
+  padding: 0 12px !important;
+  border-radius: var(--ui-btn-r-md) !important;
+  font-size: 0.8rem !important;
+}
+
+/* Botón Ayuda superior en Navbar (G6) */
+#btn-open-contextual-manual {
+  height: var(--ui-btn-h-toolbar) !important;
+  min-height: var(--ui-btn-h-toolbar) !important;
+  padding: 0 12px !important;
+  border-radius: var(--ui-btn-r-md) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+}
+
+/* ==========================================================================
+   4. G3 — BOTONES DE RENGLÓN EN TABLAS / BROWSE (Opción 2A: Crisp Surface 28x28)
+   ========================================================================== */
+.ui-row-actions {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.ui-row-btn,
+#view-employees .ui-row-btn,
+#view-payroll .ui-row-btn,
+.modal .ui-row-btn,
+.pers-action-btn,
+.pay-action-btn,
+.adm-action-icon-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: var(--ui-btn-h-row) !important;
+  min-width: var(--ui-btn-h-row) !important;
+  height: var(--ui-btn-h-row) !important;
+  min-height: var(--ui-btn-h-row) !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  line-height: 1 !important;
+  border-radius: var(--ui-btn-r-md) !important;
+  border: 1px solid var(--ui-row-border) !important;
+  background-color: var(--ui-row-bg) !important;
+  color: var(--ui-row-color) !important;
+  box-shadow: none !important;
+  font-size: 0.96rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  white-space: nowrap !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease !important;
+}
+
+.ui-row-btn i,
+.pers-action-btn i,
+.pay-action-btn i,
+.adm-action-icon-btn i {
+  font-size: 0.98rem !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  color: inherit !important;
+}
+
+.ui-row-btn:hover,
+.pers-action-btn:hover,
+.pay-action-btn:hover,
+.adm-action-icon-btn:hover {
+  background-color: var(--ui-row-hover-bg) !important;
+  border-color: var(--ui-row-hover-border) !important;
+  color: var(--ui-row-hover-color) !important;
+  transform: none !important;
+}
+
+/* Botón de renglón con etiqueta corta (ej. "Ver (4)", "Seleccionar", "Editar perfil") */
+.ui-row-btn.ui-row-btn--label,
+#view-employees .ui-row-btn.ui-row-btn--label,
+#view-payroll .ui-row-btn.ui-row-btn--label,
+.modal .ui-row-btn.ui-row-btn--label,
+.adm-action-btn {
+  width: auto !important;
+  min-width: var(--ui-btn-h-row) !important;
+  height: var(--ui-btn-h-row) !important;
+  min-height: var(--ui-btn-h-row) !important;
+  padding: 0 10px !important;
+  gap: 5px !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  border-radius: var(--ui-btn-r-md) !important;
+  border: 1px solid var(--ui-row-border) !important;
+  background-color: var(--ui-row-bg) !important;
+  color: var(--ui-row-color) !important;
+}
+
+.ui-row-btn--label i,
+.adm-action-btn i {
+  font-size: 0.88rem !important;
+}
+
+.ui-row-btn--primary,
+.adm-action-btn-primary {
+  background-color: var(--ui-accent-soft) !important;
+  border-color: var(--ui-accent-soft-border) !important;
+  color: var(--ui-accent-text) !important;
+}
+
+.ui-row-btn--primary:hover,
+.adm-action-btn-primary:hover {
+  background: linear-gradient(135deg, var(--ui-accent-start) 0%, var(--ui-accent-end) 100%) !important;
+  border-color: var(--ui-accent-border) !important;
+  color: #ffffff !important;
+}
+
+/* Variantes Semánticas Estrictas (Verde, Ámbar, Rojo) */
+.ui-row-btn--success,
+.pay-action-btn-calc {
+  color: var(--ui-success-text) !important;
+  border-color: #cbd5e1 !important;
+}
+
+.ui-row-btn--success:hover,
+.pay-action-btn-calc:hover {
+  background-color: var(--ui-success-bg) !important;
+  border-color: var(--ui-success-border) !important;
+  color: #065f46 !important;
+}
+
+.ui-row-btn--warn {
+  color: var(--ui-warn-text) !important;
+  border-color: #cbd5e1 !important;
+}
+
+.ui-row-btn--warn:hover {
+  background-color: var(--ui-warn-bg) !important;
+  border-color: var(--ui-warn-border) !important;
+  color: #92400e !important;
+}
+
+.ui-row-btn--danger,
+.pers-action-btn-delete,
+.pay-action-btn-delete,
+.adm-action-btn-danger {
+  color: var(--ui-danger-text) !important;
+  border-color: #cbd5e1 !important;
+}
+
+.ui-row-btn--danger:hover,
+.pers-action-btn-delete:hover,
+.pay-action-btn-delete:hover,
+.adm-action-btn-danger:hover {
+  background-color: var(--ui-danger-bg) !important;
+  border-color: var(--ui-danger-border) !important;
+  color: #991b1b !important;
+}
+
+/* Ajustes en tema oscuro de Administración para variantes semánticas de fila */
+[data-ui-module="admin"] .ui-row-btn--warn,
+#view-companies .ui-row-btn--warn,
+#view-users .ui-row-btn--warn {
+  color: #fbbf24 !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+[data-ui-module="admin"] .ui-row-btn--warn:hover,
+#view-companies .ui-row-btn--warn:hover,
+#view-users .ui-row-btn--warn:hover {
+  background-color: rgba(245, 158, 11, 0.22) !important;
+  border-color: #fbbf24 !important;
+  color: #fef3c7 !important;
+}
+
+[data-ui-module="admin"] .ui-row-btn--danger,
+#view-companies .ui-row-btn--danger,
+#view-users .ui-row-btn--danger,
+#view-companies .adm-action-btn-danger,
+#view-users .adm-action-btn-danger {
+  color: #fca5a5 !important;
+  border-color: rgba(248, 113, 113, 0.35) !important;
+}
+
+[data-ui-module="admin"] .ui-row-btn--danger:hover,
+#view-companies .ui-row-btn--danger:hover,
+#view-users .ui-row-btn--danger:hover,
+#view-companies .adm-action-btn-danger:hover,
+#view-users .adm-action-btn-danger:hover {
+  background-color: #dc2626 !important;
+  border-color: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+.ui-row-btn:focus-visible,
+.pers-action-btn:focus-visible,
+.pay-action-btn:focus-visible,
+.adm-action-btn:focus-visible,
+.adm-action-icon-btn:focus-visible {
+  outline: 2px solid var(--ui-focus-ring) !important;
+  outline-offset: 1px !important;
+}
+
+.ui-row-btn:disabled,
+.ui-row-btn.disabled {
+  opacity: 0.45 !important;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   5. G4 — PIES DE MODAL Y FORMULARIOS (36px, Cancelar izq + Confirmar der)
+   ========================================================================== */
+.modal-footer .btn:not(.btn-close),
+.adm-modal-footer .btn:not(.btn-close),
+.adm-modal-footer .adm-btn-primary,
+.adm-modal-footer .adm-btn-secondary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: var(--ui-btn-h-footer) !important;
+  min-height: var(--ui-btn-h-footer) !important;
+  padding: 0 16px !important;
+  border-radius: var(--ui-btn-r-lg) !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+.modal-footer .btn-link,
+.modal-footer .btn-ghost-secondary,
+.ui-btn-cancel {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--ui-cancel-color) !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+.modal-footer .btn-link:hover,
+.modal-footer .btn-ghost-secondary:hover,
+.ui-btn-cancel:hover {
+  background-color: var(--ui-cancel-hover-bg) !important;
+  color: var(--ui-cancel-hover-color) !important;
+}
+
+.modal-footer .btn-outline-secondary,
+.modal-footer .btn-secondary {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #334155 !important;
+  box-shadow: none !important;
+}
+
+.modal-footer .btn-outline-secondary:hover,
+.modal-footer .btn-secondary:hover {
+  background-color: #f1f5f9 !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+
+.modal-footer .btn-primary,
+.modal-footer .btn-indigo {
+  background: linear-gradient(135deg, var(--ui-accent-start) 0%, var(--ui-accent-end) 100%) !important;
+  border-color: var(--ui-accent-border) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px var(--ui-accent-glow) !important;
+}
+
+.modal-footer .btn-primary:hover,
+.modal-footer .btn-indigo:hover {
+  filter: brightness(1.06);
+  color: #ffffff !important;
+}
+
+/* Botones semánticos críticos en pies de modal (Cierre, Baja, Eliminación, Emisión) */
+.modal-footer .btn-danger {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+  border-color: #991b1b !important;
+  color: #ffffff !important;
+}
+
+.modal-footer .btn-success {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  border-color: #065f46 !important;
+  color: #ffffff !important;
+}
+
+.modal-footer .btn-warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+  border-color: #b45309 !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   6. G5 — CONTROLES EMBEBIDOS Y NORMALIZACIÓN GLOBAL DE .btn-xs (26px)
+   ========================================================================== */
+.btn-xs,
+.ui-btn-inline {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  height: var(--ui-btn-h-inline) !important;
+  min-height: var(--ui-btn-h-inline) !important;
+  padding: 0 9px !important;
+  border-radius: var(--ui-btn-r-md) !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+}
+
+.btn-xs.btn-icon,
+.ui-btn-inline.btn-icon {
+  width: var(--ui-btn-h-inline) !important;
+  min-width: var(--ui-btn-h-inline) !important;
+  padding: 0 !important;
+}
+
+/* Excepción explícita para botones de cierre y paginación */
+.btn-close {
+  min-height: 0 !important;
+}
+
+/* ==========================================================================
+   7. ACCESIBILIDAD EN PANTALLAS TÁCTILES (sin distorsionar desktop)
+   ========================================================================== */
+@media (pointer: coarse) {
+  .ui-btn-primary,
+  .ui-btn-secondary,
+  .btn-pers-primary,
+  .btn-personnel,
+  .btn-payroll,
+  .adm-btn-primary,
+  .adm-btn-secondary,
+  .modal-footer .btn:not(.btn-close),
+  .ui-row-btn,
+  .pers-action-btn,
+  .pay-action-btn,
+  .adm-action-btn,
+  .adm-action-icon-btn {
+    min-height: 40px !important;
+  }
+
+  .ui-row-btn:not(.ui-row-btn--label),
+  .pers-action-btn,
+  .pay-action-btn,
+  .adm-action-icon-btn {
+    min-width: 40px !important;
+  }
+}

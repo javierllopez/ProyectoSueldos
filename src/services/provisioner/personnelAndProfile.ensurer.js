@@ -409,6 +409,7 @@ export async function ensureTenantPersonnelSchema(tenantClient, { force = false 
         \`phone\` VARCHAR(191) NULL,
         \`department_id\` VARCHAR(191) NULL,
         \`job_position_id\` VARCHAR(191) NULL,
+        \`category_code\` VARCHAR(50) NULL,
         \`health_insurance_id\` VARCHAR(191) NULL,
         \`union_id\` VARCHAR(191) NULL,
         \`mutual_id\` VARCHAR(191) NULL,
@@ -419,6 +420,7 @@ export async function ensureTenantPersonnelSchema(tenantClient, { force = false 
         \`deleted_at\` DATETIME(3) NULL,
         INDEX \`employees_department_id_idx\` (\`department_id\`),
         INDEX \`employees_job_position_id_idx\` (\`job_position_id\`),
+        INDEX \`employees_category_code_idx\` (\`category_code\`),
         INDEX \`employees_health_insurance_id_idx\` (\`health_insurance_id\`),
         INDEX \`employees_union_id_idx\` (\`union_id\`),
         INDEX \`employees_mutual_id_idx\` (\`mutual_id\`),
@@ -442,6 +444,7 @@ export async function ensureTenantPersonnelSchema(tenantClient, { force = false 
       { name: 'province', def: 'VARCHAR(100) NULL' },
       { name: 'department_id', def: 'VARCHAR(191) NULL' },
       { name: 'job_position_id', def: 'VARCHAR(191) NULL' },
+      { name: 'category_code', def: 'VARCHAR(50) NULL' },
       { name: 'health_insurance_id', def: 'VARCHAR(191) NULL' },
       { name: 'union_id', def: 'VARCHAR(191) NULL' },
       { name: 'mutual_id', def: 'VARCHAR(191) NULL' },
@@ -474,6 +477,66 @@ export async function ensureTenantPersonnelSchema(tenantClient, { force = false 
         );
       }
     }
+
+    // Tablas pivote N:M para múltiples categorías profesionales y nóminas habilitadas por puesto
+    await tenantClient.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS \`job_position_categories\` (
+        \`id\` VARCHAR(191) NOT NULL PRIMARY KEY,
+        \`job_position_id\` VARCHAR(191) NOT NULL,
+        \`category_code\` VARCHAR(50) NOT NULL,
+        \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+        UNIQUE KEY \`uniq_job_pos_category\` (\`job_position_id\`, \`category_code\`),
+        INDEX \`job_position_categories_job_position_id_idx\` (\`job_position_id\`),
+        INDEX \`job_position_categories_category_code_idx\` (\`category_code\`),
+        CONSTRAINT \`job_position_categories_job_position_id_fkey\` FOREIGN KEY (\`job_position_id\`) REFERENCES \`job_positions\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    await tenantClient.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS \`job_position_salary_scales\` (
+        \`id\` VARCHAR(191) NOT NULL PRIMARY KEY,
+        \`job_position_id\` VARCHAR(191) NOT NULL,
+        \`salary_scale_id\` VARCHAR(191) NOT NULL,
+        \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+        UNIQUE KEY \`uniq_job_pos_salary_scale\` (\`job_position_id\`, \`salary_scale_id\`),
+        INDEX \`job_position_salary_scales_job_position_id_idx\` (\`job_position_id\`),
+        INDEX \`job_position_salary_scales_salary_scale_id_idx\` (\`salary_scale_id\`),
+        CONSTRAINT \`job_position_salary_scales_job_position_id_fkey\` FOREIGN KEY (\`job_position_id\`) REFERENCES \`job_positions\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE,
+        CONSTRAINT \`job_position_salary_scales_salary_scale_id_fkey\` FOREIGN KEY (\`salary_scale_id\`) REFERENCES \`salary_scales\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    try {
+      const existingCatIdx = await tenantClient.$queryRawUnsafe(
+        `SELECT INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'employees' AND INDEX_NAME = 'employees_category_code_idx'`
+      );
+      if (!Array.isArray(existingCatIdx) || existingCatIdx.length === 0) {
+        await tenantClient.$executeRawUnsafe(
+          `CREATE INDEX \`employees_category_code_idx\` ON \`employees\` (\`category_code\`);`
+        );
+      }
+    } catch (_) {}
+
+    // Backfill idempotente: poblar job_position_categories y employees.category_code históricos
+    try {
+      await tenantClient.$executeRawUnsafe(`
+        INSERT IGNORE INTO \`job_position_categories\` (\`id\`, \`job_position_id\`, \`category_code\`, \`created_at\`)
+        SELECT UUID(), \`id\`, \`category_code\`, NOW(3)
+        FROM \`job_positions\`
+        WHERE \`category_code\` IS NOT NULL AND \`category_code\` != ''
+          AND \`id\` NOT IN (SELECT DISTINCT \`job_position_id\` FROM \`job_position_categories\`);
+      `);
+    } catch (_) {}
+
+    try {
+      await tenantClient.$executeRawUnsafe(`
+        UPDATE \`employees\` e
+        INNER JOIN \`job_positions\` jp ON jp.\`id\` = e.\`job_position_id\`
+        SET e.\`category_code\` = jp.\`category_code\`
+        WHERE (e.\`category_code\` IS NULL OR e.\`category_code\` = '')
+          AND jp.\`category_code\` IS NOT NULL AND jp.\`category_code\` != '';
+      `);
+    } catch (_) {}
 
     // 4. Relajar cualquier columna legacy que pudiera tener restricción NOT NULL en bases antiguas
     const legacyNullableCols = [
@@ -769,7 +832,7 @@ export async function ensureTenantPersonnelSchema(tenantClient, { force = false 
           UUID(), e.\`id\`, 'INGRESO', 'BACKFILL_INITIAL', e.\`hire_date\`,
           'Registro inicial de trayectoria laboral (alta histórica del legajo)', '[]',
           e.\`department_id\`, d.\`name\`, e.\`job_position_id\`, jp.\`name\`,
-          jp.\`cct_code\`, jp.\`category_code\`, e.\`salary_scale_id\`, ss.\`name\`, e.\`basic_salary\`,
+          jp.\`cct_code\`, COALESCE(e.\`category_code\`, jp.\`category_code\`), e.\`salary_scale_id\`, ss.\`name\`, e.\`basic_salary\`,
           e.\`work_shift_id\`, ws.\`name\`, e.\`is_part_time\`, e.\`part_time_percentage\`,
           e.\`weekly_working_hours\`, e.\`monthly_working_hours\`, e.\`contract_modality_code\`, e.\`status\`,
           FALSE, 'ACTIVE', 'system@backfill', NOW(3)

@@ -105,8 +105,8 @@ class MixinMethods {
 
         const empBadge =
           (d.employeeCount || 0) > 0
-            ? `<button class="btn btn-sm btn-outline-teal btn-filter-dept-employees py-0 px-2" data-id="${d.id}" title="Ver empleados de este sector">
-                <i class="ti ti-users me-1"></i><strong>${d.employeeCount}</strong> ${d.employeeCount === 1 ? 'empleado' : 'empleados'}
+            ? `<button class="ui-row-btn ui-row-btn--label btn-filter-dept-employees" data-id="${d.id}" title="Ver empleados de este sector">
+                <i class="ti ti-users"></i><strong>${d.employeeCount}</strong> ${d.employeeCount === 1 ? 'empleado' : 'empleados'}
                </button>`
             : `<span class="badge bg-light text-muted border"><i class="ti ti-user-x me-1"></i>0 empleados</span>`;
 
@@ -123,11 +123,11 @@ class MixinMethods {
             </td>
             <td class="text-center">${empBadge}</td>
             <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button class="btn btn-sm btn-outline-primary btn-edit-dept" data-id="${d.id}" title="Editar Sector">
-                  <i class="ti ti-edit me-1"></i>Editar
+              <div class="ui-row-actions">
+                <button class="ui-row-btn ui-row-btn--label btn-edit-dept" data-id="${d.id}" title="Editar Sector">
+                  <i class="ti ti-edit"></i>Editar
                 </button>
-                <button class="btn btn-sm btn-outline-danger btn-delete-dept" data-id="${d.id}" data-name="${escapeHtml(d.name)}" data-count="${d.employeeCount || 0}" title="Eliminar Sector">
+                <button class="ui-row-btn ui-row-btn--danger btn-delete-dept" data-id="${d.id}" data-name="${escapeHtml(d.name)}" data-count="${d.employeeCount || 0}" title="Eliminar Sector">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -171,12 +171,20 @@ class MixinMethods {
     const searchTerm = document.getElementById('job-position-search-input')?.value?.toLowerCase().trim() || '';
     const filtered = this.jobPositions.filter((p) => {
       if (!searchTerm) return true;
+      const catsMatch = Array.isArray(p.categories) && p.categories.some(
+        (c) => (c.code && c.code.toLowerCase().includes(searchTerm)) || (c.name && c.name.toLowerCase().includes(searchTerm))
+      );
+      const scalesMatch = Array.isArray(p.salaryScales) && p.salaryScales.some(
+        (s) => (s.name && s.name.toLowerCase().includes(searchTerm)) || (s.code && s.code.toLowerCase().includes(searchTerm))
+      );
       return (
         (p.name && p.name.toLowerCase().includes(searchTerm)) ||
         (p.code && p.code.toLowerCase().includes(searchTerm)) ||
         (p.cct?.name && p.cct.name.toLowerCase().includes(searchTerm)) ||
         (p.cct?.code && p.cct.code.toLowerCase().includes(searchTerm)) ||
         (p.category?.name && p.category.name.toLowerCase().includes(searchTerm)) ||
+        catsMatch ||
+        scalesMatch ||
         (p.arcaPosition?.name && p.arcaPosition.name.toLowerCase().includes(searchTerm)) ||
         (p.serviceType?.name && p.serviceType.name.toLowerCase().includes(searchTerm))
       );
@@ -251,9 +259,27 @@ class MixinMethods {
         const cctBadge = p.cct
           ? `<div class="d-flex align-items-center gap-2">
                <span class="badge bg-indigo-lt text-indigo py-1 px-2 font-monospace"><i class="ti ti-file-certificate me-1"></i>${escapeHtml(p.cct.code)}</span>
-               <span class="small text-muted text-truncate" style="max-width: 450px;" title="${escapeHtml(p.cct.name)}">${escapeHtml(p.cct.name)}</span>
+               <span class="small text-muted text-truncate" style="max-width: 360px;" title="${escapeHtml(p.cct.name)}">${escapeHtml(p.cct.name)}</span>
              </div>`
           : `<span class="badge bg-light text-muted border font-monospace">S/CCT</span>`;
+
+        const posCats = Array.isArray(p.categories) && p.categories.length > 0
+          ? p.categories
+          : (p.category ? [p.category] : []);
+        const catsTooltip = posCats.map((c) => `${c.code} - ${c.name || c.code}`).join('\n');
+        const catSummaryBadge = posCats.length > 0
+          ? `<span class="badge bg-teal-lt text-teal" title="${escapeHtml(catsTooltip)}">
+               <i class="ti ti-certificate me-1"></i>${escapeHtml(posCats[0].name || posCats[0].code)}${posCats.length > 1 ? ` +${posCats.length - 1}` : ''}
+             </span>`
+          : `<span class="badge bg-light text-muted border">Sin categorías</span>`;
+
+        const posScales = Array.isArray(p.salaryScales) ? p.salaryScales : [];
+        const scalesTooltip = posScales.map((s) => `${s.name} ($ ${formatNumber(s.amount || 0)})`).join('\n');
+        const scaleSummaryBadge = posScales.length > 0
+          ? `<span class="badge bg-azure-lt text-azure" title="${escapeHtml(scalesTooltip)}">
+               <i class="ti ti-cash-banknote me-1"></i>${escapeHtml(posScales[0].name)}${posScales.length > 1 ? ` +${posScales.length - 1}` : ''}
+             </span>`
+          : `<span class="badge bg-light text-muted border" title="Sin nóminas específicas: aplica filtro por CCT">Por CCT (sin restricción)</span>`;
 
         return `
           <tr>
@@ -271,13 +297,21 @@ class MixinMethods {
                 <span class="fw-bold text-dark">${escapeHtml(p.name)}</span>
               </div>
             </td>
-            <td>${cctBadge}</td>
+            <td>
+              <div class="d-flex flex-column gap-1">
+                ${cctBadge}
+                <div class="d-flex flex-wrap gap-1">
+                  ${catSummaryBadge}
+                  ${scaleSummaryBadge}
+                </div>
+              </div>
+            </td>
             <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button class="btn btn-sm btn-outline-primary btn-edit-pos" data-id="${p.id}" title="Editar Puesto">
-                  <i class="ti ti-edit me-1"></i>Editar
+              <div class="ui-row-actions">
+                <button class="ui-row-btn ui-row-btn--label btn-edit-pos" data-id="${p.id}" title="Editar Puesto">
+                  <i class="ti ti-edit"></i>Editar
                 </button>
-                <button class="btn btn-sm btn-outline-danger btn-delete-pos" data-id="${p.id}" data-name="${escapeHtml(p.name)}" data-count="${p.employeeCount || 0}" title="Eliminar Puesto">
+                <button class="ui-row-btn ui-row-btn--danger btn-delete-pos" data-id="${p.id}" data-name="${escapeHtml(p.name)}" data-count="${p.employeeCount || 0}" title="Eliminar Puesto">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -336,7 +370,7 @@ class MixinMethods {
       if (searchTerm) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="10" class="text-center py-5 text-muted">
+            <td colspan="5" class="text-center py-5 text-muted">
               <i class="ti ti-search-off fs-1 d-block mb-2 text-teal"></i>
               No se encontraron jornadas que coincidan con "<strong>${escapeHtml(searchTerm)}</strong>".
             </td>
@@ -345,7 +379,7 @@ class MixinMethods {
       } else {
         tbody.innerHTML = `
           <tr>
-            <td colspan="10" class="text-center py-5 text-muted">
+            <td colspan="5" class="text-center py-5 text-muted">
               <i class="ti ti-clock-play fs-1 d-block mb-2 text-teal opacity-50"></i>
               <div class="fw-bold mb-1">No hay jornadas de trabajo registradas en la empresa</div>
               <small class="d-block mb-3">Define los tipos de jornada (normales, nocturnas, franqueros o rotativas) para asociarlas a los colaboradores y utilizarlas en las fórmulas de nómina.</small>
@@ -397,42 +431,44 @@ class MixinMethods {
         const empCount = s.employeeCount ?? s.assignedEmployeesCount ?? 0;
         const empBadge =
           empCount > 0
-            ? `<button class="btn btn-sm btn-outline-teal btn-filter-shift-employees py-0 px-2" data-id="${s.id}" title="Ver colaboradores con esta jornada">
-                <i class="ti ti-users me-1"></i><strong>${empCount}</strong> ${empCount === 1 ? 'empleado' : 'empleados'}
+            ? `<button class="ui-row-btn ui-row-btn--label btn-filter-shift-employees" data-id="${s.id}" title="Ver ${empCount} ${empCount === 1 ? 'colaborador' : 'colaboradores'} con esta jornada">
+                <i class="ti ti-users"></i><strong>${empCount}</strong>
                </button>`
-            : `<span class="badge bg-light text-muted border"><i class="ti ti-user-x me-1"></i>0 empleados</span>`;
+            : `<span class="badge bg-light text-muted border" title="0 colaboradores asignados"><i class="ti ti-user-x me-1"></i>0</span>`;
 
         const descHtml = s.description
-          ? `<div class="small text-muted text-truncate" style="max-width: 320px;" title="${escapeHtml(s.description)}">${escapeHtml(s.description)}</div>`
+          ? `<div class="small text-muted text-truncate" title="${escapeHtml(s.description)}">${escapeHtml(s.description)}</div>`
           : '';
 
         return `
           <tr>
-            <td>${codeBadge}</td>
             <td>
-              <div class="d-flex align-items-center">
-                <span class="avatar avatar-xs bg-blue-lt text-blue rounded me-2">
+              <div class="d-flex align-items-center min-w-0">
+                <span class="avatar avatar-xs bg-blue-lt text-blue rounded me-2 flex-shrink-0">
                   <i class="ti ti-clock"></i>
                 </span>
-                <div>
-                  <div class="fw-bold text-dark">${escapeHtml(s.name)}</div>
+                <div class="min-w-0 flex-grow-1">
+                  <div class="d-flex flex-wrap align-items-center gap-1">
+                    ${codeBadge}
+                    <span class="fw-bold text-dark text-truncate" title="${escapeHtml(s.name)}">${escapeHtml(s.name)}</span>
+                    ${cycleBadge}
+                  </div>
                   ${descHtml}
                 </div>
               </div>
             </td>
-            <td>${cycleBadge}</td>
-            <td class="text-center font-monospace fw-bold text-teal">${Number(s.percentage ?? 100).toFixed(2)}%</td>
-            <td class="text-center font-monospace fw-bold text-dark">${Number(s.dailyHours).toFixed(2)} hs</td>
-            <td class="text-center font-monospace fw-bold text-dark">${Number(s.weeklyHours).toFixed(2)} hs</td>
-            <td class="text-center font-monospace fw-bold text-dark">${Number(s.monthlyHours).toFixed(2)} hs</td>
-            <td class="text-center font-monospace text-muted">${Number(s.monthlyDays).toFixed(2)} d</td>
+            <td class="text-center font-monospace fw-bold text-teal text-nowrap">${Number(s.percentage ?? 100).toFixed(2)}%</td>
+            <td class="text-center font-monospace text-nowrap">
+              <div class="fw-bold text-dark" style="font-size: 0.78rem;">${Number(s.dailyHours).toFixed(1)} hs/d · ${Number(s.weeklyHours).toFixed(1)} hs/s</div>
+              <div class="text-muted" style="font-size: 0.72rem;">${Number(s.monthlyHours).toFixed(1)} hs/m · ${Number(s.monthlyDays).toFixed(0)} d</div>
+            </td>
             <td class="text-center">${empBadge}</td>
             <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button class="btn btn-sm btn-outline-primary btn-edit-shift" data-id="${s.id}" title="Editar Jornada">
-                  <i class="ti ti-edit me-1"></i>Editar
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-edit-shift" data-id="${s.id}" title="Editar Jornada" aria-label="Editar Jornada">
+                  <i class="ti ti-edit"></i>
                 </button>
-                <button class="btn btn-sm btn-outline-danger btn-delete-shift" data-id="${s.id}" data-name="${escapeHtml(s.name)}" data-count="${empCount}" title="Eliminar Jornada">
+                <button type="button" class="ui-row-btn ui-row-btn--danger btn-delete-shift" data-id="${s.id}" data-name="${escapeHtml(s.name)}" data-count="${empCount}" title="Eliminar Jornada" aria-label="Eliminar Jornada">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -512,10 +548,8 @@ class MixinMethods {
   // --- Importación de Sectores desde Excel ---
 
   populateCategorySelector(selectedCctCode = '', preserveCurrentVal = true) {
-    // Mantener compatibilidad: inicializa el buscador y respeta el valor actual si existe
     this.setupCategoryInteractiveSearch();
-    const catInput = document.getElementById('job-position-input-category');
-    if (!preserveCurrentVal && catInput) {
+    if (!preserveCurrentVal) {
       this.clearJobPositionCategorySelection();
     }
   }
@@ -523,9 +557,12 @@ class MixinMethods {
   setupCategoryInteractiveSearch() {
     const searchInput = document.getElementById('job-position-category-search-input');
     const dropdown = document.getElementById('job-position-category-results-dropdown');
-    const changeBtn = document.getElementById('btn-change-category');
+    const clearAllBtn = document.getElementById('btn-clear-job-categories');
     if (!searchInput || searchInput.dataset.setupDone) return;
     searchInput.dataset.setupDone = 'true';
+    if (!Array.isArray(this._selectedJobPositionCategories)) {
+      this._selectedJobPositionCategories = [];
+    }
 
     const renderResults = async (query = '') => {
       const q = query.trim();
@@ -570,22 +607,26 @@ class MixinMethods {
         return;
       }
 
+      const selectedCodes = new Set((this._selectedJobPositionCategories || []).map((c) => c.code));
       let html = `<div class="dropdown-header text-uppercase text-muted py-2 bg-light border-bottom" style="font-size: 0.72rem;">
         Categorías encontradas: ${matches.length} ${currentCct ? `(Convenio ${escapeHtml(currentCct)})` : ''}
       </div>`;
 
-      html += matches.map((c) => `
-        <button type="button" class="dropdown-item d-flex align-items-center justify-content-between py-2 border-bottom border-light btn-select-cat-option" data-code="${escapeHtml(c.code)}">
-          <div class="text-truncate me-2 text-start">
-            <div class="d-flex align-items-center gap-2 mb-1">
-              <span class="badge bg-teal-lt text-teal font-monospace fw-bold px-2 py-0" style="font-size: 0.75rem;">${escapeHtml(c.code)}</span>
-              <strong class="text-dark small text-truncate">${escapeHtml(c.name)}</strong>
+      html += matches.map((c) => {
+        const isAdded = selectedCodes.has(c.code);
+        return `
+          <button type="button" class="dropdown-item d-flex align-items-center justify-content-between py-2 border-bottom border-light btn-select-cat-option ${isAdded ? 'bg-teal-lt' : ''}" data-code="${escapeHtml(c.code)}">
+            <div class="text-truncate me-2 text-start">
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge bg-teal-lt text-teal font-monospace fw-bold px-2 py-0" style="font-size: 0.75rem;">${escapeHtml(c.code)}</span>
+                <strong class="text-dark small text-truncate">${escapeHtml(c.name)}</strong>
+              </div>
+              <div class="text-muted text-truncate" style="font-size: 0.75rem;">${escapeHtml(c.cct || c.description || 'Categoría oficial ARCA')}</div>
             </div>
-            <div class="text-muted text-truncate" style="font-size: 0.75rem;">${escapeHtml(c.cct || c.description || 'Categoría oficial ARCA')}</div>
-          </div>
-          <i class="ti ti-chevron-right text-muted fs-3 opacity-50"></i>
-        </button>
-      `).join('');
+            <i class="ti ${isAdded ? 'ti-check text-teal' : 'ti-plus text-primary'} fs-3"></i>
+          </button>
+        `;
+      }).join('');
 
       dropdown.innerHTML = html;
       dropdown.style.display = 'block';
@@ -593,10 +634,13 @@ class MixinMethods {
       dropdown.querySelectorAll('.btn-select-cat-option').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
+          e.stopPropagation();
           const code = btn.dataset.code;
           const found = matches.find((x) => x.code === code) || (this.currentCctCategories || []).find((x) => x.code === code) || (this.arcaCategories || []).find((x) => x.code === code);
-          this.setJobPositionCategorySelection(code, found);
-          dropdown.style.display = 'none';
+          this.addJobPositionCategorySelection(code, found);
+          searchInput.value = '';
+          searchInput.focus();
+          renderResults('');
         });
       });
     };
@@ -613,34 +657,73 @@ class MixinMethods {
       renderResults(searchInput.value);
     });
 
+    searchInput.addEventListener('click', () => {
+      if (dropdown.style.display !== 'block') {
+        renderResults(searchInput.value);
+      }
+    });
+
     document.addEventListener('click', (e) => {
       const wrapper = document.getElementById('job-position-category-search-wrapper');
-      if (wrapper && !wrapper.contains(e.target)) {
+      const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+      if (wrapper && !wrapper.contains(e.target) && !path.includes(wrapper)) {
         if (dropdown) dropdown.style.display = 'none';
       }
     });
 
-    if (changeBtn) {
-      changeBtn.addEventListener('click', () => {
+    if (clearAllBtn) {
+      clearAllBtn.addEventListener('click', () => {
         this.clearJobPositionCategorySelection();
         searchInput.focus();
-        renderResults('');
       });
     }
   }
 
-  async setJobPositionCategorySelection(code, catObj = null) {
+  renderJobPositionCategoriesChips() {
     const hiddenInput = document.getElementById('job-position-input-category');
-    const selectedBox = document.getElementById('job-position-category-selected-box');
-    const searchWrapper = document.getElementById('job-position-category-search-wrapper');
-    const searchInput = document.getElementById('job-position-category-search-input');
-    const dropdown = document.getElementById('job-position-category-results-dropdown');
+    const wrapper = document.getElementById('job-position-categories-selected-wrapper');
+    const listEl = document.getElementById('job-position-categories-list');
+    const countEl = document.getElementById('job-position-categories-selected-count');
 
-    if (!hiddenInput) return;
-    hiddenInput.value = code || '';
+    const selected = this._selectedJobPositionCategories || [];
+    if (hiddenInput) {
+      hiddenInput.value = selected[0]?.code || '';
+    }
+    if (countEl) {
+      countEl.textContent = `${selected.length} ${selected.length === 1 ? 'seleccionada' : 'seleccionadas'}`;
+    }
+    if (wrapper) {
+      wrapper.classList.toggle('d-none', selected.length === 0);
+    }
+    if (!listEl) return;
 
-    if (!code) {
-      this.clearJobPositionCategorySelection();
+    listEl.innerHTML = selected
+      .map(
+        (cat) => `
+          <span class="badge bg-white border border-teal text-dark d-inline-flex align-items-center gap-1 py-1 px-2" title="${escapeHtml(cat.code)} - ${escapeHtml(cat.name || cat.code)}">
+            <span class="font-monospace fw-bold text-teal">${escapeHtml(cat.code)}</span>
+            <span class="text-truncate" style="max-width: 190px;">${escapeHtml(cat.name || cat.code)}</span>
+            <button type="button" class="btn-close ms-1 btn-remove-jp-category" data-code="${escapeHtml(cat.code)}" aria-label="Quitar categoría ${escapeHtml(cat.code)}" style="font-size: 0.55rem;"></button>
+          </span>
+        `
+      )
+      .join('');
+
+    listEl.querySelectorAll('.btn-remove-jp-category').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.removeJobPositionCategorySelection(btn.dataset.code);
+      });
+    });
+  }
+
+  async addJobPositionCategorySelection(code, catObj = null) {
+    if (!code) return;
+    if (!Array.isArray(this._selectedJobPositionCategories)) {
+      this._selectedJobPositionCategories = [];
+    }
+    if (this._selectedJobPositionCategories.some((c) => c.code === code)) {
+      this.renderJobPositionCategoriesChips();
       return;
     }
 
@@ -651,34 +734,260 @@ class MixinMethods {
         cat = (res.data || []).find((c) => c.code === code);
       } catch (err) {}
     }
-    if (!cat) cat = { code, name: code, description: '' };
+    if (!cat) cat = { code, name: code, cct: null };
 
-    const codeBadge = document.getElementById('job-position-category-selected-code');
-    const nameEl = document.getElementById('job-position-category-selected-name');
-    const descEl = document.getElementById('job-position-category-selected-desc');
+    this._selectedJobPositionCategories.push({
+      code: cat.code,
+      name: cat.name || cat.code,
+      cct: cat.cct || null,
+    });
+    this.renderJobPositionCategoriesChips();
+  }
 
-    if (codeBadge) codeBadge.textContent = cat.code;
-    if (nameEl) nameEl.textContent = cat.name || cat.code;
-    if (descEl) descEl.textContent = cat.cct || (cat.description ? cat.description.slice(0, 100) : 'Categoría oficial ARCA');
+  removeJobPositionCategorySelection(code) {
+    this._selectedJobPositionCategories = (this._selectedJobPositionCategories || []).filter((c) => c.code !== code);
+    this.renderJobPositionCategoriesChips();
+  }
 
-    if (selectedBox) selectedBox.classList.remove('d-none');
-    if (searchWrapper) searchWrapper.classList.add('d-none');
-    if (searchInput) searchInput.value = '';
-    if (dropdown) dropdown.style.display = 'none';
+  async setJobPositionCategoriesSelection(categoriesOrCodes = []) {
+    this._selectedJobPositionCategories = [];
+    for (const item of categoriesOrCodes || []) {
+      if (!item) continue;
+      if (typeof item === 'string') {
+        await this.addJobPositionCategorySelection(item, null);
+      } else if (item.code) {
+        await this.addJobPositionCategorySelection(item.code, item);
+      }
+    }
+    this.renderJobPositionCategoriesChips();
+  }
+
+  async setJobPositionCategorySelection(code, catObj = null) {
+    if (!code) {
+      this.clearJobPositionCategorySelection();
+      return;
+    }
+    await this.addJobPositionCategorySelection(code, catObj);
   }
 
   clearJobPositionCategorySelection() {
-    const hiddenInput = document.getElementById('job-position-input-category');
-    const selectedBox = document.getElementById('job-position-category-selected-box');
-    const searchWrapper = document.getElementById('job-position-category-search-wrapper');
+    this._selectedJobPositionCategories = [];
     const searchInput = document.getElementById('job-position-category-search-input');
     const dropdown = document.getElementById('job-position-category-results-dropdown');
-
-    if (hiddenInput) hiddenInput.value = '';
-    if (selectedBox) selectedBox.classList.add('d-none');
-    if (searchWrapper) searchWrapper.classList.remove('d-none');
     if (searchInput) searchInput.value = '';
     if (dropdown) dropdown.style.display = 'none';
+    this.renderJobPositionCategoriesChips();
+  }
+
+  setupJobPositionScaleSearch() {
+    const searchInput = document.getElementById('job-position-scale-search-input');
+    const dropdown = document.getElementById('job-position-scale-results-dropdown');
+    const showAllCheck = document.getElementById('job-position-scales-show-all');
+    const clearAllBtn = document.getElementById('btn-clear-job-scales');
+    if (!searchInput || searchInput.dataset.setupDone) return;
+    searchInput.dataset.setupDone = 'true';
+    if (!Array.isArray(this._selectedJobPositionScales)) {
+      this._selectedJobPositionScales = [];
+    }
+
+    const renderScaleResults = (query = '') => {
+      const q = query.trim().toLowerCase();
+      const currentCct = document.getElementById('job-position-input-cct')?.value || '';
+      const showAll = Boolean(showAllCheck?.checked);
+      const allScales = this.salaryScales || [];
+
+      let candidates = allScales;
+      if (!showAll && currentCct) {
+        candidates = allScales.filter(
+          (s) => !s.isInternOnly && !s.isDirectorOnly && (s.cctCode === currentCct || !s.cctCode)
+        );
+        // Priorizar las exactas del CCT seleccionado primero
+        candidates = [...candidates].sort((a, b) => {
+          const aExact = a.cctCode === currentCct ? 0 : 1;
+          const bExact = b.cctCode === currentCct ? 0 : 1;
+          if (aExact !== bExact) return aExact - bExact;
+          return String(a.name || '').localeCompare(String(b.name || ''));
+        });
+      }
+
+      const matches = (q
+        ? candidates.filter(
+            (s) =>
+              (s.name && s.name.toLowerCase().includes(q)) ||
+              (s.code && s.code.toLowerCase().includes(q)) ||
+              (s.cctCode && s.cctCode.toLowerCase().includes(q))
+          )
+        : candidates
+      ).slice(0, 40);
+
+      if (matches.length === 0) {
+        dropdown.innerHTML = `
+          <div class="p-3 text-center text-muted small">
+            <i class="ti ti-search-off fs-2 d-block mb-1 text-secondary opacity-50"></i>
+            ${allScales.length === 0
+              ? 'No hay nóminas cargadas en Haberes → Nómina.'
+              : `No se encontraron nóminas compatibles${currentCct && !showAll ? ` con CCT ${escapeHtml(currentCct)}. Activá "Mostrar todas" para ver otras` : ''}.`}
+          </div>
+        `;
+        dropdown.style.display = 'block';
+        dropdown.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+
+      const selectedIds = new Set((this._selectedJobPositionScales || []).map((s) => s.id));
+      let html = `<div class="dropdown-header text-uppercase text-muted py-2 bg-light border-bottom" style="font-size: 0.72rem;">
+        Nóminas disponibles: ${matches.length} ${currentCct && !showAll ? `(CCT ${escapeHtml(currentCct)} + Generales)` : '(Catálogo completo)'}
+      </div>`;
+
+      html += matches
+        .map((s) => {
+          const isAdded = selectedIds.has(s.id);
+          const tag = s.isInternOnly
+            ? '<span class="badge bg-orange-lt text-orange">Pasante</span>'
+            : s.isDirectorOnly
+              ? '<span class="badge bg-purple-lt text-purple">Director</span>'
+              : s.cctCode
+                ? `<span class="badge bg-indigo-lt text-indigo font-monospace">${escapeHtml(s.cctCode)}</span>`
+                : '<span class="badge bg-secondary-lt text-muted">General</span>';
+
+          return `
+            <button type="button" class="dropdown-item d-flex align-items-center justify-content-between py-2 border-bottom border-light btn-select-jp-scale ${isAdded ? 'bg-azure-lt' : ''}" data-id="${escapeHtml(s.id)}">
+              <div class="text-truncate me-2 text-start">
+                <div class="d-flex align-items-center gap-2">
+                  ${tag}
+                  <strong class="text-dark small text-truncate">${escapeHtml(s.name)}</strong>
+                </div>
+                <div class="text-muted font-monospace" style="font-size: 0.75rem;">
+                  ${s.code ? `[${escapeHtml(s.code)}] · ` : ''}Básico: $ ${formatNumber(s.amount || 0)}
+                </div>
+              </div>
+              <i class="ti ${isAdded ? 'ti-check text-azure' : 'ti-plus text-primary'} fs-3"></i>
+            </button>
+          `;
+        })
+        .join('');
+
+      dropdown.innerHTML = html;
+      dropdown.style.display = 'block';
+      dropdown.scrollIntoView({ block: 'nearest' });
+
+      dropdown.querySelectorAll('.btn-select-jp-scale').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const scale = matches.find((x) => x.id === btn.dataset.id) || (this.salaryScales || []).find((x) => x.id === btn.dataset.id);
+          if (scale) this.addJobPositionScaleSelection(scale);
+          searchInput.value = '';
+          searchInput.focus();
+          renderScaleResults('');
+        });
+      });
+    };
+
+    searchInput.addEventListener('input', () => renderScaleResults(searchInput.value));
+    searchInput.addEventListener('focus', () => renderScaleResults(searchInput.value));
+    searchInput.addEventListener('click', () => {
+      if (dropdown.style.display !== 'block') {
+        renderScaleResults(searchInput.value);
+      }
+    });
+    showAllCheck?.addEventListener('change', () => {
+      if (dropdown.style.display === 'block') renderScaleResults(searchInput.value);
+    });
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('job-position-scale-search-wrapper');
+      const showAllLabel = showAllCheck?.closest('label');
+      const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+      if (
+        wrapper &&
+        !wrapper.contains(e.target) &&
+        !path.includes(wrapper) &&
+        !(showAllLabel && (showAllLabel.contains(e.target) || path.includes(showAllLabel)))
+      ) {
+        dropdown.style.display = 'none';
+      }
+    });
+
+    clearAllBtn?.addEventListener('click', () => {
+      this.clearJobPositionScalesSelection();
+      searchInput.focus();
+    });
+  }
+
+  renderJobPositionScalesChips() {
+    const wrapper = document.getElementById('job-position-scales-selected-wrapper');
+    const listEl = document.getElementById('job-position-salary-scales-list');
+    const countEl = document.getElementById('job-position-scales-selected-count');
+
+    const selected = this._selectedJobPositionScales || [];
+    if (countEl) {
+      countEl.textContent = `${selected.length} ${selected.length === 1 ? 'asignada' : 'asignadas'}`;
+    }
+    if (wrapper) {
+      wrapper.classList.toggle('d-none', selected.length === 0);
+    }
+    if (!listEl) return;
+
+    listEl.innerHTML = selected
+      .map(
+        (s) => `
+          <span class="badge bg-white border border-azure text-dark d-inline-flex align-items-center gap-1 py-1 px-2" title="${escapeHtml(s.name)} ($ ${formatNumber(s.amount || 0)})">
+            <span class="text-truncate fw-bold" style="max-width: 190px;">${escapeHtml(s.name)}</span>
+            <span class="font-monospace text-azure small">($ ${formatNumber(s.amount || 0)})</span>
+            ${s.cctCode ? `<span class="badge bg-indigo-lt text-indigo font-monospace py-0 px-1" style="font-size: 0.65rem;">${escapeHtml(s.cctCode)}</span>` : ''}
+            <button type="button" class="btn-close ms-1 btn-remove-jp-scale" data-id="${escapeHtml(s.id)}" aria-label="Quitar nómina ${escapeHtml(s.name)}" style="font-size: 0.55rem;"></button>
+          </span>
+        `
+      )
+      .join('');
+
+    listEl.querySelectorAll('.btn-remove-jp-scale').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.removeJobPositionScaleSelection(btn.dataset.id);
+      });
+    });
+  }
+
+  addJobPositionScaleSelection(scale) {
+    if (!scale || !scale.id) return;
+    if (!Array.isArray(this._selectedJobPositionScales)) {
+      this._selectedJobPositionScales = [];
+    }
+    if (this._selectedJobPositionScales.some((s) => s.id === scale.id)) return;
+    this._selectedJobPositionScales.push({
+      id: scale.id,
+      name: scale.name,
+      code: scale.code || null,
+      cctCode: scale.cctCode || null,
+      amount: Number(scale.amount || 0),
+      isInternOnly: Boolean(scale.isInternOnly),
+      isDirectorOnly: Boolean(scale.isDirectorOnly),
+    });
+    this.renderJobPositionScalesChips();
+  }
+
+  removeJobPositionScaleSelection(scaleId) {
+    this._selectedJobPositionScales = (this._selectedJobPositionScales || []).filter((s) => s.id !== scaleId);
+    this.renderJobPositionScalesChips();
+  }
+
+  setJobPositionScalesSelection(scales = []) {
+    this._selectedJobPositionScales = [];
+    for (const s of scales || []) {
+      if (s && s.id) this.addJobPositionScaleSelection(s);
+    }
+    this.renderJobPositionScalesChips();
+  }
+
+  clearJobPositionScalesSelection() {
+    this._selectedJobPositionScales = [];
+    const searchInput = document.getElementById('job-position-scale-search-input');
+    const dropdown = document.getElementById('job-position-scale-results-dropdown');
+    if (searchInput) searchInput.value = '';
+    if (dropdown) dropdown.style.display = 'none';
+    this.renderJobPositionScalesChips();
   }
 
   // --- Manejo Ágil de Selección de CCT ---
@@ -889,11 +1198,14 @@ class MixinMethods {
         catHint.innerHTML = `<span class="text-teal fw-bold"><i class="ti ti-filter me-1"></i>Filtrado por Convenio ${escapeHtml(cctCode)}</span>: ${categories.length} categoría(s) admitida(s).`;
       }
 
-      // Si la categoría seleccionada no pertenece al convenio (y no es carga inicial), limpiarla
-      if (!preserveCurrentSelections) {
-        const currentCatCode = document.getElementById('job-position-input-category')?.value;
-        if (currentCatCode && !categories.some((c) => c.code === currentCatCode)) {
-          this.clearJobPositionCategorySelection();
+      // Si hay categorías seleccionadas que no pertenecen al nuevo convenio (y no es carga inicial), limpiar las incompatibles
+      if (!preserveCurrentSelections && categories.length > 0 && Array.isArray(this._selectedJobPositionCategories) && this._selectedJobPositionCategories.length > 0) {
+        const allowedSet = new Set(categories.map((c) => c.code));
+        const prevLen = this._selectedJobPositionCategories.length;
+        this._selectedJobPositionCategories = this._selectedJobPositionCategories.filter((c) => allowedSet.has(c.code));
+        if (this._selectedJobPositionCategories.length !== prevLen) {
+          this.renderJobPositionCategoriesChips();
+          showToast(`Se quitaron ${prevLen - this._selectedJobPositionCategories.length} categoría(s) que no pertenecen al convenio ${cctCode}`, 'info');
         }
       }
 
@@ -954,9 +1266,10 @@ class MixinMethods {
   }
 
   populateJobPositionModalSelectors(selectedCctCode) {
-    // 0. Inicializar buscador predictivo ágil de Convenios Colectivos (CCT)
+    // 0. Inicializar buscadores predictivos ágiles (CCT, Categorías múltiples y Nóminas múltiples)
     this.setupCctInteractiveSearch();
     this.setupCategoryInteractiveSearch();
+    this.setupJobPositionScaleSearch();
 
     // Renderizar lista completa inicial de puestos ARCA
     this.renderJobPositionArcaSelect(this.arcaPositions || []);
@@ -990,11 +1303,18 @@ class MixinMethods {
   // --- Puestos de Trabajo ---
   async openNewJobPositionModal() {
     await this.ensureArcaReferenceCatalogsLoaded();
+    if (!Array.isArray(this.salaryScales) || this.salaryScales.length === 0) {
+      const scRes = await apiRequest('/payroll/salary-scales').catch(() => ({ data: [] }));
+      this.salaryScales = scRes?.data || [];
+    }
     document.getElementById('form-job-position').reset();
     document.getElementById('job-position-form-id').value = '';
+    const showAllScales = document.getElementById('job-position-scales-show-all');
+    if (showAllScales) showAllScales.checked = false;
     this.populateJobPositionModalSelectors('');
     await this.clearJobPositionCctSelection();
     this.clearJobPositionCategorySelection();
+    this.clearJobPositionScalesSelection();
     const arcaSelect = document.getElementById('job-position-input-arca-position');
     if (arcaSelect) arcaSelect.value = '';
     const servSelect = document.getElementById('job-position-input-service-type');
@@ -1010,9 +1330,15 @@ class MixinMethods {
 
   async openEditJobPositionModal(pos) {
     await this.ensureArcaReferenceCatalogsLoaded();
+    if (!Array.isArray(this.salaryScales) || this.salaryScales.length === 0) {
+      const scRes = await apiRequest('/payroll/salary-scales').catch(() => ({ data: [] }));
+      this.salaryScales = scRes?.data || [];
+    }
     document.getElementById('job-position-form-id').value = pos.id;
     document.getElementById('job-position-input-name').value = pos.name;
     document.getElementById('job-position-input-code').value = pos.code || '';
+    const showAllScales = document.getElementById('job-position-scales-show-all');
+    if (showAllScales) showAllScales.checked = false;
     this.populateJobPositionModalSelectors(pos.cctCode || '');
 
     if (pos.cctCode) {
@@ -1021,10 +1347,24 @@ class MixinMethods {
       await this.clearJobPositionCctSelection();
     }
 
-    if (pos.categoryCode) {
-      await this.setJobPositionCategorySelection(pos.categoryCode, pos.category);
+    const posCats = Array.isArray(pos.categories) && pos.categories.length > 0
+      ? pos.categories
+      : (pos.categoryCode ? [pos.category || pos.categoryCode] : []);
+    if (posCats.length > 0) {
+      await this.setJobPositionCategoriesSelection(posCats);
     } else {
       this.clearJobPositionCategorySelection();
+    }
+
+    const posScales = Array.isArray(pos.salaryScales) && pos.salaryScales.length > 0
+      ? pos.salaryScales
+      : (Array.isArray(pos.salaryScaleIds)
+          ? pos.salaryScaleIds.map((id) => (this.salaryScales || []).find((s) => s.id === id)).filter(Boolean)
+          : []);
+    if (posScales.length > 0) {
+      this.setJobPositionScalesSelection(posScales);
+    } else {
+      this.clearJobPositionScalesSelection();
     }
 
     const arcaSelect = document.getElementById('job-position-input-arca-position');

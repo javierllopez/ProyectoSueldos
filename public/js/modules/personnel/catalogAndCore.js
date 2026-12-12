@@ -622,16 +622,18 @@ class MixinMethods {
       if (btnRemovePhoto) btnRemovePhoto.classList.add('d-none');
     });
 
-    // Cambio reactivo de puesto de trabajo para actualizar Encuadre Normativo (Pestaña 3) y filtrar Nómina (Pestaña 6)
+    // Cambio reactivo de puesto de trabajo para actualizar Categoría Profesional, Encuadre (Pestaña 2) y Nómina (Pestaña 5)
     document.getElementById('employee-input-job-position')?.addEventListener('change', (e) => {
-      this.updateEmployeeEncuadrePreview(e.target.value);
+      this.updateEmployeeCategoryOptions(e.target.value, '', {
+        isUserJobChange: true,
+      });
       this.updateSalaryScaleOptions(undefined, undefined, {
         selectedJobPositionId: e.target.value,
         isUserJobChange: true,
       });
     });
 
-    // Actualización reactiva de mapa de Google Maps en Pestaña 4 (Domicilio)
+    // Actualización reactiva de mapa de Google Maps en Pestaña 3 (Domicilio)
     let employeeMapDebounce = null;
     const notifyAddressChange = (immediate = false) => {
       if (employeeMapDebounce) clearTimeout(employeeMapDebounce);
@@ -781,6 +783,8 @@ class MixinMethods {
         const hireDate = document.getElementById('employee-input-hire-date')?.value;
         const departmentId = document.getElementById('employee-input-department')?.value;
         const jobPositionId = document.getElementById('employee-input-job-position')?.value;
+        const categorySelect = document.getElementById('employee-input-category-code');
+        const categoryCode = categorySelect?.value?.trim() || null;
         const healthInsuranceId = document.getElementById('employee-input-health-insurance')?.value;
 
         // Validación Pestaña 1: Datos Personales
@@ -816,6 +820,21 @@ class MixinMethods {
           showToast('Faltan campos obligatorios en la pestaña Laboral (*)', 'warning');
           if (alertBox) {
             alertBox.textContent = 'Por favor selecciona Legajo, Fecha de Ingreso, Sector, Puesto y Obra Social.';
+            alertBox.classList.remove('d-none');
+            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+
+        const selectedJobObj = (this.jobPositions || []).find((p) => p.id === jobPositionId);
+        const jobAllowedCats = selectedJobObj?.categories || [];
+        if (jobAllowedCats.length > 0 && !categoryCode) {
+          const tabBtn = document.getElementById('tab-btn-emp-job');
+          if (tabBtn && window.bootstrap?.Tab) new window.bootstrap.Tab(tabBtn).show();
+          categorySelect?.focus();
+          showToast('Debés seleccionar una Categoría Profesional habilitada para el puesto', 'warning');
+          if (alertBox) {
+            alertBox.textContent = 'Seleccioná una Categoría Profesional para el puesto de trabajo asignado.';
             alertBox.classList.remove('d-none');
             alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
@@ -880,11 +899,11 @@ class MixinMethods {
               document.getElementById('employee-input-allow-cvu-exception')?.focus();
               if (alertBox) {
                 alertBox.innerHTML =
-                  'El prefijo <strong>000</strong> corresponde a una <strong>CVU (Billetera Virtual PSP)</strong>. Por Art. 124 L.C.T. los haberes deben depositarse en Cuenta Sueldo bancaria (CBU), salvo que confirmes explícitamente la excepción en la pestaña 6.';
+                  'El prefijo <strong>000</strong> corresponde a una <strong>CVU (Billetera Virtual PSP)</strong>. Por Art. 124 L.C.T. los haberes deben depositarse en Cuenta Sueldo bancaria (CBU), salvo que confirmes explícitamente la excepción en la pestaña 5.';
                 alertBox.classList.remove('d-none');
                 alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
               }
-              showToast('Confirmá la excepción CVU en la pestaña 6 o ingresá una CBU bancaria (Art. 124 LCT).', 'warning');
+              showToast('Confirmá la excepción CVU en la pestaña 5 o ingresá una CBU bancaria (Art. 124 LCT).', 'warning');
               return;
             }
           }
@@ -918,6 +937,7 @@ class MixinMethods {
             : null,
           departmentId,
           jobPositionId,
+          categoryCode,
           healthInsuranceId,
           unionId: document.getElementById('employee-input-union')?.value || null,
           mutualId: document.getElementById('employee-input-mutual')?.value || null,
@@ -1090,7 +1110,9 @@ class MixinMethods {
       }
 
       const cctCode = document.getElementById('job-position-input-cct')?.value || null;
-      const categoryCode = document.getElementById('job-position-input-category')?.value || null;
+      const categoryCodes = (this._selectedJobPositionCategories || []).map((c) => c.code).filter(Boolean);
+      const categoryCode = categoryCodes[0] || document.getElementById('job-position-input-category')?.value || null;
+      const salaryScaleIds = (this._selectedJobPositionScales || []).map((s) => s.id).filter(Boolean);
       const positionCode = document.getElementById('job-position-input-arca-position')?.value || null;
       const serviceTypeCode = document.getElementById('job-position-input-service-type')?.value || null;
       const activityCode = document.getElementById('job-position-input-activity')?.value || '049';
@@ -1100,6 +1122,8 @@ class MixinMethods {
         code: codeVal || null,
         cctCode: cctCode || null,
         categoryCode: categoryCode || null,
+        categoryCodes,
+        salaryScaleIds,
         positionCode: positionCode || null,
         serviceTypeCode: serviceTypeCode || null,
         activityCode: activityCode || '049',

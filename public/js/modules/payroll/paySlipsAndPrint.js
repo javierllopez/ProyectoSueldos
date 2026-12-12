@@ -151,19 +151,19 @@ class MixinMethods {
               }
             </td>
             <td class="col-slip-action">
-              <div class="d-flex gap-1 justify-content-end align-items-center">
-                <button type="button" class="btn btn-sm btn-icon btn-outline-primary btn-view-slip" data-id="${s.id}" title="Ver e imprimir recibo oficial">
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-view-slip" data-id="${s.id}" title="Ver e imprimir recibo oficial">
                   <i class="ti ti-eye"></i>
                 </button>
-                <button type="button" class="btn btn-sm btn-icon btn-outline-purple btn-audit-slip" data-id="${s.id}" title="Auditoría de liquidación (Ver todos los conceptos y auxiliares)">
+                <button type="button" class="ui-row-btn btn-audit-slip" data-id="${s.id}" title="Auditoría de liquidación (Ver todos los conceptos y auxiliares)">
                   <i class="ti ti-report-analytics"></i>
                 </button>
                 ${
                   canDelete
-                    ? `<button type="button" class="btn btn-sm btn-icon btn-outline-danger btn-delete-slip" data-id="${s.id}" data-name="${escapeHtml(emp.lastName || '')}, ${escapeHtml(emp.firstName || '')}" data-file="${escapeHtml(emp.fileNumber || '')}" title="Eliminar recibo de sueldo">
+                    ? `<button type="button" class="ui-row-btn ui-row-btn--danger btn-delete-slip" data-id="${s.id}" data-name="${escapeHtml(emp.lastName || '')}, ${escapeHtml(emp.firstName || '')}" data-file="${escapeHtml(emp.fileNumber || '')}" title="Eliminar recibo de sueldo">
                          <i class="ti ti-trash"></i>
                        </button>`
-                    : `<button type="button" class="btn btn-sm btn-icon btn-outline-secondary" disabled title="Liquidación cerrada: no se permite eliminar recibos">
+                    : `<button type="button" class="ui-row-btn" disabled title="Liquidación cerrada: no se permite eliminar recibos">
                          <i class="ti ti-trash"></i>
                        </button>`
                 }
@@ -423,7 +423,12 @@ class MixinMethods {
             <div class="col-5"><strong>Trabajador:</strong> ${escapeHtml(emp.lastName)}, ${escapeHtml(emp.firstName)}</div>
             <div class="col-4"><strong>CUIL:</strong> ${formatCuit(emp.cuil)}</div>
             <div class="col-3"><strong>Ingreso:</strong> ${emp.hireDate ? emp.hireDate.split('T')[0] : '-'}</div>
-            <div class="col-5"><strong>Puesto / Categoría:</strong> ${escapeHtml(emp.jobPosition?.name || '-')}</div>
+            <div class="col-5"><strong>Puesto / Categoría:</strong> ${escapeHtml(emp.jobPosition?.name || '-')}${(() => {
+              const catText = emp.category?.name
+                ? `${emp.category.name} (${emp.category.code})`
+                : (emp.categoryCode || (emp.jobPosition?.category?.name ? `${emp.jobPosition.category.name} (${emp.jobPosition.category.code})` : emp.jobPosition?.categoryCode) || '');
+              return catText ? ` — <span class="text-muted">${escapeHtml(catText)}</span>` : '';
+            })()}</div>
             <div class="col-4"><strong>CBU:</strong> ${slip.cbu && String(slip.cbu).trim() ? `<code style="font-size: 9.5px;">${escapeHtml(slip.cbu)}</code>` : `<span class="badge bg-warning-lt text-warning fw-normal" style="font-size: 9px;">Sin CBU informado</span>`}</div>
           </div>
         </div>

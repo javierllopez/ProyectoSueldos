@@ -1,4 +1,4 @@
-# Novedades Persistentes por Concepto (`#pane-nov-pers-con`)
+# Novedades Persistentes por Concepto
 
 **Ruta en App:** Barra superior → **Sueldos** → **Novedades persistentes** → **Empleados por concepto**
 
@@ -8,12 +8,12 @@ Administra qué colaboradores tienen asignado un determinado concepto recurrente
 
 ## Barra Superior de Controles
 
-| Control / Botón | ID | Función |
-| :--- | :--- | :--- |
-| **Selector `Concepto Persistente:`** | `#nov-pers-con-select` | Elige el concepto fijo a inspeccionar y administrar. |
-| ![Botón Importar Excel](/img/buttons/nov-excel-icon.png) **Importar novedades desde archivo Excel** | `#btn-nov-pers-con-excel` | Abre [`#modal-import-pers-concept-excel`](#modal-import-pers-concept-excel) para asignar este concepto masivamente mediante plantilla Excel. |
-| ![Botón Asignar por CCT](/img/buttons/nov-cct-icon.png) **Asignar concepto a todo un Convenio Colectivo** | `#btn-nov-pers-con-cct` | Abre [`#modal-assign-pers-concept-cct`](#modal-assign-pers-concept-cct). |
-| ![Botón Asignar a Colaboradores](/img/buttons/nov-add-user-icon.png) **Asignar a colaborador(es) específico(s)** | `#btn-nov-pers-con-add` | Abre [`#modal-assign-persistent-concept`](/04-novedades/persistentes-por-empleado#modal-assign-persistent-concept) con el concepto preseleccionado. |
+| Control / Botón | Función |
+| :--- | :--- |
+| **Selector `Concepto Persistente:`** | Elige el concepto fijo a inspeccionar y administrar. |
+| ![Botón Importar Excel](/img/buttons/nov-excel-icon.png) **Importar novedades desde archivo Excel** | Abre [ventana de Importación desde Excel](#modal-import-pers-concept-excel) para asignar este concepto masivamente mediante plantilla Excel. |
+| ![Botón Asignar por CCT](/img/buttons/nov-cct-icon.png) **Asignar concepto a todo un Convenio Colectivo** | Abre [ventana de Asignación por Convenio Colectivo](#modal-assign-pers-concept-cct). |
+| ![Botón Asignar a Colaboradores](/img/buttons/nov-add-user-icon.png) **Asignar a colaborador(es) específico(s)** | Abre [ventana de Concepto Persistente](/04-novedades/persistentes-por-empleado#modal-assign-persistent-concept) con el concepto preseleccionado. |
 
 ## Tabla Principal y Acciones por Fila
 
@@ -22,16 +22,16 @@ Administra qué colaboradores tienen asignado un determinado concepto recurrente
 
 ---
 
-## Modal Asignación por Convenio Colectivo (`#modal-assign-pers-concept-cct`) {#modal-assign-pers-concept-cct}
+## Modal Asignación por Convenio Colectivo {#modal-assign-pers-concept-cct}
 
 Asigna el concepto persistente en foco a todos los legajos activos pertenecientes a un convenio o categoría:
-- **Campos:** `Convenio Colectivo de Trabajo / Condición *` (`#pers-cct-select`), Control Dinámico de Valor (Importe / Unidades / Porcentaje / Hora), `Vigente Desde` (`#pers-cct-valid-from`), `Vigente Hasta` (`#pers-cct-valid-to`) y `Observaciones / Justificación` (`#pers-cct-notes`).
-- ![Botón Cancelar](/img/buttons/generic-cancel.png) **Cancelar** · ![Botón Asignar a Colaboradores](/img/buttons/nov-pers-cct-submit.png) **Asignar a Colaboradores** (`#btn-pers-cct-submit`).
+- **Campos:** `Convenio Colectivo de Trabajo / Condición *`, Control Dinámico de Valor (Importe / Unidades / Porcentaje / Hora), `Vigente Desde`, `Vigente Hasta` y `Observaciones / Justificación`.
+- ![Botón Cancelar](/img/buttons/generic-cancel.png) **Cancelar** · ![Botón Asignar a Colaboradores](/img/buttons/nov-pers-cct-submit.png) **Asignar a Colaboradores**.
 
 ---
 
-## Modal Importar Concepto Persistente desde Excel (`#modal-import-pers-concept-excel`) {#modal-import-pers-concept-excel}
+## Modal Importar Concepto Persistente desde Excel {#modal-import-pers-concept-excel}
 
-1. Descargá el modelo con ![Botón Descargar Plantilla](/img/buttons/nov-pers-excel-template.png) **Descargar Plantilla (.xlsx)** (`#btn-pers-excel-download-template`). Las columnas esperadas son `Legajo`, `Valor`, `Vig. Desde` y `Vig. Hasta`.
-2. Cargá tu archivo `.xlsx`, `.xls` o `.csv` en `#pers-concept-excel-file`. El modal muestra previsualización y reporta filas omitidas (`Legajo`, `Valor Informado`, `Motivo de Omisión`).
-3. Ejecutá ![Botón Procesar e Importar Novedades](/img/buttons/nov-pers-excel-submit.png) **Procesar e Importar Novedades** (`#btn-pers-excel-submit`) o cerrá con ![Botón Cerrar](/img/buttons/generic-close.png) **Cerrar**.
+1. Descargá el modelo con ![Botón Descargar Plantilla](/img/buttons/nov-pers-excel-template.png) **Descargar Plantilla (.xlsx)**. Las columnas esperadas son `Legajo`, `Valor`, `Vig. Desde` y `Vig. Hasta`.
+2. Cargá tu archivo `.xlsx`, `.xls` o `.csv` en el selector de archivo. El modal muestra previsualización y reporta filas omitidas (`Legajo`, `Valor Informado`, `Motivo de Omisión`).
+3. Ejecutá ![Botón Procesar e Importar Novedades](/img/buttons/nov-pers-excel-submit.png) **Procesar e Importar Novedades** o cerrá con ![Botón Cerrar](/img/buttons/generic-close.png) **Cerrar**.

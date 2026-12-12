@@ -294,9 +294,9 @@ class EmbargoesMethods {
 
         let toggleStatusBtn = '';
         if (e.status === 'ACTIVE') {
-          toggleStatusBtn = `<button type="button" class="btn btn-outline-warning btn-icon btn-toggle-embargo-status" data-id="${e.id}" data-action="SUSPENDED" title="Suspender retención"><i class="ti ti-player-pause"></i></button>`;
+          toggleStatusBtn = `<button type="button" class="ui-row-btn ui-row-btn--warn btn-toggle-embargo-status" data-id="${e.id}" data-action="SUSPENDED" title="Suspender retención"><i class="ti ti-player-pause"></i></button>`;
         } else if (e.status === 'SUSPENDED') {
-          toggleStatusBtn = `<button type="button" class="btn btn-outline-success btn-icon btn-toggle-embargo-status" data-id="${e.id}" data-action="ACTIVE" title="Reanudar retención activa"><i class="ti ti-player-play"></i></button>`;
+          toggleStatusBtn = `<button type="button" class="ui-row-btn ui-row-btn--success btn-toggle-embargo-status" data-id="${e.id}" data-action="ACTIVE" title="Reanudar retención activa"><i class="ti ti-player-play"></i></button>`;
         }
 
         return `
@@ -342,15 +342,15 @@ class EmbargoesMethods {
               ${statusBadges[e.status] || e.status}
             </td>
             <td class="align-middle text-end pe-2">
-              <div class="btn-group btn-group-sm text-nowrap">
-                <button type="button" class="btn btn-outline-info btn-icon btn-view-embargo-history" data-id="${e.id}" title="Ver historial de retenciones">
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-view-embargo-history" data-id="${e.id}" title="Ver historial de retenciones">
                   <i class="ti ti-history"></i>
                 </button>
-                <button type="button" class="btn btn-outline-primary btn-icon btn-edit-embargo" data-id="${e.id}" title="Editar oficio judicial">
+                <button type="button" class="ui-row-btn btn-edit-embargo" data-id="${e.id}" title="Editar oficio judicial">
                   <i class="ti ti-edit"></i>
                 </button>
                 ${toggleStatusBtn}
-                <button type="button" class="btn btn-outline-danger btn-icon btn-delete-embargo" data-id="${e.id}" title="Eliminar / Anular embargo">
+                <button type="button" class="ui-row-btn ui-row-btn--danger btn-delete-embargo" data-id="${e.id}" title="Eliminar / Anular embargo">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>

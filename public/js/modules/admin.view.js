@@ -649,12 +649,12 @@ class AdminMethods {
             ${
               u.role !== 'OWNER'
                 ? `
-              <div class="d-flex align-items-center justify-content-end gap-2">
+              <div class="ui-row-actions">
                 <button class="adm-action-btn adm-action-btn-primary btn-edit-user" data-id="${u.id}" title="Editar datos y permisos" type="button" aria-label="Editar ${safeName}">
                   <i class="ti ti-edit"></i> Editar
                 </button>
-                <button class="adm-action-icon-btn btn-toggle-status-user" data-id="${u.id}" data-active="${u.isActive}" title="${u.isActive ? 'Suspender acceso' : 'Habilitar acceso'}" type="button" aria-label="Cambiar estado ${safeName}">
-                  <i class="ti ${u.isActive ? 'ti-ban text-warning' : 'ti-check text-success'}"></i>
+                <button class="adm-action-icon-btn ${u.isActive ? 'ui-row-btn--warn' : 'ui-row-btn--success'} btn-toggle-status-user" data-id="${u.id}" data-active="${u.isActive}" title="${u.isActive ? 'Suspender acceso' : 'Habilitar acceso'}" type="button" aria-label="Cambiar estado ${safeName}">
+                  <i class="ti ${u.isActive ? 'ti-ban' : 'ti-check'}"></i>
                 </button>
                 <button class="adm-action-icon-btn adm-action-btn-danger btn-delete-user" data-id="${u.id}" data-name="${safeName}" title="Eliminar colaborador" type="button" aria-label="Eliminar ${safeName}">
                   <i class="ti ti-trash"></i>

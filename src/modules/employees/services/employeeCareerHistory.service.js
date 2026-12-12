@@ -92,7 +92,7 @@ function buildSnapshotObject(emp = {}, catalogs = {}) {
     jobPositionId: emp.jobPositionId || job?.id || null,
     jobPositionName: job?.name || emp.jobPositionName || null,
     cctCode: job?.cctCode || emp.cctCode || null,
-    categoryCode: job?.categoryCode || emp.categoryCode || null,
+    categoryCode: emp.categoryCode || job?.categoryCode || null,
     salaryScaleId: emp.salaryScaleId || scale?.id || null,
     salaryScaleName: scale?.name || emp.salaryScaleName || null,
     basicSalary: Math.round(toNum(emp.basicSalary ?? scale?.amount, 0) * 100) / 100,
@@ -217,6 +217,16 @@ export function detectCareerChanges(prevSnap = {}, nextSnap = {}) {
       prevLabel: prevJobText,
       newId: nextSnap.jobPositionId || null,
       newLabel: nextJobText,
+    });
+  } else if ((prevSnap.categoryCode || null) !== (nextSnap.categoryCode || null)) {
+    categories.add('PUESTO');
+    changes.push({
+      field: 'categoryCode',
+      label: 'Categoría Profesional',
+      prevId: prevSnap.categoryCode || null,
+      prevLabel: prevSnap.categoryCode ? `Cat. ${prevSnap.categoryCode}` : 'Sin categoría',
+      newId: nextSnap.categoryCode || null,
+      newLabel: nextSnap.categoryCode ? `Cat. ${nextSnap.categoryCode}` : 'Sin categoría',
     });
   }
 
@@ -568,7 +578,7 @@ export async function recordBulkScaleCareerEvents(
       jobPositionId: emp.jobPositionId || null,
       jobPositionName: job?.name || null,
       cctCode: job?.cctCode || null,
-      categoryCode: job?.categoryCode || null,
+      categoryCode: emp.categoryCode || job?.categoryCode || null,
       salaryScaleId: emp.salaryScaleId || null,
       salaryScaleName: scale?.name || null,
       basicSalary: nextBasic,
@@ -650,7 +660,7 @@ export async function recordBulkWageIncreaseCareerEvents(
       jobPositionId: emp.jobPositionId || null,
       jobPositionName: emp.jobPosition?.name || null,
       cctCode: emp.jobPosition?.cctCode || null,
-      categoryCode: emp.jobPosition?.categoryCode || null,
+      categoryCode: emp.categoryCode || emp.jobPosition?.categoryCode || null,
       salaryScaleId: emp.salaryScaleId || null,
       salaryScaleName: emp.salaryScale?.name || null,
       basicSalary: nextBasic,
@@ -719,7 +729,7 @@ export async function recordBulkWorkShiftCareerEvents(
     jobPositionId: emp.jobPositionId || null,
     jobPositionName: emp.jobPosition?.name || null,
     cctCode: emp.jobPosition?.cctCode || null,
-    categoryCode: emp.jobPosition?.categoryCode || null,
+    categoryCode: emp.categoryCode || emp.jobPosition?.categoryCode || null,
     salaryScaleId: emp.salaryScaleId || null,
     salaryScaleName: emp.salaryScale?.name || null,
     basicSalary: toNum(emp.basicSalary, 0),
@@ -788,7 +798,7 @@ export async function recordBulkJobPositionCareerEvents(
     jobPositionId: nextJob.id,
     jobPositionName: nextJob.name || null,
     cctCode: nextJob.cctCode || null,
-    categoryCode: nextJob.categoryCode || null,
+    categoryCode: emp.categoryCode || nextJob.categoryCode || null,
     salaryScaleId: emp.salaryScaleId || null,
     salaryScaleName: emp.salaryScale?.name || null,
     basicSalary: toNum(emp.basicSalary, 0),
@@ -1028,7 +1038,7 @@ export async function listEmployeeCareerHistory(
       currentDepartmentName: employee.department?.name || null,
       currentJobPositionName: employee.jobPosition?.name || null,
       currentCctCode: employee.jobPosition?.cctCode || null,
-      currentCategoryCode: employee.jobPosition?.categoryCode || null,
+      currentCategoryCode: employee.categoryCode || employee.jobPosition?.categoryCode || null,
       currentSalaryScaleName: employee.salaryScale?.name || null,
       currentBasicSalary: Number(employee.basicSalary || 0),
     },
@@ -1076,7 +1086,7 @@ export async function createManualCareerHistoryEntry(tenantPrisma, employeeId, d
     jobPositionId: job?.id || data.jobPositionId || null,
     jobPositionName: job?.name || data.jobPositionName || null,
     cctCode: job?.cctCode || data.cctCode || null,
-    categoryCode: job?.categoryCode || data.categoryCode || null,
+    categoryCode: data.categoryCode || job?.categoryCode || null,
     salaryScaleId: scale?.id || data.salaryScaleId || null,
     salaryScaleName: scale?.name || data.salaryScaleName || null,
     basicSalary:

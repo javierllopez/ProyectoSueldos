@@ -1090,33 +1090,36 @@ class MixinMethods {
             <td class="text-end font-monospace fw-bold text-secondary py-2">$${grossSum.toLocaleString('es-AR', { minimumFractionDigits: 2 })}</td>
             <td class="text-end font-monospace fw-bold text-success py-2">$${netSum.toLocaleString('es-AR', { minimumFractionDigits: 2 })}</td>
             <td class="text-center py-2"></td>
-            <td class="text-end py-2">
-              <div class="d-inline-flex flex-wrap align-items-center gap-1 justify-content-end">
+            <td class="text-end py-2 text-nowrap">
+              <div class="period-fiscal-actions-group" role="group" aria-label="Acciones consolidadas del período">
                 <button type="button"
-                  class="btn btn-sm btn-outline-teal btn-bank-accreditation-fiscal-period text-nowrap"
+                  class="btn btn-sm period-fiscal-action-btn btn-bank-accreditation-fiscal-period"
                   data-fiscal-id="${escapeHtml(active.id || groupKey)}"
                   data-period-key="${escapeHtml(groupKey)}"
                   data-label="${escapeHtml(`${monthName} ${active.year} (Consolidado)`)}"
                   ${canShowSummary ? '' : 'disabled'}
+                  aria-label="Acreditación bancaria consolidada del período"
                   title="${canShowSummary ? `Generar TXT de Acreditación Bancaria consolidado para ${monthStr}/${active.year}` : 'No hay liquidaciones con recibos en este período todavía'}">
-                  <i class="ti ti-building-bank me-1"></i> Acreditación
+                  <i class="ti ti-building-bank"></i>
                 </button>
                 <button type="button"
-                  class="btn btn-sm btn-outline-purple btn-variance-fiscal-period text-nowrap"
+                  class="btn btn-sm period-fiscal-action-btn btn-variance-fiscal-period"
                   data-fiscal-id="${escapeHtml(active.id || groupKey)}"
                   data-period-key="${escapeHtml(groupKey)}"
                   data-label="${escapeHtml(`${monthName} ${active.year}`)}"
                   ${canShowSummary ? '' : 'disabled'}
+                  aria-label="Auditar variaciones intermensuales del período"
                   title="${canShowSummary ? `Auditar variaciones intermensuales de ${monthStr}/${active.year}` : 'No hay liquidaciones con recibos en este período todavía'}">
-                  <i class="ti ti-activity me-1"></i> Auditar variaciones
+                  <i class="ti ti-activity"></i>
                 </button>
                 <button type="button"
-                  class="btn btn-sm btn-outline-info btn-summary-fiscal-period text-nowrap"
+                  class="btn btn-sm period-fiscal-action-btn btn-summary-fiscal-period"
                   data-fiscal-id="${escapeHtml(active.id || groupKey)}"
                   data-period-key="${escapeHtml(groupKey)}"
                   ${canShowSummary ? '' : 'disabled'}
+                  aria-label="Informe resumen consolidado del período"
                   title="${canShowSummary ? `Informe resumen consolidado de todo el período ${monthStr}/${active.year}` : 'No hay liquidaciones con recibos en este período todavía'}">
-                  <i class="ti ti-file-analytics me-1"></i> Informe resumen de período
+                  <i class="ti ti-file-analytics"></i>
                 </button>
               </div>
             </td>
@@ -1300,32 +1303,35 @@ class MixinMethods {
           <td class="text-end font-monospace fw-bold text-secondary py-2">$${groupGross.toLocaleString('es-AR', { minimumFractionDigits: 2 })}</td>
           <td class="text-end font-monospace fw-bold text-success py-2">$${groupNet.toLocaleString('es-AR', { minimumFractionDigits: 2 })}</td>
           <td class="text-center py-2"></td>
-          <td class="text-end py-2">
-            <div class="d-inline-flex flex-wrap align-items-center gap-1 justify-content-end">
+          <td class="text-end py-2 text-nowrap">
+            <div class="period-fiscal-actions-group" role="group" aria-label="Acciones consolidadas del período">
               <button type="button"
-                class="btn btn-sm btn-outline-teal btn-bank-accreditation-fiscal-period text-nowrap"
+                class="btn btn-sm period-fiscal-action-btn btn-bank-accreditation-fiscal-period"
                 data-fiscal-id="${escapeHtml(group.fiscalPeriodId || group.key)}"
                 data-period-key="${escapeHtml(group.key)}"
                 data-label="${escapeHtml(`${group.monthName || group.monthStr} ${group.year} (Consolidado)`)}"
                 ${groupSlips > 0 ? '' : 'disabled'}
+                aria-label="Acreditación bancaria consolidada del período"
                 title="Generar TXT de Acreditación Bancaria consolidado del período ${group.monthStr}/${group.year}">
-                <i class="ti ti-building-bank me-1"></i> Acreditación
+                <i class="ti ti-building-bank"></i>
               </button>
               <button type="button"
-                class="btn btn-sm btn-outline-purple btn-variance-fiscal-period text-nowrap"
+                class="btn btn-sm period-fiscal-action-btn btn-variance-fiscal-period"
                 data-fiscal-id="${escapeHtml(group.fiscalPeriodId || group.key)}"
                 data-period-key="${escapeHtml(group.key)}"
                 data-label="${escapeHtml(`${group.monthName || group.monthStr} ${group.year}`)}"
                 ${groupSlips > 0 ? '' : 'disabled'}
+                aria-label="Auditar variaciones intermensuales del período"
                 title="Auditar variaciones intermensuales del período ${group.monthStr}/${group.year}">
-                <i class="ti ti-activity me-1"></i> Auditar variaciones
+                <i class="ti ti-activity"></i>
               </button>
               <button type="button"
-                class="btn btn-sm btn-outline-info btn-summary-fiscal-period text-nowrap"
+                class="btn btn-sm period-fiscal-action-btn btn-summary-fiscal-period"
                 data-fiscal-id="${escapeHtml(group.fiscalPeriodId || group.key)}"
                 data-period-key="${escapeHtml(group.key)}"
+                aria-label="Informe resumen consolidado del período"
                 title="Informe resumen consolidado de todo el período ${group.monthStr}/${group.year}">
-                <i class="ti ti-file-analytics me-1"></i> Informe resumen de período
+                <i class="ti ti-file-analytics"></i>
               </button>
             </div>
           </td>
@@ -1355,13 +1361,13 @@ class MixinMethods {
             <td class="text-end font-monospace">$${gross}</td>
             <td class="text-end font-monospace fw-bold text-success">$${net}</td>
             <td class="text-center">${statusBadges[p.status] || p.status}</td>
-            <td class="text-end">
-              <div class="d-inline-flex flex-column align-items-end gap-1">
-                <div class="btn-group btn-group-sm">
+            <td class="text-end text-nowrap">
+              <div class="period-row-actions-stack">
+                <div class="period-row-actions-line" role="group" aria-label="Operación de la liquidación">
                   ${
                     !isClosed && this.isTerminalSettlementType?.(p.periodType)
                       ? `
-                    <button type="button" class="btn btn-outline-danger btn-final-assistant-period" data-id="${p.id}" title="Asistente de Liquidación Final e Indemnizaciones">
+                    <button type="button" class="btn btn-sm period-row-action-btn period-row-action-btn--danger btn-final-assistant-period" data-id="${p.id}" aria-label="Asistente de Liquidación Final e Indemnizaciones" title="Asistente de Liquidación Final e Indemnizaciones">
                       <i class="ti ti-scale"></i>
                     </button>
                   `
@@ -1370,30 +1376,30 @@ class MixinMethods {
                   ${
                     !isClosed
                       ? `
-                    <button type="button" class="btn btn-outline-primary btn-calc-period" data-id="${p.id}" title="Cargar novedades y calcular">
+                    <button type="button" class="btn btn-sm period-row-action-btn btn-calc-period" data-id="${p.id}" aria-label="Cargar novedades y calcular" title="Cargar novedades y calcular">
                       <i class="ti ti-calculator"></i>
                     </button>
                   `
                       : ''
                   }
-                  <button type="button" class="btn btn-outline-success btn-view-period-slips" data-id="${p.id}" title="Ver recibos generados">
+                  <button type="button" class="btn btn-sm period-row-action-btn btn-view-period-slips" data-id="${p.id}" aria-label="Ver recibos generados" title="Ver recibos generados">
                     <i class="ti ti-receipt-2"></i>
                   </button>
-                  <button type="button" class="btn btn-outline-teal btn-bank-accreditation-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName || 'Liquidación')}" ${count > 0 ? '' : 'disabled'} title="Acreditación Bancaria de Haberes (TXT + Tesorería)">
+                  <button type="button" class="btn btn-sm period-row-action-btn btn-bank-accreditation-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName || 'Liquidación')}" ${count > 0 ? '' : 'disabled'} aria-label="Acreditación Bancaria de Haberes" title="Acreditación Bancaria de Haberes (TXT + Tesorería)">
                     <i class="ti ti-building-bank"></i>
                   </button>
                 </div>
-                <div class="btn-group btn-group-sm">
-                  <button type="button" class="btn btn-outline-purple btn-variance-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName || 'Liquidación')}" ${count > 0 ? '' : 'disabled'} title="Auditar variaciones intermensuales">
+                <div class="period-row-actions-line" role="group" aria-label="Auditoría y cierre de la liquidación">
+                  <button type="button" class="btn btn-sm period-row-action-btn btn-variance-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName || 'Liquidación')}" ${count > 0 ? '' : 'disabled'} aria-label="Auditar variaciones intermensuales" title="Auditar variaciones intermensuales">
                     <i class="ti ti-activity"></i>
                   </button>
-                  <button type="button" class="btn btn-outline-info btn-summary-period" data-id="${p.id}" title="Informe Resumen de Liquidación">
+                  <button type="button" class="btn btn-sm period-row-action-btn btn-summary-period" data-id="${p.id}" aria-label="Informe Resumen de Liquidación" title="Informe Resumen de Liquidación">
                     <i class="ti ti-file-analytics"></i>
                   </button>
                   ${
                     !isClosed && this.canClosePayrollPeriods()
                       ? `
-                    <button type="button" class="btn btn-outline-warning btn-close-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName)}" title="Cerrar liquidación (inmutabilidad, depura novedades y aplica bajas si es Final)">
+                    <button type="button" class="btn btn-sm period-row-action-btn period-row-action-btn--warning btn-close-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName)}" aria-label="Cerrar liquidación" title="Cerrar liquidación (inmutabilidad, depura novedades y aplica bajas si es Final)">
                       <i class="ti ti-lock-check"></i>
                     </button>
                   `
@@ -1402,7 +1408,7 @@ class MixinMethods {
                   ${
                     !isClosed
                       ? `
-                    <button type="button" class="btn btn-outline-danger btn-del-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName)}" title="Eliminar liquidación">
+                    <button type="button" class="btn btn-sm period-row-action-btn period-row-action-btn--danger btn-del-period" data-id="${p.id}" data-name="${escapeHtml(p.settlementName)}" aria-label="Eliminar liquidación" title="Eliminar liquidación">
                       <i class="ti ti-trash"></i>
                     </button>
                   `

@@ -224,38 +224,143 @@ export async function deleteDepartment(tenantPrisma, id) {
 
 // --- PUESTOS DE TRABAJO (JOB POSITIONS) ---
 
-export async function listJobPositions(tenantPrisma) {
-  await ensureTenantPersonnelSchema(tenantPrisma);
-
-  const rawPositions = await tenantPrisma.jobPosition.findMany({
-    where: { deletedAt: null },
+const JOB_POSITION_INCLUDE = {
+  _count: {
+    select: { employees: { where: { deletedAt: null } } },
+  },
+  categories: {
+    orderBy: { createdAt: 'asc' },
+  },
+  salaryScales: {
+    where: { salaryScale: { deletedAt: null } },
     include: {
-      _count: {
-        select: { employees: { where: { deletedAt: null } } },
+      salaryScale: {
+        select: {
+          id: true,
+          name: true,
+          code: true,
+          cctCode: true,
+          amount: true,
+          isInternOnly: true,
+          isDirectorOnly: true,
+        },
       },
     },
-    orderBy: { name: 'asc' },
-  });
+    orderBy: { createdAt: 'asc' },
+  },
+};
 
-  const positions = await hydrateJobPositions(rawPositions);
+function dedupeStrings(arr) {
+  const out = [];
+  const seen = new Set();
+  for (const item of arr || []) {
+    if (item === null || item === undefined) continue;
+    const val = String(item).trim();
+    if (!val || seen.has(val)) continue;
+    seen.add(val);
+    out.push(val);
+  }
+  return out;
+}
 
-  return positions.map((p) => ({
+function resolveCategoryCodesPayload(data) {
+  if (data.categoryCodes !== undefined) {
+    return dedupeStrings(data.categoryCodes);
+  }
+  if (data.categoryCode !== undefined) {
+    return data.categoryCode && String(data.categoryCode).trim()
+      ? [String(data.categoryCode).trim()]
+      : [];
+  }
+  return undefined;
+}
+
+function resolveSalaryScaleIdsPayload(data) {
+  if (data.salaryScaleIds !== undefined) {
+    return dedupeStrings(data.salaryScaleIds);
+  }
+  return undefined;
+}
+
+async function validateJobPositionAssignments(tenantPrisma, { categoryCodes, salaryScaleIds }) {
+  let canonicalCategories = categoryCodes;
+  if (Array.isArray(categoryCodes) && categoryCodes.length > 0) {
+    const { validCategoryCodes, categoryOriginalMap } = await getMasterArcaValidationSets();
+    const invalidCats = [];
+    canonicalCategories = [];
+    for (const code of categoryCodes) {
+      const lower = code.toLowerCase();
+      if (!validCategoryCodes.has(lower)) {
+        invalidCats.push(code);
+      } else {
+        canonicalCategories.push(categoryOriginalMap.get(lower));
+      }
+    }
+    if (invalidCats.length > 0) {
+      const err = new Error(`Las siguientes categorías profesionales no existen en el catálogo oficial ARCA: ${invalidCats.join(', ')}`);
+      err.status = 400;
+      throw err;
+    }
+    canonicalCategories = dedupeStrings(canonicalCategories);
+  }
+
+  let validScaleIds = salaryScaleIds;
+  if (Array.isArray(salaryScaleIds) && salaryScaleIds.length > 0) {
+    const foundScales = await tenantPrisma.salaryScale.findMany({
+      where: { id: { in: salaryScaleIds }, deletedAt: null },
+      select: { id: true },
+    });
+    const foundSet = new Set(foundScales.map((s) => s.id));
+    const missing = salaryScaleIds.filter((id) => !foundSet.has(id));
+    if (missing.length > 0) {
+      const err = new Error('Una o más nóminas seleccionadas no existen o fueron dadas de baja en la empresa');
+      err.status = 400;
+      throw err;
+    }
+    validScaleIds = dedupeStrings(salaryScaleIds);
+  }
+
+  return {
+    categoryCodes: canonicalCategories,
+    salaryScaleIds: validScaleIds,
+  };
+}
+
+function serializeJobPosition(p) {
+  return {
     id: p.id,
     name: p.name,
     code: p.code,
     cctCode: p.cctCode,
     cct: p.cct ? { code: p.cct.code, name: p.cct.name, sector: p.cct.sector } : null,
     categoryCode: p.categoryCode,
+    categoryCodes: p.categoryCodes || [],
+    categories: p.categories || [],
     category: p.category ? { code: p.category.code, name: p.category.name, cct: p.category.cct } : null,
+    salaryScaleIds: p.salaryScaleIds || [],
+    salaryScales: p.salaryScales || [],
     positionCode: p.positionCode,
     arcaPosition: p.arcaPosition ? { code: p.arcaPosition.code, name: p.arcaPosition.name, groupName: p.arcaPosition.groupName } : null,
     serviceTypeCode: p.serviceTypeCode,
     serviceType: p.serviceType ? { code: p.serviceType.code, name: p.serviceType.name, regime: p.serviceType.regime } : null,
     activityCode: p.activityCode || '049',
-    employeeCount: p._count.employees,
+    employeeCount: p._count?.employees || 0,
     createdAt: p.createdAt,
     updatedAt: p.updatedAt,
-  }));
+  };
+}
+
+export async function listJobPositions(tenantPrisma) {
+  await ensureTenantPersonnelSchema(tenantPrisma);
+
+  const rawPositions = await tenantPrisma.jobPosition.findMany({
+    where: { deletedAt: null },
+    include: JOB_POSITION_INCLUDE,
+    orderBy: { name: 'asc' },
+  });
+
+  const positions = await hydrateJobPositions(rawPositions);
+  return positions.map(serializeJobPosition);
 }
 
 export async function getJobPositionById(tenantPrisma, id) {
@@ -263,11 +368,7 @@ export async function getJobPositionById(tenantPrisma, id) {
 
   const rawPosition = await tenantPrisma.jobPosition.findFirst({
     where: { id, deletedAt: null },
-    include: {
-      _count: {
-        select: { employees: { where: { deletedAt: null } } },
-      },
-    },
+    include: JOB_POSITION_INCLUDE,
   });
 
   if (!rawPosition) {
@@ -277,31 +378,63 @@ export async function getJobPositionById(tenantPrisma, id) {
   }
 
   const position = await hydrateJobPosition(rawPosition);
-
-  return {
-    ...position,
-    activityCode: position.activityCode || '049',
-    employeeCount: position._count.employees,
-  };
+  return serializeJobPosition(position);
 }
 
 export async function createJobPosition(tenantPrisma, data) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
-  const created = await tenantPrisma.jobPosition.create({
-    data: {
-      id: crypto.randomUUID(),
-      name: data.name,
-      code: data.code || null,
-      cctCode: data.cctCode || null,
-      categoryCode: data.categoryCode || null,
-      positionCode: data.positionCode || null,
-      serviceTypeCode: data.serviceTypeCode || null,
-      activityCode: data.activityCode || '049',
-    },
+  const rawCats = resolveCategoryCodesPayload(data) || [];
+  const rawScales = resolveSalaryScaleIdsPayload(data) || [];
+  const { categoryCodes, salaryScaleIds } = await validateJobPositionAssignments(tenantPrisma, {
+    categoryCodes: rawCats,
+    salaryScaleIds: rawScales,
   });
 
-  return hydrateJobPosition(created);
+  const created = await tenantPrisma.$transaction(async (tx) => {
+    const jp = await tx.jobPosition.create({
+      data: {
+        id: crypto.randomUUID(),
+        name: data.name,
+        code: data.code || null,
+        cctCode: data.cctCode || null,
+        categoryCode: categoryCodes[0] || null,
+        positionCode: data.positionCode || null,
+        serviceTypeCode: data.serviceTypeCode || null,
+        activityCode: data.activityCode || '049',
+      },
+    });
+
+    if (categoryCodes.length > 0) {
+      await tx.jobPositionCategory.createMany({
+        data: categoryCodes.map((code) => ({
+          id: crypto.randomUUID(),
+          jobPositionId: jp.id,
+          categoryCode: code,
+        })),
+        skipDuplicates: true,
+      });
+    }
+
+    if (salaryScaleIds.length > 0) {
+      await tx.jobPositionSalaryScale.createMany({
+        data: salaryScaleIds.map((scaleId) => ({
+          id: crypto.randomUUID(),
+          jobPositionId: jp.id,
+          salaryScaleId: scaleId,
+        })),
+        skipDuplicates: true,
+      });
+    }
+
+    return tx.jobPosition.findFirst({
+      where: { id: jp.id },
+      include: JOB_POSITION_INCLUDE,
+    });
+  });
+
+  const hydrated = await hydrateJobPosition(created);
+  return serializeJobPosition(hydrated);
 }
 
 /**
@@ -435,17 +568,26 @@ export async function importJobPositions(tenantPrisma, jobPositions) {
       finalCct = cctOriginalMap.get(rawCct.toLowerCase());
     }
 
-    let finalCat = null;
+    let finalCats = [];
     if (rawCat) {
-      if (!validCategoryCodes.has(rawCat.toLowerCase())) {
+      const catTokens = dedupeStrings(rawCat.split(/[,;]/));
+      let invalidCat = null;
+      for (const token of catTokens) {
+        if (!validCategoryCodes.has(token.toLowerCase())) {
+          invalidCat = token;
+          break;
+        }
+        finalCats.push(categoryOriginalMap.get(token.toLowerCase()));
+      }
+      if (invalidCat) {
         skipped.push({
           code,
           name,
-          reason: `El código de categoría "${rawCat}" no existe en el catálogo oficial ARCA`,
+          reason: `El código de categoría "${invalidCat}" no existe en el catálogo oficial ARCA`,
         });
         continue;
       }
-      finalCat = categoryOriginalMap.get(rawCat.toLowerCase());
+      finalCats = dedupeStrings(finalCats);
     }
 
     let finalPos = null;
@@ -482,7 +624,8 @@ export async function importJobPositions(tenantPrisma, jobPositions) {
       code: code.toUpperCase(),
       name,
       cctCode: finalCct,
-      categoryCode: finalCat,
+      categoryCode: finalCats[0] || null,
+      categoryCodes: finalCats,
       positionCode: finalPos,
       serviceTypeCode: finalServ,
       activityCode: item.activityCode ? item.activityCode.trim() : '049',
@@ -491,9 +634,9 @@ export async function importJobPositions(tenantPrisma, jobPositions) {
 
   // 3. Insertar los nuevos puestos en una transacción
   if (toCreate.length > 0) {
-    await tenantPrisma.$transaction(
-      toCreate.map((p) =>
-        tenantPrisma.jobPosition.create({
+    await tenantPrisma.$transaction(async (tx) => {
+      for (const p of toCreate) {
+        await tx.jobPosition.create({
           data: {
             id: p.id,
             code: p.code,
@@ -504,9 +647,19 @@ export async function importJobPositions(tenantPrisma, jobPositions) {
             serviceTypeCode: p.serviceTypeCode,
             activityCode: p.activityCode || '049',
           },
-        })
-      )
-    );
+        });
+        if (p.categoryCodes.length > 0) {
+          await tx.jobPositionCategory.createMany({
+            data: p.categoryCodes.map((catCode) => ({
+              id: crypto.randomUUID(),
+              jobPositionId: p.id,
+              categoryCode: catCode,
+            })),
+            skipDuplicates: true,
+          });
+        }
+      }
+    });
   }
 
   return {
@@ -523,6 +676,84 @@ export async function updateJobPosition(tenantPrisma, id, data, actor = null) {
   await ensureTenantPersonnelSchema(tenantPrisma);
   const existing = await getJobPositionById(tenantPrisma, id);
 
+  const requestedCats = resolveCategoryCodesPayload(data);
+  const requestedScales = resolveSalaryScaleIdsPayload(data);
+  const validated = await validateJobPositionAssignments(tenantPrisma, {
+    categoryCodes: requestedCats,
+    salaryScaleIds: requestedScales,
+  });
+
+  // Decisión 2A: Bloquear desasignación de categorías o nóminas en uso por empleados activos o con licencia
+  if (validated.categoryCodes !== undefined) {
+    const nextCatSet = new Set(validated.categoryCodes);
+    const removedCategories = (existing.categoryCodes || []).filter((c) => !nextCatSet.has(c));
+    if (removedCategories.length > 0) {
+      const empsUsingCats = await tenantPrisma.employee.findMany({
+        where: {
+          jobPositionId: id,
+          deletedAt: null,
+          status: { in: ['ACTIVE', 'ON_LEAVE'] },
+          categoryCode: { in: removedCategories },
+        },
+        select: { fileNumber: true, lastName: true, firstName: true, categoryCode: true },
+        orderBy: [{ lastName: 'asc' }, { firstName: 'asc' }],
+      });
+      if (empsUsingCats.length > 0) {
+        const usedCodes = dedupeStrings(empsUsingCats.map((e) => e.categoryCode));
+        const sample = empsUsingCats
+          .slice(0, 5)
+          .map((e) => `[${e.fileNumber}] ${e.lastName}, ${e.firstName} (Cat. ${e.categoryCode})`)
+          .join('; ');
+        const extra = empsUsingCats.length > 5 ? ` y ${empsUsingCats.length - 5} más` : '';
+        const err = new Error(
+          `No es posible quitar la(s) categoría(s) profesional(es) [${usedCodes.join(', ')}] porque está(n) asignada(s) a ${empsUsingCats.length} colaborador(es) activo(s): ${sample}${extra}. Reasigná primero su categoría en Personal.`
+        );
+        err.status = 400;
+        throw err;
+      }
+    }
+  }
+
+  if (validated.salaryScaleIds !== undefined) {
+    const nextScaleSet = new Set(validated.salaryScaleIds);
+    const removedScaleIds = (existing.salaryScaleIds || []).filter((sId) => !nextScaleSet.has(sId));
+    if (removedScaleIds.length > 0) {
+      const empsUsingScales = await tenantPrisma.employee.findMany({
+        where: {
+          jobPositionId: id,
+          deletedAt: null,
+          status: { in: ['ACTIVE', 'ON_LEAVE'] },
+          salaryScaleId: { in: removedScaleIds },
+        },
+        select: {
+          fileNumber: true,
+          lastName: true,
+          firstName: true,
+          salaryScale: { select: { name: true } },
+        },
+        orderBy: [{ lastName: 'asc' }, { firstName: 'asc' }],
+      });
+      if (empsUsingScales.length > 0) {
+        const scaleNames = dedupeStrings(empsUsingScales.map((e) => e.salaryScale?.name || 'Nómina'));
+        const sample = empsUsingScales
+          .slice(0, 5)
+          .map((e) => `[${e.fileNumber}] ${e.lastName}, ${e.firstName}`)
+          .join('; ');
+        const extra = empsUsingScales.length > 5 ? ` y ${empsUsingScales.length - 5} más` : '';
+        const err = new Error(
+          `No es posible quitar la(s) nómina(s) [${scaleNames.join(', ')}] porque está(n) asignada(s) a ${empsUsingScales.length} colaborador(es) activo(s): ${sample}${extra}. Reasigná primero su nómina en Personal.`
+        );
+        err.status = 400;
+        throw err;
+      }
+    }
+  }
+
+  const nextPrimaryCatCode =
+    validated.categoryCodes !== undefined
+      ? (validated.categoryCodes[0] || null)
+      : (existing.categoryCode || null);
+
   const updated = await tenantPrisma.$transaction(async (tx) => {
     const upd = await tx.jobPosition.update({
       where: { id },
@@ -530,12 +761,40 @@ export async function updateJobPosition(tenantPrisma, id, data, actor = null) {
         ...(data.name !== undefined ? { name: data.name } : {}),
         ...(data.code !== undefined ? { code: data.code } : {}),
         ...(data.cctCode !== undefined ? { cctCode: data.cctCode || null } : {}),
-        ...(data.categoryCode !== undefined ? { categoryCode: data.categoryCode || null } : {}),
+        ...(validated.categoryCodes !== undefined ? { categoryCode: nextPrimaryCatCode } : {}),
         ...(data.positionCode !== undefined ? { positionCode: data.positionCode || null } : {}),
         ...(data.serviceTypeCode !== undefined ? { serviceTypeCode: data.serviceTypeCode || null } : {}),
         ...(data.activityCode !== undefined ? { activityCode: data.activityCode || '049' } : {}),
       },
     });
+
+    if (validated.categoryCodes !== undefined) {
+      await tx.jobPositionCategory.deleteMany({ where: { jobPositionId: id } });
+      if (validated.categoryCodes.length > 0) {
+        await tx.jobPositionCategory.createMany({
+          data: validated.categoryCodes.map((code) => ({
+            id: crypto.randomUUID(),
+            jobPositionId: id,
+            categoryCode: code,
+          })),
+          skipDuplicates: true,
+        });
+      }
+    }
+
+    if (validated.salaryScaleIds !== undefined) {
+      await tx.jobPositionSalaryScale.deleteMany({ where: { jobPositionId: id } });
+      if (validated.salaryScaleIds.length > 0) {
+        await tx.jobPositionSalaryScale.createMany({
+          data: validated.salaryScaleIds.map((scaleId) => ({
+            id: crypto.randomUUID(),
+            jobPositionId: id,
+            salaryScaleId: scaleId,
+          })),
+          skipDuplicates: true,
+        });
+      }
+    }
 
     const jobChanged =
       (existing.name || '') !== (upd.name || '') ||
@@ -562,10 +821,14 @@ export async function updateJobPosition(tenantPrisma, id, data, actor = null) {
       }
     }
 
-    return upd;
+    return tx.jobPosition.findFirst({
+      where: { id },
+      include: JOB_POSITION_INCLUDE,
+    });
   });
 
-  return hydrateJobPosition(updated);
+  const hydrated = await hydrateJobPosition(updated);
+  return serializeJobPosition(hydrated);
 }
 
 export async function deleteJobPosition(tenantPrisma, id) {

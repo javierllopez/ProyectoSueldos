@@ -88,17 +88,75 @@ export async function fetchArcaLookups({
   };
 }
 
+function extractJobPositionCategoryCodes(pos) {
+  const fromRel = Array.isArray(pos?.categories)
+    ? pos.categories
+        .map((c) => (typeof c === 'string' ? c : c?.categoryCode || c?.code))
+        .filter((v) => v !== null && v !== undefined && String(v).trim() !== '')
+        .map((v) => String(v).trim())
+    : [];
+  if (fromRel.length > 0) {
+    return Array.from(new Set(fromRel));
+  }
+  if (pos?.categoryCode && String(pos.categoryCode).trim() !== '') {
+    return [String(pos.categoryCode).trim()];
+  }
+  return [];
+}
+
+function normalizeJobPositionSalaryScales(pos) {
+  if (!Array.isArray(pos?.salaryScales)) return undefined;
+  const scales = pos.salaryScales
+    .map((rel) => rel?.salaryScale || rel)
+    .filter((s) => s && s.id && !s.deletedAt)
+    .map((s) => ({
+      id: s.id,
+      name: s.name,
+      code: s.code || null,
+      cctCode: s.cctCode || null,
+      amount: s.amount !== undefined && s.amount !== null ? Number(s.amount) : 0,
+      isInternOnly: Boolean(s.isInternOnly),
+      isDirectorOnly: Boolean(s.isDirectorOnly),
+    }));
+  const seen = new Set();
+  return scales.filter((s) => {
+    if (seen.has(s.id)) return false;
+    seen.add(s.id);
+    return true;
+  });
+}
+
 function attachJobPositionLookups(pos, lookups) {
   if (!pos) return null;
   const cct = pos.cctCode ? lookups.cctMap.get(pos.cctCode) || null : null;
-  const category = pos.categoryCode ? lookups.categoryMap.get(pos.categoryCode) || null : null;
+  const categoryCodes = extractJobPositionCategoryCodes(pos);
+  const categories = categoryCodes.map((code) => {
+    const found = lookups.categoryMap.get(code) || null;
+    return found
+      ? { code: found.code, name: found.name, cct: found.cct || null }
+      : { code, name: code, cct: null };
+  });
+  const primaryCategoryCode = pos.categoryCode || categoryCodes[0] || null;
+  const primaryCatObj = primaryCategoryCode ? lookups.categoryMap.get(primaryCategoryCode) || null : null;
   const arcaPosition = pos.positionCode ? lookups.positionMap.get(pos.positionCode) || null : null;
   const serviceType = pos.serviceTypeCode ? lookups.serviceTypeMap.get(pos.serviceTypeCode) || null : null;
+  const normalizedScales = normalizeJobPositionSalaryScales(pos);
 
   return {
     ...pos,
+    categoryCode: primaryCategoryCode,
+    categoryCodes,
+    categories,
+    ...(normalizedScales !== undefined
+      ? {
+          salaryScaleIds: normalizedScales.map((s) => s.id),
+          salaryScales: normalizedScales,
+        }
+      : {}),
     cct: cct ? { code: cct.code, name: cct.name, sector: cct.sector || null } : null,
-    category: category ? { code: category.code, name: category.name, cct: category.cct || null } : null,
+    category: primaryCatObj
+      ? { code: primaryCatObj.code, name: primaryCatObj.name, cct: primaryCatObj.cct || null }
+      : (categories[0] || null),
     arcaPosition: arcaPosition ? { code: arcaPosition.code, name: arcaPosition.name, groupName: arcaPosition.groupName || null } : null,
     serviceType: serviceType ? { code: serviceType.code, name: serviceType.name, regime: serviceType.regime || null } : null,
   };
@@ -106,9 +164,14 @@ function attachJobPositionLookups(pos, lookups) {
 
 export async function hydrateJobPositions(positions) {
   if (!Array.isArray(positions) || positions.length === 0) return positions || [];
+  const allCatCodes = [];
+  for (const p of positions) {
+    allCatCodes.push(...extractJobPositionCategoryCodes(p));
+    if (p?.categoryCode) allCatCodes.push(p.categoryCode);
+  }
   const lookups = await fetchArcaLookups({
     cctCodes: positions.map((p) => p?.cctCode),
-    categoryCodes: positions.map((p) => p?.categoryCode),
+    categoryCodes: allCatCodes,
     positionCodes: positions.map((p) => p?.positionCode),
     serviceTypeCodes: positions.map((p) => p?.serviceTypeCode),
   });
@@ -153,9 +216,11 @@ export async function hydrateEmployees(employees) {
   for (const emp of employees) {
     if (!emp) continue;
     if (emp.contractModalityCode) modalityCodes.push(emp.contractModalityCode);
+    if (emp.categoryCode) categoryCodes.push(emp.categoryCode);
     if (emp.jobPosition) {
       if (emp.jobPosition.cctCode) cctCodes.push(emp.jobPosition.cctCode);
       if (emp.jobPosition.categoryCode) categoryCodes.push(emp.jobPosition.categoryCode);
+      categoryCodes.push(...extractJobPositionCategoryCodes(emp.jobPosition));
       if (emp.jobPosition.positionCode) positionCodes.push(emp.jobPosition.positionCode);
       if (emp.jobPosition.serviceTypeCode) serviceTypeCodes.push(emp.jobPosition.serviceTypeCode);
     }
@@ -179,6 +244,11 @@ export async function hydrateEmployees(employees) {
       : null;
 
     const jobPosition = emp.jobPosition ? attachJobPositionLookups(emp.jobPosition, lookups) : emp.jobPosition;
+    const effCategoryCode = emp.categoryCode || jobPosition?.categoryCode || null;
+    const empCatObj = effCategoryCode ? lookups.categoryMap.get(effCategoryCode) || null : null;
+    const category = empCatObj
+      ? { code: empCatObj.code, name: empCatObj.name, cct: empCatObj.cct || null }
+      : (effCategoryCode ? { code: effCategoryCode, name: effCategoryCode, cct: null } : null);
 
     let salaryScale = emp.salaryScale;
     if (salaryScale) {
@@ -191,6 +261,8 @@ export async function hydrateEmployees(employees) {
 
     return {
       ...emp,
+      categoryCode: effCategoryCode,
+      category,
       contractModality,
       jobPosition,
       salaryScale,
@@ -206,23 +278,43 @@ export async function hydrateEmployee(employee) {
 
 export async function hydratePaySlips(slips) {
   if (!Array.isArray(slips) || slips.length === 0) return slips || [];
-  const jobPositions = slips.map((s) => s?.employee?.jobPosition).filter(Boolean);
-  if (jobPositions.length === 0) return slips;
+  const employees = slips.map((s) => s?.employee).filter(Boolean);
+  const jobPositions = employees.map((e) => e?.jobPosition).filter(Boolean);
+  if (employees.length === 0 && jobPositions.length === 0) return slips;
+
+  const catCodes = [];
+  for (const emp of employees) {
+    if (emp?.categoryCode) catCodes.push(emp.categoryCode);
+  }
+  for (const jp of jobPositions) {
+    if (jp?.categoryCode) catCodes.push(jp.categoryCode);
+    catCodes.push(...extractJobPositionCategoryCodes(jp));
+  }
 
   const lookups = await fetchArcaLookups({
     cctCodes: jobPositions.map((jp) => jp.cctCode),
-    categoryCodes: jobPositions.map((jp) => jp.categoryCode),
+    categoryCodes: catCodes,
     positionCodes: jobPositions.map((jp) => jp.positionCode),
     serviceTypeCodes: jobPositions.map((jp) => jp.serviceTypeCode),
   });
 
   return slips.map((slip) => {
-    if (!slip?.employee?.jobPosition) return slip;
+    if (!slip?.employee) return slip;
+    const jobPosition = slip.employee.jobPosition
+      ? attachJobPositionLookups(slip.employee.jobPosition, lookups)
+      : slip.employee.jobPosition;
+    const effCategoryCode = slip.employee.categoryCode || jobPosition?.categoryCode || null;
+    const empCatObj = effCategoryCode ? lookups.categoryMap.get(effCategoryCode) || null : null;
+    const category = empCatObj
+      ? { code: empCatObj.code, name: empCatObj.name, cct: empCatObj.cct || null }
+      : (effCategoryCode ? { code: effCategoryCode, name: effCategoryCode, cct: null } : null);
     return {
       ...slip,
       employee: {
         ...slip.employee,
-        jobPosition: attachJobPositionLookups(slip.employee.jobPosition, lookups),
+        categoryCode: effCategoryCode,
+        category,
+        jobPosition,
       },
     };
   });

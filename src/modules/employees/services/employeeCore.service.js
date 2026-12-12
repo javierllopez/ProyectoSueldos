@@ -77,6 +77,7 @@ export async function listEmployees(tenantPrisma, { page = 1, limit = 50, search
         terminationReason: true,
         departmentId: true,
         jobPositionId: true,
+        categoryCode: true,
         healthInsuranceId: true,
         unionId: true,
         mutualId: true,
@@ -106,6 +107,10 @@ export async function listEmployees(tenantPrisma, { page = 1, limit = 50, search
             categoryCode: true,
             positionCode: true,
             serviceTypeCode: true,
+            categories: {
+              select: { categoryCode: true },
+              orderBy: { createdAt: 'asc' },
+            },
           },
         },
         healthInsurance: { select: { id: true, name: true, code: true } },
@@ -142,7 +147,28 @@ export async function getEmployeeById(tenantPrisma, employeeId) {
     where: { id: employeeId, deletedAt: null },
     include: {
       department: true,
-      jobPosition: true,
+      jobPosition: {
+        include: {
+          categories: { orderBy: { createdAt: 'asc' } },
+          salaryScales: {
+            where: { salaryScale: { deletedAt: null } },
+            include: {
+              salaryScale: {
+                select: {
+                  id: true,
+                  name: true,
+                  code: true,
+                  cctCode: true,
+                  amount: true,
+                  isInternOnly: true,
+                  isDirectorOnly: true,
+                },
+              },
+            },
+            orderBy: { createdAt: 'asc' },
+          },
+        },
+      },
       healthInsurance: true,
       union: true,
       mutual: true,
@@ -367,11 +393,80 @@ export async function syncAffiliationConcepts(tenantPrisma, employeeId, { unionI
   }
 }
 
+const EMPLOYEE_JOB_POSITION_INCLUDE = {
+  categories: { orderBy: { createdAt: 'asc' } },
+  salaryScales: {
+    where: { salaryScale: { deletedAt: null } },
+    include: {
+      salaryScale: {
+        select: {
+          id: true,
+          name: true,
+          code: true,
+          cctCode: true,
+          amount: true,
+          isInternOnly: true,
+          isDirectorOnly: true,
+        },
+      },
+    },
+    orderBy: { createdAt: 'asc' },
+  },
+};
+
+function getAllowedJobCategoryCodes(jobPosition) {
+  const fromRel = Array.isArray(jobPosition?.categories)
+    ? jobPosition.categories.map((c) => c.categoryCode || c.code).filter(Boolean)
+    : [];
+  if (fromRel.length > 0) return Array.from(new Set(fromRel));
+  if (jobPosition?.categoryCode) return [String(jobPosition.categoryCode).trim()];
+  return [];
+}
+
+function resolveAndValidateEmployeeCategory(rawCategoryCode, jobPosition) {
+  const allowedCodes = getAllowedJobCategoryCodes(jobPosition);
+  const requested = rawCategoryCode !== undefined && rawCategoryCode !== null && String(rawCategoryCode).trim() !== ''
+    ? String(rawCategoryCode).trim()
+    : null;
+
+  if (allowedCodes.length === 0) {
+    if (requested) {
+      const err = new Error(
+        `El puesto "${jobPosition?.name || 'seleccionado'}" no tiene categorías profesionales asignadas. Asigná categorías al puesto antes de informar "${requested}".`
+      );
+      err.status = 400;
+      throw err;
+    }
+    return null;
+  }
+
+  if (!requested) {
+    if (allowedCodes.length === 1) {
+      return allowedCodes[0];
+    }
+    const err = new Error(
+      `El puesto "${jobPosition?.name || 'seleccionado'}" tiene múltiples categorías profesionales habilitadas (${allowedCodes.length}); debés seleccionar una categoría para el colaborador.`
+    );
+    err.status = 400;
+    throw err;
+  }
+
+  const matched = allowedCodes.find((c) => c.toLowerCase() === requested.toLowerCase());
+  if (!matched) {
+    const err = new Error(
+      `La categoría profesional "${requested}" no pertenece a las categorías habilitadas del puesto "${jobPosition?.name || 'seleccionado'}".`
+    );
+    err.status = 400;
+    throw err;
+  }
+  return matched;
+}
+
 /**
  * Verifica que la nómina asignada sea compatible con la modalidad de contrato
- * y con el Convenio Colectivo de Trabajo (CCT) del puesto laboral.
+ * y con las nóminas/CCT configuradas para el puesto laboral (Decisiones 1A y 3A).
  */
-function assertSalaryScaleCompatibility(scale, { isInternModality, isDirectorModality, jobCctCode }) {
+function assertSalaryScaleCompatibility(scale, { isInternModality, isDirectorModality, jobPosition }) {
   if (!scale) return;
   if (isInternModality && !scale.isInternOnly) {
     const err = new Error('Para colaboradores bajo el régimen de pasantías (modalidad 27 o 51), la nómina asignada debe ser exclusiva para pasantes (Ley 26.427).');
@@ -393,6 +488,38 @@ function assertSalaryScaleCompatibility(scale, { isInternModality, isDirectorMod
     err.status = 400;
     throw err;
   }
+
+  const assignedScales = Array.isArray(jobPosition?.salaryScales)
+    ? jobPosition.salaryScales.map((rel) => rel?.salaryScale || rel).filter((s) => s && s.id)
+    : [];
+
+  if (assignedScales.length > 0) {
+    if (isInternModality || isDirectorModality) {
+      const assignedForMod = assignedScales.filter((s) =>
+        isDirectorModality ? Boolean(s.isDirectorOnly) : Boolean(s.isInternOnly)
+      );
+      if (assignedForMod.length > 0 && !assignedForMod.some((s) => s.id === scale.id)) {
+        const err = new Error(
+          `La nómina seleccionada (${scale.name}) no está asignada al puesto "${jobPosition?.name || ''}" para esta modalidad contractual.`
+        );
+        err.status = 400;
+        throw err;
+      }
+      return;
+    }
+
+    if (!assignedScales.some((s) => s.id === scale.id)) {
+      const err = new Error(
+        `La nómina seleccionada (${scale.name}) no pertenece a las nóminas habilitadas para el puesto de trabajo "${jobPosition?.name || ''}".`
+      );
+      err.status = 400;
+      throw err;
+    }
+    return;
+  }
+
+  // Fallback Opción 1A: puesto existente sin nóminas asignadas -> validar por CCT del puesto
+  const jobCctCode = jobPosition?.cctCode || null;
   if (!scale.isInternOnly && !scale.isDirectorOnly && scale.cctCode && jobCctCode && scale.cctCode !== jobCctCode) {
     const err = new Error(
       `La nómina seleccionada (${scale.name}) pertenece al convenio "${scale.cctCode}" y no coincide con el convenio "${jobCctCode}" asignado al puesto de trabajo.`
@@ -442,15 +569,18 @@ export async function createEmployee(tenantPrisma, employeeData, actor = null) {
     throw error;
   }
 
-  // Validar existencia de Puesto
+  // Validar existencia de Puesto (con categorías y nóminas habilitadas)
   const jobPosition = await tenantPrisma.jobPosition.findFirst({
     where: { id: employeeData.jobPositionId, deletedAt: null },
+    include: EMPLOYEE_JOB_POSITION_INCLUDE,
   });
   if (!jobPosition) {
     const error = new Error('El puesto de trabajo seleccionado no existe');
     error.status = 400;
     throw error;
   }
+
+  const resolvedCategoryCode = resolveAndValidateEmployeeCategory(employeeData.categoryCode, jobPosition);
 
   // Validar existencia de Obra Social
   const healthInsurance = await tenantPrisma.healthInsurance.findFirst({
@@ -526,15 +656,18 @@ export async function createEmployee(tenantPrisma, employeeData, actor = null) {
     const scale = await tenantPrisma.salaryScale.findFirst({
       where: { id: scaleId, deletedAt: null },
     });
-    if (scale) {
-      assertSalaryScaleCompatibility(scale, {
-        isInternModality,
-        isDirectorModality,
-        jobCctCode: jobPosition?.cctCode || null,
-      });
-      assignedScale = scale;
-      assignedBasicSalary = Number(scale.amount);
+    if (!scale) {
+      const error = new Error('La nómina seleccionada no existe o fue dada de baja');
+      error.status = 400;
+      throw error;
     }
+    assertSalaryScaleCompatibility(scale, {
+      isInternModality,
+      isDirectorModality,
+      jobPosition,
+    });
+    assignedScale = scale;
+    assignedBasicSalary = Number(scale.amount);
   }
 
   let normalizedCbu = null;
@@ -610,6 +743,7 @@ export async function createEmployee(tenantPrisma, employeeData, actor = null) {
       terminationReason: employeeData.terminationReason ? employeeData.terminationReason.trim() : null,
       departmentId: employeeData.departmentId,
       jobPositionId: employeeData.jobPositionId,
+      categoryCode: resolvedCategoryCode,
       healthInsuranceId: employeeData.healthInsuranceId,
       unionId: employeeData.unionId ? employeeData.unionId.trim() : null,
       mutualId: employeeData.mutualId ? employeeData.mutualId.trim() : null,
@@ -630,7 +764,7 @@ export async function createEmployee(tenantPrisma, employeeData, actor = null) {
     },
     include: {
       department: true,
-      jobPosition: true,
+      jobPosition: { include: EMPLOYEE_JOB_POSITION_INCLUDE },
       healthInsurance: true,
       union: true,
       mutual: true,
@@ -826,16 +960,24 @@ export async function updateEmployee(tenantPrisma, employeeId, data, actor = nul
     updatePayload.departmentId = data.departmentId;
   }
   
-  let resolvedJobCctCode = current.jobPosition?.cctCode || null;
+  let targetJobPosition = current.jobPosition || null;
   if (data.jobPositionId !== undefined) {
-    const job = await tenantPrisma.jobPosition.findFirst({ where: { id: data.jobPositionId, deletedAt: null } });
+    const job = await tenantPrisma.jobPosition.findFirst({
+      where: { id: data.jobPositionId, deletedAt: null },
+      include: EMPLOYEE_JOB_POSITION_INCLUDE,
+    });
     if (!job) {
       const error = new Error('El puesto de trabajo seleccionado no existe');
       error.status = 400;
       throw error;
     }
     updatePayload.jobPositionId = data.jobPositionId;
-    resolvedJobCctCode = job.cctCode || null;
+    targetJobPosition = job;
+  }
+
+  if (data.categoryCode !== undefined || data.jobPositionId !== undefined) {
+    const rawCatInput = data.categoryCode !== undefined ? data.categoryCode : current.categoryCode;
+    updatePayload.categoryCode = resolveAndValidateEmployeeCategory(rawCatInput, targetJobPosition);
   }
   
   if (data.healthInsuranceId !== undefined) {
@@ -895,15 +1037,18 @@ export async function updateEmployee(tenantPrisma, employeeId, data, actor = nul
       const scale = await tenantPrisma.salaryScale.findFirst({
         where: { id: updatePayload.salaryScaleId, deletedAt: null },
       });
-      if (scale) {
-        assertSalaryScaleCompatibility(scale, {
-          isInternModality,
-          isDirectorModality,
-          jobCctCode: resolvedJobCctCode,
-        });
-        updatePayload.basicSalary = Number(scale.amount);
-        targetScaleObj = scale;
+      if (!scale) {
+        const error = new Error('La nómina seleccionada no existe o fue dada de baja');
+        error.status = 400;
+        throw error;
       }
+      assertSalaryScaleCompatibility(scale, {
+        isInternModality,
+        isDirectorModality,
+        jobPosition: targetJobPosition,
+      });
+      updatePayload.basicSalary = Number(scale.amount);
+      targetScaleObj = scale;
     } else {
       targetScaleObj = null;
     }
@@ -918,7 +1063,7 @@ export async function updateEmployee(tenantPrisma, employeeId, data, actor = nul
       assertSalaryScaleCompatibility(scale, {
         isInternModality,
         isDirectorModality,
-        jobCctCode: resolvedJobCctCode,
+        jobPosition: targetJobPosition,
       });
       targetScaleObj = scale;
     }
@@ -1036,7 +1181,7 @@ export async function updateEmployee(tenantPrisma, employeeId, data, actor = nul
       data: updatePayload,
       include: {
         department: true,
-        jobPosition: true,
+        jobPosition: { include: EMPLOYEE_JOB_POSITION_INCLUDE },
         healthInsurance: true,
         union: true,
         mutual: true,
@@ -1199,7 +1344,17 @@ export async function importEmployees(tenantPrisma, employees, actor = null) {
     }),
     tenantPrisma.jobPosition.findMany({
       where: { deletedAt: null },
-      select: { id: true, code: true, name: true, cctCode: true, categoryCode: true },
+      select: {
+        id: true,
+        code: true,
+        name: true,
+        cctCode: true,
+        categoryCode: true,
+        categories: {
+          select: { categoryCode: true },
+          orderBy: { createdAt: 'asc' },
+        },
+      },
     }),
     tenantPrisma.healthInsurance.findMany({
       where: { deletedAt: null },
@@ -1228,7 +1383,9 @@ export async function importEmployees(tenantPrisma, employees, actor = null) {
   }
 
   const jobMap = new Map();
+  const importJobById = new Map();
   for (const j of jobPositions) {
+    importJobById.set(j.id, j);
     if (j.code) jobMap.set(j.code.trim().toLowerCase(), j.id);
     if (j.name) jobMap.set(j.name.trim().toLowerCase(), j.id);
   }
@@ -1410,6 +1567,14 @@ export async function importEmployees(tenantPrisma, employees, actor = null) {
       skipped.push({ fileNumber, name: labelName, reason: `El puesto de trabajo "${rawJob}" no existe en el sistema (código o denominación)` });
       continue;
     }
+    const targetImportJob = importJobById.get(jobPositionId);
+    let importCategoryCode = null;
+    try {
+      importCategoryCode = resolveAndValidateEmployeeCategory(item.categoryCode, targetImportJob);
+    } catch (catErr) {
+      skipped.push({ fileNumber, name: labelName, reason: catErr.message });
+      continue;
+    }
 
     if (!rawHi) {
       skipped.push({ fileNumber, name: labelName, reason: 'La obra social es obligatoria' });
@@ -1547,6 +1712,7 @@ export async function importEmployees(tenantPrisma, employees, actor = null) {
       terminationReason,
       departmentId,
       jobPositionId,
+      categoryCode: importCategoryCode,
       healthInsuranceId,
       unionId,
       mutualId,
@@ -1581,7 +1747,7 @@ export async function importEmployees(tenantPrisma, employees, actor = null) {
             jobPositionId: emp.jobPositionId || null,
             jobPositionName: job?.name || null,
             cctCode: job?.cctCode || null,
-            categoryCode: job?.categoryCode || null,
+            categoryCode: emp.categoryCode || job?.categoryCode || null,
             basicSalary: 0,
             isPartTime: false,
             partTimePercentage: 100,

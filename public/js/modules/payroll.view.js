@@ -1,6 +1,6 @@
-import { registerPayrollPeriodsCalcMethods } from './payroll/periodsAndCalculation.js?v=payroll-5.13';
-import { registerPayrollNoveltiesMethods } from './payroll/noveltiesAndBatch.js?v=payroll-5.9';
-import { registerPayrollSlipsMethods } from './payroll/paySlipsAndPrint.js?v=payroll-5.11';
+import { registerPayrollPeriodsCalcMethods } from './payroll/periodsAndCalculation.js?v=payroll-5.15';
+import { registerPayrollNoveltiesMethods } from './payroll/noveltiesAndBatch.js?v=payroll-5.10';
+import { registerPayrollSlipsMethods } from './payroll/paySlipsAndPrint.js?v=payroll-5.13';
 import { registerPayrollLsdMethods } from './payroll/lsdExportUi.js?v=payroll-5.11';
 import { registerFinalSettlementAssistantMethods } from './payroll/finalSettlementAssistant.js?v=payroll-5.6';
 import { registerRetroactiveSettlementMethods } from './payroll/retroactiveSettlements.js?v=payroll-5.6';

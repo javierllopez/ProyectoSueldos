@@ -537,14 +537,13 @@
 }
 
 /* ==========================================================================
-   4. BOTONERÍA PREMIUM DE PERSONAL (Áreas de Clic >= 44x44px)
+   4. BOTONERÍA PREMIUM DE PERSONAL (Reglas de tamaño centralizadas en buttons.css)
    ========================================================================== */
 .btn-pers-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--pers-space-8);
-  min-height: 44px;
   padding: var(--pers-space-8) var(--pers-space-16);
   background: linear-gradient(135deg, var(--pers-emerald-600) 0%, var(--pers-forest-700) 100%);
   color: var(--pers-white) !important;
@@ -577,7 +576,6 @@
   align-items: center;
   justify-content: center;
   gap: var(--pers-space-8);
-  min-height: 44px;
   padding: var(--pers-space-8) var(--pers-space-16);
   background: transparent;
   color: var(--pers-forest-800) !important;
@@ -603,12 +601,8 @@
   outline-offset: 2px;
 }
 
-/* Botones Icono (44x44px exactos para cumplir a11y) */
+/* Botones Icono (32px en toolbars, 28px en filas vía buttons.css) */
 .btn-pers-icon {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
   padding: 0;
   display: inline-flex;
   align-items: center;
@@ -619,7 +613,7 @@
   color: var(--pers-slate-700);
   cursor: pointer;
   transition: all 0.15s ease;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .btn-pers-icon:hover {
@@ -633,22 +627,18 @@
   outline-offset: 2px;
 }
 
-/* Botones de Acción en Tablas (44x44px con Feedback de Color) */
+/* Botones de Acción en Tablas (28x28px Crisp Surface vía buttons.css) */
 .pers-action-btn {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--pers-radius-8);
+  border-radius: 6px;
   border: 1px solid var(--pers-border-light);
   background: var(--pers-white);
   cursor: pointer;
   transition: all 0.15s ease;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .pers-action-btn-edit {
@@ -955,8 +945,6 @@
   border-color: var(--pers-forest-700) !important;
   color: var(--pers-white) !important;
   font-weight: 600 !important;
-  min-height: 44px;
-  padding: var(--pers-space-8) var(--pers-space-16);
   border-radius: var(--pers-radius-8);
   box-shadow: 0 2px 6px rgba(6, 78, 59, 0.2);
   transition: all 0.15s ease-in-out;
@@ -976,8 +964,6 @@
   border-color: var(--pers-emerald-600) !important;
   background: transparent !important;
   font-weight: 600 !important;
-  min-height: 44px;
-  padding: var(--pers-space-8) var(--pers-space-16);
   border-radius: var(--pers-radius-8);
 }
 
@@ -1059,27 +1045,12 @@
   font-weight: 700;
 }
 
-/* Reglas Estrictas de Áreas de Clic >= 44x44px para todo elemento en Personal */
-#view-employees .btn,
-#view-employees .btn-sm,
-#view-employees .btn-icon,
+/* Reglas de altura en campos de Personal (botones delegados a buttons.css) */
 #view-employees .form-control,
 #view-employees .form-select,
 #view-employees .page-link {
-  min-height: 44px !important;
+  min-height: 36px;
   box-sizing: border-box;
-}
-
-#view-employees .btn-icon,
-#view-employees .btn-sm.btn-icon {
-  width: 44px !important;
-  min-width: 44px !important;
-  height: 44px !important;
-  min-height: 44px !important;
-  padding: 0 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
 }
 
 #view-employees table td {
@@ -1096,6 +1067,20 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+}
+
+#view-employees .table-work-shifts-compact {
+  width: 100%;
+  table-layout: fixed;
+}
+
+#view-employees .table-work-shifts-compact th,
+#view-employees .table-work-shifts-compact td {
+  padding: 8px 8px;
+}
+
+#view-employees .table-work-shifts-compact td {
+  overflow: hidden;
 }
 
 

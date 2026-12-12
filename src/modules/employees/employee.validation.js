@@ -57,6 +57,7 @@ export const createEmployeeBaseSchema = z.object({
   // Relaciones Obligatorias
   departmentId: z.string({ required_error: 'El sector es obligatorio' }).min(1, 'Debes seleccionar un sector'),
   jobPositionId: z.string({ required_error: 'El puesto de trabajo es obligatorio' }).min(1, 'Debes seleccionar un puesto de trabajo'),
+  categoryCode: z.string().trim().max(50).nullable().optional().or(z.literal('')),
   healthInsuranceId: z.string({ required_error: 'La obra social es obligatoria' }).min(1, 'Debes seleccionar una obra social'),
 
   // Relaciones Opcionales

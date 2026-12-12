@@ -29,6 +29,8 @@ export const createJobPositionSchema = z.object({
   code: z.string().max(50, 'El código no puede exceder los 50 caracteres').trim().nullable().optional(),
   cctCode: z.string().max(50, 'El código de convenio no puede exceder los 50 caracteres').trim().nullable().optional(),
   categoryCode: z.string().max(50, 'El código de categoría no puede exceder los 50 caracteres').trim().nullable().optional(),
+  categoryCodes: z.array(z.string().trim().min(1).max(50)).optional(),
+  salaryScaleIds: z.array(z.string().trim().min(1).max(191)).optional(),
   positionCode: z.string().max(50, 'El código de puesto ARCA no puede exceder los 50 caracteres').trim().nullable().optional(),
   serviceTypeCode: z.string().max(50, 'El código de tipo de servicio no puede exceder los 50 caracteres').trim().nullable().optional(),
   activityCode: z.string().max(10, 'El código de actividad no puede exceder los 10 caracteres').trim().nullable().optional(),

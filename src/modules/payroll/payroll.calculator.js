@@ -848,7 +848,7 @@ export function calculateEmployeePayroll({
     ANTIGUEDAD_MESES: seniority.months,
     DIAS_TRABAJADOS: workedDays,
     HORAS_TRABAJADAS: workedHours,
-    CATEGORIA: employee.jobPosition?.categoryCode || employee.jobPosition?.name || '',
+    CATEGORIA: employee.categoryCode || employee.jobPosition?.categoryCode || employee.jobPosition?.name || '',
     PUESTO: employee.jobPosition?.code || '',
     // Aislamiento estricto de conceptos base por modalidad contractual:
     // SU1000 (Sueldo Básico CCT): solo aplica a empleados en relación de dependencia bajo CCT/LCT

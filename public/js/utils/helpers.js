@@ -475,33 +475,104 @@ function initSearchableSelect(selectOrId, customOptions = {}) {
     return el.tomselect;
   }
 
+  const modalEl = el.closest('.modal');
+  const useBodyDropdown = Boolean(modalEl && customOptions.dropdownParent === undefined);
+
   const config = {
     create: false,
     maxOptions: 1000,
     allowEmptyOption: true,
     copyClassesToDropdown: false,
     sortField: false,
+    ...(useBodyDropdown ? { dropdownParent: 'body' } : {}),
     ...customOptions,
   };
 
   try {
     const ts = new window.TomSelect(el, config);
-    ts.on('dropdown_open', (dropdown) => {
-      if (!dropdown) return;
-      const scrollParent = dropdown.closest('.modal-body') || dropdown.closest('.tab-pane');
+    const scrollParent = el.closest('.modal-body') || el.closest('.tab-pane');
+
+    const repositionDropdown = () => {
+      const dropdown = ts.dropdown;
+      if (!ts.isOpen || !dropdown || !ts.control) return;
+      const ctrlRect = ts.control.getBoundingClientRect();
+      if (ctrlRect.width === 0 && ctrlRect.height === 0) return;
+
       if (scrollParent) {
-        requestAnimationFrame(() => {
-          const dropdownRect = dropdown.getBoundingClientRect();
-          const parentRect = scrollParent.getBoundingClientRect();
-          if (dropdownRect.bottom > parentRect.bottom) {
-            scrollParent.scrollBy({
-              top: dropdownRect.bottom - parentRect.bottom + 24,
-              behavior: 'smooth',
-            });
-          }
-        });
+        const parentRect = scrollParent.getBoundingClientRect();
+        if (ctrlRect.bottom < parentRect.top || ctrlRect.top > parentRect.bottom) {
+          ts.close();
+          return;
+        }
       }
+
+      if (ts.settings.dropdownParent === 'body') {
+        const margin = 12;
+        const maxAllowedW = Math.max(220, Math.min(460, window.innerWidth - margin * 2));
+        dropdown.style.minWidth = `${Math.round(ctrlRect.width)}px`;
+        dropdown.style.width = 'max-content';
+        dropdown.style.maxWidth = `${maxAllowedW}px`;
+
+        const dropRect = dropdown.getBoundingClientRect();
+        const rawLeft = ctrlRect.left + window.scrollX;
+        const maxLeft = window.scrollX + window.innerWidth - dropRect.width - margin;
+        const clampedLeft = Math.max(window.scrollX + margin, Math.min(rawLeft, maxLeft));
+        dropdown.style.left = `${Math.round(clampedLeft)}px`;
+
+        const spaceBelow = window.innerHeight - ctrlRect.bottom - margin;
+        const spaceAbove = ctrlRect.top - margin;
+        const openUpward = spaceBelow < 180 && spaceAbove > spaceBelow;
+        const contentEl = dropdown.querySelector('.ts-dropdown-content');
+        if (contentEl) {
+          const avail = openUpward ? spaceAbove : spaceBelow;
+          const clampedMaxH = Math.max(120, Math.min(260, Math.floor(avail - 10)));
+          contentEl.style.maxHeight = `${clampedMaxH}px`;
+        }
+
+        if (openUpward) {
+          const dropH = dropdown.offsetHeight || 200;
+          const topPos = Math.max(window.scrollY + margin, ctrlRect.top + window.scrollY - dropH - 4);
+          dropdown.style.top = `${Math.round(topPos)}px`;
+          dropdown.classList.add('ts-dropdown-upward');
+        } else {
+          dropdown.style.top = `${Math.round(ctrlRect.bottom + window.scrollY + 2)}px`;
+          dropdown.classList.remove('ts-dropdown-upward');
+        }
+      } else if (scrollParent) {
+        const dropdownRect = dropdown.getBoundingClientRect();
+        const parentRect = scrollParent.getBoundingClientRect();
+        if (dropdownRect.bottom > parentRect.bottom) {
+          scrollParent.scrollBy({
+            top: dropdownRect.bottom - parentRect.bottom + 24,
+            behavior: 'smooth',
+          });
+        }
+      }
+    };
+
+    const origPositionDropdown = ts.positionDropdown.bind(ts);
+    ts.positionDropdown = () => {
+      origPositionDropdown();
+      repositionDropdown();
+    };
+
+    const onScrollReposition = () => repositionDropdown();
+    const onModalHide = () => ts.close();
+
+    const detachListeners = () => {
+      if (scrollParent) scrollParent.removeEventListener('scroll', onScrollReposition);
+      if (modalEl) modalEl.removeEventListener('hide.bs.modal', onModalHide);
+    };
+
+    ts.on('dropdown_open', () => {
+      detachListeners();
+      if (scrollParent) scrollParent.addEventListener('scroll', onScrollReposition, { passive: true });
+      if (modalEl) modalEl.addEventListener('hide.bs.modal', onModalHide);
+      requestAnimationFrame(() => repositionDropdown());
     });
+
+    ts.on('dropdown_close', detachListeners);
+    ts.on('destroy', detachListeners);
     return ts;
   } catch (err) {
     console.warn('Error al inicializar TomSelect en', el, err);

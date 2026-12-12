@@ -163,7 +163,7 @@
   height: 100% !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
-  padding: 24px 8px 64px 8px !important;
+  padding: 24px 24px 64px 24px !important;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
 }
@@ -736,17 +736,16 @@
 }
 
 /* ==========================================================================
-   DESBLOQUEO DE SCROLL FLUIDO PARA VISTA INICIO
+   DESBLOQUEO DE SCROLL FLUIDO PARA VISTA INICIO (FULL-BLEED SIN BRECHA INFERIOR)
    ========================================================================== */
 #view-dashboard.app-view:not(.d-none) {
-  overflow-y: auto !important;
-  display: block !important;
-  flex: 1 1 auto !important;
-  height: auto !important;
-  max-height: calc(100vh - 128px) !important;
-  padding-bottom: 64px !important;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  padding: 0 !important;
 }
 
 #view-dashboard.app-view:not(.d-none)::-webkit-scrollbar {

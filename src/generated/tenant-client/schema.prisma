@@ -63,13 +63,44 @@ model JobPosition {
   updatedAt       DateTime  @updatedAt @map("updated_at")
   deletedAt       DateTime? @map("deleted_at")
 
-  employees Employee[]
+  employees    Employee[]
+  categories   JobPositionCategory[]
+  salaryScales JobPositionSalaryScale[]
 
   @@index([cctCode])
   @@index([categoryCode])
   @@index([positionCode])
   @@index([serviceTypeCode])
   @@map("job_positions")
+}
+
+model JobPositionCategory {
+  id            String   @id @default(uuid())
+  jobPositionId String   @map("job_position_id")
+  categoryCode  String   @map("category_code") @db.VarChar(50)
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  jobPosition JobPosition @relation(fields: [jobPositionId], references: [id], onDelete: Cascade)
+
+  @@unique([jobPositionId, categoryCode], map: "uniq_job_pos_category")
+  @@index([jobPositionId])
+  @@index([categoryCode])
+  @@map("job_position_categories")
+}
+
+model JobPositionSalaryScale {
+  id            String   @id @default(uuid())
+  jobPositionId String   @map("job_position_id")
+  salaryScaleId String   @map("salary_scale_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  jobPosition JobPosition @relation(fields: [jobPositionId], references: [id], onDelete: Cascade)
+  salaryScale SalaryScale @relation(fields: [salaryScaleId], references: [id], onDelete: Cascade)
+
+  @@unique([jobPositionId, salaryScaleId], map: "uniq_job_pos_salary_scale")
+  @@index([jobPositionId])
+  @@index([salaryScaleId])
+  @@map("job_position_salary_scales")
 }
 
 model WorkShift {
@@ -225,6 +256,7 @@ model Employee {
   // Claves Foráneas
   departmentId         String? @map("department_id")
   jobPositionId        String? @map("job_position_id")
+  categoryCode         String? @map("category_code") @db.VarChar(50)
   healthInsuranceId    String? @map("health_insurance_id")
   unionId              String? @map("union_id")
   mutualId             String? @map("mutual_id")
@@ -272,6 +304,7 @@ model Employee {
 
   @@index([departmentId])
   @@index([jobPositionId])
+  @@index([categoryCode])
   @@index([healthInsuranceId])
   @@index([unionId])
   @@index([mutualId])
@@ -351,8 +384,9 @@ model SalaryScale {
   updatedAt      DateTime  @updatedAt @map("updated_at")
   deletedAt      DateTime? @map("deleted_at")
 
-  employees Employee[]
-  periods   SalaryScalePeriod[]
+  employees    Employee[]
+  periods      SalaryScalePeriod[]
+  jobPositions JobPositionSalaryScale[]
 
   @@index([cctCode])
   @@map("salary_scales")

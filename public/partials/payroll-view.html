@@ -342,16 +342,14 @@
                         <div class="spinner-border text-primary" role="status"></div>
                       </div>
                       <div class="table-responsive">
-                        <table class="table table-vcenter card-table table-hover">
+                        <table class="table table-vcenter card-table table-hover table-scales-compact">
                           <thead>
                             <tr>
                               <th>Nómina / Denominación</th>
-                              <th style="width: 110px;">Código</th>
-                              <th style="width: 210px;">Convenio (CCT)</th>
-                              <th>Descripción</th>
-                              <th class="text-end text-nowrap" style="width: 150px;">Sueldo Básico ($)</th>
-                              <th class="text-center" style="width: 135px;">Colaboradores</th>
-                              <th class="w-1 text-end">Acciones</th>
+                              <th style="width: 185px;">Convenio (CCT)</th>
+                              <th class="text-end text-nowrap" style="width: 148px;">Sueldo Básico ($)</th>
+                              <th class="text-center" style="width: 82px;">Personal</th>
+                              <th class="text-end" style="width: 82px;">Acciones</th>
                             </tr>
                           </thead>
                           <tbody id="payroll-scales-table-body">
@@ -1251,7 +1249,7 @@
                             y calculará los recibos de sueldo para todos los colaboradores activos de la empresa.
                           </p>
                           <div class="d-flex justify-content-center gap-3">
-                            <button type="button" class="btn btn-payroll btn-lg px-5" id="btn-settlement-calc-all"
+                            <button type="button" class="btn btn-payroll" id="btn-settlement-calc-all"
                               disabled>
                               <i class="ti ti-calculator me-2"></i> Iniciar Liquidación General
                             </button>
@@ -1475,14 +1473,14 @@
                     <div class="card shadow-xs mb-3 card-payroll-accent">
                       <div class="card-body py-3">
                         <div class="row g-2 align-items-center">
-                          <div class="col-md-2">
+                          <div class="col-md">
                             <div class="input-icon">
                               <span class="input-icon-addon"><i class="ti ti-search text-primary"></i></span>
                               <input type="text" id="concepts-search-input" class="form-control"
                                 placeholder="Buscar código o ARCA..." />
                             </div>
                           </div>
-                          <div class="col-md-2">
+                          <div class="col-md">
                             <select id="concepts-type-filter" class="form-select">
                               <option value="ALL">Todos los Tipos</option>
                               <option value="REMUNERATIVE">Remunerativo</option>
@@ -1491,7 +1489,7 @@
                               <option value="AUXILIARY">Auxiliar de Cálculo</option>
                             </select>
                           </div>
-                          <div class="col-md-2">
+                          <div class="col-md">
                             <select id="concepts-period-type-filter" class="form-select">
                               <option value="ALL">Todas las Liquidaciones</option>
                               <option value="MONTHLY">Mensual</option>
@@ -1504,14 +1502,14 @@
                               <option value="FINAL">Liquidación Final</option>
                             </select>
                           </div>
-                          <div class="col-md-2">
+                          <div class="col-md">
                             <select id="concepts-persistent-filter" class="form-select">
                               <option value="ALL">Toda Persistencia</option>
                               <option value="true">Persistentes</option>
                               <option value="false">No Persistentes</option>
                             </select>
                           </div>
-                          <div class="col-md-2">
+                          <div class="col-md">
                             <select id="concepts-income-tax-filter" class="form-select" title="Filtrar por tratamiento en Ganancias 4ta Categoría">
                               <option value="ALL">Todo Ganancias 4ta</option>
                               <option value="GRAVADO_HABITUAL">Gravado Habitual</option>
@@ -1522,8 +1520,8 @@
                               <option value="NO_COMPUTABLE_GANANCIAS">No Computable</option>
                             </select>
                           </div>
-                          <div class="col-md-2 d-flex justify-content-end gap-1">
-                            <button type="button" class="btn btn-outline-primary text-nowrap"
+                          <div class="col-md-auto d-flex align-items-center justify-content-end gap-2 flex-nowrap">
+                            <button type="button" class="btn btn-outline-payroll text-nowrap"
                               id="btn-open-mass-assign-concept" title="Asignación Masiva de Concepto a Nómina">
                               <i class="ti ti-users-plus me-1"></i> Asignar
                             </button>
@@ -1542,19 +1540,18 @@
                         <div class="spinner-border text-primary" role="status"></div>
                       </div>
                       <div class="table-responsive">
-                        <table class="table table-vcenter card-table table-hover">
+                        <table class="table table-vcenter card-table table-hover table-concepts-compact">
                           <thead>
                             <tr>
-                              <th style="width: 80px;">Código</th>
+                              <th style="width: 66px;">Código</th>
                               <th>Denominación</th>
-                              <th>Tipo</th>
-                              <th>Ganancias 4ta</th>
-                              <th>Alcance</th>
-                              <th>Liquidación</th>
-                              <th>Persistencia</th>
-                              <th>Cálculo</th>
-                              <th class="text-center">Estado</th>
-                              <th class="w-1 text-end">Acciones</th>
+                              <th style="width: 118px;">Tipo</th>
+                              <th style="width: 90px;">Alcance</th>
+                              <th style="width: 92px;">Liquidación</th>
+                              <th style="width: 106px;">Persistencia</th>
+                              <th style="width: 84px;">Cálculo</th>
+                              <th class="text-center" style="width: 66px;">Estado</th>
+                              <th class="text-end" style="width: 78px;">Acciones</th>
                             </tr>
                           </thead>
                           <tbody id="concepts-table-body">
@@ -1753,7 +1750,7 @@
                           </div>
                           <div class="col-lg-4 col-md-7 d-flex align-items-center justify-content-md-end gap-2 flex-nowrap">
                             <span class="badge bg-indigo-lt text-nowrap" id="settlement-types-summary-badge">0 tipos</span>
-                            <button type="button" class="btn btn-primary btn-sm text-nowrap" id="btn-open-new-settlement-type">
+                            <button type="button" class="btn btn-payroll btn-sm text-nowrap" id="btn-open-new-settlement-type">
                               <i class="ti ti-plus me-1"></i> Nuevo Tipo de Liquidación
                             </button>
                           </div>
@@ -2782,10 +2779,10 @@
                         <p class="text-muted small mb-3">Diseñá o editá plantillas de informes en 6 pasos simples sin
                           salir de la pantalla de emisión.</p>
                         <div class="d-flex justify-content-center gap-2">
-                          <button type="button" class="btn btn-primary btn-sm" id="btn-launch-wizard-from-pane">
+                          <button type="button" class="btn btn-payroll btn-sm" id="btn-launch-wizard-from-pane">
                             <i class="ti ti-wand me-1"></i> Abrir Asistente de Nueva Plantilla
                           </button>
-                          <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-cancel-report-builder">
+                          <button type="button" class="btn btn-outline-payroll btn-sm" id="btn-cancel-report-builder">
                             <i class="ti ti-arrow-left me-1"></i> Ir a Emisión de Informes
                           </button>
                         </div>

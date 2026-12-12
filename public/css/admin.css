@@ -95,10 +95,12 @@
 #view-company-profile.app-view:not(.d-none) {
   background-color: var(--adm-bg-void) !important;
   color: var(--adm-slate-200);
-  padding: var(--adm-space-24) var(--adm-space-16) var(--adm-space-48) var(--adm-space-16);
-  min-height: calc(100vh - 120px);
+  padding: var(--adm-space-24) var(--adm-space-24) var(--adm-space-48) var(--adm-space-24);
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
   position: relative;
-  overflow-x: hidden;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
 }
 
 /* Resplandor Ambiental Superior */
@@ -224,22 +226,22 @@
   }
 }
 
-/* Botón de Acción Principal de la Cabecera */
+/* Botón de Acción Principal de la Cabecera (36px estándar G1 vía buttons.css) */
 .adm-btn-primary {
-  min-height: 44px;
-  min-width: 44px;
-  padding: var(--adm-space-12) var(--adm-space-20);
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0 16px;
   background: linear-gradient(135deg, var(--adm-primary) 0%, #1d4ed8 100%);
   color: #ffffff !important;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.875rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  border-radius: var(--adm-radius-sm);
+  border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--adm-space-8);
+  gap: 6px;
   box-shadow: 0 4px 16px var(--adm-primary-glow);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -258,20 +260,20 @@
 }
 
 .adm-btn-secondary {
-  min-height: 44px;
-  min-width: 44px;
-  padding: var(--adm-space-12) var(--adm-space-20);
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0 16px;
   background: rgba(255, 255, 255, 0.06);
   color: var(--adm-slate-200) !important;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.875rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  border-radius: var(--adm-radius-sm);
+  border-radius: 8px;
   border: 1px solid var(--adm-border-medium);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--adm-space-8);
+  gap: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
   text-decoration: none;
@@ -694,22 +696,22 @@
   color: #ffffff;
 }
 
-/* Botones de Acción en Tabla (Áreas >= 44x44px) */
+/* Botones de Acción en Tabla (28px estándar G3 vía buttons.css) */
 .adm-action-btn {
-  min-height: 44px;
-  min-width: 44px;
-  padding: var(--adm-space-8) var(--adm-space-16);
+  min-height: 28px;
+  min-width: 28px;
+  padding: 0 10px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--adm-border-medium);
-  border-radius: var(--adm-radius-sm);
+  border-radius: 6px;
   color: var(--adm-slate-200);
   font-family: 'Inter', sans-serif;
-  font-size: 0.8125rem;
+  font-size: 0.76rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--adm-space-8);
+  gap: 5px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -748,15 +750,15 @@
 }
 
 .adm-action-icon-btn {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--adm-radius-sm);
+  border-radius: 6px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--adm-border-medium);
   color: var(--adm-slate-300);

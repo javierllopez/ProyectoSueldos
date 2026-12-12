@@ -1,4 +1,4 @@
-# Tabla de Parentescos (`#pane-personnel-kinships`)
+# Tabla de Parentescos
 
 **Ruta en App:** Barra superior → **Personal** → **Familia y Vínculos** → **Tabla de Parentescos** (también accesible desde la pestaña *Grupo Familiar* del legajo)
 
@@ -8,15 +8,15 @@ Define los vínculos familiares válidos (`Cónyuge / Conviviente`, `Hijo/a meno
 
 ## Barra Superior, Tabla y Acciones
 
-- **Buscador (`#kinship-search-input`):** Filtra por nombre o código del parentesco.
-- **Contador (`#kinships-count-label`):** Total de parentescos configurados.
-- ![Botón Nuevo Parentesco](/img/buttons/pers-new-kinship.png) **Nuevo Parentesco** (`#btn-open-new-kinship-modal`): Abre [`#modal-kinship-form`](#modal-kinship-form).
+- **Buscador:** Filtra por nombre o código del parentesco.
+- **Contador:** Total de parentescos configurados.
+- ![Botón Nuevo Parentesco](/img/buttons/pers-new-kinship.png) **Nuevo Parentesco**: Abre [ventana de Parentesco](#modal-kinship-form).
 - **Columnas de tabla:** `Código`, `Tipo de Parentesco / Vínculo`, `Familiares Asignados` y `Acciones` (![Botón Editar](/img/buttons/pers-row-edit.png) **Editar**, ![Botón Eliminar](/img/buttons/pers-row-delete.png) **Eliminar**). Paginación `5 / 8 / 12 / 20`.
 
 ---
 
-## Modal Alta / Edición de Parentesco (`#modal-kinship-form`) {#modal-kinship-form}
+## Modal Alta / Edición de Parentesco {#modal-kinship-form}
 
-- **Denominación del Parentesco `*`** (`#kinship-input-name`): Ej. *Cónyuge*, *Hijo/a*.
-- **Código / Sigla (Opcional)** (`#kinship-input-code`): Ej. `01`, `03`.
-- ![Botón Cancelar](/img/buttons/generic-cancel.png) **Cancelar** · ![Botón Guardar Parentesco](/img/buttons/pers-save-kinship.png) **Guardar Parentesco** (`#btn-save-kinship`).
+- **Denominación del Parentesco `*`**: Ej. *Cónyuge*, *Hijo/a*.
+- **Código / Sigla (Opcional)**: Ej. `01`, `03`.
+- ![Botón Cancelar](/img/buttons/generic-cancel.png) **Cancelar** · ![Botón Guardar Parentesco](/img/buttons/pers-save-kinship.png) **Guardar Parentesco**.

@@ -29,6 +29,16 @@ export type Department = $Result.DefaultSelection<Prisma.$DepartmentPayload>
  */
 export type JobPosition = $Result.DefaultSelection<Prisma.$JobPositionPayload>
 /**
+ * Model JobPositionCategory
+ * 
+ */
+export type JobPositionCategory = $Result.DefaultSelection<Prisma.$JobPositionCategoryPayload>
+/**
+ * Model JobPositionSalaryScale
+ * 
+ */
+export type JobPositionSalaryScale = $Result.DefaultSelection<Prisma.$JobPositionSalaryScalePayload>
+/**
  * Model WorkShift
  * 
  */
@@ -411,6 +421,26 @@ export class PrismaClient<
     * ```
     */
   get jobPosition(): Prisma.JobPositionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.jobPositionCategory`: Exposes CRUD operations for the **JobPositionCategory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more JobPositionCategories
+    * const jobPositionCategories = await prisma.jobPositionCategory.findMany()
+    * ```
+    */
+  get jobPositionCategory(): Prisma.JobPositionCategoryDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.jobPositionSalaryScale`: Exposes CRUD operations for the **JobPositionSalaryScale** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more JobPositionSalaryScales
+    * const jobPositionSalaryScales = await prisma.jobPositionSalaryScale.findMany()
+    * ```
+    */
+  get jobPositionSalaryScale(): Prisma.JobPositionSalaryScaleDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.workShift`: Exposes CRUD operations for the **WorkShift** model.
@@ -1325,6 +1355,8 @@ export namespace Prisma {
     CompanyProfile: 'CompanyProfile',
     Department: 'Department',
     JobPosition: 'JobPosition',
+    JobPositionCategory: 'JobPositionCategory',
+    JobPositionSalaryScale: 'JobPositionSalaryScale',
     WorkShift: 'WorkShift',
     WorkShiftDetail: 'WorkShiftDetail',
     HealthInsurance: 'HealthInsurance',
@@ -1390,7 +1422,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "companyProfile" | "department" | "jobPosition" | "workShift" | "workShiftDetail" | "healthInsurance" | "union" | "unionConcept" | "mutual" | "mutualConcept" | "employee" | "paymentMethod" | "employeeCareerHistory" | "salaryScale" | "salaryScalePeriod" | "kinship" | "employeeRelative" | "concept" | "employeeConcept" | "payrollMatrix" | "payrollFixedValue" | "payrollFiscalPeriod" | "payrollPeriod" | "paySlip" | "paySlipItem" | "payrollClosingAudit" | "paySlipBasis" | "payrollSetting" | "periodNovelty" | "employeeEmbargo" | "employeeEmbargoConcept" | "incomeTaxTable" | "incomeTaxScale" | "incomeTaxGeneralDeductionLimit" | "employeeIncomeTaxDeduction" | "employeeOtherIncome" | "employeeIncomeTaxPaymentOnAccount" | "siradigImport" | "incomeTaxSettlement" | "incomeTaxSettlementDetail" | "reportTemplate" | "incidentType" | "sanctionType" | "employeeIncident" | "employeeSanction" | "sanctionIncidentLink" | "payrollSettlementType" | "finalSettlementWorksheet" | "retroactiveAdjustmentRun" | "bankAccreditationBatch"
+      modelProps: "companyProfile" | "department" | "jobPosition" | "jobPositionCategory" | "jobPositionSalaryScale" | "workShift" | "workShiftDetail" | "healthInsurance" | "union" | "unionConcept" | "mutual" | "mutualConcept" | "employee" | "paymentMethod" | "employeeCareerHistory" | "salaryScale" | "salaryScalePeriod" | "kinship" | "employeeRelative" | "concept" | "employeeConcept" | "payrollMatrix" | "payrollFixedValue" | "payrollFiscalPeriod" | "payrollPeriod" | "paySlip" | "paySlipItem" | "payrollClosingAudit" | "paySlipBasis" | "payrollSetting" | "periodNovelty" | "employeeEmbargo" | "employeeEmbargoConcept" | "incomeTaxTable" | "incomeTaxScale" | "incomeTaxGeneralDeductionLimit" | "employeeIncomeTaxDeduction" | "employeeOtherIncome" | "employeeIncomeTaxPaymentOnAccount" | "siradigImport" | "incomeTaxSettlement" | "incomeTaxSettlementDetail" | "reportTemplate" | "incidentType" | "sanctionType" | "employeeIncident" | "employeeSanction" | "sanctionIncidentLink" | "payrollSettlementType" | "finalSettlementWorksheet" | "retroactiveAdjustmentRun" | "bankAccreditationBatch"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1589,6 +1621,138 @@ export namespace Prisma {
           count: {
             args: Prisma.JobPositionCountArgs<ExtArgs>
             result: $Utils.Optional<JobPositionCountAggregateOutputType> | number
+          }
+        }
+      }
+      JobPositionCategory: {
+        payload: Prisma.$JobPositionCategoryPayload<ExtArgs>
+        fields: Prisma.JobPositionCategoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.JobPositionCategoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionCategoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.JobPositionCategoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionCategoryPayload>
+          }
+          findFirst: {
+            args: Prisma.JobPositionCategoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionCategoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.JobPositionCategoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionCategoryPayload>
+          }
+          findMany: {
+            args: Prisma.JobPositionCategoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionCategoryPayload>[]
+          }
+          create: {
+            args: Prisma.JobPositionCategoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionCategoryPayload>
+          }
+          createMany: {
+            args: Prisma.JobPositionCategoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.JobPositionCategoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionCategoryPayload>
+          }
+          update: {
+            args: Prisma.JobPositionCategoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionCategoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.JobPositionCategoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.JobPositionCategoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.JobPositionCategoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionCategoryPayload>
+          }
+          aggregate: {
+            args: Prisma.JobPositionCategoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateJobPositionCategory>
+          }
+          groupBy: {
+            args: Prisma.JobPositionCategoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<JobPositionCategoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.JobPositionCategoryCountArgs<ExtArgs>
+            result: $Utils.Optional<JobPositionCategoryCountAggregateOutputType> | number
+          }
+        }
+      }
+      JobPositionSalaryScale: {
+        payload: Prisma.$JobPositionSalaryScalePayload<ExtArgs>
+        fields: Prisma.JobPositionSalaryScaleFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.JobPositionSalaryScaleFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionSalaryScalePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.JobPositionSalaryScaleFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionSalaryScalePayload>
+          }
+          findFirst: {
+            args: Prisma.JobPositionSalaryScaleFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionSalaryScalePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.JobPositionSalaryScaleFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionSalaryScalePayload>
+          }
+          findMany: {
+            args: Prisma.JobPositionSalaryScaleFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionSalaryScalePayload>[]
+          }
+          create: {
+            args: Prisma.JobPositionSalaryScaleCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionSalaryScalePayload>
+          }
+          createMany: {
+            args: Prisma.JobPositionSalaryScaleCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.JobPositionSalaryScaleDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionSalaryScalePayload>
+          }
+          update: {
+            args: Prisma.JobPositionSalaryScaleUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionSalaryScalePayload>
+          }
+          deleteMany: {
+            args: Prisma.JobPositionSalaryScaleDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.JobPositionSalaryScaleUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.JobPositionSalaryScaleUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionSalaryScalePayload>
+          }
+          aggregate: {
+            args: Prisma.JobPositionSalaryScaleAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateJobPositionSalaryScale>
+          }
+          groupBy: {
+            args: Prisma.JobPositionSalaryScaleGroupByArgs<ExtArgs>
+            result: $Utils.Optional<JobPositionSalaryScaleGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.JobPositionSalaryScaleCountArgs<ExtArgs>
+            result: $Utils.Optional<JobPositionSalaryScaleCountAggregateOutputType> | number
           }
         }
       }
@@ -4793,6 +4957,8 @@ export namespace Prisma {
     companyProfile?: CompanyProfileOmit
     department?: DepartmentOmit
     jobPosition?: JobPositionOmit
+    jobPositionCategory?: JobPositionCategoryOmit
+    jobPositionSalaryScale?: JobPositionSalaryScaleOmit
     workShift?: WorkShiftOmit
     workShiftDetail?: WorkShiftDetailOmit
     healthInsurance?: HealthInsuranceOmit
@@ -4952,10 +5118,14 @@ export namespace Prisma {
 
   export type JobPositionCountOutputType = {
     employees: number
+    categories: number
+    salaryScales: number
   }
 
   export type JobPositionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employees?: boolean | JobPositionCountOutputTypeCountEmployeesArgs
+    categories?: boolean | JobPositionCountOutputTypeCountCategoriesArgs
+    salaryScales?: boolean | JobPositionCountOutputTypeCountSalaryScalesArgs
   }
 
   // Custom InputTypes
@@ -4974,6 +5144,20 @@ export namespace Prisma {
    */
   export type JobPositionCountOutputTypeCountEmployeesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EmployeeWhereInput
+  }
+
+  /**
+   * JobPositionCountOutputType without action
+   */
+  export type JobPositionCountOutputTypeCountCategoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JobPositionCategoryWhereInput
+  }
+
+  /**
+   * JobPositionCountOutputType without action
+   */
+  export type JobPositionCountOutputTypeCountSalaryScalesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JobPositionSalaryScaleWhereInput
   }
 
 
@@ -5305,11 +5489,13 @@ export namespace Prisma {
   export type SalaryScaleCountOutputType = {
     employees: number
     periods: number
+    jobPositions: number
   }
 
   export type SalaryScaleCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employees?: boolean | SalaryScaleCountOutputTypeCountEmployeesArgs
     periods?: boolean | SalaryScaleCountOutputTypeCountPeriodsArgs
+    jobPositions?: boolean | SalaryScaleCountOutputTypeCountJobPositionsArgs
   }
 
   // Custom InputTypes
@@ -5335,6 +5521,13 @@ export namespace Prisma {
    */
   export type SalaryScaleCountOutputTypeCountPeriodsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SalaryScalePeriodWhereInput
+  }
+
+  /**
+   * SalaryScaleCountOutputType without action
+   */
+  export type SalaryScaleCountOutputTypeCountJobPositionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JobPositionSalaryScaleWhereInput
   }
 
 
@@ -8065,6 +8258,8 @@ export namespace Prisma {
     updatedAt?: boolean
     deletedAt?: boolean
     employees?: boolean | JobPosition$employeesArgs<ExtArgs>
+    categories?: boolean | JobPosition$categoriesArgs<ExtArgs>
+    salaryScales?: boolean | JobPosition$salaryScalesArgs<ExtArgs>
     _count?: boolean | JobPositionCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["jobPosition"]>
 
@@ -8087,6 +8282,8 @@ export namespace Prisma {
   export type JobPositionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "code" | "cctCode" | "categoryCode" | "positionCode" | "serviceTypeCode" | "activityCode" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["jobPosition"]>
   export type JobPositionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employees?: boolean | JobPosition$employeesArgs<ExtArgs>
+    categories?: boolean | JobPosition$categoriesArgs<ExtArgs>
+    salaryScales?: boolean | JobPosition$salaryScalesArgs<ExtArgs>
     _count?: boolean | JobPositionCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -8094,6 +8291,8 @@ export namespace Prisma {
     name: "JobPosition"
     objects: {
       employees: Prisma.$EmployeePayload<ExtArgs>[]
+      categories: Prisma.$JobPositionCategoryPayload<ExtArgs>[]
+      salaryScales: Prisma.$JobPositionSalaryScalePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8448,6 +8647,8 @@ export namespace Prisma {
   export interface Prisma__JobPositionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     employees<T extends JobPosition$employeesArgs<ExtArgs> = {}>(args?: Subset<T, JobPosition$employeesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    categories<T extends JobPosition$categoriesArgs<ExtArgs> = {}>(args?: Subset<T, JobPosition$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobPositionCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    salaryScales<T extends JobPosition$salaryScalesArgs<ExtArgs> = {}>(args?: Subset<T, JobPosition$salaryScalesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobPositionSalaryScalePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8855,6 +9056,54 @@ export namespace Prisma {
   }
 
   /**
+   * JobPosition.categories
+   */
+  export type JobPosition$categoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionCategory
+     */
+    select?: JobPositionCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionCategory
+     */
+    omit?: JobPositionCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionCategoryInclude<ExtArgs> | null
+    where?: JobPositionCategoryWhereInput
+    orderBy?: JobPositionCategoryOrderByWithRelationInput | JobPositionCategoryOrderByWithRelationInput[]
+    cursor?: JobPositionCategoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: JobPositionCategoryScalarFieldEnum | JobPositionCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * JobPosition.salaryScales
+   */
+  export type JobPosition$salaryScalesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionSalaryScale
+     */
+    select?: JobPositionSalaryScaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionSalaryScale
+     */
+    omit?: JobPositionSalaryScaleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionSalaryScaleInclude<ExtArgs> | null
+    where?: JobPositionSalaryScaleWhereInput
+    orderBy?: JobPositionSalaryScaleOrderByWithRelationInput | JobPositionSalaryScaleOrderByWithRelationInput[]
+    cursor?: JobPositionSalaryScaleWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: JobPositionSalaryScaleScalarFieldEnum | JobPositionSalaryScaleScalarFieldEnum[]
+  }
+
+  /**
    * JobPosition without action
    */
   export type JobPositionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8870,6 +9119,1846 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: JobPositionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model JobPositionCategory
+   */
+
+  export type AggregateJobPositionCategory = {
+    _count: JobPositionCategoryCountAggregateOutputType | null
+    _min: JobPositionCategoryMinAggregateOutputType | null
+    _max: JobPositionCategoryMaxAggregateOutputType | null
+  }
+
+  export type JobPositionCategoryMinAggregateOutputType = {
+    id: string | null
+    jobPositionId: string | null
+    categoryCode: string | null
+    createdAt: Date | null
+  }
+
+  export type JobPositionCategoryMaxAggregateOutputType = {
+    id: string | null
+    jobPositionId: string | null
+    categoryCode: string | null
+    createdAt: Date | null
+  }
+
+  export type JobPositionCategoryCountAggregateOutputType = {
+    id: number
+    jobPositionId: number
+    categoryCode: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type JobPositionCategoryMinAggregateInputType = {
+    id?: true
+    jobPositionId?: true
+    categoryCode?: true
+    createdAt?: true
+  }
+
+  export type JobPositionCategoryMaxAggregateInputType = {
+    id?: true
+    jobPositionId?: true
+    categoryCode?: true
+    createdAt?: true
+  }
+
+  export type JobPositionCategoryCountAggregateInputType = {
+    id?: true
+    jobPositionId?: true
+    categoryCode?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type JobPositionCategoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which JobPositionCategory to aggregate.
+     */
+    where?: JobPositionCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobPositionCategories to fetch.
+     */
+    orderBy?: JobPositionCategoryOrderByWithRelationInput | JobPositionCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: JobPositionCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobPositionCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobPositionCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned JobPositionCategories
+    **/
+    _count?: true | JobPositionCategoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: JobPositionCategoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: JobPositionCategoryMaxAggregateInputType
+  }
+
+  export type GetJobPositionCategoryAggregateType<T extends JobPositionCategoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateJobPositionCategory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateJobPositionCategory[P]>
+      : GetScalarType<T[P], AggregateJobPositionCategory[P]>
+  }
+
+
+
+
+  export type JobPositionCategoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JobPositionCategoryWhereInput
+    orderBy?: JobPositionCategoryOrderByWithAggregationInput | JobPositionCategoryOrderByWithAggregationInput[]
+    by: JobPositionCategoryScalarFieldEnum[] | JobPositionCategoryScalarFieldEnum
+    having?: JobPositionCategoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: JobPositionCategoryCountAggregateInputType | true
+    _min?: JobPositionCategoryMinAggregateInputType
+    _max?: JobPositionCategoryMaxAggregateInputType
+  }
+
+  export type JobPositionCategoryGroupByOutputType = {
+    id: string
+    jobPositionId: string
+    categoryCode: string
+    createdAt: Date
+    _count: JobPositionCategoryCountAggregateOutputType | null
+    _min: JobPositionCategoryMinAggregateOutputType | null
+    _max: JobPositionCategoryMaxAggregateOutputType | null
+  }
+
+  type GetJobPositionCategoryGroupByPayload<T extends JobPositionCategoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<JobPositionCategoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof JobPositionCategoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], JobPositionCategoryGroupByOutputType[P]>
+            : GetScalarType<T[P], JobPositionCategoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type JobPositionCategorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    jobPositionId?: boolean
+    categoryCode?: boolean
+    createdAt?: boolean
+    jobPosition?: boolean | JobPositionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["jobPositionCategory"]>
+
+
+
+  export type JobPositionCategorySelectScalar = {
+    id?: boolean
+    jobPositionId?: boolean
+    categoryCode?: boolean
+    createdAt?: boolean
+  }
+
+  export type JobPositionCategoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "jobPositionId" | "categoryCode" | "createdAt", ExtArgs["result"]["jobPositionCategory"]>
+  export type JobPositionCategoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    jobPosition?: boolean | JobPositionDefaultArgs<ExtArgs>
+  }
+
+  export type $JobPositionCategoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "JobPositionCategory"
+    objects: {
+      jobPosition: Prisma.$JobPositionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      jobPositionId: string
+      categoryCode: string
+      createdAt: Date
+    }, ExtArgs["result"]["jobPositionCategory"]>
+    composites: {}
+  }
+
+  type JobPositionCategoryGetPayload<S extends boolean | null | undefined | JobPositionCategoryDefaultArgs> = $Result.GetResult<Prisma.$JobPositionCategoryPayload, S>
+
+  type JobPositionCategoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<JobPositionCategoryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: JobPositionCategoryCountAggregateInputType | true
+    }
+
+  export interface JobPositionCategoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['JobPositionCategory'], meta: { name: 'JobPositionCategory' } }
+    /**
+     * Find zero or one JobPositionCategory that matches the filter.
+     * @param {JobPositionCategoryFindUniqueArgs} args - Arguments to find a JobPositionCategory
+     * @example
+     * // Get one JobPositionCategory
+     * const jobPositionCategory = await prisma.jobPositionCategory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends JobPositionCategoryFindUniqueArgs>(args: SelectSubset<T, JobPositionCategoryFindUniqueArgs<ExtArgs>>): Prisma__JobPositionCategoryClient<$Result.GetResult<Prisma.$JobPositionCategoryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one JobPositionCategory that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {JobPositionCategoryFindUniqueOrThrowArgs} args - Arguments to find a JobPositionCategory
+     * @example
+     * // Get one JobPositionCategory
+     * const jobPositionCategory = await prisma.jobPositionCategory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends JobPositionCategoryFindUniqueOrThrowArgs>(args: SelectSubset<T, JobPositionCategoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__JobPositionCategoryClient<$Result.GetResult<Prisma.$JobPositionCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first JobPositionCategory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionCategoryFindFirstArgs} args - Arguments to find a JobPositionCategory
+     * @example
+     * // Get one JobPositionCategory
+     * const jobPositionCategory = await prisma.jobPositionCategory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends JobPositionCategoryFindFirstArgs>(args?: SelectSubset<T, JobPositionCategoryFindFirstArgs<ExtArgs>>): Prisma__JobPositionCategoryClient<$Result.GetResult<Prisma.$JobPositionCategoryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first JobPositionCategory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionCategoryFindFirstOrThrowArgs} args - Arguments to find a JobPositionCategory
+     * @example
+     * // Get one JobPositionCategory
+     * const jobPositionCategory = await prisma.jobPositionCategory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends JobPositionCategoryFindFirstOrThrowArgs>(args?: SelectSubset<T, JobPositionCategoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__JobPositionCategoryClient<$Result.GetResult<Prisma.$JobPositionCategoryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more JobPositionCategories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionCategoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all JobPositionCategories
+     * const jobPositionCategories = await prisma.jobPositionCategory.findMany()
+     * 
+     * // Get first 10 JobPositionCategories
+     * const jobPositionCategories = await prisma.jobPositionCategory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const jobPositionCategoryWithIdOnly = await prisma.jobPositionCategory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends JobPositionCategoryFindManyArgs>(args?: SelectSubset<T, JobPositionCategoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobPositionCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a JobPositionCategory.
+     * @param {JobPositionCategoryCreateArgs} args - Arguments to create a JobPositionCategory.
+     * @example
+     * // Create one JobPositionCategory
+     * const JobPositionCategory = await prisma.jobPositionCategory.create({
+     *   data: {
+     *     // ... data to create a JobPositionCategory
+     *   }
+     * })
+     * 
+     */
+    create<T extends JobPositionCategoryCreateArgs>(args: SelectSubset<T, JobPositionCategoryCreateArgs<ExtArgs>>): Prisma__JobPositionCategoryClient<$Result.GetResult<Prisma.$JobPositionCategoryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many JobPositionCategories.
+     * @param {JobPositionCategoryCreateManyArgs} args - Arguments to create many JobPositionCategories.
+     * @example
+     * // Create many JobPositionCategories
+     * const jobPositionCategory = await prisma.jobPositionCategory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends JobPositionCategoryCreateManyArgs>(args?: SelectSubset<T, JobPositionCategoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a JobPositionCategory.
+     * @param {JobPositionCategoryDeleteArgs} args - Arguments to delete one JobPositionCategory.
+     * @example
+     * // Delete one JobPositionCategory
+     * const JobPositionCategory = await prisma.jobPositionCategory.delete({
+     *   where: {
+     *     // ... filter to delete one JobPositionCategory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends JobPositionCategoryDeleteArgs>(args: SelectSubset<T, JobPositionCategoryDeleteArgs<ExtArgs>>): Prisma__JobPositionCategoryClient<$Result.GetResult<Prisma.$JobPositionCategoryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one JobPositionCategory.
+     * @param {JobPositionCategoryUpdateArgs} args - Arguments to update one JobPositionCategory.
+     * @example
+     * // Update one JobPositionCategory
+     * const jobPositionCategory = await prisma.jobPositionCategory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends JobPositionCategoryUpdateArgs>(args: SelectSubset<T, JobPositionCategoryUpdateArgs<ExtArgs>>): Prisma__JobPositionCategoryClient<$Result.GetResult<Prisma.$JobPositionCategoryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more JobPositionCategories.
+     * @param {JobPositionCategoryDeleteManyArgs} args - Arguments to filter JobPositionCategories to delete.
+     * @example
+     * // Delete a few JobPositionCategories
+     * const { count } = await prisma.jobPositionCategory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends JobPositionCategoryDeleteManyArgs>(args?: SelectSubset<T, JobPositionCategoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more JobPositionCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionCategoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many JobPositionCategories
+     * const jobPositionCategory = await prisma.jobPositionCategory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends JobPositionCategoryUpdateManyArgs>(args: SelectSubset<T, JobPositionCategoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one JobPositionCategory.
+     * @param {JobPositionCategoryUpsertArgs} args - Arguments to update or create a JobPositionCategory.
+     * @example
+     * // Update or create a JobPositionCategory
+     * const jobPositionCategory = await prisma.jobPositionCategory.upsert({
+     *   create: {
+     *     // ... data to create a JobPositionCategory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the JobPositionCategory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends JobPositionCategoryUpsertArgs>(args: SelectSubset<T, JobPositionCategoryUpsertArgs<ExtArgs>>): Prisma__JobPositionCategoryClient<$Result.GetResult<Prisma.$JobPositionCategoryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of JobPositionCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionCategoryCountArgs} args - Arguments to filter JobPositionCategories to count.
+     * @example
+     * // Count the number of JobPositionCategories
+     * const count = await prisma.jobPositionCategory.count({
+     *   where: {
+     *     // ... the filter for the JobPositionCategories we want to count
+     *   }
+     * })
+    **/
+    count<T extends JobPositionCategoryCountArgs>(
+      args?: Subset<T, JobPositionCategoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], JobPositionCategoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a JobPositionCategory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionCategoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends JobPositionCategoryAggregateArgs>(args: Subset<T, JobPositionCategoryAggregateArgs>): Prisma.PrismaPromise<GetJobPositionCategoryAggregateType<T>>
+
+    /**
+     * Group by JobPositionCategory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionCategoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends JobPositionCategoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: JobPositionCategoryGroupByArgs['orderBy'] }
+        : { orderBy?: JobPositionCategoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, JobPositionCategoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetJobPositionCategoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the JobPositionCategory model
+   */
+  readonly fields: JobPositionCategoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for JobPositionCategory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__JobPositionCategoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    jobPosition<T extends JobPositionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, JobPositionDefaultArgs<ExtArgs>>): Prisma__JobPositionClient<$Result.GetResult<Prisma.$JobPositionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the JobPositionCategory model
+   */
+  interface JobPositionCategoryFieldRefs {
+    readonly id: FieldRef<"JobPositionCategory", 'String'>
+    readonly jobPositionId: FieldRef<"JobPositionCategory", 'String'>
+    readonly categoryCode: FieldRef<"JobPositionCategory", 'String'>
+    readonly createdAt: FieldRef<"JobPositionCategory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * JobPositionCategory findUnique
+   */
+  export type JobPositionCategoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionCategory
+     */
+    select?: JobPositionCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionCategory
+     */
+    omit?: JobPositionCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionCategory to fetch.
+     */
+    where: JobPositionCategoryWhereUniqueInput
+  }
+
+  /**
+   * JobPositionCategory findUniqueOrThrow
+   */
+  export type JobPositionCategoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionCategory
+     */
+    select?: JobPositionCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionCategory
+     */
+    omit?: JobPositionCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionCategory to fetch.
+     */
+    where: JobPositionCategoryWhereUniqueInput
+  }
+
+  /**
+   * JobPositionCategory findFirst
+   */
+  export type JobPositionCategoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionCategory
+     */
+    select?: JobPositionCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionCategory
+     */
+    omit?: JobPositionCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionCategory to fetch.
+     */
+    where?: JobPositionCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobPositionCategories to fetch.
+     */
+    orderBy?: JobPositionCategoryOrderByWithRelationInput | JobPositionCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for JobPositionCategories.
+     */
+    cursor?: JobPositionCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobPositionCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobPositionCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of JobPositionCategories.
+     */
+    distinct?: JobPositionCategoryScalarFieldEnum | JobPositionCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * JobPositionCategory findFirstOrThrow
+   */
+  export type JobPositionCategoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionCategory
+     */
+    select?: JobPositionCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionCategory
+     */
+    omit?: JobPositionCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionCategory to fetch.
+     */
+    where?: JobPositionCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobPositionCategories to fetch.
+     */
+    orderBy?: JobPositionCategoryOrderByWithRelationInput | JobPositionCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for JobPositionCategories.
+     */
+    cursor?: JobPositionCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobPositionCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobPositionCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of JobPositionCategories.
+     */
+    distinct?: JobPositionCategoryScalarFieldEnum | JobPositionCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * JobPositionCategory findMany
+   */
+  export type JobPositionCategoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionCategory
+     */
+    select?: JobPositionCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionCategory
+     */
+    omit?: JobPositionCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionCategories to fetch.
+     */
+    where?: JobPositionCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobPositionCategories to fetch.
+     */
+    orderBy?: JobPositionCategoryOrderByWithRelationInput | JobPositionCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing JobPositionCategories.
+     */
+    cursor?: JobPositionCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobPositionCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobPositionCategories.
+     */
+    skip?: number
+    distinct?: JobPositionCategoryScalarFieldEnum | JobPositionCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * JobPositionCategory create
+   */
+  export type JobPositionCategoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionCategory
+     */
+    select?: JobPositionCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionCategory
+     */
+    omit?: JobPositionCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionCategoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a JobPositionCategory.
+     */
+    data: XOR<JobPositionCategoryCreateInput, JobPositionCategoryUncheckedCreateInput>
+  }
+
+  /**
+   * JobPositionCategory createMany
+   */
+  export type JobPositionCategoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many JobPositionCategories.
+     */
+    data: JobPositionCategoryCreateManyInput | JobPositionCategoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * JobPositionCategory update
+   */
+  export type JobPositionCategoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionCategory
+     */
+    select?: JobPositionCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionCategory
+     */
+    omit?: JobPositionCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionCategoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a JobPositionCategory.
+     */
+    data: XOR<JobPositionCategoryUpdateInput, JobPositionCategoryUncheckedUpdateInput>
+    /**
+     * Choose, which JobPositionCategory to update.
+     */
+    where: JobPositionCategoryWhereUniqueInput
+  }
+
+  /**
+   * JobPositionCategory updateMany
+   */
+  export type JobPositionCategoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update JobPositionCategories.
+     */
+    data: XOR<JobPositionCategoryUpdateManyMutationInput, JobPositionCategoryUncheckedUpdateManyInput>
+    /**
+     * Filter which JobPositionCategories to update
+     */
+    where?: JobPositionCategoryWhereInput
+    /**
+     * Limit how many JobPositionCategories to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * JobPositionCategory upsert
+   */
+  export type JobPositionCategoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionCategory
+     */
+    select?: JobPositionCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionCategory
+     */
+    omit?: JobPositionCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionCategoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the JobPositionCategory to update in case it exists.
+     */
+    where: JobPositionCategoryWhereUniqueInput
+    /**
+     * In case the JobPositionCategory found by the `where` argument doesn't exist, create a new JobPositionCategory with this data.
+     */
+    create: XOR<JobPositionCategoryCreateInput, JobPositionCategoryUncheckedCreateInput>
+    /**
+     * In case the JobPositionCategory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<JobPositionCategoryUpdateInput, JobPositionCategoryUncheckedUpdateInput>
+  }
+
+  /**
+   * JobPositionCategory delete
+   */
+  export type JobPositionCategoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionCategory
+     */
+    select?: JobPositionCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionCategory
+     */
+    omit?: JobPositionCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionCategoryInclude<ExtArgs> | null
+    /**
+     * Filter which JobPositionCategory to delete.
+     */
+    where: JobPositionCategoryWhereUniqueInput
+  }
+
+  /**
+   * JobPositionCategory deleteMany
+   */
+  export type JobPositionCategoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which JobPositionCategories to delete
+     */
+    where?: JobPositionCategoryWhereInput
+    /**
+     * Limit how many JobPositionCategories to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * JobPositionCategory without action
+   */
+  export type JobPositionCategoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionCategory
+     */
+    select?: JobPositionCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionCategory
+     */
+    omit?: JobPositionCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionCategoryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model JobPositionSalaryScale
+   */
+
+  export type AggregateJobPositionSalaryScale = {
+    _count: JobPositionSalaryScaleCountAggregateOutputType | null
+    _min: JobPositionSalaryScaleMinAggregateOutputType | null
+    _max: JobPositionSalaryScaleMaxAggregateOutputType | null
+  }
+
+  export type JobPositionSalaryScaleMinAggregateOutputType = {
+    id: string | null
+    jobPositionId: string | null
+    salaryScaleId: string | null
+    createdAt: Date | null
+  }
+
+  export type JobPositionSalaryScaleMaxAggregateOutputType = {
+    id: string | null
+    jobPositionId: string | null
+    salaryScaleId: string | null
+    createdAt: Date | null
+  }
+
+  export type JobPositionSalaryScaleCountAggregateOutputType = {
+    id: number
+    jobPositionId: number
+    salaryScaleId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type JobPositionSalaryScaleMinAggregateInputType = {
+    id?: true
+    jobPositionId?: true
+    salaryScaleId?: true
+    createdAt?: true
+  }
+
+  export type JobPositionSalaryScaleMaxAggregateInputType = {
+    id?: true
+    jobPositionId?: true
+    salaryScaleId?: true
+    createdAt?: true
+  }
+
+  export type JobPositionSalaryScaleCountAggregateInputType = {
+    id?: true
+    jobPositionId?: true
+    salaryScaleId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type JobPositionSalaryScaleAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which JobPositionSalaryScale to aggregate.
+     */
+    where?: JobPositionSalaryScaleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobPositionSalaryScales to fetch.
+     */
+    orderBy?: JobPositionSalaryScaleOrderByWithRelationInput | JobPositionSalaryScaleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: JobPositionSalaryScaleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobPositionSalaryScales from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobPositionSalaryScales.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned JobPositionSalaryScales
+    **/
+    _count?: true | JobPositionSalaryScaleCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: JobPositionSalaryScaleMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: JobPositionSalaryScaleMaxAggregateInputType
+  }
+
+  export type GetJobPositionSalaryScaleAggregateType<T extends JobPositionSalaryScaleAggregateArgs> = {
+        [P in keyof T & keyof AggregateJobPositionSalaryScale]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateJobPositionSalaryScale[P]>
+      : GetScalarType<T[P], AggregateJobPositionSalaryScale[P]>
+  }
+
+
+
+
+  export type JobPositionSalaryScaleGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JobPositionSalaryScaleWhereInput
+    orderBy?: JobPositionSalaryScaleOrderByWithAggregationInput | JobPositionSalaryScaleOrderByWithAggregationInput[]
+    by: JobPositionSalaryScaleScalarFieldEnum[] | JobPositionSalaryScaleScalarFieldEnum
+    having?: JobPositionSalaryScaleScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: JobPositionSalaryScaleCountAggregateInputType | true
+    _min?: JobPositionSalaryScaleMinAggregateInputType
+    _max?: JobPositionSalaryScaleMaxAggregateInputType
+  }
+
+  export type JobPositionSalaryScaleGroupByOutputType = {
+    id: string
+    jobPositionId: string
+    salaryScaleId: string
+    createdAt: Date
+    _count: JobPositionSalaryScaleCountAggregateOutputType | null
+    _min: JobPositionSalaryScaleMinAggregateOutputType | null
+    _max: JobPositionSalaryScaleMaxAggregateOutputType | null
+  }
+
+  type GetJobPositionSalaryScaleGroupByPayload<T extends JobPositionSalaryScaleGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<JobPositionSalaryScaleGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof JobPositionSalaryScaleGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], JobPositionSalaryScaleGroupByOutputType[P]>
+            : GetScalarType<T[P], JobPositionSalaryScaleGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type JobPositionSalaryScaleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    jobPositionId?: boolean
+    salaryScaleId?: boolean
+    createdAt?: boolean
+    jobPosition?: boolean | JobPositionDefaultArgs<ExtArgs>
+    salaryScale?: boolean | SalaryScaleDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["jobPositionSalaryScale"]>
+
+
+
+  export type JobPositionSalaryScaleSelectScalar = {
+    id?: boolean
+    jobPositionId?: boolean
+    salaryScaleId?: boolean
+    createdAt?: boolean
+  }
+
+  export type JobPositionSalaryScaleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "jobPositionId" | "salaryScaleId" | "createdAt", ExtArgs["result"]["jobPositionSalaryScale"]>
+  export type JobPositionSalaryScaleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    jobPosition?: boolean | JobPositionDefaultArgs<ExtArgs>
+    salaryScale?: boolean | SalaryScaleDefaultArgs<ExtArgs>
+  }
+
+  export type $JobPositionSalaryScalePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "JobPositionSalaryScale"
+    objects: {
+      jobPosition: Prisma.$JobPositionPayload<ExtArgs>
+      salaryScale: Prisma.$SalaryScalePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      jobPositionId: string
+      salaryScaleId: string
+      createdAt: Date
+    }, ExtArgs["result"]["jobPositionSalaryScale"]>
+    composites: {}
+  }
+
+  type JobPositionSalaryScaleGetPayload<S extends boolean | null | undefined | JobPositionSalaryScaleDefaultArgs> = $Result.GetResult<Prisma.$JobPositionSalaryScalePayload, S>
+
+  type JobPositionSalaryScaleCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<JobPositionSalaryScaleFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: JobPositionSalaryScaleCountAggregateInputType | true
+    }
+
+  export interface JobPositionSalaryScaleDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['JobPositionSalaryScale'], meta: { name: 'JobPositionSalaryScale' } }
+    /**
+     * Find zero or one JobPositionSalaryScale that matches the filter.
+     * @param {JobPositionSalaryScaleFindUniqueArgs} args - Arguments to find a JobPositionSalaryScale
+     * @example
+     * // Get one JobPositionSalaryScale
+     * const jobPositionSalaryScale = await prisma.jobPositionSalaryScale.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends JobPositionSalaryScaleFindUniqueArgs>(args: SelectSubset<T, JobPositionSalaryScaleFindUniqueArgs<ExtArgs>>): Prisma__JobPositionSalaryScaleClient<$Result.GetResult<Prisma.$JobPositionSalaryScalePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one JobPositionSalaryScale that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {JobPositionSalaryScaleFindUniqueOrThrowArgs} args - Arguments to find a JobPositionSalaryScale
+     * @example
+     * // Get one JobPositionSalaryScale
+     * const jobPositionSalaryScale = await prisma.jobPositionSalaryScale.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends JobPositionSalaryScaleFindUniqueOrThrowArgs>(args: SelectSubset<T, JobPositionSalaryScaleFindUniqueOrThrowArgs<ExtArgs>>): Prisma__JobPositionSalaryScaleClient<$Result.GetResult<Prisma.$JobPositionSalaryScalePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first JobPositionSalaryScale that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionSalaryScaleFindFirstArgs} args - Arguments to find a JobPositionSalaryScale
+     * @example
+     * // Get one JobPositionSalaryScale
+     * const jobPositionSalaryScale = await prisma.jobPositionSalaryScale.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends JobPositionSalaryScaleFindFirstArgs>(args?: SelectSubset<T, JobPositionSalaryScaleFindFirstArgs<ExtArgs>>): Prisma__JobPositionSalaryScaleClient<$Result.GetResult<Prisma.$JobPositionSalaryScalePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first JobPositionSalaryScale that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionSalaryScaleFindFirstOrThrowArgs} args - Arguments to find a JobPositionSalaryScale
+     * @example
+     * // Get one JobPositionSalaryScale
+     * const jobPositionSalaryScale = await prisma.jobPositionSalaryScale.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends JobPositionSalaryScaleFindFirstOrThrowArgs>(args?: SelectSubset<T, JobPositionSalaryScaleFindFirstOrThrowArgs<ExtArgs>>): Prisma__JobPositionSalaryScaleClient<$Result.GetResult<Prisma.$JobPositionSalaryScalePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more JobPositionSalaryScales that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionSalaryScaleFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all JobPositionSalaryScales
+     * const jobPositionSalaryScales = await prisma.jobPositionSalaryScale.findMany()
+     * 
+     * // Get first 10 JobPositionSalaryScales
+     * const jobPositionSalaryScales = await prisma.jobPositionSalaryScale.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const jobPositionSalaryScaleWithIdOnly = await prisma.jobPositionSalaryScale.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends JobPositionSalaryScaleFindManyArgs>(args?: SelectSubset<T, JobPositionSalaryScaleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobPositionSalaryScalePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a JobPositionSalaryScale.
+     * @param {JobPositionSalaryScaleCreateArgs} args - Arguments to create a JobPositionSalaryScale.
+     * @example
+     * // Create one JobPositionSalaryScale
+     * const JobPositionSalaryScale = await prisma.jobPositionSalaryScale.create({
+     *   data: {
+     *     // ... data to create a JobPositionSalaryScale
+     *   }
+     * })
+     * 
+     */
+    create<T extends JobPositionSalaryScaleCreateArgs>(args: SelectSubset<T, JobPositionSalaryScaleCreateArgs<ExtArgs>>): Prisma__JobPositionSalaryScaleClient<$Result.GetResult<Prisma.$JobPositionSalaryScalePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many JobPositionSalaryScales.
+     * @param {JobPositionSalaryScaleCreateManyArgs} args - Arguments to create many JobPositionSalaryScales.
+     * @example
+     * // Create many JobPositionSalaryScales
+     * const jobPositionSalaryScale = await prisma.jobPositionSalaryScale.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends JobPositionSalaryScaleCreateManyArgs>(args?: SelectSubset<T, JobPositionSalaryScaleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a JobPositionSalaryScale.
+     * @param {JobPositionSalaryScaleDeleteArgs} args - Arguments to delete one JobPositionSalaryScale.
+     * @example
+     * // Delete one JobPositionSalaryScale
+     * const JobPositionSalaryScale = await prisma.jobPositionSalaryScale.delete({
+     *   where: {
+     *     // ... filter to delete one JobPositionSalaryScale
+     *   }
+     * })
+     * 
+     */
+    delete<T extends JobPositionSalaryScaleDeleteArgs>(args: SelectSubset<T, JobPositionSalaryScaleDeleteArgs<ExtArgs>>): Prisma__JobPositionSalaryScaleClient<$Result.GetResult<Prisma.$JobPositionSalaryScalePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one JobPositionSalaryScale.
+     * @param {JobPositionSalaryScaleUpdateArgs} args - Arguments to update one JobPositionSalaryScale.
+     * @example
+     * // Update one JobPositionSalaryScale
+     * const jobPositionSalaryScale = await prisma.jobPositionSalaryScale.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends JobPositionSalaryScaleUpdateArgs>(args: SelectSubset<T, JobPositionSalaryScaleUpdateArgs<ExtArgs>>): Prisma__JobPositionSalaryScaleClient<$Result.GetResult<Prisma.$JobPositionSalaryScalePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more JobPositionSalaryScales.
+     * @param {JobPositionSalaryScaleDeleteManyArgs} args - Arguments to filter JobPositionSalaryScales to delete.
+     * @example
+     * // Delete a few JobPositionSalaryScales
+     * const { count } = await prisma.jobPositionSalaryScale.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends JobPositionSalaryScaleDeleteManyArgs>(args?: SelectSubset<T, JobPositionSalaryScaleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more JobPositionSalaryScales.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionSalaryScaleUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many JobPositionSalaryScales
+     * const jobPositionSalaryScale = await prisma.jobPositionSalaryScale.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends JobPositionSalaryScaleUpdateManyArgs>(args: SelectSubset<T, JobPositionSalaryScaleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one JobPositionSalaryScale.
+     * @param {JobPositionSalaryScaleUpsertArgs} args - Arguments to update or create a JobPositionSalaryScale.
+     * @example
+     * // Update or create a JobPositionSalaryScale
+     * const jobPositionSalaryScale = await prisma.jobPositionSalaryScale.upsert({
+     *   create: {
+     *     // ... data to create a JobPositionSalaryScale
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the JobPositionSalaryScale we want to update
+     *   }
+     * })
+     */
+    upsert<T extends JobPositionSalaryScaleUpsertArgs>(args: SelectSubset<T, JobPositionSalaryScaleUpsertArgs<ExtArgs>>): Prisma__JobPositionSalaryScaleClient<$Result.GetResult<Prisma.$JobPositionSalaryScalePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of JobPositionSalaryScales.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionSalaryScaleCountArgs} args - Arguments to filter JobPositionSalaryScales to count.
+     * @example
+     * // Count the number of JobPositionSalaryScales
+     * const count = await prisma.jobPositionSalaryScale.count({
+     *   where: {
+     *     // ... the filter for the JobPositionSalaryScales we want to count
+     *   }
+     * })
+    **/
+    count<T extends JobPositionSalaryScaleCountArgs>(
+      args?: Subset<T, JobPositionSalaryScaleCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], JobPositionSalaryScaleCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a JobPositionSalaryScale.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionSalaryScaleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends JobPositionSalaryScaleAggregateArgs>(args: Subset<T, JobPositionSalaryScaleAggregateArgs>): Prisma.PrismaPromise<GetJobPositionSalaryScaleAggregateType<T>>
+
+    /**
+     * Group by JobPositionSalaryScale.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionSalaryScaleGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends JobPositionSalaryScaleGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: JobPositionSalaryScaleGroupByArgs['orderBy'] }
+        : { orderBy?: JobPositionSalaryScaleGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, JobPositionSalaryScaleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetJobPositionSalaryScaleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the JobPositionSalaryScale model
+   */
+  readonly fields: JobPositionSalaryScaleFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for JobPositionSalaryScale.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__JobPositionSalaryScaleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    jobPosition<T extends JobPositionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, JobPositionDefaultArgs<ExtArgs>>): Prisma__JobPositionClient<$Result.GetResult<Prisma.$JobPositionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    salaryScale<T extends SalaryScaleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SalaryScaleDefaultArgs<ExtArgs>>): Prisma__SalaryScaleClient<$Result.GetResult<Prisma.$SalaryScalePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the JobPositionSalaryScale model
+   */
+  interface JobPositionSalaryScaleFieldRefs {
+    readonly id: FieldRef<"JobPositionSalaryScale", 'String'>
+    readonly jobPositionId: FieldRef<"JobPositionSalaryScale", 'String'>
+    readonly salaryScaleId: FieldRef<"JobPositionSalaryScale", 'String'>
+    readonly createdAt: FieldRef<"JobPositionSalaryScale", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * JobPositionSalaryScale findUnique
+   */
+  export type JobPositionSalaryScaleFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionSalaryScale
+     */
+    select?: JobPositionSalaryScaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionSalaryScale
+     */
+    omit?: JobPositionSalaryScaleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionSalaryScaleInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionSalaryScale to fetch.
+     */
+    where: JobPositionSalaryScaleWhereUniqueInput
+  }
+
+  /**
+   * JobPositionSalaryScale findUniqueOrThrow
+   */
+  export type JobPositionSalaryScaleFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionSalaryScale
+     */
+    select?: JobPositionSalaryScaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionSalaryScale
+     */
+    omit?: JobPositionSalaryScaleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionSalaryScaleInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionSalaryScale to fetch.
+     */
+    where: JobPositionSalaryScaleWhereUniqueInput
+  }
+
+  /**
+   * JobPositionSalaryScale findFirst
+   */
+  export type JobPositionSalaryScaleFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionSalaryScale
+     */
+    select?: JobPositionSalaryScaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionSalaryScale
+     */
+    omit?: JobPositionSalaryScaleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionSalaryScaleInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionSalaryScale to fetch.
+     */
+    where?: JobPositionSalaryScaleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobPositionSalaryScales to fetch.
+     */
+    orderBy?: JobPositionSalaryScaleOrderByWithRelationInput | JobPositionSalaryScaleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for JobPositionSalaryScales.
+     */
+    cursor?: JobPositionSalaryScaleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobPositionSalaryScales from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobPositionSalaryScales.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of JobPositionSalaryScales.
+     */
+    distinct?: JobPositionSalaryScaleScalarFieldEnum | JobPositionSalaryScaleScalarFieldEnum[]
+  }
+
+  /**
+   * JobPositionSalaryScale findFirstOrThrow
+   */
+  export type JobPositionSalaryScaleFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionSalaryScale
+     */
+    select?: JobPositionSalaryScaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionSalaryScale
+     */
+    omit?: JobPositionSalaryScaleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionSalaryScaleInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionSalaryScale to fetch.
+     */
+    where?: JobPositionSalaryScaleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobPositionSalaryScales to fetch.
+     */
+    orderBy?: JobPositionSalaryScaleOrderByWithRelationInput | JobPositionSalaryScaleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for JobPositionSalaryScales.
+     */
+    cursor?: JobPositionSalaryScaleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobPositionSalaryScales from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobPositionSalaryScales.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of JobPositionSalaryScales.
+     */
+    distinct?: JobPositionSalaryScaleScalarFieldEnum | JobPositionSalaryScaleScalarFieldEnum[]
+  }
+
+  /**
+   * JobPositionSalaryScale findMany
+   */
+  export type JobPositionSalaryScaleFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionSalaryScale
+     */
+    select?: JobPositionSalaryScaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionSalaryScale
+     */
+    omit?: JobPositionSalaryScaleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionSalaryScaleInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionSalaryScales to fetch.
+     */
+    where?: JobPositionSalaryScaleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobPositionSalaryScales to fetch.
+     */
+    orderBy?: JobPositionSalaryScaleOrderByWithRelationInput | JobPositionSalaryScaleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing JobPositionSalaryScales.
+     */
+    cursor?: JobPositionSalaryScaleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobPositionSalaryScales from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobPositionSalaryScales.
+     */
+    skip?: number
+    distinct?: JobPositionSalaryScaleScalarFieldEnum | JobPositionSalaryScaleScalarFieldEnum[]
+  }
+
+  /**
+   * JobPositionSalaryScale create
+   */
+  export type JobPositionSalaryScaleCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionSalaryScale
+     */
+    select?: JobPositionSalaryScaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionSalaryScale
+     */
+    omit?: JobPositionSalaryScaleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionSalaryScaleInclude<ExtArgs> | null
+    /**
+     * The data needed to create a JobPositionSalaryScale.
+     */
+    data: XOR<JobPositionSalaryScaleCreateInput, JobPositionSalaryScaleUncheckedCreateInput>
+  }
+
+  /**
+   * JobPositionSalaryScale createMany
+   */
+  export type JobPositionSalaryScaleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many JobPositionSalaryScales.
+     */
+    data: JobPositionSalaryScaleCreateManyInput | JobPositionSalaryScaleCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * JobPositionSalaryScale update
+   */
+  export type JobPositionSalaryScaleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionSalaryScale
+     */
+    select?: JobPositionSalaryScaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionSalaryScale
+     */
+    omit?: JobPositionSalaryScaleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionSalaryScaleInclude<ExtArgs> | null
+    /**
+     * The data needed to update a JobPositionSalaryScale.
+     */
+    data: XOR<JobPositionSalaryScaleUpdateInput, JobPositionSalaryScaleUncheckedUpdateInput>
+    /**
+     * Choose, which JobPositionSalaryScale to update.
+     */
+    where: JobPositionSalaryScaleWhereUniqueInput
+  }
+
+  /**
+   * JobPositionSalaryScale updateMany
+   */
+  export type JobPositionSalaryScaleUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update JobPositionSalaryScales.
+     */
+    data: XOR<JobPositionSalaryScaleUpdateManyMutationInput, JobPositionSalaryScaleUncheckedUpdateManyInput>
+    /**
+     * Filter which JobPositionSalaryScales to update
+     */
+    where?: JobPositionSalaryScaleWhereInput
+    /**
+     * Limit how many JobPositionSalaryScales to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * JobPositionSalaryScale upsert
+   */
+  export type JobPositionSalaryScaleUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionSalaryScale
+     */
+    select?: JobPositionSalaryScaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionSalaryScale
+     */
+    omit?: JobPositionSalaryScaleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionSalaryScaleInclude<ExtArgs> | null
+    /**
+     * The filter to search for the JobPositionSalaryScale to update in case it exists.
+     */
+    where: JobPositionSalaryScaleWhereUniqueInput
+    /**
+     * In case the JobPositionSalaryScale found by the `where` argument doesn't exist, create a new JobPositionSalaryScale with this data.
+     */
+    create: XOR<JobPositionSalaryScaleCreateInput, JobPositionSalaryScaleUncheckedCreateInput>
+    /**
+     * In case the JobPositionSalaryScale was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<JobPositionSalaryScaleUpdateInput, JobPositionSalaryScaleUncheckedUpdateInput>
+  }
+
+  /**
+   * JobPositionSalaryScale delete
+   */
+  export type JobPositionSalaryScaleDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionSalaryScale
+     */
+    select?: JobPositionSalaryScaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionSalaryScale
+     */
+    omit?: JobPositionSalaryScaleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionSalaryScaleInclude<ExtArgs> | null
+    /**
+     * Filter which JobPositionSalaryScale to delete.
+     */
+    where: JobPositionSalaryScaleWhereUniqueInput
+  }
+
+  /**
+   * JobPositionSalaryScale deleteMany
+   */
+  export type JobPositionSalaryScaleDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which JobPositionSalaryScales to delete
+     */
+    where?: JobPositionSalaryScaleWhereInput
+    /**
+     * Limit how many JobPositionSalaryScales to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * JobPositionSalaryScale without action
+   */
+  export type JobPositionSalaryScaleDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionSalaryScale
+     */
+    select?: JobPositionSalaryScaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionSalaryScale
+     */
+    omit?: JobPositionSalaryScaleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionSalaryScaleInclude<ExtArgs> | null
   }
 
 
@@ -15999,6 +18088,7 @@ export namespace Prisma {
     terminationReason: string | null
     departmentId: string | null
     jobPositionId: string | null
+    categoryCode: string | null
     healthInsuranceId: string | null
     unionId: string | null
     mutualId: string | null
@@ -16046,6 +18136,7 @@ export namespace Prisma {
     terminationReason: string | null
     departmentId: string | null
     jobPositionId: string | null
+    categoryCode: string | null
     healthInsuranceId: string | null
     unionId: string | null
     mutualId: string | null
@@ -16093,6 +18184,7 @@ export namespace Prisma {
     terminationReason: number
     departmentId: number
     jobPositionId: number
+    categoryCode: number
     healthInsuranceId: number
     unionId: number
     mutualId: number
@@ -16158,6 +18250,7 @@ export namespace Prisma {
     terminationReason?: true
     departmentId?: true
     jobPositionId?: true
+    categoryCode?: true
     healthInsuranceId?: true
     unionId?: true
     mutualId?: true
@@ -16205,6 +18298,7 @@ export namespace Prisma {
     terminationReason?: true
     departmentId?: true
     jobPositionId?: true
+    categoryCode?: true
     healthInsuranceId?: true
     unionId?: true
     mutualId?: true
@@ -16252,6 +18346,7 @@ export namespace Prisma {
     terminationReason?: true
     departmentId?: true
     jobPositionId?: true
+    categoryCode?: true
     healthInsuranceId?: true
     unionId?: true
     mutualId?: true
@@ -16386,6 +18481,7 @@ export namespace Prisma {
     terminationReason: string | null
     departmentId: string | null
     jobPositionId: string | null
+    categoryCode: string | null
     healthInsuranceId: string | null
     unionId: string | null
     mutualId: string | null
@@ -16452,6 +18548,7 @@ export namespace Prisma {
     terminationReason?: boolean
     departmentId?: boolean
     jobPositionId?: boolean
+    categoryCode?: boolean
     healthInsuranceId?: boolean
     unionId?: boolean
     mutualId?: boolean
@@ -16523,6 +18620,7 @@ export namespace Prisma {
     terminationReason?: boolean
     departmentId?: boolean
     jobPositionId?: boolean
+    categoryCode?: boolean
     healthInsuranceId?: boolean
     unionId?: boolean
     mutualId?: boolean
@@ -16544,7 +18642,7 @@ export namespace Prisma {
     bankAccountType?: boolean
   }
 
-  export type EmployeeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "fileNumber" | "lastName" | "firstName" | "photo" | "hireDate" | "birthDate" | "documentType" | "documentNumber" | "cuil" | "gender" | "street" | "streetNumber" | "floor" | "apartment" | "city" | "postalCode" | "province" | "email" | "phone" | "status" | "terminationDate" | "terminationReason" | "departmentId" | "jobPositionId" | "healthInsuranceId" | "unionId" | "mutualId" | "contractModalityCode" | "salaryScaleId" | "workShiftId" | "paymentMethodId" | "createdAt" | "updatedAt" | "deletedAt" | "payrollGroup" | "isPartTime" | "weeklyWorkingHours" | "monthlyWorkingHours" | "partTimePercentage" | "basicSalary" | "hourlyRate" | "cbu" | "bankAccountType", ExtArgs["result"]["employee"]>
+  export type EmployeeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "fileNumber" | "lastName" | "firstName" | "photo" | "hireDate" | "birthDate" | "documentType" | "documentNumber" | "cuil" | "gender" | "street" | "streetNumber" | "floor" | "apartment" | "city" | "postalCode" | "province" | "email" | "phone" | "status" | "terminationDate" | "terminationReason" | "departmentId" | "jobPositionId" | "categoryCode" | "healthInsuranceId" | "unionId" | "mutualId" | "contractModalityCode" | "salaryScaleId" | "workShiftId" | "paymentMethodId" | "createdAt" | "updatedAt" | "deletedAt" | "payrollGroup" | "isPartTime" | "weeklyWorkingHours" | "monthlyWorkingHours" | "partTimePercentage" | "basicSalary" | "hourlyRate" | "cbu" | "bankAccountType", ExtArgs["result"]["employee"]>
   export type EmployeeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     department?: boolean | Employee$departmentArgs<ExtArgs>
     jobPosition?: boolean | Employee$jobPositionArgs<ExtArgs>
@@ -16621,6 +18719,7 @@ export namespace Prisma {
       terminationReason: string | null
       departmentId: string | null
       jobPositionId: string | null
+      categoryCode: string | null
       healthInsuranceId: string | null
       unionId: string | null
       mutualId: string | null
@@ -17055,6 +19154,7 @@ export namespace Prisma {
     readonly terminationReason: FieldRef<"Employee", 'String'>
     readonly departmentId: FieldRef<"Employee", 'String'>
     readonly jobPositionId: FieldRef<"Employee", 'String'>
+    readonly categoryCode: FieldRef<"Employee", 'String'>
     readonly healthInsuranceId: FieldRef<"Employee", 'String'>
     readonly unionId: FieldRef<"Employee", 'String'>
     readonly mutualId: FieldRef<"Employee", 'String'>
@@ -20396,6 +22496,7 @@ export namespace Prisma {
     deletedAt?: boolean
     employees?: boolean | SalaryScale$employeesArgs<ExtArgs>
     periods?: boolean | SalaryScale$periodsArgs<ExtArgs>
+    jobPositions?: boolean | SalaryScale$jobPositionsArgs<ExtArgs>
     _count?: boolean | SalaryScaleCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["salaryScale"]>
 
@@ -20419,6 +22520,7 @@ export namespace Prisma {
   export type SalaryScaleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employees?: boolean | SalaryScale$employeesArgs<ExtArgs>
     periods?: boolean | SalaryScale$periodsArgs<ExtArgs>
+    jobPositions?: boolean | SalaryScale$jobPositionsArgs<ExtArgs>
     _count?: boolean | SalaryScaleCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -20427,6 +22529,7 @@ export namespace Prisma {
     objects: {
       employees: Prisma.$EmployeePayload<ExtArgs>[]
       periods: Prisma.$SalaryScalePeriodPayload<ExtArgs>[]
+      jobPositions: Prisma.$JobPositionSalaryScalePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -20782,6 +22885,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     employees<T extends SalaryScale$employeesArgs<ExtArgs> = {}>(args?: Subset<T, SalaryScale$employeesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     periods<T extends SalaryScale$periodsArgs<ExtArgs> = {}>(args?: Subset<T, SalaryScale$periodsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalaryScalePeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    jobPositions<T extends SalaryScale$jobPositionsArgs<ExtArgs> = {}>(args?: Subset<T, SalaryScale$jobPositionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobPositionSalaryScalePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -21210,6 +23314,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SalaryScalePeriodScalarFieldEnum | SalaryScalePeriodScalarFieldEnum[]
+  }
+
+  /**
+   * SalaryScale.jobPositions
+   */
+  export type SalaryScale$jobPositionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionSalaryScale
+     */
+    select?: JobPositionSalaryScaleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionSalaryScale
+     */
+    omit?: JobPositionSalaryScaleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionSalaryScaleInclude<ExtArgs> | null
+    where?: JobPositionSalaryScaleWhereInput
+    orderBy?: JobPositionSalaryScaleOrderByWithRelationInput | JobPositionSalaryScaleOrderByWithRelationInput[]
+    cursor?: JobPositionSalaryScaleWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: JobPositionSalaryScaleScalarFieldEnum | JobPositionSalaryScaleScalarFieldEnum[]
   }
 
   /**
@@ -60716,6 +62844,26 @@ export namespace Prisma {
   export type JobPositionScalarFieldEnum = (typeof JobPositionScalarFieldEnum)[keyof typeof JobPositionScalarFieldEnum]
 
 
+  export const JobPositionCategoryScalarFieldEnum: {
+    id: 'id',
+    jobPositionId: 'jobPositionId',
+    categoryCode: 'categoryCode',
+    createdAt: 'createdAt'
+  };
+
+  export type JobPositionCategoryScalarFieldEnum = (typeof JobPositionCategoryScalarFieldEnum)[keyof typeof JobPositionCategoryScalarFieldEnum]
+
+
+  export const JobPositionSalaryScaleScalarFieldEnum: {
+    id: 'id',
+    jobPositionId: 'jobPositionId',
+    salaryScaleId: 'salaryScaleId',
+    createdAt: 'createdAt'
+  };
+
+  export type JobPositionSalaryScaleScalarFieldEnum = (typeof JobPositionSalaryScaleScalarFieldEnum)[keyof typeof JobPositionSalaryScaleScalarFieldEnum]
+
+
   export const WorkShiftScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -60840,6 +62988,7 @@ export namespace Prisma {
     terminationReason: 'terminationReason',
     departmentId: 'departmentId',
     jobPositionId: 'jobPositionId',
+    categoryCode: 'categoryCode',
     healthInsuranceId: 'healthInsuranceId',
     unionId: 'unionId',
     mutualId: 'mutualId',
@@ -61793,6 +63942,24 @@ export namespace Prisma {
   export type JobPositionOrderByRelevanceFieldEnum = (typeof JobPositionOrderByRelevanceFieldEnum)[keyof typeof JobPositionOrderByRelevanceFieldEnum]
 
 
+  export const JobPositionCategoryOrderByRelevanceFieldEnum: {
+    id: 'id',
+    jobPositionId: 'jobPositionId',
+    categoryCode: 'categoryCode'
+  };
+
+  export type JobPositionCategoryOrderByRelevanceFieldEnum = (typeof JobPositionCategoryOrderByRelevanceFieldEnum)[keyof typeof JobPositionCategoryOrderByRelevanceFieldEnum]
+
+
+  export const JobPositionSalaryScaleOrderByRelevanceFieldEnum: {
+    id: 'id',
+    jobPositionId: 'jobPositionId',
+    salaryScaleId: 'salaryScaleId'
+  };
+
+  export type JobPositionSalaryScaleOrderByRelevanceFieldEnum = (typeof JobPositionSalaryScaleOrderByRelevanceFieldEnum)[keyof typeof JobPositionSalaryScaleOrderByRelevanceFieldEnum]
+
+
   export const WorkShiftOrderByRelevanceFieldEnum: {
     id: 'id',
     name: 'name',
@@ -61886,6 +64053,7 @@ export namespace Prisma {
     terminationReason: 'terminationReason',
     departmentId: 'departmentId',
     jobPositionId: 'jobPositionId',
+    categoryCode: 'categoryCode',
     healthInsuranceId: 'healthInsuranceId',
     unionId: 'unionId',
     mutualId: 'mutualId',
@@ -62692,6 +64860,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"JobPosition"> | Date | string
     deletedAt?: DateTimeNullableFilter<"JobPosition"> | Date | string | null
     employees?: EmployeeListRelationFilter
+    categories?: JobPositionCategoryListRelationFilter
+    salaryScales?: JobPositionSalaryScaleListRelationFilter
   }
 
   export type JobPositionOrderByWithRelationInput = {
@@ -62707,6 +64877,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     deletedAt?: SortOrderInput | SortOrder
     employees?: EmployeeOrderByRelationAggregateInput
+    categories?: JobPositionCategoryOrderByRelationAggregateInput
+    salaryScales?: JobPositionSalaryScaleOrderByRelationAggregateInput
     _relevance?: JobPositionOrderByRelevanceInput
   }
 
@@ -62726,6 +64898,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"JobPosition"> | Date | string
     deletedAt?: DateTimeNullableFilter<"JobPosition"> | Date | string | null
     employees?: EmployeeListRelationFilter
+    categories?: JobPositionCategoryListRelationFilter
+    salaryScales?: JobPositionSalaryScaleListRelationFilter
   }, "id">
 
   export type JobPositionOrderByWithAggregationInput = {
@@ -62760,6 +64934,113 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"JobPosition"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"JobPosition"> | Date | string
     deletedAt?: DateTimeNullableWithAggregatesFilter<"JobPosition"> | Date | string | null
+  }
+
+  export type JobPositionCategoryWhereInput = {
+    AND?: JobPositionCategoryWhereInput | JobPositionCategoryWhereInput[]
+    OR?: JobPositionCategoryWhereInput[]
+    NOT?: JobPositionCategoryWhereInput | JobPositionCategoryWhereInput[]
+    id?: StringFilter<"JobPositionCategory"> | string
+    jobPositionId?: StringFilter<"JobPositionCategory"> | string
+    categoryCode?: StringFilter<"JobPositionCategory"> | string
+    createdAt?: DateTimeFilter<"JobPositionCategory"> | Date | string
+    jobPosition?: XOR<JobPositionScalarRelationFilter, JobPositionWhereInput>
+  }
+
+  export type JobPositionCategoryOrderByWithRelationInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    categoryCode?: SortOrder
+    createdAt?: SortOrder
+    jobPosition?: JobPositionOrderByWithRelationInput
+    _relevance?: JobPositionCategoryOrderByRelevanceInput
+  }
+
+  export type JobPositionCategoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    jobPositionId_categoryCode?: JobPositionCategoryJobPositionIdCategoryCodeCompoundUniqueInput
+    AND?: JobPositionCategoryWhereInput | JobPositionCategoryWhereInput[]
+    OR?: JobPositionCategoryWhereInput[]
+    NOT?: JobPositionCategoryWhereInput | JobPositionCategoryWhereInput[]
+    jobPositionId?: StringFilter<"JobPositionCategory"> | string
+    categoryCode?: StringFilter<"JobPositionCategory"> | string
+    createdAt?: DateTimeFilter<"JobPositionCategory"> | Date | string
+    jobPosition?: XOR<JobPositionScalarRelationFilter, JobPositionWhereInput>
+  }, "id" | "jobPositionId_categoryCode">
+
+  export type JobPositionCategoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    categoryCode?: SortOrder
+    createdAt?: SortOrder
+    _count?: JobPositionCategoryCountOrderByAggregateInput
+    _max?: JobPositionCategoryMaxOrderByAggregateInput
+    _min?: JobPositionCategoryMinOrderByAggregateInput
+  }
+
+  export type JobPositionCategoryScalarWhereWithAggregatesInput = {
+    AND?: JobPositionCategoryScalarWhereWithAggregatesInput | JobPositionCategoryScalarWhereWithAggregatesInput[]
+    OR?: JobPositionCategoryScalarWhereWithAggregatesInput[]
+    NOT?: JobPositionCategoryScalarWhereWithAggregatesInput | JobPositionCategoryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"JobPositionCategory"> | string
+    jobPositionId?: StringWithAggregatesFilter<"JobPositionCategory"> | string
+    categoryCode?: StringWithAggregatesFilter<"JobPositionCategory"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"JobPositionCategory"> | Date | string
+  }
+
+  export type JobPositionSalaryScaleWhereInput = {
+    AND?: JobPositionSalaryScaleWhereInput | JobPositionSalaryScaleWhereInput[]
+    OR?: JobPositionSalaryScaleWhereInput[]
+    NOT?: JobPositionSalaryScaleWhereInput | JobPositionSalaryScaleWhereInput[]
+    id?: StringFilter<"JobPositionSalaryScale"> | string
+    jobPositionId?: StringFilter<"JobPositionSalaryScale"> | string
+    salaryScaleId?: StringFilter<"JobPositionSalaryScale"> | string
+    createdAt?: DateTimeFilter<"JobPositionSalaryScale"> | Date | string
+    jobPosition?: XOR<JobPositionScalarRelationFilter, JobPositionWhereInput>
+    salaryScale?: XOR<SalaryScaleScalarRelationFilter, SalaryScaleWhereInput>
+  }
+
+  export type JobPositionSalaryScaleOrderByWithRelationInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    salaryScaleId?: SortOrder
+    createdAt?: SortOrder
+    jobPosition?: JobPositionOrderByWithRelationInput
+    salaryScale?: SalaryScaleOrderByWithRelationInput
+    _relevance?: JobPositionSalaryScaleOrderByRelevanceInput
+  }
+
+  export type JobPositionSalaryScaleWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    jobPositionId_salaryScaleId?: JobPositionSalaryScaleJobPositionIdSalaryScaleIdCompoundUniqueInput
+    AND?: JobPositionSalaryScaleWhereInput | JobPositionSalaryScaleWhereInput[]
+    OR?: JobPositionSalaryScaleWhereInput[]
+    NOT?: JobPositionSalaryScaleWhereInput | JobPositionSalaryScaleWhereInput[]
+    jobPositionId?: StringFilter<"JobPositionSalaryScale"> | string
+    salaryScaleId?: StringFilter<"JobPositionSalaryScale"> | string
+    createdAt?: DateTimeFilter<"JobPositionSalaryScale"> | Date | string
+    jobPosition?: XOR<JobPositionScalarRelationFilter, JobPositionWhereInput>
+    salaryScale?: XOR<SalaryScaleScalarRelationFilter, SalaryScaleWhereInput>
+  }, "id" | "jobPositionId_salaryScaleId">
+
+  export type JobPositionSalaryScaleOrderByWithAggregationInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    salaryScaleId?: SortOrder
+    createdAt?: SortOrder
+    _count?: JobPositionSalaryScaleCountOrderByAggregateInput
+    _max?: JobPositionSalaryScaleMaxOrderByAggregateInput
+    _min?: JobPositionSalaryScaleMinOrderByAggregateInput
+  }
+
+  export type JobPositionSalaryScaleScalarWhereWithAggregatesInput = {
+    AND?: JobPositionSalaryScaleScalarWhereWithAggregatesInput | JobPositionSalaryScaleScalarWhereWithAggregatesInput[]
+    OR?: JobPositionSalaryScaleScalarWhereWithAggregatesInput[]
+    NOT?: JobPositionSalaryScaleScalarWhereWithAggregatesInput | JobPositionSalaryScaleScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"JobPositionSalaryScale"> | string
+    jobPositionId?: StringWithAggregatesFilter<"JobPositionSalaryScale"> | string
+    salaryScaleId?: StringWithAggregatesFilter<"JobPositionSalaryScale"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"JobPositionSalaryScale"> | Date | string
   }
 
   export type WorkShiftWhereInput = {
@@ -63315,6 +65596,7 @@ export namespace Prisma {
     terminationReason?: StringNullableFilter<"Employee"> | string | null
     departmentId?: StringNullableFilter<"Employee"> | string | null
     jobPositionId?: StringNullableFilter<"Employee"> | string | null
+    categoryCode?: StringNullableFilter<"Employee"> | string | null
     healthInsuranceId?: StringNullableFilter<"Employee"> | string | null
     unionId?: StringNullableFilter<"Employee"> | string | null
     mutualId?: StringNullableFilter<"Employee"> | string | null
@@ -63383,6 +65665,7 @@ export namespace Prisma {
     terminationReason?: SortOrderInput | SortOrder
     departmentId?: SortOrderInput | SortOrder
     jobPositionId?: SortOrderInput | SortOrder
+    categoryCode?: SortOrderInput | SortOrder
     healthInsuranceId?: SortOrderInput | SortOrder
     unionId?: SortOrderInput | SortOrder
     mutualId?: SortOrderInput | SortOrder
@@ -63455,6 +65738,7 @@ export namespace Prisma {
     terminationReason?: StringNullableFilter<"Employee"> | string | null
     departmentId?: StringNullableFilter<"Employee"> | string | null
     jobPositionId?: StringNullableFilter<"Employee"> | string | null
+    categoryCode?: StringNullableFilter<"Employee"> | string | null
     healthInsuranceId?: StringNullableFilter<"Employee"> | string | null
     unionId?: StringNullableFilter<"Employee"> | string | null
     mutualId?: StringNullableFilter<"Employee"> | string | null
@@ -63523,6 +65807,7 @@ export namespace Prisma {
     terminationReason?: SortOrderInput | SortOrder
     departmentId?: SortOrderInput | SortOrder
     jobPositionId?: SortOrderInput | SortOrder
+    categoryCode?: SortOrderInput | SortOrder
     healthInsuranceId?: SortOrderInput | SortOrder
     unionId?: SortOrderInput | SortOrder
     mutualId?: SortOrderInput | SortOrder
@@ -63578,6 +65863,7 @@ export namespace Prisma {
     terminationReason?: StringNullableWithAggregatesFilter<"Employee"> | string | null
     departmentId?: StringNullableWithAggregatesFilter<"Employee"> | string | null
     jobPositionId?: StringNullableWithAggregatesFilter<"Employee"> | string | null
+    categoryCode?: StringNullableWithAggregatesFilter<"Employee"> | string | null
     healthInsuranceId?: StringNullableWithAggregatesFilter<"Employee"> | string | null
     unionId?: StringNullableWithAggregatesFilter<"Employee"> | string | null
     mutualId?: StringNullableWithAggregatesFilter<"Employee"> | string | null
@@ -63875,6 +66161,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"SalaryScale"> | Date | string | null
     employees?: EmployeeListRelationFilter
     periods?: SalaryScalePeriodListRelationFilter
+    jobPositions?: JobPositionSalaryScaleListRelationFilter
   }
 
   export type SalaryScaleOrderByWithRelationInput = {
@@ -63891,6 +66178,7 @@ export namespace Prisma {
     deletedAt?: SortOrderInput | SortOrder
     employees?: EmployeeOrderByRelationAggregateInput
     periods?: SalaryScalePeriodOrderByRelationAggregateInput
+    jobPositions?: JobPositionSalaryScaleOrderByRelationAggregateInput
     _relevance?: SalaryScaleOrderByRelevanceInput
   }
 
@@ -63911,6 +66199,7 @@ export namespace Prisma {
     deletedAt?: DateTimeNullableFilter<"SalaryScale"> | Date | string | null
     employees?: EmployeeListRelationFilter
     periods?: SalaryScalePeriodListRelationFilter
+    jobPositions?: JobPositionSalaryScaleListRelationFilter
   }, "id">
 
   export type SalaryScaleOrderByWithAggregationInput = {
@@ -68281,6 +70570,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     employees?: EmployeeCreateNestedManyWithoutJobPositionInput
+    categories?: JobPositionCategoryCreateNestedManyWithoutJobPositionInput
+    salaryScales?: JobPositionSalaryScaleCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionUncheckedCreateInput = {
@@ -68296,6 +70587,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     employees?: EmployeeUncheckedCreateNestedManyWithoutJobPositionInput
+    categories?: JobPositionCategoryUncheckedCreateNestedManyWithoutJobPositionInput
+    salaryScales?: JobPositionSalaryScaleUncheckedCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionUpdateInput = {
@@ -68311,6 +70604,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUpdateManyWithoutJobPositionNestedInput
+    categories?: JobPositionCategoryUpdateManyWithoutJobPositionNestedInput
+    salaryScales?: JobPositionSalaryScaleUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionUncheckedUpdateInput = {
@@ -68326,6 +70621,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUncheckedUpdateManyWithoutJobPositionNestedInput
+    categories?: JobPositionCategoryUncheckedUpdateManyWithoutJobPositionNestedInput
+    salaryScales?: JobPositionSalaryScaleUncheckedUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionCreateManyInput = {
@@ -68368,6 +70665,101 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type JobPositionCategoryCreateInput = {
+    id?: string
+    categoryCode: string
+    createdAt?: Date | string
+    jobPosition: JobPositionCreateNestedOneWithoutCategoriesInput
+  }
+
+  export type JobPositionCategoryUncheckedCreateInput = {
+    id?: string
+    jobPositionId: string
+    categoryCode: string
+    createdAt?: Date | string
+  }
+
+  export type JobPositionCategoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    categoryCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    jobPosition?: JobPositionUpdateOneRequiredWithoutCategoriesNestedInput
+  }
+
+  export type JobPositionCategoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: StringFieldUpdateOperationsInput | string
+    categoryCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionCategoryCreateManyInput = {
+    id?: string
+    jobPositionId: string
+    categoryCode: string
+    createdAt?: Date | string
+  }
+
+  export type JobPositionCategoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    categoryCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionCategoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: StringFieldUpdateOperationsInput | string
+    categoryCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionSalaryScaleCreateInput = {
+    id?: string
+    createdAt?: Date | string
+    jobPosition: JobPositionCreateNestedOneWithoutSalaryScalesInput
+    salaryScale: SalaryScaleCreateNestedOneWithoutJobPositionsInput
+  }
+
+  export type JobPositionSalaryScaleUncheckedCreateInput = {
+    id?: string
+    jobPositionId: string
+    salaryScaleId: string
+    createdAt?: Date | string
+  }
+
+  export type JobPositionSalaryScaleUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    jobPosition?: JobPositionUpdateOneRequiredWithoutSalaryScalesNestedInput
+    salaryScale?: SalaryScaleUpdateOneRequiredWithoutJobPositionsNestedInput
+  }
+
+  export type JobPositionSalaryScaleUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: StringFieldUpdateOperationsInput | string
+    salaryScaleId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionSalaryScaleCreateManyInput = {
+    id?: string
+    jobPositionId: string
+    salaryScaleId: string
+    createdAt?: Date | string
+  }
+
+  export type JobPositionSalaryScaleUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionSalaryScaleUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: StringFieldUpdateOperationsInput | string
+    salaryScaleId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type WorkShiftCreateInput = {
@@ -68954,6 +71346,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -69016,6 +71409,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -69074,6 +71468,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -69136,6 +71531,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -69196,6 +71592,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -69241,6 +71638,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -69282,6 +71680,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -69635,6 +72034,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     employees?: EmployeeCreateNestedManyWithoutSalaryScaleInput
     periods?: SalaryScalePeriodCreateNestedManyWithoutSalaryScaleInput
+    jobPositions?: JobPositionSalaryScaleCreateNestedManyWithoutSalaryScaleInput
   }
 
   export type SalaryScaleUncheckedCreateInput = {
@@ -69651,6 +72051,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     employees?: EmployeeUncheckedCreateNestedManyWithoutSalaryScaleInput
     periods?: SalaryScalePeriodUncheckedCreateNestedManyWithoutSalaryScaleInput
+    jobPositions?: JobPositionSalaryScaleUncheckedCreateNestedManyWithoutSalaryScaleInput
   }
 
   export type SalaryScaleUpdateInput = {
@@ -69667,6 +72068,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUpdateManyWithoutSalaryScaleNestedInput
     periods?: SalaryScalePeriodUpdateManyWithoutSalaryScaleNestedInput
+    jobPositions?: JobPositionSalaryScaleUpdateManyWithoutSalaryScaleNestedInput
   }
 
   export type SalaryScaleUncheckedUpdateInput = {
@@ -69683,6 +72085,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUncheckedUpdateManyWithoutSalaryScaleNestedInput
     periods?: SalaryScalePeriodUncheckedUpdateManyWithoutSalaryScaleNestedInput
+    jobPositions?: JobPositionSalaryScaleUncheckedUpdateManyWithoutSalaryScaleNestedInput
   }
 
   export type SalaryScaleCreateManyInput = {
@@ -74746,6 +77149,26 @@ export namespace Prisma {
     deletedAt?: SortOrder
   }
 
+  export type JobPositionCategoryListRelationFilter = {
+    every?: JobPositionCategoryWhereInput
+    some?: JobPositionCategoryWhereInput
+    none?: JobPositionCategoryWhereInput
+  }
+
+  export type JobPositionSalaryScaleListRelationFilter = {
+    every?: JobPositionSalaryScaleWhereInput
+    some?: JobPositionSalaryScaleWhereInput
+    none?: JobPositionSalaryScaleWhereInput
+  }
+
+  export type JobPositionCategoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type JobPositionSalaryScaleOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type JobPositionOrderByRelevanceInput = {
     fields: JobPositionOrderByRelevanceFieldEnum | JobPositionOrderByRelevanceFieldEnum[]
     sort: SortOrder
@@ -74792,6 +77215,80 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     deletedAt?: SortOrder
+  }
+
+  export type JobPositionScalarRelationFilter = {
+    is?: JobPositionWhereInput
+    isNot?: JobPositionWhereInput
+  }
+
+  export type JobPositionCategoryOrderByRelevanceInput = {
+    fields: JobPositionCategoryOrderByRelevanceFieldEnum | JobPositionCategoryOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type JobPositionCategoryJobPositionIdCategoryCodeCompoundUniqueInput = {
+    jobPositionId: string
+    categoryCode: string
+  }
+
+  export type JobPositionCategoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    categoryCode?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type JobPositionCategoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    categoryCode?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type JobPositionCategoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    categoryCode?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SalaryScaleScalarRelationFilter = {
+    is?: SalaryScaleWhereInput
+    isNot?: SalaryScaleWhereInput
+  }
+
+  export type JobPositionSalaryScaleOrderByRelevanceInput = {
+    fields: JobPositionSalaryScaleOrderByRelevanceFieldEnum | JobPositionSalaryScaleOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type JobPositionSalaryScaleJobPositionIdSalaryScaleIdCompoundUniqueInput = {
+    jobPositionId: string
+    salaryScaleId: string
+  }
+
+  export type JobPositionSalaryScaleCountOrderByAggregateInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    salaryScaleId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type JobPositionSalaryScaleMaxOrderByAggregateInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    salaryScaleId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type JobPositionSalaryScaleMinOrderByAggregateInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    salaryScaleId?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type DecimalFilter<$PrismaModel = never> = {
@@ -75458,6 +77955,7 @@ export namespace Prisma {
     terminationReason?: SortOrder
     departmentId?: SortOrder
     jobPositionId?: SortOrder
+    categoryCode?: SortOrder
     healthInsuranceId?: SortOrder
     unionId?: SortOrder
     mutualId?: SortOrder
@@ -75513,6 +78011,7 @@ export namespace Prisma {
     terminationReason?: SortOrder
     departmentId?: SortOrder
     jobPositionId?: SortOrder
+    categoryCode?: SortOrder
     healthInsuranceId?: SortOrder
     unionId?: SortOrder
     mutualId?: SortOrder
@@ -75560,6 +78059,7 @@ export namespace Prisma {
     terminationReason?: SortOrder
     departmentId?: SortOrder
     jobPositionId?: SortOrder
+    categoryCode?: SortOrder
     healthInsuranceId?: SortOrder
     unionId?: SortOrder
     mutualId?: SortOrder
@@ -75846,11 +78346,6 @@ export namespace Prisma {
 
   export type SalaryScaleSumOrderByAggregateInput = {
     amount?: SortOrder
-  }
-
-  export type SalaryScaleScalarRelationFilter = {
-    is?: SalaryScaleWhereInput
-    isNot?: SalaryScaleWhereInput
   }
 
   export type SalaryScalePeriodOrderByRelevanceInput = {
@@ -78955,11 +81450,39 @@ export namespace Prisma {
     connect?: EmployeeWhereUniqueInput | EmployeeWhereUniqueInput[]
   }
 
+  export type JobPositionCategoryCreateNestedManyWithoutJobPositionInput = {
+    create?: XOR<JobPositionCategoryCreateWithoutJobPositionInput, JobPositionCategoryUncheckedCreateWithoutJobPositionInput> | JobPositionCategoryCreateWithoutJobPositionInput[] | JobPositionCategoryUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: JobPositionCategoryCreateOrConnectWithoutJobPositionInput | JobPositionCategoryCreateOrConnectWithoutJobPositionInput[]
+    createMany?: JobPositionCategoryCreateManyJobPositionInputEnvelope
+    connect?: JobPositionCategoryWhereUniqueInput | JobPositionCategoryWhereUniqueInput[]
+  }
+
+  export type JobPositionSalaryScaleCreateNestedManyWithoutJobPositionInput = {
+    create?: XOR<JobPositionSalaryScaleCreateWithoutJobPositionInput, JobPositionSalaryScaleUncheckedCreateWithoutJobPositionInput> | JobPositionSalaryScaleCreateWithoutJobPositionInput[] | JobPositionSalaryScaleUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: JobPositionSalaryScaleCreateOrConnectWithoutJobPositionInput | JobPositionSalaryScaleCreateOrConnectWithoutJobPositionInput[]
+    createMany?: JobPositionSalaryScaleCreateManyJobPositionInputEnvelope
+    connect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+  }
+
   export type EmployeeUncheckedCreateNestedManyWithoutJobPositionInput = {
     create?: XOR<EmployeeCreateWithoutJobPositionInput, EmployeeUncheckedCreateWithoutJobPositionInput> | EmployeeCreateWithoutJobPositionInput[] | EmployeeUncheckedCreateWithoutJobPositionInput[]
     connectOrCreate?: EmployeeCreateOrConnectWithoutJobPositionInput | EmployeeCreateOrConnectWithoutJobPositionInput[]
     createMany?: EmployeeCreateManyJobPositionInputEnvelope
     connect?: EmployeeWhereUniqueInput | EmployeeWhereUniqueInput[]
+  }
+
+  export type JobPositionCategoryUncheckedCreateNestedManyWithoutJobPositionInput = {
+    create?: XOR<JobPositionCategoryCreateWithoutJobPositionInput, JobPositionCategoryUncheckedCreateWithoutJobPositionInput> | JobPositionCategoryCreateWithoutJobPositionInput[] | JobPositionCategoryUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: JobPositionCategoryCreateOrConnectWithoutJobPositionInput | JobPositionCategoryCreateOrConnectWithoutJobPositionInput[]
+    createMany?: JobPositionCategoryCreateManyJobPositionInputEnvelope
+    connect?: JobPositionCategoryWhereUniqueInput | JobPositionCategoryWhereUniqueInput[]
+  }
+
+  export type JobPositionSalaryScaleUncheckedCreateNestedManyWithoutJobPositionInput = {
+    create?: XOR<JobPositionSalaryScaleCreateWithoutJobPositionInput, JobPositionSalaryScaleUncheckedCreateWithoutJobPositionInput> | JobPositionSalaryScaleCreateWithoutJobPositionInput[] | JobPositionSalaryScaleUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: JobPositionSalaryScaleCreateOrConnectWithoutJobPositionInput | JobPositionSalaryScaleCreateOrConnectWithoutJobPositionInput[]
+    createMany?: JobPositionSalaryScaleCreateManyJobPositionInputEnvelope
+    connect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
   }
 
   export type EmployeeUpdateManyWithoutJobPositionNestedInput = {
@@ -78976,6 +81499,34 @@ export namespace Prisma {
     deleteMany?: EmployeeScalarWhereInput | EmployeeScalarWhereInput[]
   }
 
+  export type JobPositionCategoryUpdateManyWithoutJobPositionNestedInput = {
+    create?: XOR<JobPositionCategoryCreateWithoutJobPositionInput, JobPositionCategoryUncheckedCreateWithoutJobPositionInput> | JobPositionCategoryCreateWithoutJobPositionInput[] | JobPositionCategoryUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: JobPositionCategoryCreateOrConnectWithoutJobPositionInput | JobPositionCategoryCreateOrConnectWithoutJobPositionInput[]
+    upsert?: JobPositionCategoryUpsertWithWhereUniqueWithoutJobPositionInput | JobPositionCategoryUpsertWithWhereUniqueWithoutJobPositionInput[]
+    createMany?: JobPositionCategoryCreateManyJobPositionInputEnvelope
+    set?: JobPositionCategoryWhereUniqueInput | JobPositionCategoryWhereUniqueInput[]
+    disconnect?: JobPositionCategoryWhereUniqueInput | JobPositionCategoryWhereUniqueInput[]
+    delete?: JobPositionCategoryWhereUniqueInput | JobPositionCategoryWhereUniqueInput[]
+    connect?: JobPositionCategoryWhereUniqueInput | JobPositionCategoryWhereUniqueInput[]
+    update?: JobPositionCategoryUpdateWithWhereUniqueWithoutJobPositionInput | JobPositionCategoryUpdateWithWhereUniqueWithoutJobPositionInput[]
+    updateMany?: JobPositionCategoryUpdateManyWithWhereWithoutJobPositionInput | JobPositionCategoryUpdateManyWithWhereWithoutJobPositionInput[]
+    deleteMany?: JobPositionCategoryScalarWhereInput | JobPositionCategoryScalarWhereInput[]
+  }
+
+  export type JobPositionSalaryScaleUpdateManyWithoutJobPositionNestedInput = {
+    create?: XOR<JobPositionSalaryScaleCreateWithoutJobPositionInput, JobPositionSalaryScaleUncheckedCreateWithoutJobPositionInput> | JobPositionSalaryScaleCreateWithoutJobPositionInput[] | JobPositionSalaryScaleUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: JobPositionSalaryScaleCreateOrConnectWithoutJobPositionInput | JobPositionSalaryScaleCreateOrConnectWithoutJobPositionInput[]
+    upsert?: JobPositionSalaryScaleUpsertWithWhereUniqueWithoutJobPositionInput | JobPositionSalaryScaleUpsertWithWhereUniqueWithoutJobPositionInput[]
+    createMany?: JobPositionSalaryScaleCreateManyJobPositionInputEnvelope
+    set?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    disconnect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    delete?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    connect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    update?: JobPositionSalaryScaleUpdateWithWhereUniqueWithoutJobPositionInput | JobPositionSalaryScaleUpdateWithWhereUniqueWithoutJobPositionInput[]
+    updateMany?: JobPositionSalaryScaleUpdateManyWithWhereWithoutJobPositionInput | JobPositionSalaryScaleUpdateManyWithWhereWithoutJobPositionInput[]
+    deleteMany?: JobPositionSalaryScaleScalarWhereInput | JobPositionSalaryScaleScalarWhereInput[]
+  }
+
   export type EmployeeUncheckedUpdateManyWithoutJobPositionNestedInput = {
     create?: XOR<EmployeeCreateWithoutJobPositionInput, EmployeeUncheckedCreateWithoutJobPositionInput> | EmployeeCreateWithoutJobPositionInput[] | EmployeeUncheckedCreateWithoutJobPositionInput[]
     connectOrCreate?: EmployeeCreateOrConnectWithoutJobPositionInput | EmployeeCreateOrConnectWithoutJobPositionInput[]
@@ -78988,6 +81539,76 @@ export namespace Prisma {
     update?: EmployeeUpdateWithWhereUniqueWithoutJobPositionInput | EmployeeUpdateWithWhereUniqueWithoutJobPositionInput[]
     updateMany?: EmployeeUpdateManyWithWhereWithoutJobPositionInput | EmployeeUpdateManyWithWhereWithoutJobPositionInput[]
     deleteMany?: EmployeeScalarWhereInput | EmployeeScalarWhereInput[]
+  }
+
+  export type JobPositionCategoryUncheckedUpdateManyWithoutJobPositionNestedInput = {
+    create?: XOR<JobPositionCategoryCreateWithoutJobPositionInput, JobPositionCategoryUncheckedCreateWithoutJobPositionInput> | JobPositionCategoryCreateWithoutJobPositionInput[] | JobPositionCategoryUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: JobPositionCategoryCreateOrConnectWithoutJobPositionInput | JobPositionCategoryCreateOrConnectWithoutJobPositionInput[]
+    upsert?: JobPositionCategoryUpsertWithWhereUniqueWithoutJobPositionInput | JobPositionCategoryUpsertWithWhereUniqueWithoutJobPositionInput[]
+    createMany?: JobPositionCategoryCreateManyJobPositionInputEnvelope
+    set?: JobPositionCategoryWhereUniqueInput | JobPositionCategoryWhereUniqueInput[]
+    disconnect?: JobPositionCategoryWhereUniqueInput | JobPositionCategoryWhereUniqueInput[]
+    delete?: JobPositionCategoryWhereUniqueInput | JobPositionCategoryWhereUniqueInput[]
+    connect?: JobPositionCategoryWhereUniqueInput | JobPositionCategoryWhereUniqueInput[]
+    update?: JobPositionCategoryUpdateWithWhereUniqueWithoutJobPositionInput | JobPositionCategoryUpdateWithWhereUniqueWithoutJobPositionInput[]
+    updateMany?: JobPositionCategoryUpdateManyWithWhereWithoutJobPositionInput | JobPositionCategoryUpdateManyWithWhereWithoutJobPositionInput[]
+    deleteMany?: JobPositionCategoryScalarWhereInput | JobPositionCategoryScalarWhereInput[]
+  }
+
+  export type JobPositionSalaryScaleUncheckedUpdateManyWithoutJobPositionNestedInput = {
+    create?: XOR<JobPositionSalaryScaleCreateWithoutJobPositionInput, JobPositionSalaryScaleUncheckedCreateWithoutJobPositionInput> | JobPositionSalaryScaleCreateWithoutJobPositionInput[] | JobPositionSalaryScaleUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: JobPositionSalaryScaleCreateOrConnectWithoutJobPositionInput | JobPositionSalaryScaleCreateOrConnectWithoutJobPositionInput[]
+    upsert?: JobPositionSalaryScaleUpsertWithWhereUniqueWithoutJobPositionInput | JobPositionSalaryScaleUpsertWithWhereUniqueWithoutJobPositionInput[]
+    createMany?: JobPositionSalaryScaleCreateManyJobPositionInputEnvelope
+    set?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    disconnect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    delete?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    connect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    update?: JobPositionSalaryScaleUpdateWithWhereUniqueWithoutJobPositionInput | JobPositionSalaryScaleUpdateWithWhereUniqueWithoutJobPositionInput[]
+    updateMany?: JobPositionSalaryScaleUpdateManyWithWhereWithoutJobPositionInput | JobPositionSalaryScaleUpdateManyWithWhereWithoutJobPositionInput[]
+    deleteMany?: JobPositionSalaryScaleScalarWhereInput | JobPositionSalaryScaleScalarWhereInput[]
+  }
+
+  export type JobPositionCreateNestedOneWithoutCategoriesInput = {
+    create?: XOR<JobPositionCreateWithoutCategoriesInput, JobPositionUncheckedCreateWithoutCategoriesInput>
+    connectOrCreate?: JobPositionCreateOrConnectWithoutCategoriesInput
+    connect?: JobPositionWhereUniqueInput
+  }
+
+  export type JobPositionUpdateOneRequiredWithoutCategoriesNestedInput = {
+    create?: XOR<JobPositionCreateWithoutCategoriesInput, JobPositionUncheckedCreateWithoutCategoriesInput>
+    connectOrCreate?: JobPositionCreateOrConnectWithoutCategoriesInput
+    upsert?: JobPositionUpsertWithoutCategoriesInput
+    connect?: JobPositionWhereUniqueInput
+    update?: XOR<XOR<JobPositionUpdateToOneWithWhereWithoutCategoriesInput, JobPositionUpdateWithoutCategoriesInput>, JobPositionUncheckedUpdateWithoutCategoriesInput>
+  }
+
+  export type JobPositionCreateNestedOneWithoutSalaryScalesInput = {
+    create?: XOR<JobPositionCreateWithoutSalaryScalesInput, JobPositionUncheckedCreateWithoutSalaryScalesInput>
+    connectOrCreate?: JobPositionCreateOrConnectWithoutSalaryScalesInput
+    connect?: JobPositionWhereUniqueInput
+  }
+
+  export type SalaryScaleCreateNestedOneWithoutJobPositionsInput = {
+    create?: XOR<SalaryScaleCreateWithoutJobPositionsInput, SalaryScaleUncheckedCreateWithoutJobPositionsInput>
+    connectOrCreate?: SalaryScaleCreateOrConnectWithoutJobPositionsInput
+    connect?: SalaryScaleWhereUniqueInput
+  }
+
+  export type JobPositionUpdateOneRequiredWithoutSalaryScalesNestedInput = {
+    create?: XOR<JobPositionCreateWithoutSalaryScalesInput, JobPositionUncheckedCreateWithoutSalaryScalesInput>
+    connectOrCreate?: JobPositionCreateOrConnectWithoutSalaryScalesInput
+    upsert?: JobPositionUpsertWithoutSalaryScalesInput
+    connect?: JobPositionWhereUniqueInput
+    update?: XOR<XOR<JobPositionUpdateToOneWithWhereWithoutSalaryScalesInput, JobPositionUpdateWithoutSalaryScalesInput>, JobPositionUncheckedUpdateWithoutSalaryScalesInput>
+  }
+
+  export type SalaryScaleUpdateOneRequiredWithoutJobPositionsNestedInput = {
+    create?: XOR<SalaryScaleCreateWithoutJobPositionsInput, SalaryScaleUncheckedCreateWithoutJobPositionsInput>
+    connectOrCreate?: SalaryScaleCreateOrConnectWithoutJobPositionsInput
+    upsert?: SalaryScaleUpsertWithoutJobPositionsInput
+    connect?: SalaryScaleWhereUniqueInput
+    update?: XOR<XOR<SalaryScaleUpdateToOneWithWhereWithoutJobPositionsInput, SalaryScaleUpdateWithoutJobPositionsInput>, SalaryScaleUncheckedUpdateWithoutJobPositionsInput>
   }
 
   export type WorkShiftDetailCreateNestedManyWithoutWorkShiftInput = {
@@ -80166,6 +82787,13 @@ export namespace Prisma {
     connect?: SalaryScalePeriodWhereUniqueInput | SalaryScalePeriodWhereUniqueInput[]
   }
 
+  export type JobPositionSalaryScaleCreateNestedManyWithoutSalaryScaleInput = {
+    create?: XOR<JobPositionSalaryScaleCreateWithoutSalaryScaleInput, JobPositionSalaryScaleUncheckedCreateWithoutSalaryScaleInput> | JobPositionSalaryScaleCreateWithoutSalaryScaleInput[] | JobPositionSalaryScaleUncheckedCreateWithoutSalaryScaleInput[]
+    connectOrCreate?: JobPositionSalaryScaleCreateOrConnectWithoutSalaryScaleInput | JobPositionSalaryScaleCreateOrConnectWithoutSalaryScaleInput[]
+    createMany?: JobPositionSalaryScaleCreateManySalaryScaleInputEnvelope
+    connect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+  }
+
   export type EmployeeUncheckedCreateNestedManyWithoutSalaryScaleInput = {
     create?: XOR<EmployeeCreateWithoutSalaryScaleInput, EmployeeUncheckedCreateWithoutSalaryScaleInput> | EmployeeCreateWithoutSalaryScaleInput[] | EmployeeUncheckedCreateWithoutSalaryScaleInput[]
     connectOrCreate?: EmployeeCreateOrConnectWithoutSalaryScaleInput | EmployeeCreateOrConnectWithoutSalaryScaleInput[]
@@ -80178,6 +82806,13 @@ export namespace Prisma {
     connectOrCreate?: SalaryScalePeriodCreateOrConnectWithoutSalaryScaleInput | SalaryScalePeriodCreateOrConnectWithoutSalaryScaleInput[]
     createMany?: SalaryScalePeriodCreateManySalaryScaleInputEnvelope
     connect?: SalaryScalePeriodWhereUniqueInput | SalaryScalePeriodWhereUniqueInput[]
+  }
+
+  export type JobPositionSalaryScaleUncheckedCreateNestedManyWithoutSalaryScaleInput = {
+    create?: XOR<JobPositionSalaryScaleCreateWithoutSalaryScaleInput, JobPositionSalaryScaleUncheckedCreateWithoutSalaryScaleInput> | JobPositionSalaryScaleCreateWithoutSalaryScaleInput[] | JobPositionSalaryScaleUncheckedCreateWithoutSalaryScaleInput[]
+    connectOrCreate?: JobPositionSalaryScaleCreateOrConnectWithoutSalaryScaleInput | JobPositionSalaryScaleCreateOrConnectWithoutSalaryScaleInput[]
+    createMany?: JobPositionSalaryScaleCreateManySalaryScaleInputEnvelope
+    connect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
   }
 
   export type EmployeeUpdateManyWithoutSalaryScaleNestedInput = {
@@ -80208,6 +82843,20 @@ export namespace Prisma {
     deleteMany?: SalaryScalePeriodScalarWhereInput | SalaryScalePeriodScalarWhereInput[]
   }
 
+  export type JobPositionSalaryScaleUpdateManyWithoutSalaryScaleNestedInput = {
+    create?: XOR<JobPositionSalaryScaleCreateWithoutSalaryScaleInput, JobPositionSalaryScaleUncheckedCreateWithoutSalaryScaleInput> | JobPositionSalaryScaleCreateWithoutSalaryScaleInput[] | JobPositionSalaryScaleUncheckedCreateWithoutSalaryScaleInput[]
+    connectOrCreate?: JobPositionSalaryScaleCreateOrConnectWithoutSalaryScaleInput | JobPositionSalaryScaleCreateOrConnectWithoutSalaryScaleInput[]
+    upsert?: JobPositionSalaryScaleUpsertWithWhereUniqueWithoutSalaryScaleInput | JobPositionSalaryScaleUpsertWithWhereUniqueWithoutSalaryScaleInput[]
+    createMany?: JobPositionSalaryScaleCreateManySalaryScaleInputEnvelope
+    set?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    disconnect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    delete?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    connect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    update?: JobPositionSalaryScaleUpdateWithWhereUniqueWithoutSalaryScaleInput | JobPositionSalaryScaleUpdateWithWhereUniqueWithoutSalaryScaleInput[]
+    updateMany?: JobPositionSalaryScaleUpdateManyWithWhereWithoutSalaryScaleInput | JobPositionSalaryScaleUpdateManyWithWhereWithoutSalaryScaleInput[]
+    deleteMany?: JobPositionSalaryScaleScalarWhereInput | JobPositionSalaryScaleScalarWhereInput[]
+  }
+
   export type EmployeeUncheckedUpdateManyWithoutSalaryScaleNestedInput = {
     create?: XOR<EmployeeCreateWithoutSalaryScaleInput, EmployeeUncheckedCreateWithoutSalaryScaleInput> | EmployeeCreateWithoutSalaryScaleInput[] | EmployeeUncheckedCreateWithoutSalaryScaleInput[]
     connectOrCreate?: EmployeeCreateOrConnectWithoutSalaryScaleInput | EmployeeCreateOrConnectWithoutSalaryScaleInput[]
@@ -80234,6 +82883,20 @@ export namespace Prisma {
     update?: SalaryScalePeriodUpdateWithWhereUniqueWithoutSalaryScaleInput | SalaryScalePeriodUpdateWithWhereUniqueWithoutSalaryScaleInput[]
     updateMany?: SalaryScalePeriodUpdateManyWithWhereWithoutSalaryScaleInput | SalaryScalePeriodUpdateManyWithWhereWithoutSalaryScaleInput[]
     deleteMany?: SalaryScalePeriodScalarWhereInput | SalaryScalePeriodScalarWhereInput[]
+  }
+
+  export type JobPositionSalaryScaleUncheckedUpdateManyWithoutSalaryScaleNestedInput = {
+    create?: XOR<JobPositionSalaryScaleCreateWithoutSalaryScaleInput, JobPositionSalaryScaleUncheckedCreateWithoutSalaryScaleInput> | JobPositionSalaryScaleCreateWithoutSalaryScaleInput[] | JobPositionSalaryScaleUncheckedCreateWithoutSalaryScaleInput[]
+    connectOrCreate?: JobPositionSalaryScaleCreateOrConnectWithoutSalaryScaleInput | JobPositionSalaryScaleCreateOrConnectWithoutSalaryScaleInput[]
+    upsert?: JobPositionSalaryScaleUpsertWithWhereUniqueWithoutSalaryScaleInput | JobPositionSalaryScaleUpsertWithWhereUniqueWithoutSalaryScaleInput[]
+    createMany?: JobPositionSalaryScaleCreateManySalaryScaleInputEnvelope
+    set?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    disconnect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    delete?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    connect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+    update?: JobPositionSalaryScaleUpdateWithWhereUniqueWithoutSalaryScaleInput | JobPositionSalaryScaleUpdateWithWhereUniqueWithoutSalaryScaleInput[]
+    updateMany?: JobPositionSalaryScaleUpdateManyWithWhereWithoutSalaryScaleInput | JobPositionSalaryScaleUpdateManyWithWhereWithoutSalaryScaleInput[]
+    deleteMany?: JobPositionSalaryScaleScalarWhereInput | JobPositionSalaryScaleScalarWhereInput[]
   }
 
   export type SalaryScaleCreateNestedOneWithoutPeriodsInput = {
@@ -81917,6 +84580,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -81977,6 +84641,7 @@ export namespace Prisma {
     terminationDate?: Date | string | null
     terminationReason?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -82066,6 +84731,7 @@ export namespace Prisma {
     terminationReason?: StringNullableFilter<"Employee"> | string | null
     departmentId?: StringNullableFilter<"Employee"> | string | null
     jobPositionId?: StringNullableFilter<"Employee"> | string | null
+    categoryCode?: StringNullableFilter<"Employee"> | string | null
     healthInsuranceId?: StringNullableFilter<"Employee"> | string | null
     unionId?: StringNullableFilter<"Employee"> | string | null
     mutualId?: StringNullableFilter<"Employee"> | string | null
@@ -82111,6 +84777,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -82171,6 +84838,7 @@ export namespace Prisma {
     terminationDate?: Date | string | null
     terminationReason?: string | null
     departmentId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -82215,6 +84883,50 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type JobPositionCategoryCreateWithoutJobPositionInput = {
+    id?: string
+    categoryCode: string
+    createdAt?: Date | string
+  }
+
+  export type JobPositionCategoryUncheckedCreateWithoutJobPositionInput = {
+    id?: string
+    categoryCode: string
+    createdAt?: Date | string
+  }
+
+  export type JobPositionCategoryCreateOrConnectWithoutJobPositionInput = {
+    where: JobPositionCategoryWhereUniqueInput
+    create: XOR<JobPositionCategoryCreateWithoutJobPositionInput, JobPositionCategoryUncheckedCreateWithoutJobPositionInput>
+  }
+
+  export type JobPositionCategoryCreateManyJobPositionInputEnvelope = {
+    data: JobPositionCategoryCreateManyJobPositionInput | JobPositionCategoryCreateManyJobPositionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type JobPositionSalaryScaleCreateWithoutJobPositionInput = {
+    id?: string
+    createdAt?: Date | string
+    salaryScale: SalaryScaleCreateNestedOneWithoutJobPositionsInput
+  }
+
+  export type JobPositionSalaryScaleUncheckedCreateWithoutJobPositionInput = {
+    id?: string
+    salaryScaleId: string
+    createdAt?: Date | string
+  }
+
+  export type JobPositionSalaryScaleCreateOrConnectWithoutJobPositionInput = {
+    where: JobPositionSalaryScaleWhereUniqueInput
+    create: XOR<JobPositionSalaryScaleCreateWithoutJobPositionInput, JobPositionSalaryScaleUncheckedCreateWithoutJobPositionInput>
+  }
+
+  export type JobPositionSalaryScaleCreateManyJobPositionInputEnvelope = {
+    data: JobPositionSalaryScaleCreateManyJobPositionInput | JobPositionSalaryScaleCreateManyJobPositionInput[]
+    skipDuplicates?: boolean
+  }
+
   export type EmployeeUpsertWithWhereUniqueWithoutJobPositionInput = {
     where: EmployeeWhereUniqueInput
     update: XOR<EmployeeUpdateWithoutJobPositionInput, EmployeeUncheckedUpdateWithoutJobPositionInput>
@@ -82229,6 +84941,298 @@ export namespace Prisma {
   export type EmployeeUpdateManyWithWhereWithoutJobPositionInput = {
     where: EmployeeScalarWhereInput
     data: XOR<EmployeeUpdateManyMutationInput, EmployeeUncheckedUpdateManyWithoutJobPositionInput>
+  }
+
+  export type JobPositionCategoryUpsertWithWhereUniqueWithoutJobPositionInput = {
+    where: JobPositionCategoryWhereUniqueInput
+    update: XOR<JobPositionCategoryUpdateWithoutJobPositionInput, JobPositionCategoryUncheckedUpdateWithoutJobPositionInput>
+    create: XOR<JobPositionCategoryCreateWithoutJobPositionInput, JobPositionCategoryUncheckedCreateWithoutJobPositionInput>
+  }
+
+  export type JobPositionCategoryUpdateWithWhereUniqueWithoutJobPositionInput = {
+    where: JobPositionCategoryWhereUniqueInput
+    data: XOR<JobPositionCategoryUpdateWithoutJobPositionInput, JobPositionCategoryUncheckedUpdateWithoutJobPositionInput>
+  }
+
+  export type JobPositionCategoryUpdateManyWithWhereWithoutJobPositionInput = {
+    where: JobPositionCategoryScalarWhereInput
+    data: XOR<JobPositionCategoryUpdateManyMutationInput, JobPositionCategoryUncheckedUpdateManyWithoutJobPositionInput>
+  }
+
+  export type JobPositionCategoryScalarWhereInput = {
+    AND?: JobPositionCategoryScalarWhereInput | JobPositionCategoryScalarWhereInput[]
+    OR?: JobPositionCategoryScalarWhereInput[]
+    NOT?: JobPositionCategoryScalarWhereInput | JobPositionCategoryScalarWhereInput[]
+    id?: StringFilter<"JobPositionCategory"> | string
+    jobPositionId?: StringFilter<"JobPositionCategory"> | string
+    categoryCode?: StringFilter<"JobPositionCategory"> | string
+    createdAt?: DateTimeFilter<"JobPositionCategory"> | Date | string
+  }
+
+  export type JobPositionSalaryScaleUpsertWithWhereUniqueWithoutJobPositionInput = {
+    where: JobPositionSalaryScaleWhereUniqueInput
+    update: XOR<JobPositionSalaryScaleUpdateWithoutJobPositionInput, JobPositionSalaryScaleUncheckedUpdateWithoutJobPositionInput>
+    create: XOR<JobPositionSalaryScaleCreateWithoutJobPositionInput, JobPositionSalaryScaleUncheckedCreateWithoutJobPositionInput>
+  }
+
+  export type JobPositionSalaryScaleUpdateWithWhereUniqueWithoutJobPositionInput = {
+    where: JobPositionSalaryScaleWhereUniqueInput
+    data: XOR<JobPositionSalaryScaleUpdateWithoutJobPositionInput, JobPositionSalaryScaleUncheckedUpdateWithoutJobPositionInput>
+  }
+
+  export type JobPositionSalaryScaleUpdateManyWithWhereWithoutJobPositionInput = {
+    where: JobPositionSalaryScaleScalarWhereInput
+    data: XOR<JobPositionSalaryScaleUpdateManyMutationInput, JobPositionSalaryScaleUncheckedUpdateManyWithoutJobPositionInput>
+  }
+
+  export type JobPositionSalaryScaleScalarWhereInput = {
+    AND?: JobPositionSalaryScaleScalarWhereInput | JobPositionSalaryScaleScalarWhereInput[]
+    OR?: JobPositionSalaryScaleScalarWhereInput[]
+    NOT?: JobPositionSalaryScaleScalarWhereInput | JobPositionSalaryScaleScalarWhereInput[]
+    id?: StringFilter<"JobPositionSalaryScale"> | string
+    jobPositionId?: StringFilter<"JobPositionSalaryScale"> | string
+    salaryScaleId?: StringFilter<"JobPositionSalaryScale"> | string
+    createdAt?: DateTimeFilter<"JobPositionSalaryScale"> | Date | string
+  }
+
+  export type JobPositionCreateWithoutCategoriesInput = {
+    id?: string
+    name: string
+    code?: string | null
+    cctCode?: string | null
+    categoryCode?: string | null
+    positionCode?: string | null
+    serviceTypeCode?: string | null
+    activityCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employees?: EmployeeCreateNestedManyWithoutJobPositionInput
+    salaryScales?: JobPositionSalaryScaleCreateNestedManyWithoutJobPositionInput
+  }
+
+  export type JobPositionUncheckedCreateWithoutCategoriesInput = {
+    id?: string
+    name: string
+    code?: string | null
+    cctCode?: string | null
+    categoryCode?: string | null
+    positionCode?: string | null
+    serviceTypeCode?: string | null
+    activityCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employees?: EmployeeUncheckedCreateNestedManyWithoutJobPositionInput
+    salaryScales?: JobPositionSalaryScaleUncheckedCreateNestedManyWithoutJobPositionInput
+  }
+
+  export type JobPositionCreateOrConnectWithoutCategoriesInput = {
+    where: JobPositionWhereUniqueInput
+    create: XOR<JobPositionCreateWithoutCategoriesInput, JobPositionUncheckedCreateWithoutCategoriesInput>
+  }
+
+  export type JobPositionUpsertWithoutCategoriesInput = {
+    update: XOR<JobPositionUpdateWithoutCategoriesInput, JobPositionUncheckedUpdateWithoutCategoriesInput>
+    create: XOR<JobPositionCreateWithoutCategoriesInput, JobPositionUncheckedCreateWithoutCategoriesInput>
+    where?: JobPositionWhereInput
+  }
+
+  export type JobPositionUpdateToOneWithWhereWithoutCategoriesInput = {
+    where?: JobPositionWhereInput
+    data: XOR<JobPositionUpdateWithoutCategoriesInput, JobPositionUncheckedUpdateWithoutCategoriesInput>
+  }
+
+  export type JobPositionUpdateWithoutCategoriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    positionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceTypeCode?: NullableStringFieldUpdateOperationsInput | string | null
+    activityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: EmployeeUpdateManyWithoutJobPositionNestedInput
+    salaryScales?: JobPositionSalaryScaleUpdateManyWithoutJobPositionNestedInput
+  }
+
+  export type JobPositionUncheckedUpdateWithoutCategoriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    positionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceTypeCode?: NullableStringFieldUpdateOperationsInput | string | null
+    activityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: EmployeeUncheckedUpdateManyWithoutJobPositionNestedInput
+    salaryScales?: JobPositionSalaryScaleUncheckedUpdateManyWithoutJobPositionNestedInput
+  }
+
+  export type JobPositionCreateWithoutSalaryScalesInput = {
+    id?: string
+    name: string
+    code?: string | null
+    cctCode?: string | null
+    categoryCode?: string | null
+    positionCode?: string | null
+    serviceTypeCode?: string | null
+    activityCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employees?: EmployeeCreateNestedManyWithoutJobPositionInput
+    categories?: JobPositionCategoryCreateNestedManyWithoutJobPositionInput
+  }
+
+  export type JobPositionUncheckedCreateWithoutSalaryScalesInput = {
+    id?: string
+    name: string
+    code?: string | null
+    cctCode?: string | null
+    categoryCode?: string | null
+    positionCode?: string | null
+    serviceTypeCode?: string | null
+    activityCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employees?: EmployeeUncheckedCreateNestedManyWithoutJobPositionInput
+    categories?: JobPositionCategoryUncheckedCreateNestedManyWithoutJobPositionInput
+  }
+
+  export type JobPositionCreateOrConnectWithoutSalaryScalesInput = {
+    where: JobPositionWhereUniqueInput
+    create: XOR<JobPositionCreateWithoutSalaryScalesInput, JobPositionUncheckedCreateWithoutSalaryScalesInput>
+  }
+
+  export type SalaryScaleCreateWithoutJobPositionsInput = {
+    id?: string
+    name: string
+    code?: string | null
+    cctCode?: string | null
+    description?: string | null
+    amount?: Decimal | DecimalJsLike | number | string
+    isInternOnly?: boolean
+    isDirectorOnly?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employees?: EmployeeCreateNestedManyWithoutSalaryScaleInput
+    periods?: SalaryScalePeriodCreateNestedManyWithoutSalaryScaleInput
+  }
+
+  export type SalaryScaleUncheckedCreateWithoutJobPositionsInput = {
+    id?: string
+    name: string
+    code?: string | null
+    cctCode?: string | null
+    description?: string | null
+    amount?: Decimal | DecimalJsLike | number | string
+    isInternOnly?: boolean
+    isDirectorOnly?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employees?: EmployeeUncheckedCreateNestedManyWithoutSalaryScaleInput
+    periods?: SalaryScalePeriodUncheckedCreateNestedManyWithoutSalaryScaleInput
+  }
+
+  export type SalaryScaleCreateOrConnectWithoutJobPositionsInput = {
+    where: SalaryScaleWhereUniqueInput
+    create: XOR<SalaryScaleCreateWithoutJobPositionsInput, SalaryScaleUncheckedCreateWithoutJobPositionsInput>
+  }
+
+  export type JobPositionUpsertWithoutSalaryScalesInput = {
+    update: XOR<JobPositionUpdateWithoutSalaryScalesInput, JobPositionUncheckedUpdateWithoutSalaryScalesInput>
+    create: XOR<JobPositionCreateWithoutSalaryScalesInput, JobPositionUncheckedCreateWithoutSalaryScalesInput>
+    where?: JobPositionWhereInput
+  }
+
+  export type JobPositionUpdateToOneWithWhereWithoutSalaryScalesInput = {
+    where?: JobPositionWhereInput
+    data: XOR<JobPositionUpdateWithoutSalaryScalesInput, JobPositionUncheckedUpdateWithoutSalaryScalesInput>
+  }
+
+  export type JobPositionUpdateWithoutSalaryScalesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    positionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceTypeCode?: NullableStringFieldUpdateOperationsInput | string | null
+    activityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: EmployeeUpdateManyWithoutJobPositionNestedInput
+    categories?: JobPositionCategoryUpdateManyWithoutJobPositionNestedInput
+  }
+
+  export type JobPositionUncheckedUpdateWithoutSalaryScalesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    positionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceTypeCode?: NullableStringFieldUpdateOperationsInput | string | null
+    activityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: EmployeeUncheckedUpdateManyWithoutJobPositionNestedInput
+    categories?: JobPositionCategoryUncheckedUpdateManyWithoutJobPositionNestedInput
+  }
+
+  export type SalaryScaleUpsertWithoutJobPositionsInput = {
+    update: XOR<SalaryScaleUpdateWithoutJobPositionsInput, SalaryScaleUncheckedUpdateWithoutJobPositionsInput>
+    create: XOR<SalaryScaleCreateWithoutJobPositionsInput, SalaryScaleUncheckedCreateWithoutJobPositionsInput>
+    where?: SalaryScaleWhereInput
+  }
+
+  export type SalaryScaleUpdateToOneWithWhereWithoutJobPositionsInput = {
+    where?: SalaryScaleWhereInput
+    data: XOR<SalaryScaleUpdateWithoutJobPositionsInput, SalaryScaleUncheckedUpdateWithoutJobPositionsInput>
+  }
+
+  export type SalaryScaleUpdateWithoutJobPositionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    isInternOnly?: BoolFieldUpdateOperationsInput | boolean
+    isDirectorOnly?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: EmployeeUpdateManyWithoutSalaryScaleNestedInput
+    periods?: SalaryScalePeriodUpdateManyWithoutSalaryScaleNestedInput
+  }
+
+  export type SalaryScaleUncheckedUpdateWithoutJobPositionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    isInternOnly?: BoolFieldUpdateOperationsInput | boolean
+    isDirectorOnly?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: EmployeeUncheckedUpdateManyWithoutSalaryScaleNestedInput
+    periods?: SalaryScalePeriodUncheckedUpdateManyWithoutSalaryScaleNestedInput
   }
 
   export type WorkShiftDetailCreateWithoutWorkShiftInput = {
@@ -82297,6 +85301,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -82358,6 +85363,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -82565,6 +85571,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -82626,6 +85633,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     unionId?: string | null
     mutualId?: string | null
     contractModalityCode?: string | null
@@ -82832,6 +85840,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -82893,6 +85902,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     mutualId?: string | null
     contractModalityCode?: string | null
@@ -83500,6 +86510,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -83561,6 +86572,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     contractModalityCode?: string | null
@@ -84056,6 +87068,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    categories?: JobPositionCategoryCreateNestedManyWithoutJobPositionInput
+    salaryScales?: JobPositionSalaryScaleCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionUncheckedCreateWithoutEmployeesInput = {
@@ -84070,6 +87084,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     deletedAt?: Date | string | null
+    categories?: JobPositionCategoryUncheckedCreateNestedManyWithoutJobPositionInput
+    salaryScales?: JobPositionSalaryScaleUncheckedCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionCreateOrConnectWithoutEmployeesInput = {
@@ -84167,6 +87183,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     periods?: SalaryScalePeriodCreateNestedManyWithoutSalaryScaleInput
+    jobPositions?: JobPositionSalaryScaleCreateNestedManyWithoutSalaryScaleInput
   }
 
   export type SalaryScaleUncheckedCreateWithoutEmployeesInput = {
@@ -84182,6 +87199,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     periods?: SalaryScalePeriodUncheckedCreateNestedManyWithoutSalaryScaleInput
+    jobPositions?: JobPositionSalaryScaleUncheckedCreateNestedManyWithoutSalaryScaleInput
   }
 
   export type SalaryScaleCreateOrConnectWithoutEmployeesInput = {
@@ -84991,6 +88009,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    categories?: JobPositionCategoryUpdateManyWithoutJobPositionNestedInput
+    salaryScales?: JobPositionSalaryScaleUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionUncheckedUpdateWithoutEmployeesInput = {
@@ -85005,6 +88025,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    categories?: JobPositionCategoryUncheckedUpdateManyWithoutJobPositionNestedInput
+    salaryScales?: JobPositionSalaryScaleUncheckedUpdateManyWithoutJobPositionNestedInput
   }
 
   export type HealthInsuranceUpsertWithoutEmployeesInput = {
@@ -85126,6 +88148,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periods?: SalaryScalePeriodUpdateManyWithoutSalaryScaleNestedInput
+    jobPositions?: JobPositionSalaryScaleUpdateManyWithoutSalaryScaleNestedInput
   }
 
   export type SalaryScaleUncheckedUpdateWithoutEmployeesInput = {
@@ -85141,6 +88164,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     periods?: SalaryScalePeriodUncheckedUpdateManyWithoutSalaryScaleNestedInput
+    jobPositions?: JobPositionSalaryScaleUncheckedUpdateManyWithoutSalaryScaleNestedInput
   }
 
   export type WorkShiftUpsertWithoutEmployeesInput = {
@@ -85776,6 +88800,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -85837,6 +88862,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -85920,6 +88946,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -85981,6 +89008,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -86054,6 +89082,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -86115,6 +89144,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86172,6 +89202,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -86233,6 +89264,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -86312,6 +89344,28 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type JobPositionSalaryScaleCreateWithoutSalaryScaleInput = {
+    id?: string
+    createdAt?: Date | string
+    jobPosition: JobPositionCreateNestedOneWithoutSalaryScalesInput
+  }
+
+  export type JobPositionSalaryScaleUncheckedCreateWithoutSalaryScaleInput = {
+    id?: string
+    jobPositionId: string
+    createdAt?: Date | string
+  }
+
+  export type JobPositionSalaryScaleCreateOrConnectWithoutSalaryScaleInput = {
+    where: JobPositionSalaryScaleWhereUniqueInput
+    create: XOR<JobPositionSalaryScaleCreateWithoutSalaryScaleInput, JobPositionSalaryScaleUncheckedCreateWithoutSalaryScaleInput>
+  }
+
+  export type JobPositionSalaryScaleCreateManySalaryScaleInputEnvelope = {
+    data: JobPositionSalaryScaleCreateManySalaryScaleInput | JobPositionSalaryScaleCreateManySalaryScaleInput[]
+    skipDuplicates?: boolean
+  }
+
   export type EmployeeUpsertWithWhereUniqueWithoutSalaryScaleInput = {
     where: EmployeeWhereUniqueInput
     update: XOR<EmployeeUpdateWithoutSalaryScaleInput, EmployeeUncheckedUpdateWithoutSalaryScaleInput>
@@ -86361,6 +89415,22 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"SalaryScalePeriod"> | Date | string
   }
 
+  export type JobPositionSalaryScaleUpsertWithWhereUniqueWithoutSalaryScaleInput = {
+    where: JobPositionSalaryScaleWhereUniqueInput
+    update: XOR<JobPositionSalaryScaleUpdateWithoutSalaryScaleInput, JobPositionSalaryScaleUncheckedUpdateWithoutSalaryScaleInput>
+    create: XOR<JobPositionSalaryScaleCreateWithoutSalaryScaleInput, JobPositionSalaryScaleUncheckedCreateWithoutSalaryScaleInput>
+  }
+
+  export type JobPositionSalaryScaleUpdateWithWhereUniqueWithoutSalaryScaleInput = {
+    where: JobPositionSalaryScaleWhereUniqueInput
+    data: XOR<JobPositionSalaryScaleUpdateWithoutSalaryScaleInput, JobPositionSalaryScaleUncheckedUpdateWithoutSalaryScaleInput>
+  }
+
+  export type JobPositionSalaryScaleUpdateManyWithWhereWithoutSalaryScaleInput = {
+    where: JobPositionSalaryScaleScalarWhereInput
+    data: XOR<JobPositionSalaryScaleUpdateManyMutationInput, JobPositionSalaryScaleUncheckedUpdateManyWithoutSalaryScaleInput>
+  }
+
   export type SalaryScaleCreateWithoutPeriodsInput = {
     id?: string
     name: string
@@ -86374,6 +89444,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     employees?: EmployeeCreateNestedManyWithoutSalaryScaleInput
+    jobPositions?: JobPositionSalaryScaleCreateNestedManyWithoutSalaryScaleInput
   }
 
   export type SalaryScaleUncheckedCreateWithoutPeriodsInput = {
@@ -86389,6 +89460,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     employees?: EmployeeUncheckedCreateNestedManyWithoutSalaryScaleInput
+    jobPositions?: JobPositionSalaryScaleUncheckedCreateNestedManyWithoutSalaryScaleInput
   }
 
   export type SalaryScaleCreateOrConnectWithoutPeriodsInput = {
@@ -86420,6 +89492,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUpdateManyWithoutSalaryScaleNestedInput
+    jobPositions?: JobPositionSalaryScaleUpdateManyWithoutSalaryScaleNestedInput
   }
 
   export type SalaryScaleUncheckedUpdateWithoutPeriodsInput = {
@@ -86435,6 +89508,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUncheckedUpdateManyWithoutSalaryScaleNestedInput
+    jobPositions?: JobPositionSalaryScaleUncheckedUpdateManyWithoutSalaryScaleNestedInput
   }
 
   export type EmployeeRelativeCreateWithoutKinshipInput = {
@@ -86531,6 +89605,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -86592,6 +89667,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -86688,6 +89764,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -86749,6 +89826,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87259,6 +90337,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -87320,6 +90399,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -87494,6 +90574,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -87555,6 +90636,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88478,6 +91560,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -88539,6 +91622,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -88790,6 +91874,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -88851,6 +91936,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89453,6 +92539,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -89514,6 +92601,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -89755,6 +92843,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -89816,6 +92905,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89980,6 +93070,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -90041,6 +93132,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -90136,6 +93228,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -90197,6 +93290,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -90574,6 +93668,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -90635,6 +93730,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -90708,6 +93804,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -90769,6 +93866,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -90826,6 +93924,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -90887,6 +93986,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -90960,6 +94060,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -91021,6 +94122,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -91078,6 +94180,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -91139,6 +94242,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -91212,6 +94316,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -91273,6 +94378,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -91459,6 +94565,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -91520,6 +94627,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -91642,6 +94750,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -91703,6 +94812,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -91862,6 +94972,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -91923,6 +95034,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -92047,6 +95159,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -92108,6 +95221,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -92226,6 +95340,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -92287,6 +95402,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -92411,6 +95527,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -92472,6 +95589,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -92773,6 +95891,7 @@ export namespace Prisma {
     status?: string
     terminationDate?: Date | string | null
     terminationReason?: string | null
+    categoryCode?: string | null
     contractModalityCode?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -92834,6 +95953,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -92974,6 +96094,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -93035,6 +96156,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93221,6 +96343,7 @@ export namespace Prisma {
     terminationDate?: Date | string | null
     terminationReason?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -93266,6 +96389,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -93326,6 +96450,7 @@ export namespace Prisma {
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93385,6 +96510,7 @@ export namespace Prisma {
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93431,6 +96557,7 @@ export namespace Prisma {
     terminationDate?: Date | string | null
     terminationReason?: string | null
     departmentId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -93450,6 +96577,18 @@ export namespace Prisma {
     hourlyRate?: Decimal | DecimalJsLike | number | string
     cbu?: string | null
     bankAccountType?: string | null
+  }
+
+  export type JobPositionCategoryCreateManyJobPositionInput = {
+    id?: string
+    categoryCode: string
+    createdAt?: Date | string
+  }
+
+  export type JobPositionSalaryScaleCreateManyJobPositionInput = {
+    id?: string
+    salaryScaleId: string
+    createdAt?: Date | string
   }
 
   export type EmployeeUpdateWithoutJobPositionInput = {
@@ -93476,6 +96615,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -93536,6 +96676,7 @@ export namespace Prisma {
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93595,6 +96736,7 @@ export namespace Prisma {
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93614,6 +96756,42 @@ export namespace Prisma {
     hourlyRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     cbu?: NullableStringFieldUpdateOperationsInput | string | null
     bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type JobPositionCategoryUpdateWithoutJobPositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    categoryCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionCategoryUncheckedUpdateWithoutJobPositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    categoryCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionCategoryUncheckedUpdateManyWithoutJobPositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    categoryCode?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionSalaryScaleUpdateWithoutJobPositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    salaryScale?: SalaryScaleUpdateOneRequiredWithoutJobPositionsNestedInput
+  }
+
+  export type JobPositionSalaryScaleUncheckedUpdateWithoutJobPositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    salaryScaleId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionSalaryScaleUncheckedUpdateManyWithoutJobPositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    salaryScaleId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type WorkShiftDetailCreateManyWorkShiftInput = {
@@ -93658,6 +96836,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -93750,6 +96929,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -93811,6 +96991,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93870,6 +97051,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93916,6 +97098,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     unionId?: string | null
     mutualId?: string | null
     contractModalityCode?: string | null
@@ -93960,6 +97143,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -94021,6 +97205,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -94080,6 +97265,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -94132,6 +97318,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     mutualId?: string | null
     contractModalityCode?: string | null
@@ -94194,6 +97381,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -94255,6 +97443,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -94314,6 +97503,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -94366,6 +97556,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     contractModalityCode?: string | null
@@ -94428,6 +97619,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -94489,6 +97681,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -94548,6 +97741,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
@@ -95696,6 +98890,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -95740,6 +98935,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -95801,6 +98997,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -95860,6 +99057,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -95906,6 +99104,7 @@ export namespace Prisma {
     terminationReason?: string | null
     departmentId?: string | null
     jobPositionId?: string | null
+    categoryCode?: string | null
     healthInsuranceId?: string | null
     unionId?: string | null
     mutualId?: string | null
@@ -95939,6 +99138,12 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type JobPositionSalaryScaleCreateManySalaryScaleInput = {
+    id?: string
+    jobPositionId: string
+    createdAt?: Date | string
+  }
+
   export type EmployeeUpdateWithoutSalaryScaleInput = {
     id?: StringFieldUpdateOperationsInput | string
     fileNumber?: StringFieldUpdateOperationsInput | string
@@ -95963,6 +99168,7 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -96024,6 +99230,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -96083,6 +99290,7 @@ export namespace Prisma {
     terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
     departmentId?: NullableStringFieldUpdateOperationsInput | string | null
     jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
     healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
     unionId?: NullableStringFieldUpdateOperationsInput | string | null
     mutualId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -96140,6 +99348,24 @@ export namespace Prisma {
     batchId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionSalaryScaleUpdateWithoutSalaryScaleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    jobPosition?: JobPositionUpdateOneRequiredWithoutSalaryScalesNestedInput
+  }
+
+  export type JobPositionSalaryScaleUncheckedUpdateWithoutSalaryScaleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionSalaryScaleUncheckedUpdateManyWithoutSalaryScaleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type EmployeeRelativeCreateManyKinshipInput = {

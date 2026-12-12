@@ -1,4 +1,4 @@
-# Registro de Nueva Cuenta (`/register.html`)
+# Registro de Nueva Cuenta (pantalla de registro)
 
 **Ruta:** `/register.html` · **Acceso:** Público
 
@@ -9,13 +9,13 @@ Crea una cuenta nueva de estudio contable o empresa empleadora y asigna automát
 ## Campos Obligatorios y Validaciones
 
 | Control / Botón | Regla de Validación | Descripción |
-| :--- | :--- | :--- |
-| **Nombre de la Cuenta o Estudio** (`#accountName`) | Obligatorio | Denominación comercial del estudio contable o grupo empresario que agrupará las empresas. |
-| **Nombre** (`#firstName`) | Obligatorio | Nombre de pila del usuario Propietario titular. |
-| **Apellido** (`#lastName`) | Obligatorio | Apellido del usuario Propietario titular. |
-| **Correo Electrónico** (`#email`) | Obligatorio, formato email único | Identificador de acceso (`login`) del Propietario. No puede repetirse con otro usuario existente. |
-| **Contraseña** (`#password`) | Obligatoria, mínimo `8` caracteres | Clave privada de acceso. |
-| **Confirmar Contraseña** (`#confirmPassword`) | Obligatoria, mínimo `8` caracteres | Debe coincidir exactamente con el campo **Contraseña**; de lo contrario, se bloquea el envío y se muestra la alerta `#register-alert`. |
+|:--- |:--- |:--- |
+| **Nombre de la Cuenta o Estudio** | Obligatorio | Denominación comercial del estudio contable o grupo empresario que agrupará las empresas. |
+| **Nombre** | Obligatorio | Nombre de pila del usuario Propietario titular. |
+| **Apellido** | Obligatorio | Apellido del usuario Propietario titular. |
+| **Correo Electrónico** | Obligatorio, formato email único | Identificador de acceso (`login`) del Propietario. No puede repetirse con otro usuario existente. |
+| **Contraseña** | Obligatoria, mínimo `8` caracteres | Clave privada de acceso. |
+| **Confirmar Contraseña** | Obligatoria, mínimo `8` caracteres | Debe coincidir exactamente con el campo **Contraseña**; de lo contrario, se bloquea el envío y se muestra el aviso de error en pantalla. |
 | ![Botón Crear Cuenta](/img/buttons/btn-register-submit.png) **Crear Cuenta** | Submit principal | Registra la cuenta, inicia sesión automáticamente y abre el [Panel Principal](/01-primeros-pasos/panel-principal). |
 | Enlace **Inicia sesión** / **Volver al inicio** | Navegación inferior | Vuelve a [Ingreso](/01-primeros-pasos/ingreso) o [Landing](/01-primeros-pasos/landing). |
 

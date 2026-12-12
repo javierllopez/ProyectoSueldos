@@ -358,11 +358,11 @@ class DisciplinaryMethods {
             <td class="text-center"><span class="badge bg-light text-dark border font-monospace">${count}</span></td>
             <td class="text-center">${statusBadge}</td>
             <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button type="button" class="btn btn-sm btn-icon btn-outline-teal btn-edit-disc-inc-type" data-id="${item.id}" title="Editar">
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-edit-disc-inc-type" data-id="${item.id}" title="Editar">
                   <i class="ti ti-edit"></i>
                 </button>
-                <button type="button" class="btn btn-sm btn-icon btn-outline-danger btn-del-disc-inc-type" data-id="${item.id}" title="Eliminar">
+                <button type="button" class="ui-row-btn ui-row-btn--danger btn-del-disc-inc-type" data-id="${item.id}" title="Eliminar">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -498,11 +498,11 @@ class DisciplinaryMethods {
             <td class="text-center"><span class="badge bg-light text-dark border font-monospace">${count}</span></td>
             <td class="text-center">${statusBadge}</td>
             <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button type="button" class="btn btn-sm btn-icon btn-outline-teal btn-edit-disc-sanc-type" data-id="${item.id}" title="Editar">
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-edit-disc-sanc-type" data-id="${item.id}" title="Editar">
                   <i class="ti ti-edit"></i>
                 </button>
-                <button type="button" class="btn btn-sm btn-icon btn-outline-danger btn-del-disc-sanc-type" data-id="${item.id}" title="Eliminar">
+                <button type="button" class="ui-row-btn ui-row-btn--danger btn-del-disc-sanc-type" data-id="${item.id}" title="Eliminar">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -662,8 +662,8 @@ class DisciplinaryMethods {
           : `<span class="badge bg-amber-lt text-amber">Sin sanción</span>`;
 
         const attBtn = attCount > 0
-          ? `<button type="button" class="btn btn-xs btn-outline-teal btn-view-disc-inc-att" data-id="${inc.id}">
-               <i class="ti ti-paperclip me-1"></i>${attCount} adj.
+          ? `<button type="button" class="ui-row-btn ui-row-btn--label btn-view-disc-inc-att" data-id="${inc.id}">
+               <i class="ti ti-paperclip"></i>${attCount} adj.
              </button>`
           : `<span class="text-muted small">-</span>`;
 
@@ -683,11 +683,11 @@ class DisciplinaryMethods {
             <td class="text-center">${attBtn}</td>
             <td class="text-center">${sanctionsBadge}</td>
             <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button type="button" class="btn btn-sm btn-icon btn-outline-teal btn-edit-disc-inc" data-id="${inc.id}" title="Editar Incidente">
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-edit-disc-inc" data-id="${inc.id}" title="Editar Incidente">
                   <i class="ti ti-edit"></i>
                 </button>
-                <button type="button" class="btn btn-sm btn-icon btn-outline-danger btn-del-disc-inc" data-id="${inc.id}" title="Eliminar Incidente">
+                <button type="button" class="ui-row-btn ui-row-btn--danger btn-del-disc-inc" data-id="${inc.id}" title="Eliminar Incidente">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -859,8 +859,8 @@ class DisciplinaryMethods {
           : '';
 
         const attBtn = attCount > 0
-          ? `<button type="button" class="btn btn-xs btn-outline-teal btn-view-disc-sanc-att" data-id="${sanc.id}">
-               <i class="ti ti-paperclip me-1"></i>${attCount} adj.
+          ? `<button type="button" class="ui-row-btn ui-row-btn--label btn-view-disc-sanc-att" data-id="${sanc.id}">
+               <i class="ti ti-paperclip"></i>${attCount} adj.
              </button>`
           : `<span class="text-muted small">-</span>`;
 
@@ -883,11 +883,11 @@ class DisciplinaryMethods {
             <td class="small text-muted" style="max-width: 240px;">${escapeHtml(sanc.observations || '-')}</td>
             <td class="text-center">${attBtn}</td>
             <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button type="button" class="btn btn-sm btn-icon btn-outline-teal btn-edit-disc-sanc" data-id="${sanc.id}" title="Editar Sanción">
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-edit-disc-sanc" data-id="${sanc.id}" title="Editar Sanción">
                   <i class="ti ti-edit"></i>
                 </button>
-                <button type="button" class="btn btn-sm btn-icon btn-outline-danger btn-del-disc-sanc" data-id="${sanc.id}" title="Eliminar Sanción">
+                <button type="button" class="ui-row-btn ui-row-btn--danger btn-del-disc-sanc" data-id="${sanc.id}" title="Eliminar Sanción">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>

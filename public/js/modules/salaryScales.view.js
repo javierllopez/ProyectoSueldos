@@ -191,45 +191,35 @@ class SalaryScalesMethods {
     return `
       <tr>
         <td>
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <div class="fw-bold text-dark">${escapeHtml(scale.name)}</div>
+          <div class="d-flex flex-wrap align-items-center gap-1">
+            ${scale.code ? `<span class="badge bg-secondary-lt font-monospace">${escapeHtml(scale.code)}</span>` : ''}
+            <span class="fw-bold text-dark text-truncate" title="${escapeHtml(scale.name)}">${escapeHtml(scale.name)}</span>
             ${scale.isInternOnly ? '<span class="badge bg-teal-lt text-teal"><i class="ti ti-school me-1"></i>Pasantes Ley 26.427</span>' : ''}
             ${scale.isDirectorOnly ? '<span class="badge bg-purple-lt text-purple"><i class="ti ti-tie me-1"></i>Directores LRT (Mod. 099)</span>' : ''}
           </div>
+          ${scale.description ? `<div class="text-muted small text-truncate" title="${escapeHtml(scale.description)}">${escapeHtml(scale.description)}</div>` : ''}
           ${periodsBadgesHtml}
         </td>
         <td>
-          ${scale.code ? `<span class="badge bg-secondary-lt font-monospace">${escapeHtml(scale.code)}</span>` : '<span class="text-muted small">-</span>'}
-        </td>
-        <td>
           ${this.formatSalaryScaleCctCell(scale)}
-        </td>
-        <td>
-          <span class="text-muted small">${escapeHtml(scale.description || '-')}</span>
         </td>
         <td class="text-end font-monospace fw-bold fs-4 text-teal text-nowrap">
           $ ${formatNumber(effectiveAmount)}
           <div class="text-muted fw-normal" style="font-size: 0.68rem;">${isOpenFiscalRef ? 'Período' : 'Vigente al'} ${escapeHtml(refLabel)}</div>
         </td>
         <td class="text-center">
-          <span class="badge ${empCount > 0 ? 'bg-blue-lt' : 'bg-secondary-lt'}">
-            <i class="ti ti-users me-1"></i>${empCount} ${empCount === 1 ? 'colaborador' : 'colaboradores'}
+          <span class="badge ${empCount > 0 ? 'bg-blue-lt' : 'bg-secondary-lt'}" title="${empCount} ${empCount === 1 ? 'colaborador encuadrado' : 'colaboradores encuadrados'}">
+            <i class="ti ti-users me-1"></i>${empCount}
           </span>
         </td>
         <td class="text-end text-nowrap">
-          <div class="dropdown">
-            <button class="btn btn-sm btn-icon btn-ghost-secondary rounded" data-bs-toggle="dropdown" aria-expanded="false" title="Acciones">
-              <i class="ti ti-dots-vertical"></i>
+          <div class="ui-row-actions">
+            <button type="button" class="ui-row-btn btn-edit-salary-scale" data-id="${scale.id}" title="Editar Nómina" aria-label="Editar Nómina">
+              <i class="ti ti-edit"></i>
             </button>
-            <div class="dropdown-menu dropdown-menu-end shadow-sm">
-              <a class="dropdown-item btn-edit-salary-scale" href="#" data-id="${scale.id}">
-                <i class="ti ti-edit me-2 text-primary"></i> Editar Nómina
-              </a>
-              <div class="dropdown-divider"></div>
-              <a class="dropdown-item text-danger btn-delete-salary-scale" href="#" data-id="${scale.id}" data-name="${escapeHtml(scale.name)}" data-count="${empCount}">
-                <i class="ti ti-trash me-2"></i> Dar de Baja
-              </a>
-            </div>
+            <button type="button" class="ui-row-btn ui-row-btn--danger btn-delete-salary-scale" data-id="${scale.id}" data-name="${escapeHtml(scale.name)}" data-count="${empCount}" title="Dar de Baja" aria-label="Dar de Baja">
+              <i class="ti ti-trash"></i>
+            </button>
           </div>
         </td>
       </tr>
@@ -294,7 +284,7 @@ class SalaryScalesMethods {
       if (searchTerm || cctFilter !== 'ALL') {
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" class="text-center py-5 text-muted">
+            <td colspan="5" class="text-center py-5 text-muted">
               <i class="ti ti-search-off fs-1 d-block mb-2 text-teal"></i>
               No se encontraron nóminas que coincidan con los filtros aplicados.
             </td>
@@ -303,7 +293,7 @@ class SalaryScalesMethods {
       } else {
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" class="text-center py-5 text-muted">
+            <td colspan="5" class="text-center py-5 text-muted">
               <i class="ti ti-cash-banknote fs-1 d-block mb-2 text-teal opacity-50"></i>
               <div class="fw-bold mb-1">No hay nóminas de sueldo básico registradas</div>
               <small class="d-block mb-3">Define los básicos salariales para asociarlos a los colaboradores y facilitar los aumentos masivos.</small>
@@ -364,7 +354,7 @@ class SalaryScalesMethods {
             : (String(grp.cctCode).toUpperCase() === 'FC' ? 'bg-purple-lt text-purple' : 'bg-indigo-lt text-indigo');
           const headerHtml = `
             <tr class="table-light border-top border-bottom">
-              <td colspan="7" class="py-2 px-3">
+              <td colspan="5" class="py-2 px-3">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                   <div class="d-flex align-items-center gap-2">
                     <span class="badge ${badgeCls} fw-bold font-monospace">

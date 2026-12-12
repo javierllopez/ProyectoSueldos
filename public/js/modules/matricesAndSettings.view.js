@@ -94,11 +94,11 @@ class MatricesAndSettingsMethods {
             </td>
             <td class="text-center"><span class="badge bg-success-lt">Activa</span></td>
             <td class="text-end">
-              <div class="btn-group btn-group-sm">
-                <button type="button" class="btn btn-outline-primary btn-edit-matrix" data-id="${m.id}" title="Editar matriz y valores">
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-edit-matrix" data-id="${m.id}" title="Editar matriz y valores">
                   <i class="ti ti-edit"></i>
                 </button>
-                <button type="button" class="btn btn-outline-danger btn-del-matrix" data-id="${m.id}" data-name="${escapeHtml(m.name)}" title="Eliminar matriz">
+                <button type="button" class="ui-row-btn ui-row-btn--danger btn-del-matrix" data-id="${m.id}" data-name="${escapeHtml(m.name)}" title="Eliminar matriz">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -681,11 +681,11 @@ class MatricesAndSettingsMethods {
             </td>
             <td class="text-center">${statusBadge}</td>
             <td class="text-end">
-              <div class="btn-list flex-nowrap justify-content-end">
-                <button type="button" class="btn btn-sm btn-outline-primary btn-edit-fixed-value" data-id="${fv.id}" title="Editar valor fijo">
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-edit-fixed-value" data-id="${fv.id}" title="Editar valor fijo">
                   <i class="ti ti-edit"></i>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-danger btn-delete-fixed-value" data-id="${fv.id}" data-code="${escapeHtml(fv.code)}" title="Eliminar valor fijo">
+                <button type="button" class="ui-row-btn ui-row-btn--danger btn-delete-fixed-value" data-id="${fv.id}" data-code="${escapeHtml(fv.code)}" title="Eliminar valor fijo">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -1327,12 +1327,14 @@ class MatricesAndSettingsMethods {
           <td class="text-center">${usageHtml}</td>
           <td class="text-center">${statusBadge}</td>
           <td class="text-end text-nowrap settlement-types-actions-col">
-            <button type="button" class="btn btn-sm btn-icon btn-outline-primary btn-edit-settlement-type" data-id="${safeId}" title="Editar Tipo de Liquidación" aria-label="Editar">
-              <i class="ti ti-edit"></i>
-            </button>
-            <button type="button" class="btn btn-sm btn-icon btn-outline-danger ms-1 btn-delete-settlement-type" data-id="${safeId}" title="${escapeHtml(deleteTitle)}" aria-label="Eliminar" ${canDelete ? '' : 'disabled'}>
-              <i class="ti ti-trash"></i>
-            </button>
+            <div class="ui-row-actions">
+              <button type="button" class="ui-row-btn btn-edit-settlement-type" data-id="${safeId}" title="Editar Tipo de Liquidación" aria-label="Editar">
+                <i class="ti ti-edit"></i>
+              </button>
+              <button type="button" class="ui-row-btn ui-row-btn--danger btn-delete-settlement-type" data-id="${safeId}" title="${escapeHtml(deleteTitle)}" aria-label="Eliminar" ${canDelete ? '' : 'disabled'}>
+                <i class="ti ti-trash"></i>
+              </button>
+            </div>
           </td>
         </tr>
       `;

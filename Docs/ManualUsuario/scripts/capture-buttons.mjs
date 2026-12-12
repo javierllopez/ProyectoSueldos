@@ -22,19 +22,19 @@ export const BUTTON_CATALOG = [
   },
   {
     slug: 'btn-manual-nav-home',
-    html: `<button type="button" class="btn btn-sm btn-outline-secondary"><i class="ti ti-home"></i></button>`,
+    html: `<button type="button" class="btn manual-header-btn"><i class="ti ti-home"></i></button>`,
   },
   {
     slug: 'btn-manual-nav-errors',
-    html: `<button type="button" class="btn btn-sm btn-outline-warning"><i class="ti ti-lifebuoy"></i></button>`,
+    html: `<button type="button" class="btn manual-header-btn"><i class="ti ti-lifebuoy"></i></button>`,
   },
   {
     slug: 'btn-manual-sync-context',
-    html: `<button type="button" class="btn btn-sm btn-outline-teal text-nowrap"><i class="ti ti-target-arrow me-1"></i><span>Sincronizar</span></button>`,
+    html: `<button type="button" class="btn manual-header-btn"><i class="ti ti-target-arrow"></i></button>`,
   },
   {
     slug: 'btn-manual-open-new-tab',
-    html: `<a href="#" class="btn btn-sm btn-outline-primary text-nowrap"><i class="ti ti-external-link me-1"></i><span>Nueva pestaña</span></a>`,
+    html: `<a href="#" class="btn manual-header-btn"><i class="ti ti-external-link"></i></a>`,
   },
   {
     slug: 'active-company-btn',
@@ -547,15 +547,15 @@ export const BUTTON_CATALOG = [
   },
   {
     slug: 'embargo-row-pause',
-    html: `<button type="button" class="btn btn-sm btn-outline-warning btn-icon"><i class="ti ti-player-pause"></i></button>`,
+    html: `<button type="button" class="ui-row-btn ui-row-btn--warn"><i class="ti ti-player-pause"></i></button>`,
   },
   {
     slug: 'embargo-row-resume',
-    html: `<button type="button" class="btn btn-sm btn-outline-success btn-icon"><i class="ti ti-player-play"></i></button>`,
+    html: `<button type="button" class="ui-row-btn ui-row-btn--success"><i class="ti ti-player-play"></i></button>`,
   },
   {
     slug: 'embargo-row-history',
-    html: `<button type="button" class="btn btn-sm btn-outline-info btn-icon"><i class="ti ti-history"></i></button>`,
+    html: `<button type="button" class="ui-row-btn"><i class="ti ti-history"></i></button>`,
   },
   {
     slug: 'embargo-autocomplete',
@@ -563,7 +563,7 @@ export const BUTTON_CATALOG = [
   },
   {
     slug: 'embargo-save',
-    html: `<button type="button" class="btn btn-primary btn-sm"><i class="ti ti-device-floppy me-1"></i>Guardar Embargo</button>`,
+    html: `<button type="button" class="btn btn-payroll"><i class="ti ti-device-floppy me-1"></i>Guardar Embargo</button>`,
   },
   {
     slug: 'embargo-print-history',
@@ -589,43 +589,43 @@ export const BUTTON_CATALOG = [
   },
   {
     slug: 'period-fiscal-bank',
-    html: `<button type="button" class="btn btn-sm btn-outline-teal text-nowrap"><i class="ti ti-building-bank me-1"></i>Acreditación</button>`,
+    html: `<button type="button" class="btn btn-sm period-fiscal-action-btn"><i class="ti ti-building-bank"></i></button>`,
   },
   {
     slug: 'period-fiscal-variance',
-    html: `<button type="button" class="btn btn-sm btn-outline-purple text-nowrap"><i class="ti ti-activity me-1"></i>Auditar variaciones</button>`,
+    html: `<button type="button" class="btn btn-sm period-fiscal-action-btn"><i class="ti ti-activity"></i></button>`,
   },
   {
     slug: 'period-fiscal-summary',
-    html: `<button type="button" class="btn btn-sm btn-outline-info text-nowrap"><i class="ti ti-file-analytics me-1"></i>Informe resumen de período</button>`,
+    html: `<button type="button" class="btn btn-sm period-fiscal-action-btn"><i class="ti ti-file-analytics"></i></button>`,
   },
   {
     slug: 'period-row-final',
-    html: `<button type="button" class="btn btn-sm btn-icon btn-outline-danger"><i class="ti ti-scale"></i></button>`,
+    html: `<button type="button" class="btn btn-sm period-row-action-btn period-row-action-btn--danger"><i class="ti ti-scale"></i></button>`,
   },
   {
     slug: 'period-row-calc',
-    html: `<button type="button" class="btn btn-sm btn-icon btn-outline-primary"><i class="ti ti-calculator"></i></button>`,
+    html: `<button type="button" class="btn btn-sm period-row-action-btn"><i class="ti ti-calculator"></i></button>`,
   },
   {
     slug: 'period-row-slips',
-    html: `<button type="button" class="btn btn-sm btn-icon btn-outline-success"><i class="ti ti-receipt-2"></i></button>`,
+    html: `<button type="button" class="btn btn-sm period-row-action-btn"><i class="ti ti-receipt-2"></i></button>`,
   },
   {
     slug: 'period-row-bank',
-    html: `<button type="button" class="btn btn-sm btn-icon btn-outline-teal"><i class="ti ti-building-bank"></i></button>`,
+    html: `<button type="button" class="btn btn-sm period-row-action-btn"><i class="ti ti-building-bank"></i></button>`,
   },
   {
     slug: 'period-row-variance',
-    html: `<button type="button" class="btn btn-sm btn-icon btn-outline-purple"><i class="ti ti-activity"></i></button>`,
+    html: `<button type="button" class="btn btn-sm period-row-action-btn"><i class="ti ti-activity"></i></button>`,
   },
   {
     slug: 'period-row-summary',
-    html: `<button type="button" class="btn btn-sm btn-icon btn-outline-info"><i class="ti ti-file-analytics"></i></button>`,
+    html: `<button type="button" class="btn btn-sm period-row-action-btn"><i class="ti ti-file-analytics"></i></button>`,
   },
   {
     slug: 'period-row-close',
-    html: `<button type="button" class="btn btn-sm btn-icon btn-outline-warning"><i class="ti ti-lock-check"></i></button>`,
+    html: `<button type="button" class="btn btn-sm period-row-action-btn period-row-action-btn--warning"><i class="ti ti-lock-check"></i></button>`,
   },
   {
     slug: 'period-save-fiscal',
@@ -729,11 +729,11 @@ export const BUTTON_CATALOG = [
   },
   {
     slug: 'slip-row-view',
-    html: `<button type="button" class="btn btn-sm btn-icon btn-outline-primary"><i class="ti ti-eye"></i></button>`,
+    html: `<button type="button" class="ui-row-btn"><i class="ti ti-eye"></i></button>`,
   },
   {
     slug: 'slip-row-audit',
-    html: `<button type="button" class="btn btn-sm btn-icon btn-outline-purple"><i class="ti ti-report-analytics"></i></button>`,
+    html: `<button type="button" class="ui-row-btn"><i class="ti ti-report-analytics"></i></button>`,
   },
   {
     slug: 'slip-row-edit-days',
@@ -853,7 +853,7 @@ export const BUTTON_CATALOG = [
   // === CONCEPTOS, MATRICES, VALORES FIJOS, TIPOS, PARÁMETROS Y REPORTES ===
   {
     slug: 'concept-mass-assign',
-    html: `<button type="button" class="btn btn-outline-primary text-nowrap"><i class="ti ti-users-plus me-1"></i>Asignar</button>`,
+    html: `<button type="button" class="btn btn-outline-payroll text-nowrap"><i class="ti ti-users-plus me-1"></i>Asignar</button>`,
   },
   {
     slug: 'concept-new',
@@ -977,17 +977,17 @@ export const BUTTON_CATALOG = [
   },
   {
     slug: 'rr-execute',
-    html: `<button type="button" class="btn btn-primary btn-sm px-3 fw-bold"><i class="ti ti-player-play me-1"></i>Emitir Informe</button>`,
+    html: `<button type="button" class="btn btn-payroll"><i class="ti ti-player-play me-1"></i>Emitir Informe</button>`,
   },
 
   // === GENÉRICOS REUTILIZABLES (EDICIÓN, ELIMINACIÓN, PAGINACIÓN, AYUDA MODAL) ===
   {
     slug: 'generic-edit-icon',
-    html: `<button type="button" class="btn btn-sm btn-outline-primary btn-icon"><i class="ti ti-edit"></i></button>`,
+    html: `<button type="button" class="ui-row-btn"><i class="ti ti-edit"></i></button>`,
   },
   {
     slug: 'generic-delete-icon',
-    html: `<button type="button" class="btn btn-sm btn-outline-danger btn-icon"><i class="ti ti-trash"></i></button>`,
+    html: `<button type="button" class="ui-row-btn ui-row-btn--danger"><i class="ti ti-trash"></i></button>`,
   },
   {
     slug: 'generic-confirm-delete',
@@ -1041,12 +1041,23 @@ async function run() {
   });
   const page = await context.newPage();
 
-  const cardsHtml = BUTTON_CATALOG.map(
-    (b) => `
-    <div class="capture-row ${b.darkBg ? 'dark-surface' : 'light-surface'}">
+  const inferUiModule = (slug) => {
+    if (slug.startsWith('adm-')) return 'admin';
+    if (slug.startsWith('pers-') || slug.startsWith('disc-')) return 'personnel';
+    if (/^(pay|nov|embargo|period|variance|settlement|slips?|bank|lsd|it|concept|matrix|report|rw|rr|sim|close|retro)-/.test(slug)) {
+      return 'payroll';
+    }
+    return '';
+  };
+
+  const cardsHtml = BUTTON_CATALOG.map((b) => {
+    const mod = b.module || inferUiModule(b.slug);
+    const modAttr = mod ? ` data-ui-module="${mod}"` : '';
+    return `
+    <div class="capture-row ${b.darkBg ? 'dark-surface' : 'light-surface'}"${modAttr}>
       <div class="capture-target" data-slug="${b.slug}">${b.html}</div>
-    </div>`
-  ).join('\n');
+    </div>`;
+  }).join('\n');
 
   const studioHtml = `<!DOCTYPE html>
 <html lang="es">
@@ -1060,6 +1071,7 @@ async function run() {
   <link rel="stylesheet" href="${BASE_URL}/css/personnel.css">
   <link rel="stylesheet" href="${BASE_URL}/css/admin.css">
   <link rel="stylesheet" href="${BASE_URL}/css/payroll.css">
+  <link rel="stylesheet" href="${BASE_URL}/css/buttons.css">
   <style>
     body { margin: 0; padding: 16px; background: #ffffff; }
     .capture-row { padding: 10px; display: inline-flex; align-items: center; margin: 6px; border-radius: 8px; }

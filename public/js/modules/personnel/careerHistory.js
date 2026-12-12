@@ -11,6 +11,7 @@ import {
 const CAREER_FIELD_SELECTORS = [
   'employee-input-department',
   'employee-input-job-position',
+  'employee-input-category-code',
   'employee-select-salary-scale',
   'employee-select-work-shift',
   'employee-input-contract-modality',
@@ -325,6 +326,7 @@ class MixinMethods {
     this._initialCareerSnapshot = {
       departmentId: emp.departmentId || '',
       jobPositionId: emp.jobPositionId || '',
+      categoryCode: emp.categoryCode || emp.category?.code || emp.jobPosition?.categoryCode || '',
       salaryScaleId: emp.salaryScaleId || emp.salaryScale?.id || '',
       workShiftId: emp.workShiftId || emp.workShift?.id || '',
       contractModalityCode: emp.contractModalityCode || '8',
@@ -363,6 +365,7 @@ class MixinMethods {
     const init = this._initialCareerSnapshot;
     const curDept = document.getElementById('employee-input-department')?.value || '';
     const curJob = document.getElementById('employee-input-job-position')?.value || '';
+    const curCat = document.getElementById('employee-input-category-code')?.value || '';
     const curScale = document.getElementById('employee-select-salary-scale')?.value || '';
     const curShift = document.getElementById('employee-select-work-shift')?.value || '';
     const curMod = document.getElementById('employee-input-contract-modality')?.value || '';
@@ -376,6 +379,7 @@ class MixinMethods {
     const changedLabels = [];
     if (curDept !== init.departmentId) changedLabels.push('Sector');
     if (curJob !== init.jobPositionId) changedLabels.push('Puesto');
+    if (curCat !== (init.categoryCode || '')) changedLabels.push('Categoría');
     if (curScale !== init.salaryScaleId) changedLabels.push('Nómina');
     if (Math.abs(curBasic - init.basicSalary) > 0.009) changedLabels.push('Básico');
     if (curShift !== init.workShiftId || curWeekly !== init.weeklyWorkingHours) changedLabels.push('Jornada');

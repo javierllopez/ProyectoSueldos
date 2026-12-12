@@ -224,16 +224,16 @@ class MixinMethods {
 
         const actionButtons = isGeneral
           ? `
-            <button type="button" class="btn btn-sm btn-icon btn-ghost-secondary" disabled title="Concepto general: modifíquelo en la sección Conceptos">
+            <button type="button" class="ui-row-btn" disabled title="Concepto general: modifíquelo en la sección Conceptos">
               <i class="ti ti-lock"></i>
             </button>
-            <button type="button" class="btn btn-sm btn-icon btn-ghost-secondary" disabled title="Concepto general: modifíquelo en la sección Conceptos">
+            <button type="button" class="ui-row-btn" disabled title="Concepto general: modifíquelo en la sección Conceptos">
               <i class="ti ti-lock"></i>
             </button>
           `
           : (item.isEmbargo || item.concept?.isEmbargo)
           ? `
-            <button type="button" class="btn btn-sm btn-icon btn-ghost-primary btn-edit-nov-pers-emp" data-id="${item.id}" title="Modificar asignación">
+            <button type="button" class="ui-row-btn btn-edit-nov-pers-emp" data-id="${item.id}" title="Modificar asignación">
               <i class="ti ti-edit"></i>
             </button>
             <span class="badge bg-purple-lt text-nowrap d-inline-flex align-items-center" title="Embargo judicial: Solo puede eliminarse desde la pantalla de Embargos de Sueldo" style="font-size: 0.72rem; cursor: help;">
@@ -241,10 +241,10 @@ class MixinMethods {
             </span>
           `
           : `
-            <button type="button" class="btn btn-sm btn-icon btn-ghost-primary btn-edit-nov-pers-emp" data-id="${item.id}" title="Modificar asignación">
+            <button type="button" class="ui-row-btn btn-edit-nov-pers-emp" data-id="${item.id}" title="Modificar asignación">
               <i class="ti ti-edit"></i>
             </button>
-            <button type="button" class="btn btn-sm btn-icon btn-ghost-danger btn-del-nov-pers-emp" data-id="${item.id}" data-name="${escapeHtml(c.name || '')}" title="Eliminar asignación">
+            <button type="button" class="ui-row-btn ui-row-btn--danger btn-del-nov-pers-emp" data-id="${item.id}" data-name="${escapeHtml(c.name || '')}" title="Eliminar asignación">
               <i class="ti ti-trash"></i>
             </button>
           `;
@@ -414,9 +414,10 @@ class MixinMethods {
             <td>${escapeHtml(emp.department?.name || '-')}</td>
             <td class="text-end">${formattedVal}</td>
             <td class="text-end text-nowrap">
+              <div class="ui-row-actions">
               ${(asg.isEmbargo || c.isEmbargo)
                 ? `
-                  <button type="button" class="btn btn-sm btn-icon btn-ghost-primary btn-edit-nov-pers-con" data-id="${asg.id}" title="Modificar asignación">
+                  <button type="button" class="ui-row-btn btn-edit-nov-pers-con" data-id="${asg.id}" title="Modificar asignación">
                     <i class="ti ti-edit"></i>
                   </button>
                   <span class="badge bg-purple-lt text-nowrap d-inline-flex align-items-center" title="Embargo judicial: Solo puede eliminarse desde la pantalla de Embargos de Sueldo" style="font-size: 0.72rem; cursor: help;">
@@ -424,13 +425,14 @@ class MixinMethods {
                   </span>
                 `
                 : `
-                  <button type="button" class="btn btn-sm btn-icon btn-ghost-primary btn-edit-nov-pers-con" data-id="${asg.id}" title="Modificar asignación">
+                  <button type="button" class="ui-row-btn btn-edit-nov-pers-con" data-id="${asg.id}" title="Modificar asignación">
                     <i class="ti ti-edit"></i>
                   </button>
-                  <button type="button" class="btn btn-sm btn-icon btn-ghost-danger btn-del-nov-pers-con" data-id="${asg.id}" data-name="${escapeHtml(emp.lastName || '')}, ${escapeHtml(emp.firstName || '')}" title="Eliminar asignación">
+                  <button type="button" class="ui-row-btn ui-row-btn--danger btn-del-nov-pers-con" data-id="${asg.id}" data-name="${escapeHtml(emp.lastName || '')}, ${escapeHtml(emp.firstName || '')}" title="Eliminar asignación">
                     <i class="ti ti-trash"></i>
                   </button>
                 `}
+              </div>
             </td>
           </tr>
         `;
@@ -1007,12 +1009,14 @@ class MixinMethods {
             <td>${typeBadge}</td>
             <td class="text-end">${formattedVal}</td>
             <td class="text-end text-nowrap">
-              <button type="button" class="btn btn-sm btn-icon btn-ghost-primary btn-edit-period-nov" data-id="${nov.id}" ${isClosed ? 'disabled' : ''} title="Editar">
-                <i class="ti ti-edit"></i>
-              </button>
-              <button type="button" class="btn btn-sm btn-icon btn-ghost-danger btn-del-period-nov" data-id="${nov.id}" data-name="${escapeHtml(c.name || '')}" ${isClosed ? 'disabled' : ''} title="Eliminar">
-                <i class="ti ti-trash"></i>
-              </button>
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-edit-period-nov" data-id="${nov.id}" ${isClosed ? 'disabled' : ''} title="Editar">
+                  <i class="ti ti-edit"></i>
+                </button>
+                <button type="button" class="ui-row-btn ui-row-btn--danger btn-del-period-nov" data-id="${nov.id}" data-name="${escapeHtml(c.name || '')}" ${isClosed ? 'disabled' : ''} title="Eliminar">
+                  <i class="ti ti-trash"></i>
+                </button>
+              </div>
             </td>
           </tr>
         `;
@@ -1168,12 +1172,14 @@ class MixinMethods {
             <td>${escapeHtml(emp.department?.name || '-')}</td>
             <td class="text-end">${formattedVal}</td>
             <td class="text-end text-nowrap">
-              <button type="button" class="btn btn-sm btn-icon btn-ghost-primary btn-edit-period-con-nov" data-id="${nov.id}" ${isClosed ? 'disabled' : ''} title="Editar">
-                <i class="ti ti-edit"></i>
-              </button>
-              <button type="button" class="btn btn-sm btn-icon btn-ghost-danger btn-del-period-con-nov" data-id="${nov.id}" data-name="${escapeHtml(emp.lastName || '')}, ${escapeHtml(emp.firstName || '')}" ${isClosed ? 'disabled' : ''} title="Eliminar">
-                <i class="ti ti-trash"></i>
-              </button>
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-edit-period-con-nov" data-id="${nov.id}" ${isClosed ? 'disabled' : ''} title="Editar">
+                  <i class="ti ti-edit"></i>
+                </button>
+                <button type="button" class="ui-row-btn ui-row-btn--danger btn-del-period-con-nov" data-id="${nov.id}" data-name="${escapeHtml(emp.lastName || '')}, ${escapeHtml(emp.firstName || '')}" ${isClosed ? 'disabled' : ''} title="Eliminar">
+                  <i class="ti ti-trash"></i>
+                </button>
+              </div>
             </td>
           </tr>
         `;

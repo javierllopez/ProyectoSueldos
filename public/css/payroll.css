@@ -431,7 +431,7 @@
 }
 
 /* ==========================================================================
-   4. BOTONES Y CONTROLES INTERACTIVOS (>= 44x44px)
+   4. BOTONES Y CONTROLES INTERACTIVOS (Tamaños gobernados por buttons.css)
    ========================================================================== */
 .btn-payroll {
   background: linear-gradient(135deg, var(--pay-indigo-600) 0%, var(--pay-indigo-700) 100%) !important;
@@ -439,17 +439,13 @@
   color: var(--pay-white) !important;
   font-family: 'Inter', sans-serif !important;
   font-weight: 600 !important;
-  font-size: 14px !important;
-  line-height: 20px !important;
-  min-height: 44px !important;
-  padding: var(--pay-space-8) var(--pay-space-16) !important;
-  border-radius: var(--pay-radius-8) !important;
-  box-shadow: 0 2px 8px rgba(67, 56, 202, 0.28) !important;
-  transition: all 0.15s ease-in-out !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: var(--pay-space-8) !important;
+  border-radius: var(--pay-radius-8);
+  box-shadow: 0 2px 8px rgba(67, 56, 202, 0.28);
+  transition: all 0.15s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pay-space-8);
 }
 
 .btn-payroll:hover,
@@ -458,8 +454,8 @@
   background: linear-gradient(135deg, var(--pay-indigo-500) 0%, var(--pay-indigo-600) 100%) !important;
   border-color: var(--pay-indigo-600) !important;
   color: var(--pay-white) !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 4px 16px rgba(67, 56, 202, 0.36) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(67, 56, 202, 0.36);
 }
 
 .btn-payroll:focus-visible {
@@ -473,16 +469,12 @@
   background: transparent !important;
   font-family: 'Inter', sans-serif !important;
   font-weight: 600 !important;
-  font-size: 14px !important;
-  line-height: 20px !important;
-  min-height: 44px !important;
-  padding: var(--pay-space-8) var(--pay-space-16) !important;
-  border-radius: var(--pay-radius-8) !important;
-  transition: all 0.15s ease !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: var(--pay-space-8) !important;
+  border-radius: var(--pay-radius-8);
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pay-space-8);
 }
 
 .btn-outline-payroll:hover {
@@ -496,23 +488,19 @@
   outline-offset: 2px !important;
 }
 
-/* Botones Icono (44x44px exactos para a11y) */
+/* Botones Icono (32px vía buttons.css) */
 .btn-payroll-icon {
-  width: 44px !important;
-  height: 44px !important;
-  min-width: 44px !important;
-  min-height: 44px !important;
-  padding: 0 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border-radius: var(--pay-radius-8) !important;
-  border: 1px solid var(--pay-slate-200) !important;
-  background: var(--pay-white) !important;
-  color: var(--pay-slate-700) !important;
-  cursor: pointer !important;
-  transition: all 0.15s ease !important;
-  font-size: 20px !important;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid var(--pay-slate-200);
+  background: var(--pay-white);
+  color: var(--pay-slate-700);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 16px;
 }
 
 .btn-payroll-icon:hover {
@@ -526,22 +514,18 @@
   outline-offset: 2px !important;
 }
 
-/* Botones de Acción en Tablas (44x44px) */
+/* Botones de Acción en Tablas (28x28px vía buttons.css) */
 .pay-action-btn {
-  width: 44px !important;
-  height: 44px !important;
-  min-width: 44px !important;
-  min-height: 44px !important;
-  padding: 0 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border-radius: var(--pay-radius-8) !important;
-  border: 1px solid var(--pay-slate-200) !important;
-  background: var(--pay-white) !important;
-  cursor: pointer !important;
-  transition: all 0.15s ease !important;
-  font-size: 20px !important;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid var(--pay-slate-200);
+  background: var(--pay-white);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 16px;
 }
 
 .pay-action-btn-view {
@@ -585,12 +569,11 @@
   outline-offset: 2px !important;
 }
 
-/* Áreas de Clic en Todos los Inputs y Selects de Sueldos */
+/* Campos de entrada y paginación en Sueldos (botones gobernados por buttons.css) */
 #view-payroll .form-control,
 #view-payroll .form-select,
-#view-payroll .btn:not(.btn-sm):not(.btn-icon),
 #view-payroll .page-link {
-  min-height: 44px !important;
+  min-height: 36px;
   box-sizing: border-box;
 }
 
@@ -1555,12 +1538,12 @@
 }
 
 #view-payroll #modal-report-wizard .btn-xs {
-  min-height: 24px !important;
-  height: 24px !important;
-  padding: 0.1rem 0.45rem !important;
-  font-size: 0.72rem !important;
+  min-height: 26px !important;
+  height: 26px !important;
+  padding: 0 9px !important;
+  font-size: 0.75rem !important;
   line-height: 1.1 !important;
-  border-radius: 5px !important;
+  border-radius: 6px !important;
 }
 
 /* ==========================================================================
@@ -1945,4 +1928,138 @@
 
 #view-payroll .payroll-compact-header .input-icon-addon {
   height: 32px;
+}
+
+/* Acciones consolidadas en cabecera de período fiscal (solo-ícono compacto 26x26 en 1 sola línea) */
+#pane-payroll-periods table thead th,
+#pane-payroll-periods table tbody td {
+  padding: 8px 10px !important;
+}
+
+.period-fiscal-actions-group,
+.period-row-actions-line {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.period-row-actions-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.period-fiscal-action-btn,
+#view-payroll .period-fiscal-action-btn,
+.period-row-action-btn,
+#view-payroll .period-row-action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  line-height: 1 !important;
+  border-radius: 6px !important;
+  border: 1px solid #cbd5e1 !important;
+  background-color: #ffffff !important;
+  color: #4f46e5 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.period-fiscal-action-btn i,
+.period-row-action-btn i {
+  font-size: 0.95rem;
+  line-height: 1;
+  margin: 0 !important;
+  color: inherit;
+  transition: color 0.15s ease;
+}
+
+.period-fiscal-action-btn:hover,
+#view-payroll .period-fiscal-action-btn:hover,
+.period-row-action-btn:hover,
+#view-payroll .period-row-action-btn:hover {
+  background-color: #eef2ff !important;
+  border-color: #818cf8 !important;
+  color: #3730a3 !important;
+}
+
+.period-row-action-btn--warning,
+#view-payroll .period-row-action-btn--warning {
+  color: #d97706 !important;
+}
+
+.period-row-action-btn--warning:hover,
+#view-payroll .period-row-action-btn--warning:hover {
+  background-color: #fef3c7 !important;
+  border-color: #fbbf24 !important;
+  color: #b45309 !important;
+}
+
+.period-row-action-btn--danger,
+#view-payroll .period-row-action-btn--danger {
+  color: #dc2626 !important;
+}
+
+.period-row-action-btn--danger:hover,
+#view-payroll .period-row-action-btn--danger:hover {
+  background-color: #fee2e2 !important;
+  border-color: #fca5a5 !important;
+  color: #b91c1c !important;
+}
+
+.period-fiscal-action-btn:focus-visible,
+#view-payroll .period-fiscal-action-btn:focus-visible,
+.period-row-action-btn:focus-visible,
+#view-payroll .period-row-action-btn:focus-visible {
+  outline: 2px solid var(--pay-focus-ring);
+  outline-offset: 1px;
+}
+
+.period-fiscal-action-btn:disabled,
+.period-fiscal-action-btn.disabled,
+#view-payroll .period-fiscal-action-btn:disabled,
+#view-payroll .period-fiscal-action-btn.disabled,
+.period-row-action-btn:disabled,
+.period-row-action-btn.disabled,
+#view-payroll .period-row-action-btn:disabled,
+#view-payroll .period-row-action-btn.disabled {
+  opacity: 0.48 !important;
+  pointer-events: none;
+  background-color: #f8fafc !important;
+  color: #94a3b8 !important;
+}
+
+/* Tablas compactas sin scroll horizontal en Nómina y Conceptos */
+#view-payroll .table-scales-compact,
+#view-payroll .table-concepts-compact {
+  width: 100%;
+  table-layout: fixed;
+}
+
+#view-payroll .table-scales-compact th,
+#view-payroll .table-scales-compact td,
+#view-payroll .table-concepts-compact th,
+#view-payroll .table-concepts-compact td {
+  padding: 8px 6px !important;
+}
+
+#view-payroll .table-scales-compact td,
+#view-payroll .table-concepts-compact td {
+  overflow: hidden;
+}
+
+#view-payroll .table-concepts-compact .badge {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.4rem;
 }

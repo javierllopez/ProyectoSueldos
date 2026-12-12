@@ -32,7 +32,7 @@ class ConceptsMethods {
     if (!tbody) return;
 
     if (concepts.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-muted">No se encontraron conceptos registrados.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">No se encontraron conceptos registrados.</td></tr>';
       return;
     }
 
@@ -62,15 +62,6 @@ class ConceptsMethods {
       MATRIX: '<span class="badge bg-azure-lt"><i class="ti ti-table me-1"></i>Matriz</span>',
     };
 
-    const incomeTaxBadges = {
-      GRAVADO_HABITUAL: '<span class="badge bg-indigo-lt text-indigo" title="Base bruta habitual + 1/12 SAC (Art. 82 LIG)">Habitual</span>',
-      GRAVADO_NO_HABITUAL: '<span class="badge bg-orange-lt text-orange" title="Prorrateo hasta diciembre si >= 20% (RG 4003)">No Habitual</span>',
-      SAC_REAL: '<span class="badge bg-purple-lt text-purple" title="SAC real: reemplaza 1/12 proyectado">SAC Real</span>',
-      EXENTO_O_NO_ALCANZADO: '<span class="badge bg-green-lt text-green" title="Exento / No alcanzado (F.1359 Reg. 04)">Exento</span>',
-      DEDUCCION_LEY_OBLIGATORIA: '<span class="badge bg-teal-lt text-teal" title="Aporte obligatorio deducible de Ganancias">Ded. Ley</span>',
-      NO_COMPUTABLE_GANANCIAS: '<span class="badge bg-secondary-lt text-muted" title="No deducible / No computable en ganancia bruta">No Comp.</span>',
-    };
-
     tbody.innerHTML = concepts
       .map((c) => {
         const persistentBadge = (c.isPersistent !== false && c.isPersistent !== 0)
@@ -92,22 +83,21 @@ class ConceptsMethods {
           <tr>
             <td><strong class="font-monospace text-primary">${escapeHtml(c.code)}</strong></td>
             <td>
-              <div class="fw-bold">${escapeHtml(c.name)}</div>
+              <div class="fw-bold text-truncate" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}</div>
               ${noveltyBadge} ${embargoBadge}
             </td>
             <td>${typeBadges[c.type] || c.type}</td>
-            <td>${incomeTaxBadges[c.incomeTaxTreatment] || '<span class="badge bg-indigo-lt text-indigo">Habitual</span>'}</td>
             <td>${scopeBadge}</td>
             <td>${periodTypeBadges[c.periodType] || `<span class="badge bg-indigo-lt">${escapeHtml(this.getSettlementTypeLabel ? this.getSettlementTypeLabel(c.periodType) : (c.periodType || 'Todas'))}</span>`}</td>
             <td>${persistentBadge}</td>
             <td>${calcBadges[c.calculationType] || c.calculationType}</td>
             <td class="text-center"><span class="badge bg-success-lt">Activo</span></td>
             <td class="text-end">
-              <div class="btn-group btn-group-sm">
-                <button type="button" class="btn btn-outline-primary btn-edit-concept" data-id="${c.id}" title="Editar / Modificar fórmula">
+              <div class="ui-row-actions">
+                <button type="button" class="ui-row-btn btn-edit-concept" data-id="${c.id}" title="Editar / Modificar fórmula">
                   <i class="ti ti-edit"></i>
                 </button>
-                <button type="button" class="btn btn-outline-danger btn-del-concept" data-id="${c.id}" data-name="${escapeHtml(c.name)}" title="Eliminar concepto">
+                <button type="button" class="ui-row-btn ui-row-btn--danger btn-del-concept" data-id="${c.id}" data-name="${escapeHtml(c.name)}" title="Eliminar concepto">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>

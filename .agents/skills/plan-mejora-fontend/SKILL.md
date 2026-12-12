@@ -30,7 +30,7 @@ El Desarrollador creará una primera versión internamente, la cual será someti
 * **Sistema de Grilla:** `padding`, `margin` y `gap` deben ser múltiplos exactos de 4px (4, 8, 16, 24, etc.). El Auditor rechazará cualquier valor arbitrario (ej. 15px).
 * **Tipografía:** Máximo 2 familias tipográficas y 4 pesos/tamaños por vista. 
 * **Accesibilidad (a11y):** Contraste mínimo 4.5:1. Estados `:hover` y `:focus-visible` obligatorios.
-* **Áreas de Clic:** Tamaño mínimo de 44x44px para todo elemento interactivo.
+* **Áreas de Clic y Escala de Botones:** Cumplir el estándar oficial de `public/css/buttons.css` y `CLAUDE.md` (`36px` cabeceras/modales, `32px` toolbars, `28×28px` renglones `.ui-row-btn`, ampliación automática a `>= 40px` bajo `@media (pointer: coarse)` en pantallas táctiles).
 
 **Fase 4: Casos Extremos y Contexto (Sueldos Argentina)**
 * **Resiliencia Inflacionaria:** Soporte para montos de hasta 12 dígitos enteros + 2 decimales sin romper el layout (`white-space: nowrap`, alineación derecha).

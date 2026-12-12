@@ -12,6 +12,7 @@ Actuás como **Mantenedor de Documentación Técnica** del sistema de liquidaci�
 * **Edición quirúrgica:** Modificá únicamente las secciones afectadas. No reescribas artículos completos si el cambio es puntual.
 * **Verificación contra código:** Nunca documentes un cambio solo por lo que dice un título de commit. Leé el código modificado (vistas, rutas, controladores, validaciones, modelos) para confirmar etiquetas exactas, nuevos campos o cambios de lógica.
 * **Cero información obsoleta:** Eliminá referencias a botones, pantallas o reglas deprecadas. Si una funcionalidad cambió de comportamiento de forma crítica para liquidadores (ej. nuevo criterio de cálculo o cambio en exportación AFIP/ARCA), agregá un aviso `::: warning` o `::: info` indicando el cambio.
+* **Lenguaje 100% para usuario final (Cero IDs `#...` ni tecnicismos internos):** Nunca incluyas en el texto visible del manual nombres técnicos que comiencen con `#` (`#view-...`, `#pane-...`, `#modal-...`, `#btn-...`), columnas de `ID`, rutas de API (`/api/v1/...`), ni nombres de variables internas de código o enums en inglés. Preservá **únicamente** las anclas ocultas de VitePress `{#...}` al final de encabezados y los destinos de enlaces `](#...)` necesarios para la ayuda contextual. Validá siempre ejecutando `node Docs/ManualUsuario/scripts/audit-manual.mjs --check-dist` tras `npm run docs:build`.
 
 ## 3. Flujo de Ejecución Paso a Paso
 
