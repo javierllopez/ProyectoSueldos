@@ -64,6 +64,7 @@ async function resolveScopeSettlements(tenantPrisma, payload) {
       include: {
         fiscalPeriod: true,
         paySlips: {
+          where: { deletedAt: null },
           include: {
             employee: {
               select: {
@@ -157,6 +158,7 @@ async function resolveScopeSettlements(tenantPrisma, payload) {
       : { year: targetYear, month: targetMonth },
     include: {
       paySlips: {
+        where: { deletedAt: null },
         include: {
           employee: {
             select: {
@@ -671,93 +673,124 @@ export async function exportBankAccreditation(tenantPrisma, payload = {}, compan
     );
   }
 
-  const sequenceNumber = Number(payload.sequenceNumber || preview.meta.suggestedSequenceNumber || 1);
-
-  // Guardar configuración bancaria en CompanyProfile si el usuario lo solicitó
-  if (payload.saveCompanyBankParams) {
-    const existingProfile = await tenantPrisma.companyProfile.findFirst({
-      where: { deletedAt: null },
-      select: { id: true },
-    });
-    if (existingProfile) {
-      await tenantPrisma.companyProfile.update({
-        where: { id: existingProfile.id },
-        data: {
-          bankName: preview.company.bankName || null,
-          bankCbu: preview.company.bankCbu || null,
-          bankAccountNumber: preview.company.bankAccountNumber || null,
-          bankBranchCode: preview.company.bankBranchCode || null,
-          bankAgreementCode: preview.company.bankAgreementCode || null,
-        },
-      });
-    }
-  }
-
-  const fileArtifact = buildBankAccreditationFile({
-    channel: preview.meta.bankChannel,
-    company: preview.company,
-    companyBank: preview.company,
-    rows: preview.readyRows,
-    accreditationDate: preview.meta.accreditationDate,
-    sequenceNumber,
-    paymentConcept: preview.meta.paymentConcept,
-    periodLabel: `${preview.meta.year}${String(preview.meta.month).padStart(2, '0')}`,
-  });
-
+  const accDateObj = new Date(`${preview.meta.accreditationDate}T00:00:00.000Z`);
+  const periodLabel = `${preview.meta.year}${String(preview.meta.month).padStart(2, '0')}`;
   const userName =
     userContext?.fullName ||
     [userContext?.firstName, userContext?.lastName].filter(Boolean).join(' ').trim() ||
     userContext?.email ||
     'Operador';
 
-  const batch = await tenantPrisma.bankAccreditationBatch.create({
-    data: {
-      scope: preview.meta.scope,
-      payrollPeriodId: preview.meta.payrollPeriodId,
-      fiscalPeriodId: preview.meta.fiscalPeriodId,
-      periodLabel: preview.meta.periodLabel,
-      periodStatusSnapshot: preview.meta.periodStatusSnapshot,
-      bankChannel: preview.meta.bankChannel,
-      destinationBankFilter: preview.meta.destinationBankFilter,
-      accreditationDate: new Date(`${preview.meta.accreditationDate}T00:00:00.000Z`),
-      paymentConcept: preview.meta.paymentConcept,
-      sequenceNumber,
-      recordsCount: fileArtifact.recordsCount,
-      excludedCount: preview.summary.excludedCount,
-      totalNetAmount: centsToDecimal(fileArtifact.totalCents),
-      excludedNetAmount: preview.summary.excludedNetAmount,
-      fileName: fileArtifact.fileName,
-      fileEncoding: fileArtifact.encoding,
-      fileSha256: fileArtifact.sha256,
-      allowCvuUsed: preview.meta.allowCvu,
-      openPeriodConfirmed: Boolean(payload.openPeriodConfirmed),
-      companyBankSnapshot: {
-        bankName: preview.company.bankName || null,
-        bankCbuLast4: preview.company.bankCbu ? preview.company.bankCbu.slice(-4) : null,
-        bankBranchCode: preview.company.bankBranchCode || null,
-        bankAgreementCode: preview.company.bankAgreementCode || null,
-      },
-      summaryPayload: {
-        totalSlips: preview.summary.totalSlips,
-        totalNetAmount: preview.summary.totalNetAmount,
-        bankBreakdown: preview.bankBreakdown,
-      },
-      createdBy: userContext?.userId || userContext?.id || null,
-      createdByName: userName,
-    },
-  });
+  const maxAttempts = 3;
+  let lastError = null;
 
-  return {
-    batch,
-    buffer: fileArtifact.buffer,
-    fileName: fileArtifact.fileName,
-    mimeType: fileArtifact.mimeType,
-    encoding: fileArtifact.encoding,
-    sha256: fileArtifact.sha256,
-    recordsCount: fileArtifact.recordsCount,
-    totalCents: fileArtifact.totalCents,
-    sequenceNumber,
-  };
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      const result = await tenantPrisma.$transaction(async (tx) => {
+        if (payload.saveCompanyBankParams && attempt === 0) {
+          const existingProfile = await tx.companyProfile.findFirst({
+            where: { deletedAt: null },
+            select: { id: true },
+          });
+          if (existingProfile) {
+            await tx.companyProfile.update({
+              where: { id: existingProfile.id },
+              data: {
+                bankName: preview.company.bankName || null,
+                bankCbu: preview.company.bankCbu || null,
+                bankAccountNumber: preview.company.bankAccountNumber || null,
+                bankBranchCode: preview.company.bankBranchCode || null,
+                bankAgreementCode: preview.company.bankAgreementCode || null,
+              },
+            });
+          }
+        }
+
+        const seqAgg = await tx.bankAccreditationBatch.aggregate({
+          where: {
+            bankChannel: preview.meta.bankChannel,
+            accreditationDate: accDateObj,
+          },
+          _max: { sequenceNumber: true },
+        });
+        const nextSuggestedSeq = Number(seqAgg?._max?.sequenceNumber || 0) + 1;
+        const sequenceNumber =
+          attempt === 0 && payload.sequenceNumber
+            ? Math.max(1, Number(payload.sequenceNumber))
+            : nextSuggestedSeq;
+
+        const fileArtifact = buildBankAccreditationFile({
+          channel: preview.meta.bankChannel,
+          company: preview.company,
+          companyBank: preview.company,
+          rows: preview.readyRows,
+          accreditationDate: preview.meta.accreditationDate,
+          sequenceNumber,
+          paymentConcept: preview.meta.paymentConcept,
+          periodLabel,
+        });
+
+        const batch = await tx.bankAccreditationBatch.create({
+          data: {
+            scope: preview.meta.scope,
+            payrollPeriodId: preview.meta.payrollPeriodId,
+            fiscalPeriodId: preview.meta.fiscalPeriodId,
+            periodLabel: preview.meta.periodLabel,
+            periodStatusSnapshot: preview.meta.periodStatusSnapshot,
+            bankChannel: preview.meta.bankChannel,
+            destinationBankFilter: preview.meta.destinationBankFilter,
+            accreditationDate: accDateObj,
+            paymentConcept: preview.meta.paymentConcept,
+            sequenceNumber,
+            recordsCount: fileArtifact.recordsCount,
+            excludedCount: preview.summary.excludedCount,
+            totalNetAmount: centsToDecimal(fileArtifact.totalCents),
+            excludedNetAmount: preview.summary.excludedNetAmount,
+            fileName: fileArtifact.fileName,
+            fileEncoding: fileArtifact.encoding,
+            fileSha256: fileArtifact.sha256,
+            allowCvuUsed: preview.meta.allowCvu,
+            openPeriodConfirmed: Boolean(payload.openPeriodConfirmed),
+            companyBankSnapshot: {
+              bankName: preview.company.bankName || null,
+              bankCbuLast4: preview.company.bankCbu ? preview.company.bankCbu.slice(-4) : null,
+              bankBranchCode: preview.company.bankBranchCode || null,
+              bankAgreementCode: preview.company.bankAgreementCode || null,
+            },
+            summaryPayload: {
+              totalSlips: preview.summary.totalSlips,
+              totalNetAmount: preview.summary.totalNetAmount,
+              bankBreakdown: preview.bankBreakdown,
+            },
+            createdBy: userContext?.userId || userContext?.id || null,
+            createdByName: userName,
+          },
+        });
+
+        return {
+          batch,
+          buffer: fileArtifact.buffer,
+          fileName: fileArtifact.fileName,
+          mimeType: fileArtifact.mimeType,
+          encoding: fileArtifact.encoding,
+          sha256: fileArtifact.sha256,
+          recordsCount: fileArtifact.recordsCount,
+          totalCents: fileArtifact.totalCents,
+          sequenceNumber,
+        };
+      });
+
+      return result;
+    } catch (err) {
+      if (err?.code === 'P2002' && attempt < maxAttempts - 1) {
+        lastError = err;
+        continue;
+      }
+      throw err;
+    }
+  }
+
+  throw lastError;
 }
 
 export async function listBankAccreditationBatches(

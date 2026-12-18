@@ -88,24 +88,9 @@ export async function calculateMonthlyIncomeTax(
     },
   });
 
-  // 3. Crear o resetear cabecera de IncomeTaxSettlement
-  if (settlement) {
-    // Si ya existía, limpiar detalles previos para recalcular limpiamente
-    await tenantPrisma.incomeTaxSettlementDetail.deleteMany({
-      where: { settlementId: settlement.id },
-    });
-  } else {
-    settlement = await tenantPrisma.incomeTaxSettlement.create({
-      data: {
-        id: crypto.randomUUID(),
-        fiscalYear: year,
-        month: targetMonth,
-        settlementType,
-        status: 'CALCULATED',
-        description: description || `Liquidación Ganancias 4ta Cat. ${targetMonth}/${year}`,
-      },
-    });
-  }
+  // 3. Resolver o preparar ID de IncomeTaxSettlement (las mutaciones se ejecutan dentro de $transaction al finalizar el cálculo)
+  const settlementId = settlement ? settlement.id : crypto.randomUUID();
+  const isNewSettlement = !settlement;
 
   const settlementTypeMap = await getSettlementTypeMap(tenantPrisma);
 
@@ -162,6 +147,10 @@ export async function calculateMonthlyIncomeTax(
         tenantPrisma.incomeTaxSettlementDetail.findMany({
           where: {
             employeeId: { in: empIds },
+            OR: [
+              { isExportedToPayroll: true },
+              { settlement: { status: { in: ['EXPORTED_TO_PAYROLL', 'CLOSED'] } } },
+            ],
             settlement: {
               fiscalYear: year,
               month: { lt: targetMonth },
@@ -345,7 +334,7 @@ export async function calculateMonthlyIncomeTax(
 
     detailsToCreate.push({
       id: detailId,
-      settlementId: settlement.id,
+      settlementId,
       employeeId: emp.id,
       currentMonthGross: calcResult.currentMonthGross,
       accumulatedGross: persistedAccumulatedHabitual,
@@ -393,32 +382,54 @@ export async function calculateMonthlyIncomeTax(
     });
   }
 
-  if (detailsToCreate.length > 0) {
-    await tenantPrisma.incomeTaxSettlementDetail.createMany({
-      data: detailsToCreate,
-    });
-  }
+  const roundedWithheld = Math.round(totalWithheldAmount * 100) / 100;
+  const roundedRefund = Math.round(totalRefundAmount * 100) / 100;
 
-  // 4. Actualizar totales del encabezado
-  const updatedSettlement = await tenantPrisma.incomeTaxSettlement.update({
-    where: { id: settlement.id },
-    data: {
-      totalEmployeesEvaluated: employees.length,
-      totalEmployeesWithheld,
-      totalWithheldAmount: Math.round(totalWithheldAmount * 100) / 100,
-      totalRefundAmount: Math.round(totalRefundAmount * 100) / 100,
-      status: 'CALCULATED',
-      exportedPayrollPeriodId: null,
-      exportedAt: null,
-    },
+  // 4. Persistir cabecera y detalles atómicamente dentro de una única transacción
+  const updatedSettlement = await tenantPrisma.$transaction(async (tx) => {
+    if (isNewSettlement) {
+      await tx.incomeTaxSettlement.create({
+        data: {
+          id: settlementId,
+          fiscalYear: year,
+          month: targetMonth,
+          settlementType,
+          status: 'CALCULATED',
+          description: description || `Liquidación Ganancias 4ta Cat. ${targetMonth}/${year}`,
+        },
+      });
+    } else {
+      await tx.incomeTaxSettlementDetail.deleteMany({
+        where: { settlementId },
+      });
+    }
+
+    for (let i = 0; i < detailsToCreate.length; i += 500) {
+      await tx.incomeTaxSettlementDetail.createMany({
+        data: detailsToCreate.slice(i, i + 500),
+      });
+    }
+
+    return tx.incomeTaxSettlement.update({
+      where: { id: settlementId },
+      data: {
+        totalEmployeesEvaluated: employees.length,
+        totalEmployeesWithheld,
+        totalWithheldAmount: roundedWithheld,
+        totalRefundAmount: roundedRefund,
+        status: 'CALCULATED',
+        exportedPayrollPeriodId: null,
+        exportedAt: null,
+      },
+    });
   });
 
   return {
     settlement: updatedSettlement,
     evaluatedEmployeesCount: employees.length,
     employeesWithheldCount: totalEmployeesWithheld,
-    totalWithheldAmount: Math.round(totalWithheldAmount * 100) / 100,
-    totalRefundAmount: Math.round(totalRefundAmount * 100) / 100,
+    totalWithheldAmount: roundedWithheld,
+    totalRefundAmount: roundedRefund,
     details: calculatedDetails,
   };
 }
@@ -613,103 +624,90 @@ export async function exportSettlementToPayroll(
     throw error;
   }
 
-  // 4. Crear o actualizar las novedades del período (PeriodNovelty)
+  // 4. Crear o reemplazar las novedades del período (PeriodNovelty) de forma atómica en lote
+  //    Garantiza eliminar novedades previas tanto de retención como de reintegro (evita retención + devolución simultáneas tras recálculo)
+  const conceptsToReset = [
+    withholdingConcept.id,
+    refundConcept.id,
+    settlement.withholdingConceptId,
+    settlement.refundConceptId,
+  ].filter(Boolean);
+  const uniqueResetConceptIds = [...new Set(conceptsToReset)];
+  const detailEmpIds = [...new Set(settlement.details.map((d) => d.employeeId).filter(Boolean))];
+
+  const noveltiesToCreate = [];
+  const exportedDetailIds = [];
   let exportedWithholdingsCount = 0;
   let exportedRefundsCount = 0;
 
   for (const detail of settlement.details) {
     const net = Number(detail.netMonthlyWithholding);
-
     if (net > 0) {
-      // Retención
-      const existingNovelty = await tenantPrisma.periodNovelty.findFirst({
-        where: {
-          payrollPeriodId: targetPeriodId,
-          employeeId: detail.employeeId,
-          conceptId: withholdingConcept.id,
-        },
+      noveltiesToCreate.push({
+        id: crypto.randomUUID(),
+        payrollPeriodId: targetPeriodId,
+        employeeId: detail.employeeId,
+        conceptId: withholdingConcept.id,
+        amount: net,
+        units: 1,
+        notes: `Retención Ganancias 4ta Cat. Mes ${settlement.month}/${settlement.fiscalYear}`,
       });
-
-      if (existingNovelty) {
-        await tenantPrisma.periodNovelty.update({
-          where: { id: existingNovelty.id },
-          data: {
-            amount: net,
-            units: 1,
-            notes: `Retención Ganancias 4ta Cat. Mes ${settlement.month}/${settlement.fiscalYear}`,
-          },
-        });
-      } else {
-        await tenantPrisma.periodNovelty.create({
-          data: {
-            id: crypto.randomUUID(),
-            payrollPeriodId: targetPeriodId,
-            employeeId: detail.employeeId,
-            conceptId: withholdingConcept.id,
-            amount: net,
-            units: 1,
-            notes: `Retención Ganancias 4ta Cat. Mes ${settlement.month}/${settlement.fiscalYear}`,
-          },
-        });
-      }
-
-      await tenantPrisma.incomeTaxSettlementDetail.update({
-        where: { id: detail.id },
-        data: { isExportedToPayroll: true },
-      });
+      exportedDetailIds.push(detail.id);
       exportedWithholdingsCount++;
     } else if (net < 0) {
-      // Reintegro / Devolución
-      const refundAmount = Math.abs(net);
-      const existingNovelty = await tenantPrisma.periodNovelty.findFirst({
-        where: {
-          payrollPeriodId: targetPeriodId,
-          employeeId: detail.employeeId,
-          conceptId: refundConcept.id,
-        },
+      noveltiesToCreate.push({
+        id: crypto.randomUUID(),
+        payrollPeriodId: targetPeriodId,
+        employeeId: detail.employeeId,
+        conceptId: refundConcept.id,
+        amount: Math.abs(net),
+        units: 1,
+        notes: `Devolución Saldo a Favor Ganancias 4ta Cat. Mes ${settlement.month}/${settlement.fiscalYear}`,
       });
-
-      if (existingNovelty) {
-        await tenantPrisma.periodNovelty.update({
-          where: { id: existingNovelty.id },
-          data: {
-            amount: refundAmount,
-            units: 1,
-            notes: `Devolución Saldo a Favor Ganancias 4ta Cat. Mes ${settlement.month}/${settlement.fiscalYear}`,
-          },
-        });
-      } else {
-        await tenantPrisma.periodNovelty.create({
-          data: {
-            id: crypto.randomUUID(),
-            payrollPeriodId: targetPeriodId,
-            employeeId: detail.employeeId,
-            conceptId: refundConcept.id,
-            amount: refundAmount,
-            units: 1,
-            notes: `Devolución Saldo a Favor Ganancias 4ta Cat. Mes ${settlement.month}/${settlement.fiscalYear}`,
-          },
-        });
-      }
-
-      await tenantPrisma.incomeTaxSettlementDetail.update({
-        where: { id: detail.id },
-        data: { isExportedToPayroll: true },
-      });
+      exportedDetailIds.push(detail.id);
       exportedRefundsCount++;
     }
   }
 
-  // 5. Actualizar el estado de la liquidación de Ganancias
-  await tenantPrisma.incomeTaxSettlement.update({
-    where: { id: settlementId },
-    data: {
-      status: 'EXPORTED_TO_PAYROLL',
-      withholdingConceptId: withholdingConcept.id,
-      refundConceptId: refundConcept.id,
-      exportedPayrollPeriodId: targetPeriodId,
-      exportedAt: new Date(),
-    },
+  await tenantPrisma.$transaction(async (tx) => {
+    if (detailEmpIds.length > 0 && uniqueResetConceptIds.length > 0) {
+      await tx.periodNovelty.deleteMany({
+        where: {
+          payrollPeriodId: targetPeriodId,
+          employeeId: { in: detailEmpIds },
+          conceptId: { in: uniqueResetConceptIds },
+        },
+      });
+    }
+
+    for (let i = 0; i < noveltiesToCreate.length; i += 500) {
+      await tx.periodNovelty.createMany({
+        data: noveltiesToCreate.slice(i, i + 500),
+      });
+    }
+
+    await tx.incomeTaxSettlementDetail.updateMany({
+      where: { settlementId },
+      data: { isExportedToPayroll: false },
+    });
+
+    if (exportedDetailIds.length > 0) {
+      await tx.incomeTaxSettlementDetail.updateMany({
+        where: { id: { in: exportedDetailIds } },
+        data: { isExportedToPayroll: true },
+      });
+    }
+
+    await tx.incomeTaxSettlement.update({
+      where: { id: settlementId },
+      data: {
+        status: 'EXPORTED_TO_PAYROLL',
+        withholdingConceptId: withholdingConcept.id,
+        refundConceptId: refundConcept.id,
+        exportedPayrollPeriodId: targetPeriodId,
+        exportedAt: new Date(),
+      },
+    });
   });
 
   const requiresRecalculation = payrollPeriod.paySlips.length > 0;

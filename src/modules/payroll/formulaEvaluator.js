@@ -1069,15 +1069,33 @@ export function resolveFormulaExpression(formulaStr, context = {}, historicalDat
   return expr;
 }
 
-export function evaluateFormula(formulaStr, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null, traceCollector = null) {
-  if (!formulaStr || typeof formulaStr !== 'string') return 0;
+export function evaluateFormulaWithExplanation(formulaStr, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null, traceCollector = null) {
+  if (!formulaStr || typeof formulaStr !== 'string') {
+    return { amount: 0, explanation: null };
+  }
 
   const resolvedExpr = resolveFormulaExpression(formulaStr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
-  if (!resolvedExpr) return 0;
+  if (!resolvedExpr) {
+    return { amount: 0, explanation: null };
+  }
 
-  // 4. Evaluar la aritmética básica resultante
   const finalVal = evaluateBasicMath(resolvedExpr);
-  return Math.round(finalVal * 100) / 100;
+  return {
+    amount: Math.round(finalVal * 100) / 100,
+    explanation: resolvedExpr,
+  };
+}
+
+export function evaluateFormula(formulaStr, context = {}, historicalData = {}, matrixResolver = null, fixedValueResolver = null, salaryScaleResolver = null, traceCollector = null) {
+  return evaluateFormulaWithExplanation(
+    formulaStr,
+    context,
+    historicalData,
+    matrixResolver,
+    fixedValueResolver,
+    salaryScaleResolver,
+    traceCollector
+  ).amount;
 }
 
 /**

@@ -1036,12 +1036,23 @@ export async function ensureTenantPayrollSchema(tenantClient, { force = false } 
         \`created_by\` VARCHAR(191) NULL,
         \`created_by_name\` VARCHAR(191) NULL,
         \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+        UNIQUE KEY \`uniq_bank_acc_seq\` (\`bank_channel\`, \`accreditation_date\`, \`sequence_number\`),
         INDEX \`idx_bank_acc_period\` (\`payroll_period_id\`),
         INDEX \`idx_bank_acc_fiscal\` (\`fiscal_period_id\`),
         INDEX \`idx_bank_acc_channel_date\` (\`bank_channel\`, \`accreditation_date\`),
         INDEX \`idx_bank_acc_created_at\` (\`created_at\`)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
+    try {
+      const bankIdx = await tenantClient.$queryRawUnsafe(
+        `SELECT INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'bank_accreditation_batches' AND INDEX_NAME = 'uniq_bank_acc_seq'`
+      );
+      if (!Array.isArray(bankIdx) || bankIdx.length === 0) {
+        await tenantClient.$executeRawUnsafe(
+          'CREATE UNIQUE INDEX `uniq_bank_acc_seq` ON `bank_accreditation_batches` (`bank_channel`, `accreditation_date`, `sequence_number`);'
+        );
+      }
+    } catch (_) {}
 
     return true;
   } catch (err) {

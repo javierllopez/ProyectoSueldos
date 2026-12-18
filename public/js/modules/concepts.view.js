@@ -1,4 +1,4 @@
-import { apiRequest, storage, showToast } from '../api.js?v=2.1';
+import { apiRequest, storage, showToast } from '../api.js?v=2.2';
 import {
   isValidCuit,
   formatCuit,
@@ -22,7 +22,7 @@ import {
   getDynamicNoveltyControlValue,
   ARCA_T03_ACTIVITIES,
   getArcaActivityInfo,
-} from '../utils/helpers.js';
+} from '../utils/helpers.js?v=helpers-2.1';
 import { ARCA_CONCEPT_PROFILES, getArcaProfile } from '../utils/arcaProfiles.js?v=arca-1.2';
 
 

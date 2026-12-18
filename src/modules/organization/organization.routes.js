@@ -19,8 +19,22 @@ import {
 
 const router = Router();
 
-router.use(authenticate);
-router.use(resolveTenant);
+router.use(
+  [
+    '/departments',
+    '/job-positions',
+    '/work-shifts',
+    '/arca-ccts',
+    '/arca-categories',
+    '/arca-positions',
+    '/arca-service-types',
+    '/arca-contract-modalities',
+    '/arca-activities',
+    '/payment-methods',
+  ],
+  authenticate,
+  resolveTenant
+);
 
 // --- Rutas de Sectores ---
 router.get('/departments', organizationController.listDepartments);

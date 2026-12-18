@@ -324,7 +324,7 @@ export function validateConceptFormula({
       const isTargetBaseSalary = referencedConcept.code === 'SU1000' || referencedConcept.code === '1000' || /sueldo\s*b[aá]sico/i.test(referencedConcept.name);
 
       const targetExplicitOrder = referencedConcept.calculationOrder !== undefined && referencedConcept.calculationOrder !== null ? Number(referencedConcept.calculationOrder) : null;
-      const currentExplicitOrder = calculationOrder !== undefined && calculationOrder !== null ? Number(calculationOrder) : null;
+      const currentExplicitOrder = Number.isFinite(currentOrder) ? currentOrder : null;
 
       if (currentExplicitOrder !== null && targetExplicitOrder !== null && currentExplicitOrder !== targetExplicitOrder) {
         if (targetExplicitOrder >= currentExplicitOrder) {
@@ -399,7 +399,7 @@ export function validateConceptFormula({
     const isTargetBaseSalary = referencedConcept.code === 'SU1000' || referencedConcept.code === '1000' || /sueldo\s*b[aá]sico/i.test(referencedConcept.name);
 
     const targetExplicitOrder = referencedConcept.calculationOrder !== undefined && referencedConcept.calculationOrder !== null ? Number(referencedConcept.calculationOrder) : null;
-    const currentExplicitOrder = calculationOrder !== undefined && calculationOrder !== null ? Number(calculationOrder) : null;
+    const currentExplicitOrder = Number.isFinite(currentOrder) ? currentOrder : null;
 
     if (currentExplicitOrder !== null && targetExplicitOrder !== null && currentExplicitOrder !== targetExplicitOrder) {
       if (targetExplicitOrder >= currentExplicitOrder) {
@@ -480,6 +480,7 @@ export function auditFormulaCatalogConsistency({
   let totalErrors = 0;
   let totalWarnings = 0;
 
+  const graph = new Map();
   for (const concept of allConcepts) {
     if (concept.calculationType !== 'FORMULA' || !concept.formula) {
       continue;
@@ -497,6 +498,11 @@ export function auditFormulaCatalogConsistency({
       salaryScales,
     });
 
+    graph.set(
+      String(concept.code || '').trim().toUpperCase(),
+      (validation.referencedConcepts || []).map((c) => String(c || '').trim().toUpperCase())
+    );
+
     if (!validation.isValid || validation.warnings.length > 0) {
       totalErrors += validation.errors.length;
       totalWarnings += validation.warnings.length;
@@ -506,6 +512,41 @@ export function auditFormulaCatalogConsistency({
         errors: validation.errors,
         warnings: validation.warnings,
       });
+    }
+  }
+
+  // Detección de ciclos transitivos mediante DFS sobre el catálogo completo
+  const visitState = new Map(); // 0/undefined = unvisited, 1 = visiting, 2 = visited
+  const cycleReported = new Set();
+  const dfsCycle = (node, stack) => {
+    visitState.set(node, 1);
+    const neighbors = graph.get(node) || [];
+    for (const next of neighbors) {
+      if (next === node) continue; // autorreferencia ya validada arriba
+      if (visitState.get(next) === 1) {
+        const cycleStart = stack.indexOf(next);
+        const cyclePath = [...stack.slice(Math.max(0, cycleStart)), next].join(' -> ');
+        if (!cycleReported.has(cyclePath)) {
+          cycleReported.add(cyclePath);
+          totalErrors++;
+          const conceptObj = allConcepts.find((c) => String(c.code || '').trim().toUpperCase() === node);
+          issues.push({
+            conceptCode: conceptObj?.code || node,
+            conceptName: conceptObj?.name || node,
+            errors: [`Dependencia circular transitiva detectada entre fórmulas: ${cyclePath}`],
+            warnings: [],
+          });
+        }
+      } else if (!visitState.get(next) && graph.has(next)) {
+        dfsCycle(next, [...stack, next]);
+      }
+    }
+    visitState.set(node, 2);
+  };
+
+  for (const code of graph.keys()) {
+    if (!visitState.get(code)) {
+      dfsCycle(code, [code]);
     }
   }
 

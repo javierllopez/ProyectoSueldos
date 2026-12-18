@@ -16,7 +16,15 @@ export function validate(schema) {
         req.body = await schema.body.parseAsync(req.body);
       }
       if (schema.query) {
-        req.query = await schema.query.parseAsync(req.query);
+        const parsedQuery = await schema.query.parseAsync(req.query);
+        req.validatedQuery = parsedQuery;
+        try {
+          Object.defineProperty(req, 'query', {
+            value: parsedQuery,
+            writable: true,
+            configurable: true,
+          });
+        } catch (_) {}
       }
       if (schema.params) {
         req.params = await schema.params.parseAsync(req.params);

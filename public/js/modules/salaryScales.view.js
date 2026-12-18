@@ -1,4 +1,4 @@
-import { apiRequest, storage, showToast } from '../api.js?v=2.1';
+import { apiRequest, storage, showToast } from '../api.js?v=2.2';
 import {
   isValidCuit,
   formatCuit,
@@ -22,7 +22,7 @@ import {
   getDynamicNoveltyControlValue,
   ARCA_T03_ACTIVITIES,
   getArcaActivityInfo,
-} from '../utils/helpers.js';
+} from '../utils/helpers.js?v=helpers-2.1';
 
 
 class SalaryScalesMethods {
@@ -297,7 +297,7 @@ class SalaryScalesMethods {
               <i class="ti ti-cash-banknote fs-1 d-block mb-2 text-teal opacity-50"></i>
               <div class="fw-bold mb-1">No hay nóminas de sueldo básico registradas</div>
               <small class="d-block mb-3">Define los básicos salariales para asociarlos a los colaboradores y facilitar los aumentos masivos.</small>
-              <button class="btn btn-sm btn-payroll" onclick="document.getElementById('btn-open-new-scale-modal').click()">
+              <button class="btn btn-sm btn-payroll" data-trigger-click="btn-open-new-scale-modal">
                 <i class="ti ti-plus me-1"></i> Crear Primera Nómina
               </button>
             </td>

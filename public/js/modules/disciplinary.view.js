@@ -1,5 +1,5 @@
-import { apiRequest, storage, showToast } from '../api.js?v=2.1';
-import { formatCuit, escapeHtml, getBootstrapModal } from '../utils/helpers.js';
+import { apiRequest, storage, showToast } from '../api.js?v=2.2';
+import { formatCuit, escapeHtml, getBootstrapModal } from '../utils/helpers.js?v=helpers-2.1';
 
 const CHART_PALETTE = [
   '#0d9488',

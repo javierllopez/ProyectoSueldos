@@ -1,15 +1,17 @@
 import * as companyService from './company.service.js';
 
 export async function list(req, res) {
-  const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 20;
+  const rawPage = parseInt(req.query.page, 10);
+  const rawLimit = parseInt(req.query.limit, 10);
+  const page = Number.isFinite(rawPage) && rawPage >= 1 ? rawPage : 1;
+  const limit = Number.isFinite(rawLimit) && rawLimit >= 1 ? Math.min(rawLimit, 200) : 20;
 
   const result = await companyService.listCompanies(req.user, { page, limit });
   return res.status(200).json(result);
 }
 
 export async function getById(req, res) {
-  const company = await companyService.getCompanyById(req.user.accountId, req.params.id);
+  const company = await companyService.getCompanyById(req.user.accountId, req.params.id, req.user);
   return res.status(200).json({ data: company });
 }
 
@@ -47,6 +49,7 @@ export async function remove(req, res) {
 export async function assignUser(req, res) {
   const access = await companyService.assignUserToCompany({
     accountId: req.user.accountId,
+    actor: req.user,
     companyId: req.params.id,
     targetUserId: req.body.userId,
     role: req.body.role,
@@ -61,6 +64,7 @@ export async function assignUser(req, res) {
 export async function removeUser(req, res) {
   await companyService.removeUserFromCompany({
     accountId: req.user.accountId,
+    actor: req.user,
     companyId: req.params.id,
     targetUserId: req.params.userId,
   });

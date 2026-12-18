@@ -215,7 +215,7 @@ function resolveFieldValue(fieldId, row) {
     case 'period.label':
       return row.periodLabel || row.payslip?._periodLabel || '';
     default:
-      return row[fieldId] !== undefined ? row[fieldId] : '';
+      return Object.hasOwn(row, fieldId) && row[fieldId] !== undefined ? row[fieldId] : '';
   }
 }
 
@@ -445,22 +445,61 @@ export async function executeReportData(
     where: { deletedAt: null },
   });
 
-  // 3. Consultar recibos con sus empleados y conceptos para todos los períodos del rango
-  const periodIds = selectedPeriods.map((p) => p.id);
-  let rawPaySlips = await tenantClient.paySlip.findMany({
+  // 3. Consultar recibos con sus empleados y conceptos para todos los períodos del rango (máximo 60 períodos)
+  const boundedSelectedPeriods = selectedPeriods.slice(0, 60);
+  const periodIds = boundedSelectedPeriods.map((p) => p.id);
+  const rawPaySlips = await tenantClient.paySlip.findMany({
     where: {
       deletedAt: null,
       ...(periodIds.length > 0 ? { payrollPeriodId: { in: periodIds } } : {}),
     },
-    include: {
+    select: {
+      id: true,
+      payrollPeriodId: true,
+      employeeId: true,
+      grossSalary: true,
+      remunerativeSalary: true,
+      nonRemunerative: true,
+      totalDeductions: true,
+      netSalary: true,
+      workedDays: true,
+      paymentMethod: true,
+      bankName: true,
+      cbu: true,
+      sipaContrib: true,
+      inssjypContrib: true,
+      osContrib: true,
+      fneContrib: true,
+      aaffContrib: true,
+      artContrib: true,
+      scvoContrib: true,
+      unionContrib: true,
+      totalEmployerContrib: true,
+      totalLaborCost: true,
       employee: {
-        include: {
-          department: true,
-          jobPosition: true,
-          salaryScale: true,
+        select: {
+          id: true,
+          fileNumber: true,
+          lastName: true,
+          firstName: true,
+          cuil: true,
+          documentNumber: true,
+          hireDate: true,
+          status: true,
+          cbu: true,
+          department: { select: { id: true, name: true } },
+          jobPosition: { select: { id: true, name: true, cctCode: true, categoryCode: true } },
+          salaryScale: { select: { id: true, name: true } },
         },
       },
-      items: true,
+      items: {
+        select: {
+          conceptCode: true,
+          conceptName: true,
+          type: true,
+          amount: true,
+        },
+      },
     },
     orderBy: [{ employee: { fileNumber: 'asc' } }],
   });
@@ -646,6 +685,13 @@ export async function executeReportData(
     }
     if (config.chart?.yAxisField && rowOutput[config.chart.yAxisField] === undefined) {
       rowOutput[config.chart.yAxisField] = resolveFieldValue(config.chart.yAxisField, unifiedRow);
+    }
+
+    const allFiltersForResolution = [...(config.filters || []), ...(filtersOverride || [])];
+    for (const f of allFiltersForResolution) {
+      if (f?.field && !Object.hasOwn(rowOutput, f.field)) {
+        rowOutput[f.field] = resolveFieldValue(f.field, unifiedRow);
+      }
     }
 
     processedRows.push(rowOutput);

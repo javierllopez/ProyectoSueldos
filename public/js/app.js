@@ -1,21 +1,20 @@
-import { apiRequest, storage, showToast, escapeHtml } from './api.js?v=2.1';
-import { logout } from './auth.js?v=2.1';
-import { formatCuit } from './utils/helpers.js';
-import { ARCA_T03_ACTIVITIES, getArcaActivityInfo } from './utils/helpers.js';
-import { initContextualHelp } from './utils/helpContext.js?v=help-2.1';
+import { apiRequest, bootstrapSession, storage, showToast, escapeHtml } from './api.js?v=2.2';
+import { logout } from './auth.js?v=2.3';
+import { formatCuit, ARCA_T03_ACTIVITIES, getArcaActivityInfo } from './utils/helpers.js?v=helpers-2.1';
+import { initContextualHelp } from './utils/helpContext.js?v=help-2.2';
 
 // Submódulos desacoplados de vistas
-import { registerAdminMethods } from './modules/admin.view.js?v=admin-2.2';
-import { registerCompanyProfileMethods } from './modules/companyProfile.view.js?v=profile-2.1';
-import { registerPersonnelMethods } from './modules/personnel.view.js?v=personnel-3.8';
-import { registerDisciplinaryMethods } from './modules/disciplinary.view.js?v=disciplinary-1.4';
-import { registerPayrollMethods } from './modules/payroll.view.js?v=payroll-5.15';
-import { registerSalaryScalesMethods } from './modules/salaryScales.view.js?v=scales-3.8';
-import { registerConceptsMethods } from './modules/concepts.view.js?v=concepts-2.8';
-import { registerMatricesAndSettingsMethods } from './modules/matricesAndSettings.view.js?v=matrices-2.7';
-import { registerEmbargoesMethods } from './modules/embargoes.view.js?v=embargoes-2.2';
-import { registerIncomeTaxMethods } from './modules/incomeTax.view.js?v=payroll-2.9';
-import { registerReportsMethods } from './modules/reports.view.js?v=reports-2.6';
+import { registerAdminMethods } from './modules/admin.view.js?v=admin-2.3';
+import { registerCompanyProfileMethods } from './modules/companyProfile.view.js?v=profile-2.2';
+import { registerPersonnelMethods } from './modules/personnel.view.js?v=personnel-3.9';
+import { registerDisciplinaryMethods } from './modules/disciplinary.view.js?v=disciplinary-1.5';
+import { registerPayrollMethods } from './modules/payroll.view.js?v=payroll-5.16';
+import { registerSalaryScalesMethods } from './modules/salaryScales.view.js?v=scales-3.9';
+import { registerConceptsMethods } from './modules/concepts.view.js?v=concepts-2.9';
+import { registerMatricesAndSettingsMethods } from './modules/matricesAndSettings.view.js?v=matrices-2.8';
+import { registerEmbargoesMethods } from './modules/embargoes.view.js?v=embargoes-2.3';
+import { registerIncomeTaxMethods } from './modules/incomeTax.view.js?v=payroll-2.10';
+import { registerReportsMethods } from './modules/reports.view.js?v=reports-2.7';
 
 export { ARCA_T03_ACTIVITIES, getArcaActivityInfo };
 
@@ -156,11 +155,25 @@ class AppController {
   }
 
   async init() {
-    // 1. Verificar sesión
-    const token = storage.getToken();
-    if (!token) {
-      window.location.href = '/login.html';
-      return;
+    // 1. Verificar sesión en memoria o restaurarla vía cookie HttpOnly (/auth/refresh)
+    if (!storage.getToken()) {
+      const restored = await bootstrapSession();
+      if (!restored) {
+        window.location.href = '/login.html';
+        return;
+      }
+    }
+
+    if (!document.body.dataset.triggerClickBound) {
+      document.body.dataset.triggerClickBound = '1';
+      document.addEventListener('click', (e) => {
+        const trigger = e.target?.closest?.('[data-trigger-click]');
+        if (!trigger) return;
+        const targetId = trigger.getAttribute('data-trigger-click');
+        if (targetId) {
+          document.getElementById(targetId)?.click();
+        }
+      });
     }
 
     try {
@@ -361,9 +374,15 @@ class AppController {
     }
   }
 
-  selectCompany(company, refresh = true) {
-    this.activeCompany = company;
-    storage.setActiveCompanyId(company.id);
+  resetTenantState() {
+    if (this._tenantAbortController) {
+      try {
+        this._tenantAbortController.abort();
+      } catch (_) {
+        // Ignorar abort previo
+      }
+    }
+    this._tenantAbortController = typeof AbortController !== 'undefined' ? new AbortController() : null;
     this.arcaCcts = [];
     this._arcaCctsCompanyId = null;
     this._arcaCctsPromise = null;
@@ -381,6 +400,19 @@ class AppController {
       this.incomeTaxState.userChangedPeriod = false;
       this.incomeTaxState.currentSettlement = null;
     }
+  }
+
+  getTenantSignal() {
+    if (!this._tenantAbortController && typeof AbortController !== 'undefined') {
+      this._tenantAbortController = new AbortController();
+    }
+    return this._tenantAbortController?.signal;
+  }
+
+  selectCompany(company, refresh = true) {
+    this.activeCompany = company;
+    storage.setActiveCompanyId(company.id);
+    this.resetTenantState();
     this.renderCompanySelector();
     showToast(`Empresa activa: ${company.name}`);
     if (refresh && this.currentView !== 'company-profile') {

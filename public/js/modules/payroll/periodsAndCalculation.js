@@ -1,4 +1,4 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.1';
+import { apiRequest, storage, showToast } from '../../api.js?v=2.2';
 import {
   isValidCuit,
   formatCuit,
@@ -22,7 +22,7 @@ import {
   getDynamicNoveltyControlValue,
   ARCA_T03_ACTIVITIES,
   getArcaActivityInfo,
-} from '../../utils/helpers.js';
+} from '../../utils/helpers.js?v=helpers-2.1';
 
 class MixinMethods {
   switchPayrollPane(targetPaneId) {
@@ -470,6 +470,9 @@ class MixinMethods {
         }
       });
       window.addEventListener('afterprint', () => {
+        document.body.classList.remove('audit-printing');
+      });
+      document.getElementById('modal-view-payslip')?.addEventListener('hidden.bs.modal', () => {
         document.body.classList.remove('audit-printing');
       });
     }
@@ -1796,6 +1799,8 @@ class MixinMethods {
         suggestedMonth = nextM;
       }
 
+      this._fiscalModalSuggested = { year: suggestedYear, month: suggestedMonth };
+
       if (yearInput) {
         yearInput.value = String(suggestedYear);
         if (!yearInput.dataset.fiscalYearBound) {
@@ -1814,8 +1819,9 @@ class MixinMethods {
             'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
           ];
           const notesEl = document.getElementById('fiscal-period-input-notes');
-          const yVal = Number(document.getElementById('fiscal-period-input-year')?.value) || suggestedYear;
-          const mVal = Number(monthInput.value) || suggestedMonth;
+          const sug = this._fiscalModalSuggested || {};
+          const yVal = Number(document.getElementById('fiscal-period-input-year')?.value) || sug.year || new Date().getFullYear();
+          const mVal = Number(monthInput.value) || sug.month || 1;
           if (notesEl) {
             notesEl.placeholder = `Ej. Período regular ${monthNames[mVal - 1] || ''} ${yVal}`.trim();
           }
@@ -1938,14 +1944,16 @@ class MixinMethods {
     }
     document.getElementById('period-input-payment-place').value = 'Casa Central';
 
-    // Sugerir fecha de liquidación: última fecha del mes o de la quincena dentro del período abierto
-    const updateDefaultLiquidationDate = () => {
+    // Sugerir fecha de liquidación leyendo dinámicamente el período activo actual (sin closure obsoleto)
+    this._updateDefaultLiquidationDate = () => {
+      const currentActive = this.activeFiscalPeriod;
+      if (!currentActive) return;
       const type = document.getElementById('period-input-type')?.value || 'MONTHLY';
       let liqDate;
       if (type === 'QUINCE_1') {
-        liqDate = new Date(active.year, active.month - 1, 15);
+        liqDate = new Date(currentActive.year, currentActive.month - 1, 15);
       } else {
-        liqDate = new Date(active.year, active.month, 0); // Último día del mes
+        liqDate = new Date(currentActive.year, currentActive.month, 0); // Último día del mes
       }
       const yyyy = liqDate.getFullYear();
       const mm = String(liqDate.getMonth() + 1).padStart(2, '0');
@@ -1954,12 +1962,12 @@ class MixinMethods {
       if (liqInput) liqInput.value = `${yyyy}-${mm}-${dd}`;
     };
 
-    updateDefaultLiquidationDate();
+    this._updateDefaultLiquidationDate();
 
     const typeInput = document.getElementById('period-input-type');
     if (typeInput && !typeInput.dataset.liqBound) {
       typeInput.dataset.liqBound = 'true';
-      typeInput.addEventListener('change', updateDefaultLiquidationDate);
+      typeInput.addEventListener('change', () => this._updateDefaultLiquidationDate?.());
     }
 
     // Sugerir fecha de pago: 4to día hábil del mes siguiente al del período activo

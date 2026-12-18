@@ -14,6 +14,7 @@ import {
   getSettlementTypeMap,
 } from './conceptsAndRules.service.js';
 import { loadSameMonthCapsAndPluriempleo } from './monthlyCapsLoader.service.js';
+import { loadBoundedHistoricalSlips } from './payrollContextLoader.service.js';
 
 
 // --- PERÍODOS FISCALES (MENSUALES) ---
@@ -84,72 +85,13 @@ export async function createFiscalPeriod(tenantPrisma, data) {
   const year = Number(data.year);
   const month = Number(data.month);
 
-  // Regla Opción A: Solamente puede haber un período ABIERTO a la vez
-  const existingOpen = await tenantPrisma.payrollFiscalPeriod.findFirst({
+  // Pre-chequeo de conflicto de apertura antes de validar escalas
+  const preOpen = await tenantPrisma.payrollFiscalPeriod.findFirst({
     where: { status: 'OPEN' },
   });
-
-  if (existingOpen) {
+  if (preOpen) {
     const err = new Error(
-      `Ya existe un período abierto (${String(existingOpen.month).padStart(2, '0')}/${existingOpen.year}). Solamente puede haber un período abierto a la vez. Debe cerrar el período activo antes de iniciar uno nuevo.`
-    );
-    err.status = 400;
-    throw err;
-  }
-
-  // Verificar si ya existe este período
-  const existingPeriod = await tenantPrisma.payrollFiscalPeriod.findUnique({
-    where: { year_month: { year, month } },
-    include: {
-      settlements: { select: { id: true } },
-    },
-  });
-
-  if (existingPeriod) {
-    const closingAudit = tenantPrisma.payrollClosingAudit?.findFirst
-      ? await tenantPrisma.payrollClosingAudit.findFirst({
-          where: {
-            scope: 'FISCAL_PERIOD',
-            OR: [{ fiscalPeriodId: existingPeriod.id }, { year, month }],
-          },
-          select: { id: true },
-        })
-      : null;
-
-    const settlementsCount = existingPeriod.settlements?.length || 0;
-    const isOrphanClosed =
-      existingPeriod.status === 'CLOSED' &&
-      !existingPeriod.closedBy &&
-      settlementsCount === 0 &&
-      !closingAudit;
-
-    if (isOrphanClosed) {
-      await validateAndSyncSalaryScalesForPeriod(tenantPrisma, {
-        year,
-        month,
-        requireExplicitPeriodMatch: true,
-      });
-
-      return tenantPrisma.payrollFiscalPeriod.update({
-        where: { id: existingPeriod.id },
-        data: {
-          status: 'OPEN',
-          closedAt: null,
-          closedBy: null,
-          notes: data.notes ? String(data.notes).trim() : existingPeriod.notes,
-        },
-        include: {
-          settlements: true,
-        },
-      });
-    }
-
-    const mm = String(month).padStart(2, '0');
-    const closedDateStr = existingPeriod.closedAt
-      ? new Date(existingPeriod.closedAt).toLocaleDateString('es-AR')
-      : null;
-    const err = new Error(
-      `El período ${mm}/${year} ya fue cerrado${closedDateStr ? ` el ${closedDateStr}` : ''} (${settlementsCount} liquidación(es) registrada(s)) y no puede volver a abrirse.`
+      `Ya existe un período abierto (${String(preOpen.month).padStart(2, '0')}/${preOpen.year}). Solamente puede haber un período abierto a la vez. Debe cerrar el período activo antes de iniciar uno nuevo.`
     );
     err.status = 400;
     throw err;
@@ -161,17 +103,90 @@ export async function createFiscalPeriod(tenantPrisma, data) {
     requireExplicitPeriodMatch: true,
   });
 
-  return tenantPrisma.payrollFiscalPeriod.create({
-    data: {
-      id: crypto.randomUUID(),
-      year,
-      month,
-      notes: data.notes ? String(data.notes).trim() : null,
-      status: 'OPEN',
-    },
-    include: {
-      settlements: true,
-    },
+  return tenantPrisma.$transaction(async (tx) => {
+    // Lock pesimista para impedir apertura concurrente de dos períodos fiscales OPEN
+    if (typeof tx.$queryRaw === 'function') {
+      await tx.$queryRaw`SELECT id FROM payroll_fiscal_periods WHERE status = 'OPEN' FOR UPDATE`;
+    }
+
+    const existingOpen = await tx.payrollFiscalPeriod.findFirst({
+      where: { status: 'OPEN' },
+    });
+
+    if (existingOpen) {
+      const err = new Error(
+        `Ya existe un período abierto (${String(existingOpen.month).padStart(2, '0')}/${existingOpen.year}). Solamente puede haber un período abierto a la vez. Debe cerrar el período activo antes de iniciar uno nuevo.`
+      );
+      err.status = 400;
+      throw err;
+    }
+
+    const existingPeriod = await tx.payrollFiscalPeriod.findUnique({
+      where: { year_month: { year, month } },
+      include: {
+        settlements: { select: { id: true } },
+      },
+    });
+
+    if (existingPeriod) {
+      if (typeof tx.$queryRaw === 'function') {
+        await tx.$queryRaw`SELECT id, status FROM payroll_fiscal_periods WHERE id = ${existingPeriod.id} FOR UPDATE`;
+      }
+      const closingAudit = tx.payrollClosingAudit?.findFirst
+        ? await tx.payrollClosingAudit.findFirst({
+            where: {
+              scope: 'FISCAL_PERIOD',
+              OR: [{ fiscalPeriodId: existingPeriod.id }, { year, month }],
+            },
+            select: { id: true },
+          })
+        : null;
+
+      const settlementsCount = existingPeriod.settlements?.length || 0;
+      const isOrphanClosed =
+        existingPeriod.status === 'CLOSED' &&
+        !existingPeriod.closedBy &&
+        settlementsCount === 0 &&
+        !closingAudit;
+
+      if (isOrphanClosed) {
+        return tx.payrollFiscalPeriod.update({
+          where: { id: existingPeriod.id },
+          data: {
+            status: 'OPEN',
+            closedAt: null,
+            closedBy: null,
+            notes: data.notes ? String(data.notes).trim() : existingPeriod.notes,
+          },
+          include: {
+            settlements: true,
+          },
+        });
+      }
+
+      const mm = String(month).padStart(2, '0');
+      const closedDateStr = existingPeriod.closedAt
+        ? new Date(existingPeriod.closedAt).toLocaleDateString('es-AR')
+        : null;
+      const err = new Error(
+        `El período ${mm}/${year} ya fue cerrado${closedDateStr ? ` el ${closedDateStr}` : ''} (${settlementsCount} liquidación(es) registrada(s)) y no puede volver a abrirse.`
+      );
+      err.status = 400;
+      throw err;
+    }
+
+    return tx.payrollFiscalPeriod.create({
+      data: {
+        id: crypto.randomUUID(),
+        year,
+        month,
+        notes: data.notes ? String(data.notes).trim() : null,
+        status: 'OPEN',
+      },
+      include: {
+        settlements: true,
+      },
+    });
   });
 }
 
@@ -406,6 +421,17 @@ export async function deletePeriod(tenantPrisma, periodId) {
     throw err;
   }
 
+  const slipsCount = await tenantPrisma.paySlip.count({
+    where: { payrollPeriodId: periodId, deletedAt: null },
+  });
+  if (slipsCount > 0) {
+    const err = new Error(
+      `No se puede eliminar la liquidación porque tiene ${slipsCount} recibo(s) generado(s). Eliminá o limpiá los recibos antes de borrar el período.`
+    );
+    err.status = 400;
+    throw err;
+  }
+
   return tenantPrisma.payrollPeriod.delete({
     where: { id: periodId },
   });
@@ -604,29 +630,13 @@ export async function calculatePeriod(tenantPrisma, periodId, { employeeIds = []
     }
   }
 
-  // 3. Obtener histórico de recibos para métricas acumuladas (últimos 12 meses / año en curso)
+  // 3. Obtener histórico de recibos para métricas acumuladas (ventana acotada de 12 meses)
   const empIds = employees.map((e) => e.id);
-  const historicalSlips = await tenantPrisma.paySlip.findMany({
-    where: {
-      employeeId: { in: empIds },
-      payrollPeriodId: { not: periodId },
-      deletedAt: null,
-      payrollPeriod: {
-        OR: [
-          { year: { lt: period.year } },
-          { year: period.year, month: { lte: period.month } },
-        ],
-      },
-    },
-    include: {
-      payrollPeriod: true,
-      items: true,
-    },
-    orderBy: [
-      { payrollPeriod: { year: 'desc' } },
-      { payrollPeriod: { month: 'desc' } },
-      { payrollPeriod: { settlementNumber: 'desc' } },
-    ],
+  const historicalSlips = await loadBoundedHistoricalSlips(tenantPrisma, {
+    employeeIds: empIds,
+    year: period.year,
+    month: period.month,
+    excludePeriodId: periodId,
   });
 
   const historyByEmp = new Map();
@@ -832,6 +842,28 @@ export async function calculatePeriod(tenantPrisma, periodId, { employeeIds = []
 
   // 5. Guardar en transacción atómica optimizada
   await tenantPrisma.$transaction(async (tx) => {
+    // 5.0. Lock pesimista sobre la liquidación y validación de estado vigente (TOCTOU cierre concurrente)
+    if (typeof tx.$queryRaw === 'function') {
+      const lockedRows = await tx.$queryRaw`
+        SELECT p.status AS periodStatus, fp.status AS fiscalStatus
+        FROM payroll_periods p
+        LEFT JOIN payroll_fiscal_periods fp ON fp.id = p.fiscal_period_id
+        WHERE p.id = ${periodId}
+        FOR UPDATE
+      `;
+      const locked = Array.isArray(lockedRows) ? lockedRows[0] : null;
+      if (!locked) {
+        const err = new Error('Liquidación no encontrada durante el guardado.');
+        err.status = 404;
+        throw err;
+      }
+      if (locked.periodStatus === 'CLOSED' || locked.fiscalStatus === 'CLOSED') {
+        const err = new Error('La liquidación o período fiscal fue cerrado concurrentemente. No es posible guardar el cálculo.');
+        err.status = 409;
+        throw err;
+      }
+    }
+
     // 5.1. Consulta masiva de recibos existentes para todos los empleados del lote
     const existingSlips = await tx.paySlip.findMany({
       where: {

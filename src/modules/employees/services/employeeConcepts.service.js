@@ -48,6 +48,115 @@ export async function listEmployeeConcepts(tenantPrisma, employeeId) {
 /**
  * Asigna un concepto fijo o recurrente a un empleado.
  */
+function assertAssignablePersistentIndividualConcept(concept, { notFoundStatus = 400 } = {}) {
+  if (!concept || concept.deletedAt) {
+    const error = new Error(notFoundStatus === 404 ? 'Concepto no encontrado' : 'El concepto especificado no existe');
+    error.status = notFoundStatus;
+    throw error;
+  }
+  if (String(concept.scope || '').toUpperCase() !== 'INDIVIDUAL') {
+    const error = new Error(`Solo pueden asignarse conceptos con alcance INDIVIDUAL. El concepto ${concept.code} es GENERAL.`);
+    error.status = 400;
+    throw error;
+  }
+  if (!concept.isPersistent) {
+    const error = new Error(`El concepto ${concept.code} (${concept.name}) es no persistente. Debe gestionarse en Novedades No Persistentes.`);
+    error.status = 400;
+    throw error;
+  }
+}
+
+async function assertNotProtectedEmbargoConcept(tenantPrisma, { concept, employeeId, conceptId }) {
+  const isEmbargo = Boolean(concept?.isEmbargo);
+  let hasActiveEmbargo = false;
+  if (tenantPrisma.employeeEmbargoConcept?.count) {
+    try {
+      const count = await tenantPrisma.employeeEmbargoConcept.count({
+        where: {
+          conceptId,
+          embargo: { employeeId },
+        },
+      });
+      hasActiveEmbargo = count > 0;
+    } catch (err) {
+      if (err?.code && err.code !== 'P2021') {
+        throw err;
+      }
+    }
+  }
+  if (isEmbargo || hasActiveEmbargo) {
+    const error = new Error('Este concepto corresponde a un embargo judicial. Solo puede eliminarse desde la pantalla de Embargos de Sueldo.');
+    error.status = 400;
+    throw error;
+  }
+}
+
+async function batchUpsertEmployeeConcepts(tx, { conceptId, items }) {
+  if (!Array.isArray(items) || items.length === 0) {
+    return { createdCount: 0, updatedCount: 0, results: [] };
+  }
+
+  const existingList = await tx.employeeConcept.findMany({
+    where: { conceptId },
+    select: { id: true, employeeId: true },
+  });
+  const existingByEmp = new Map(existingList.map((rec) => [rec.employeeId, rec.id]));
+
+  const toCreate = [];
+  const toUpdate = [];
+  for (const it of items) {
+    const existingId = existingByEmp.get(it.employeeId);
+    if (existingId) {
+      toUpdate.push({ id: existingId, data: it.payload });
+    } else {
+      toCreate.push({
+        id: crypto.randomUUID(),
+        employeeId: it.employeeId,
+        conceptId,
+        ...it.payload,
+      });
+    }
+  }
+
+  const results = [];
+  if (toUpdate.length > 0) {
+    for (let i = 0; i < toUpdate.length; i += 20) {
+      const chunk = toUpdate.slice(i, i + 20);
+      const updatedChunk = await Promise.all(
+        chunk.map((upd) =>
+          tx.employeeConcept.update({
+            where: { id: upd.id },
+            data: upd.data,
+          })
+        )
+      );
+      results.push(...updatedChunk);
+    }
+  }
+
+  if (toCreate.length > 0) {
+    if (typeof tx.employeeConcept.createMany === 'function') {
+      for (let i = 0; i < toCreate.length; i += 500) {
+        const chunk = toCreate.slice(i, i + 500);
+        await tx.employeeConcept.createMany({ data: chunk });
+        results.push(...chunk);
+      }
+    } else {
+      for (let i = 0; i < toCreate.length; i += 20) {
+        const chunk = toCreate.slice(i, i + 20);
+        const createdChunk = await Promise.all(chunk.map((row) => tx.employeeConcept.create({ data: row })));
+        results.push(...createdChunk);
+      }
+    }
+  }
+
+  return {
+    createdCount: toCreate.length,
+    updatedCount: toUpdate.length,
+    results,
+  };
+}
+
 export async function assignEmployeeConcept(tenantPrisma, employeeId, conceptData) {
   await ensureTenantPersonnelSchema(tenantPrisma);
   const employee = await tenantPrisma.employee.findFirst({
@@ -62,21 +171,7 @@ export async function assignEmployeeConcept(tenantPrisma, employeeId, conceptDat
   const concept = await tenantPrisma.concept.findFirst({
     where: { id: conceptData.conceptId, deletedAt: null },
   });
-  if (!concept) {
-    const error = new Error('El concepto seleccionado no existe');
-    error.status = 400;
-    throw error;
-  }
-  if (String(concept.scope || '').toUpperCase() !== 'INDIVIDUAL') {
-    const error = new Error(`Solo pueden asignarse conceptos con alcance INDIVIDUAL. El concepto ${concept.code} es GENERAL.`);
-    error.status = 400;
-    throw error;
-  }
-  if (!concept.isPersistent) {
-    const error = new Error(`El concepto ${concept.code} (${concept.name}) es no persistente. Debe gestionarse en Novedades No Persistentes.`);
-    error.status = 400;
-    throw error;
-  }
+  assertAssignablePersistentIndividualConcept(concept, { notFoundStatus: 400 });
 
   const existing = await tenantPrisma.employeeConcept.findUnique({
     where: {
@@ -176,23 +271,10 @@ export async function listConceptAssignedEmployees(tenantPrisma, conceptId) {
 export async function assignConceptToEmployees(tenantPrisma, conceptId, data) {
   await ensureTenantPersonnelSchema(tenantPrisma);
   const concept = await tenantPrisma.concept.findUnique({ where: { id: conceptId } });
-  if (!concept || concept.deletedAt) {
-    const error = new Error('El concepto especificado no existe');
-    error.status = 400;
-    throw error;
-  }
-  if (String(concept.scope || '').toUpperCase() !== 'INDIVIDUAL') {
-    const error = new Error(`Solo pueden asignarse conceptos con alcance INDIVIDUAL. El concepto ${concept.code} es GENERAL.`);
-    error.status = 400;
-    throw error;
-  }
-  if (!concept.isPersistent) {
-    const error = new Error(`El concepto ${concept.code} (${concept.name}) es no persistente. Debe gestionarse en Novedades No Persistentes.`);
-    error.status = 400;
-    throw error;
-  }
+  assertAssignablePersistentIndividualConcept(concept, { notFoundStatus: 400 });
 
-  const employeeIds = Array.isArray(data.employeeIds) ? data.employeeIds : (data.employeeId ? [data.employeeId] : []);
+  const rawEmployeeIds = Array.isArray(data.employeeIds) ? data.employeeIds : (data.employeeId ? [data.employeeId] : []);
+  const employeeIds = Array.from(new Set(rawEmployeeIds.filter(Boolean)));
   if (employeeIds.length === 0) {
     const error = new Error('Debe seleccionar al menos un empleado');
     error.status = 400;
@@ -208,35 +290,13 @@ export async function assignConceptToEmployees(tenantPrisma, conceptId, data) {
     isActive: data.isActive ?? true,
   };
 
-  const results = [];
-  for (const empId of employeeIds) {
-    const existing = await tenantPrisma.employeeConcept.findUnique({
-      where: {
-        employeeId_conceptId: {
-          employeeId: empId,
-          conceptId,
-        },
-      },
+  const results = await tenantPrisma.$transaction(async (tx) => {
+    const batch = await batchUpsertEmployeeConcepts(tx, {
+      conceptId,
+      items: employeeIds.map((empId) => ({ employeeId: empId, payload })),
     });
-
-    if (existing) {
-      const updated = await tenantPrisma.employeeConcept.update({
-        where: { id: existing.id },
-        data: payload,
-      });
-      results.push(updated);
-    } else {
-      const created = await tenantPrisma.employeeConcept.create({
-        data: {
-          id: crypto.randomUUID(),
-          employeeId: empId,
-          conceptId,
-          ...payload,
-        },
-      });
-      results.push(created);
-    }
-  }
+    return batch.results;
+  });
 
   return { assignedCount: results.length, data: results };
 }
@@ -334,21 +394,7 @@ export async function getCctSummary(tenantPrisma) {
 export async function assignConceptByCct(tenantPrisma, conceptId, data) {
   await ensureTenantPersonnelSchema(tenantPrisma);
   const concept = await tenantPrisma.concept.findUnique({ where: { id: conceptId } });
-  if (!concept || concept.deletedAt) {
-    const error = new Error('El concepto especificado no existe');
-    error.status = 400;
-    throw error;
-  }
-  if (String(concept.scope || '').toUpperCase() !== 'INDIVIDUAL') {
-    const error = new Error(`Solo pueden asignarse conceptos con alcance INDIVIDUAL. El concepto ${concept.code} es GENERAL.`);
-    error.status = 400;
-    throw error;
-  }
-  if (!concept.isPersistent) {
-    const error = new Error(`El concepto ${concept.code} (${concept.name}) es no persistente. Debe gestionarse en Novedades No Persistentes.`);
-    error.status = 400;
-    throw error;
-  }
+  assertAssignablePersistentIndividualConcept(concept, { notFoundStatus: 400 });
 
   const cctOption = String(data.cctOption || '').trim();
   if (!cctOption) {
@@ -422,39 +468,14 @@ export async function assignConceptByCct(tenantPrisma, conceptId, data) {
     isActive: data.isActive ?? true,
   };
 
-  let createdCount = 0;
-  let updatedCount = 0;
-
-  await tenantPrisma.$transaction(async (tx) => {
-    for (const emp of matchingEmployees) {
-      const existing = await tx.employeeConcept.findUnique({
-        where: {
-          employeeId_conceptId: {
-            employeeId: emp.id,
-            conceptId,
-          },
-        },
-      });
-
-      if (existing) {
-        await tx.employeeConcept.update({
-          where: { id: existing.id },
-          data: payload,
-        });
-        updatedCount++;
-      } else {
-        await tx.employeeConcept.create({
-          data: {
-            id: crypto.randomUUID(),
-            employeeId: emp.id,
-            conceptId,
-            ...payload,
-          },
-        });
-        createdCount++;
-      }
-    }
-  });
+  const batchRes = await tenantPrisma.$transaction(async (tx) =>
+    batchUpsertEmployeeConcepts(tx, {
+      conceptId,
+      items: matchingEmployees.map((emp) => ({ employeeId: emp.id, payload })),
+    })
+  );
+  const createdCount = batchRes.createdCount;
+  const updatedCount = batchRes.updatedCount;
 
   return {
     totalEmployees: matchingEmployees.length,
@@ -475,21 +496,7 @@ export async function assignConceptByCct(tenantPrisma, conceptId, data) {
 export async function batchImportConceptNovelties(tenantPrisma, conceptId, { rows = [], defaultNotes } = {}) {
   await ensureTenantPersonnelSchema(tenantPrisma);
   const concept = await tenantPrisma.concept.findUnique({ where: { id: conceptId } });
-  if (!concept || concept.deletedAt) {
-    const error = new Error('El concepto especificado no existe');
-    error.status = 400;
-    throw error;
-  }
-  if (String(concept.scope || '').toUpperCase() !== 'INDIVIDUAL') {
-    const error = new Error(`Solo pueden asignarse conceptos con alcance INDIVIDUAL. El concepto ${concept.code} es GENERAL.`);
-    error.status = 400;
-    throw error;
-  }
-  if (!concept.isPersistent) {
-    const error = new Error(`El concepto ${concept.code} (${concept.name}) es no persistente. Debe gestionarse en Novedades No Persistentes.`);
-    error.status = 400;
-    throw error;
-  }
+  assertAssignablePersistentIndividualConcept(concept, { notFoundStatus: 400 });
 
   if (!Array.isArray(rows) || rows.length === 0) {
     const error = new Error('No se proporcionaron filas para importar');
@@ -510,87 +517,67 @@ export async function batchImportConceptNovelties(tenantPrisma, conceptId, { row
   }
 
   const omittedRows = [];
-  let createdCount = 0;
-  let updatedCount = 0;
-  let processedCount = 0;
+  const itemsByEmployee = new Map();
 
-  await tenantPrisma.$transaction(async (tx) => {
-    for (const row of rows) {
-      const rawFile = String(row.fileNumber || '').trim();
-      if (!rawFile) continue;
+  for (const row of rows) {
+    const rawFile = String(row.fileNumber || '').trim();
+    if (!rawFile) continue;
 
-      const emp = empByFile.get(rawFile.toLowerCase());
-      if (!emp) {
-        omittedRows.push({
-          fileNumber: rawFile,
-          value: row.value,
-          reason: 'Legajo inexistente o inactivo en la nómina',
-        });
-        continue;
-      }
+    const emp = empByFile.get(rawFile.toLowerCase());
+    if (!emp) {
+      omittedRows.push({
+        fileNumber: rawFile,
+        value: row.value,
+        reason: 'Legajo inexistente o inactivo en la nómina',
+      });
+      continue;
+    }
 
-      processedCount++;
+    let amountVal = null;
+    let unitsVal = null;
+    const numVal = Number(row.value) || 0;
 
-      let amountVal = null;
-      let unitsVal = null;
-      const numVal = Number(row.value) || 0;
+    if (concept.noveltyDataType === 'IMPORTE') {
+      amountVal = numVal;
+    } else {
+      unitsVal = numVal;
+    }
 
-      if (concept.noveltyDataType === 'IMPORTE') {
-        amountVal = numVal;
-      } else {
-        unitsVal = numVal;
-      }
+    let validFrom = null;
+    let validTo = null;
+    if (row.validFrom) {
+      const dFrom = new Date(row.validFrom);
+      if (!isNaN(dFrom.getTime())) validFrom = dFrom;
+    }
+    if (row.validTo) {
+      const dTo = new Date(row.validTo);
+      if (!isNaN(dTo.getTime())) validTo = dTo;
+    }
 
-      let validFrom = null;
-      let validTo = null;
-      if (row.validFrom) {
-        const dFrom = new Date(row.validFrom);
-        if (!isNaN(dFrom.getTime())) validFrom = dFrom;
-      }
-      if (row.validTo) {
-        const dTo = new Date(row.validTo);
-        if (!isNaN(dTo.getTime())) validTo = dTo;
-      }
+    const notes = row.notes ? String(row.notes).trim() : (defaultNotes ? String(defaultNotes).trim() : 'Importado por Excel');
 
-      const notes = row.notes ? String(row.notes).trim() : (defaultNotes ? String(defaultNotes).trim() : 'Importado por Excel');
-
-      const payload = {
+    itemsByEmployee.set(emp.id, {
+      employeeId: emp.id,
+      payload: {
         amount: amountVal,
         units: unitsVal,
         validFrom,
         validTo,
         notes,
         isActive: true,
-      };
+      },
+    });
+  }
 
-      const existing = await tx.employeeConcept.findUnique({
-        where: {
-          employeeId_conceptId: {
-            employeeId: emp.id,
-            conceptId,
-          },
-        },
-      });
-
-      if (existing) {
-        await tx.employeeConcept.update({
-          where: { id: existing.id },
-          data: payload,
-        });
-        updatedCount++;
-      } else {
-        await tx.employeeConcept.create({
-          data: {
-            id: crypto.randomUUID(),
-            employeeId: emp.id,
-            conceptId,
-            ...payload,
-          },
-        });
-        createdCount++;
-      }
-    }
-  });
+  const batchRes = await tenantPrisma.$transaction(async (tx) =>
+    batchUpsertEmployeeConcepts(tx, {
+      conceptId,
+      items: Array.from(itemsByEmployee.values()),
+    })
+  );
+  const processedCount = itemsByEmployee.size;
+  const createdCount = batchRes.createdCount;
+  const updatedCount = batchRes.updatedCount;
 
   return {
     totalRows: rows.length,
@@ -625,23 +612,11 @@ export async function deleteConceptAssignment(tenantPrisma, assignmentId) {
   }
 
   // Protección legal de embargos judiciales
-  const isEmbargo = Boolean(existing.concept?.isEmbargo);
-  let hasActiveEmbargo = false;
-  try {
-    const count = await tenantPrisma.employeeEmbargoConcept.count({
-      where: {
-        conceptId: existing.conceptId,
-        embargo: { employeeId: existing.employeeId },
-      },
-    });
-    hasActiveEmbargo = count > 0;
-  } catch (e) {}
-
-  if (isEmbargo || hasActiveEmbargo) {
-    const error = new Error('Este concepto corresponde a un embargo judicial. Solo puede eliminarse desde la pantalla de Embargos de Sueldo.');
-    error.status = 400;
-    throw error;
-  }
+  await assertNotProtectedEmbargoConcept(tenantPrisma, {
+    concept: existing.concept,
+    employeeId: existing.employeeId,
+    conceptId: existing.conceptId,
+  });
 
   await tenantPrisma.employeeConcept.delete({
     where: { id: assignmentId },
@@ -675,6 +650,13 @@ export async function updateEmployeeConcept(tenantPrisma, employeeId, assignment
     const error = new Error('Los conceptos de ámbito general no pueden ser modificados desde las novedades individuales del empleado');
     error.status = 400;
     throw error;
+  }
+
+  if (updateData.conceptId !== undefined && updateData.conceptId !== existing.conceptId) {
+    const nextConcept = await tenantPrisma.concept.findFirst({
+      where: { id: updateData.conceptId, deletedAt: null },
+    });
+    assertAssignablePersistentIndividualConcept(nextConcept, { notFoundStatus: 400 });
   }
 
   const data = {};
@@ -723,23 +705,11 @@ export async function deleteEmployeeConcept(tenantPrisma, employeeId, assignment
   }
 
   // Protección legal de embargos judiciales
-  const isEmbargo = Boolean(existing.concept?.isEmbargo);
-  let hasActiveEmbargo = false;
-  try {
-    const count = await tenantPrisma.employeeEmbargoConcept.count({
-      where: {
-        conceptId: existing.conceptId,
-        embargo: { employeeId: existing.employeeId },
-      },
-    });
-    hasActiveEmbargo = count > 0;
-  } catch (e) {}
-
-  if (isEmbargo || hasActiveEmbargo) {
-    const error = new Error('Este concepto corresponde a un embargo judicial. Solo puede eliminarse desde la pantalla de Embargos de Sueldo.');
-    error.status = 400;
-    throw error;
-  }
+  await assertNotProtectedEmbargoConcept(tenantPrisma, {
+    concept: existing.concept,
+    employeeId: existing.employeeId,
+    conceptId: existing.conceptId,
+  });
 
   await tenantPrisma.employeeConcept.delete({
     where: { id: existing.id },
@@ -904,11 +874,15 @@ export async function applyMassWageIncrease(tenantPrisma, options, isPreview = f
 
   if (!isPreview && (pendingEmpUpdates.length > 0 || pendingConceptUpdates.length > 0)) {
     await tenantPrisma.$transaction(async (tx) => {
-      for (const upd of pendingEmpUpdates) {
-        await tx.employee.update({ where: { id: upd.id }, data: upd.data });
+      for (let i = 0; i < pendingEmpUpdates.length; i += 20) {
+        const chunk = pendingEmpUpdates.slice(i, i + 20);
+        await Promise.all(chunk.map((upd) => tx.employee.update({ where: { id: upd.id }, data: upd.data })));
       }
-      for (const cup of pendingConceptUpdates) {
-        await tx.employeeConcept.update({ where: { id: cup.id }, data: { amount: cup.amount } });
+      for (let i = 0; i < pendingConceptUpdates.length; i += 20) {
+        const chunk = pendingConceptUpdates.slice(i, i + 20);
+        await Promise.all(
+          chunk.map((cup) => tx.employeeConcept.update({ where: { id: cup.id }, data: { amount: cup.amount } }))
+        );
       }
       if (careerEmployeesWithChanges.length > 0) {
         await recordBulkWageIncreaseCareerEvents(tx, {
@@ -955,11 +929,7 @@ export async function massAssignConcept(
 ) {
   await ensureTenantPersonnelSchema(tenantPrisma);
   const concept = await tenantPrisma.concept.findFirst({ where: { id: conceptId, deletedAt: null } });
-  if (!concept) {
-    const error = new Error('Concepto no encontrado');
-    error.status = 404;
-    throw error;
-  }
+  assertAssignablePersistentIndividualConcept(concept, { notFoundStatus: 404 });
 
   let targets = employeeIds;
   if (!targets || targets.length === 0) {

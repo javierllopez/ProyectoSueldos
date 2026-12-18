@@ -18,6 +18,7 @@ export const reportFieldSchema = z.object({
           })
         )
         .default([]),
+      customFormula: z.string().max(1000).optional().nullable(),
     })
     .optional()
     .nullable(),
@@ -31,7 +32,7 @@ export const reportFieldSchema = z.object({
 
 export const reportFilterSchema = z.object({
   field: z.string(),
-  operator: z.enum(['EQUALS', 'CONTAINS', 'IN', 'BETWEEN', 'GT', 'GTE', 'LT', 'LTE']),
+  operator: z.enum(['EQUALS', 'NOT_EQUALS', 'CONTAINS', 'IN', 'BETWEEN', 'GT', 'GTE', 'LT', 'LTE']),
   value: z.any(),
 });
 
@@ -61,7 +62,6 @@ export const createTemplateSchema = z.object({
   name: z.string().min(2, 'El nombre debe tener al min. 2 caracteres').max(150),
   description: z.string().max(500).optional().nullable(),
   category: z.enum(['PAYROLL', 'COSTS', 'HR', 'LEGAL', 'TAX']).default('PAYROLL'),
-  isSystem: z.boolean().default(false),
   config: reportConfigSchema,
 });
 

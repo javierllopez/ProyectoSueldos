@@ -11,8 +11,7 @@ import {
 
 const router = Router();
 
-router.use(authenticate);
-router.use(resolveTenant);
+router.use('/kinships', authenticate, resolveTenant);
 
 router.get('/kinships', kinshipController.listKinships);
 router.get('/kinships/:id', kinshipController.getKinshipById);

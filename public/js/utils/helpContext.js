@@ -765,24 +765,32 @@ export function initContextualHelp() {
   document.addEventListener('shown.bs.tab', scheduleContextSync);
   document.addEventListener('app:context-changed', scheduleContextSync);
 
-  // Al abrir el panel Offcanvas manualmente, actualizar badge
-  document.getElementById('offcanvas-user-manual')?.addEventListener('shown.bs.offcanvas', () => {
-    const ctx = resolveCurrentManualContext();
-    updateContextHeaderUi(ctx.label, buildManualUrl(ctx.path));
-  });
-
-  // Observador ligero de clases en vistas para detectar cambios programáticos
   const viewsContainer = document.getElementById('app-views-container');
-  if (viewsContainer && typeof MutationObserver !== 'undefined') {
-    const observer = new MutationObserver((mutations) => {
-      for (const m of mutations) {
-        if (m.type === 'attributes' && m.attributeName === 'class') {
-          scheduleContextSync();
-          break;
-        }
+  const observer =
+    viewsContainer && typeof MutationObserver !== 'undefined'
+      ? new MutationObserver((mutations) => {
+          for (const m of mutations) {
+            if (m.type === 'attributes' && m.attributeName === 'class') {
+              scheduleContextSync();
+              break;
+            }
+          }
+        })
+      : null;
+
+  const offcanvasEl = document.getElementById('offcanvas-user-manual');
+  if (offcanvasEl) {
+    offcanvasEl.addEventListener('shown.bs.offcanvas', () => {
+      const ctx = resolveCurrentManualContext();
+      updateContextHeaderUi(ctx.label, buildManualUrl(ctx.path));
+      if (observer && viewsContainer) {
+        observer.observe(viewsContainer, { subtree: true, attributes: true, attributeFilter: ['class'] });
       }
     });
-    observer.observe(viewsContainer, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+    offcanvasEl.addEventListener('hidden.bs.offcanvas', () => {
+      observer?.disconnect();
+    });
   }
 }
 

@@ -81,6 +81,7 @@ export async function exportReportToPdf(reportData, chartImageBase64 = null) {
       });
 
       const buffers = [];
+      doc.on('error', reject);
       doc.on('data', buffers.push.bind(buffers));
       doc.on('end', () => {
         resolve(Buffer.concat(buffers));

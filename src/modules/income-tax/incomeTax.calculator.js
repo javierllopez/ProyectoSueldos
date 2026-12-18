@@ -128,67 +128,77 @@ export function calculateEmployeeIncomeTax({
     limitsMap[lim.code] = lim;
   }
 
+  // Agrupar deducciones generales por deductionType antes de aplicar el tope acumulado (RG 4003 Anexo II)
+  const groupedGeneral = new Map();
   for (const d of generalDeductions) {
-    if (d.month && d.month > month) continue; // Si es de un mes posterior, no aplica aún
-
-    const amount = Number(d.amount);
+    if (d.month && Number(d.month) > month) continue; // Si es de un mes posterior, no aplica aún
     const type = d.deductionType;
-    let allowedAmount = amount;
+    const amount = Number(d.amount || 0);
+    if (!groupedGeneral.has(type)) {
+      groupedGeneral.set(type, { totalDeclared: 0, items: [] });
+    }
+    const bucket = groupedGeneral.get(type);
+    bucket.totalDeclared += amount;
+    bucket.items.push({ d, amount });
+  }
+
+  for (const [type, bucket] of groupedGeneral.entries()) {
+    const declaredTotal = Math.round(bucket.totalDeclared * 100) / 100;
+    let allowedTotal = declaredTotal;
 
     if (type === 'HONORARIOS_MEDICOS') {
-      // Cómputo legal: 40% del monto facturado (Opción A) y tope global del 5% de la ganancia neta (Art. 111 Ley Ganancias)
-      const baseComputable = Math.round(amount * 0.40 * 100) / 100;
+      // Cómputo legal: 40% del monto facturado y tope global del 5% de la ganancia neta acumulada (Art. 85 inc. g LIG)
+      const baseComputable = Math.round(declaredTotal * 0.40 * 100) / 100;
       const cap = Math.round(netIncomeBeforeDeductions * 0.05 * 100) / 100;
-      allowedAmount = Math.min(baseComputable, cap);
+      allowedTotal = Math.min(baseComputable, cap);
     } else if (type === 'PREPAGA' || type === 'DONACIONES') {
-      // Tope 5% de la ganancia neta acumulada
       const cap = Math.round(netIncomeBeforeDeductions * 0.05 * 100) / 100;
-      allowedAmount = Math.min(amount, cap);
-    } else if (type === 'CAJA_PREVISIONAL') {
-      // Aportes a Cajas Previsionales Provinciales / Profesionales / SGR: deducible al 100%
-      allowedAmount = amount;
-    } else if (type === 'INDUMENTARIA') {
-      // Gastos de Indumentaria y Equipamiento Laboral: deducible al 100%
-      allowedAmount = amount;
-    } else if (type === 'VIATICOS') {
-      // Gastos de Movilidad y Viáticos: hasta 40% del MNI acumulado
+      allowedTotal = Math.min(declaredTotal, cap);
+    } else if (type === 'CAJA_PREVISIONAL' || type === 'INDUMENTARIA') {
+      allowedTotal = declaredTotal;
+    } else if (type === 'VIATICOS' || type === 'GASTOS_EDUCATIVOS') {
       const cap = Math.round(mniAccumulated * 0.40 * 100) / 100;
-      allowedAmount = Math.min(amount, cap);
+      allowedTotal = Math.min(declaredTotal, cap);
     } else if (type === 'ALQUILER_INQUILINO') {
-      // 10% del monto hasta el 100% del MNI acumulado
-      const tenPercent = Math.round(amount * 0.10 * 100) / 100;
-      allowedAmount = Math.min(tenPercent, mniAccumulated);
+      const tenPercent = Math.round(declaredTotal * 0.10 * 100) / 100;
+      allowedTotal = Math.min(tenPercent, mniAccumulated);
     } else if (type === 'ALQUILER_DUENO') {
-      // 10% sin tope de MNI (Ley 27.743)
-      allowedAmount = Math.round(amount * 0.10 * 100) / 100;
-    } else if (type === 'GASTOS_EDUCATIVOS') {
-      // Hasta 40% del MNI
-      const cap = Math.round(mniAccumulated * 0.40 * 100) / 100;
-      allowedAmount = Math.min(amount, cap);
+      allowedTotal = Math.round(declaredTotal * 0.10 * 100) / 100;
     } else if (type === 'DOMESTICO') {
-      // Hasta 100% del MNI
-      allowedAmount = Math.min(amount, mniAccumulated);
+      allowedTotal = Math.min(declaredTotal, mniAccumulated);
     } else if (type === 'SEGURO_VIDA' || type === 'SEGURO_RETIRO') {
       const annualCap = Number(limitsMap[type]?.limitValue || 198049.94);
-      const monthlyCap = Math.round((annualCap * month / 12) * 100) / 100;
-      allowedAmount = Math.min(amount, monthlyCap);
+      const monthlyCap = Math.round(((annualCap * month) / 12) * 100) / 100;
+      allowedTotal = Math.min(declaredTotal, monthlyCap);
     } else if (type === 'HIPOTECARIO') {
       const annualCap = Number(limitsMap[type]?.limitValue || 20000.00);
-      const monthlyCap = Math.round((annualCap * month / 12) * 100) / 100;
-      allowedAmount = Math.min(amount, monthlyCap);
+      const monthlyCap = Math.round(((annualCap * month) / 12) * 100) / 100;
+      allowedTotal = Math.min(declaredTotal, monthlyCap);
     } else if (type === 'SEPELIO') {
       const annualCap = Number(limitsMap[type]?.limitValue || 996.23);
-      const monthlyCap = Math.round((annualCap * month / 12) * 100) / 100;
-      allowedAmount = Math.min(amount, monthlyCap);
+      const monthlyCap = Math.round(((annualCap * month) / 12) * 100) / 100;
+      allowedTotal = Math.min(declaredTotal, monthlyCap);
     }
 
-    totalGeneralDeductions += allowedAmount;
-    appliedGeneralDeductions.push({
-      deductionType: type,
-      declaredAmount: amount,
-      allowedAmount,
-      providerName: d.providerName,
-      notes: d.notes,
+    totalGeneralDeductions += allowedTotal;
+
+    // Prorratear el monto admitido entre los comprobantes del tipo para mantener trazabilidad exacta
+    let distributed = 0;
+    bucket.items.forEach(({ d, amount }, idx) => {
+      let itemAllowed = 0;
+      if (idx === bucket.items.length - 1) {
+        itemAllowed = Math.max(0, Math.round((allowedTotal - distributed) * 100) / 100);
+      } else if (declaredTotal > 0) {
+        itemAllowed = Math.round((allowedTotal * (amount / declaredTotal)) * 100) / 100;
+        distributed += itemAllowed;
+      }
+      appliedGeneralDeductions.push({
+        deductionType: type,
+        declaredAmount: amount,
+        allowedAmount: itemAllowed,
+        providerName: d.providerName,
+        notes: d.notes,
+      });
     });
   }
 
@@ -203,43 +213,64 @@ export function calculateEmployeeIncomeTax({
     if (r.deletedAt) continue;
     if (!r.appliesIncomeTax) continue;
 
-    // Verificar vigencia mensual
-    const fromM = r.validFromMonth || 1;
-    const toM = r.validToMonth || 12;
-    if (month < fromM || month > toM) continue;
-
-    // Calcular edad
-    const birthDate = new Date(r.birthDate);
-    const now = new Date();
-    let age = now.getFullYear() - birthDate.getFullYear();
-    const m = now.getMonth() - birthDate.getMonth();
-    if (m < 0 || (m === 0 && now.getDate() < birthDate.getDate())) age--;
+    // Verificar vigencia mensual acumulada (prorrateo sobre 1..month)
+    const fromM = Math.max(1, Number(r.validFromMonth || 1));
+    const toM = Math.min(12, Number(r.validToMonth || 12));
+    if (fromM > month || toM < 1) continue;
 
     const pct = (Number(r.deductionPercentage) || 100) / 100;
+    const birthDate = r.birthDate ? new Date(r.birthDate) : null;
+    const birthYear = birthDate && !Number.isNaN(birthDate.getTime()) ? birthDate.getUTCFullYear() : null;
+    const birthMonth = birthDate && !Number.isNaN(birthDate.getTime()) ? birthDate.getUTCMonth() + 1 : null;
 
     if (r.incomeTaxDeductionType === 'SPOUSE') {
       if (r.hasNoIncomeOrBelowMni !== false) {
-        const val = Math.round(Number(taxTable?.spouseDeduction || 0) * pct * 100) / 100;
-        spouseDeductionAmount += val;
+        const activeMonths = Math.max(0, Math.min(month, toM) - fromM + 1);
+        const ratio = month > 0 ? activeMonths / month : 0;
+        if (ratio > 0) {
+          const val = Math.round(Number(taxTable?.spouseDeduction || 0) * pct * ratio * 100) / 100;
+          spouseDeductionAmount += val;
+          familyDeductionDetails.push({
+            relativeId: r.id,
+            name: `${r.lastName}, ${r.firstName}`,
+            type: 'SPOUSE',
+            amount: val,
+          });
+        }
+      }
+    } else if (r.incomeTaxDeductionType === 'DISABLED_CHILD' || r.isDisability) {
+      let effectiveStart = fromM;
+      if (birthYear !== null) {
+        if (birthYear > fiscalYear || (birthYear === fiscalYear && birthMonth > month)) continue;
+        if (birthYear === fiscalYear) effectiveStart = Math.max(effectiveStart, birthMonth);
+      }
+      const activeMonths = Math.max(0, Math.min(month, toM) - effectiveStart + 1);
+      const ratio = month > 0 ? activeMonths / month : 0;
+      if (ratio > 0) {
+        const val = Math.round(Number(taxTable?.disabledChildDeduction || 0) * pct * ratio * 100) / 100;
+        disabledChildDeductionAmount += val;
         familyDeductionDetails.push({
           relativeId: r.id,
           name: `${r.lastName}, ${r.firstName}`,
-          type: 'SPOUSE',
+          type: 'DISABLED_CHILD',
           amount: val,
         });
       }
-    } else if (r.incomeTaxDeductionType === 'DISABLED_CHILD' || r.isDisability) {
-      const val = Math.round(Number(taxTable?.disabledChildDeduction || 0) * pct * 100) / 100;
-      disabledChildDeductionAmount += val;
-      familyDeductionDetails.push({
-        relativeId: r.id,
-        name: `${r.lastName}, ${r.firstName}`,
-        type: 'DISABLED_CHILD',
-        amount: val,
-      });
     } else if (r.incomeTaxDeductionType === 'CHILD') {
-      if (age < 18) {
-        const val = Math.round(Number(taxTable?.childDeduction || 0) * pct * 100) / 100;
+      // Art. 30 inc. b LIG & RG 4003 Anexo II: computable desde el mes de nacimiento inclusive hasta el mes inclusive en que cumple 18 años
+      let effectiveStart = fromM;
+      let effectiveEnd = Math.min(month, toM);
+      if (birthYear !== null && birthMonth !== null) {
+        const turns18Year = birthYear + 18;
+        if (birthYear > fiscalYear || (birthYear === fiscalYear && birthMonth > month)) continue;
+        if (turns18Year < fiscalYear) continue;
+        if (birthYear === fiscalYear) effectiveStart = Math.max(effectiveStart, birthMonth);
+        if (turns18Year === fiscalYear) effectiveEnd = Math.min(effectiveEnd, birthMonth);
+      }
+      const activeMonths = Math.max(0, effectiveEnd - effectiveStart + 1);
+      const ratio = month > 0 ? activeMonths / month : 0;
+      if (ratio > 0) {
+        const val = Math.round(Number(taxTable?.childDeduction || 0) * pct * ratio * 100) / 100;
         childDeductionAmount += val;
         familyDeductionDetails.push({
           relativeId: r.id,

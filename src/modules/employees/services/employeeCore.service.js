@@ -14,14 +14,17 @@ import {
   detectCareerChanges,
   recordCareerEvent,
 } from './employeeCareerHistory.service.js';
+import { batchSyncEmployeeAffiliationConcepts } from '../../affiliations/affiliationConceptSync.service.js';
 
 /**
  * Lista empleados de la base de datos de la empresa activa con filtros y paginación.
  */
-export async function listEmployees(tenantPrisma, { page = 1, limit = 50, search, departmentId, status } = {}) {
+export async function listEmployees(tenantPrisma, { page = 1, limit = 50, search, departmentId, status, includePhoto = false } = {}) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
-  const skip = (Number(page) - 1) * Number(limit);
+  const safePage = Math.max(Number(page) || 1, 1);
+  const safeLimit = Math.min(Math.max(Number(limit) || 50, 1), 200);
+  const skip = (safePage - 1) * safeLimit;
   const where = {
     deletedAt: null,
   };
@@ -49,14 +52,14 @@ export async function listEmployees(tenantPrisma, { page = 1, limit = 50, search
     tenantPrisma.employee.findMany({
       where,
       skip,
-      take: Number(limit),
+      take: safeLimit,
       orderBy: [{ lastName: 'asc' }, { firstName: 'asc' }],
       select: {
         id: true,
         fileNumber: true,
         lastName: true,
         firstName: true,
-        photo: true,
+        photo: Boolean(includePhoto),
         hireDate: true,
         birthDate: true,
         documentType: true,
@@ -215,181 +218,88 @@ export async function getEmployeeById(tenantPrisma, employeeId) {
  * Sincroniza novedades persistentes de deducción sindical y mutual cuando cambia la afiliación del empleado.
  */
 export async function syncAffiliationConcepts(tenantPrisma, employeeId, { unionId, mutualId, previousUnionId, previousMutualId } = {}) {
-  // 1. Sincronizar Sindicato
-  if (previousUnionId !== undefined && previousUnionId !== unionId) {
-    if (previousUnionId) {
-      const prevUnion = await tenantPrisma.union.findUnique({
+  const extractConceptIds = (entity, relKey) => {
+    const rel = entity?.[relKey];
+    if (Array.isArray(rel) && rel.length > 0) {
+      return rel.map((r) => r.conceptId).filter(Boolean);
+    }
+    return entity?.conceptId ? [entity.conceptId] : [];
+  };
+
+  const runSync = async (tx) => {
+    // 1. Sincronizar Sindicato
+    let unionName = 'Sindicato';
+    let unionAddIds = [];
+    let unionRemoveIds = [];
+
+    if (unionId) {
+      const currentUnion = await tx.union.findFirst({
+        where: { id: unionId, deletedAt: null },
+        include: { unionConcepts: true },
+      });
+      if (currentUnion) {
+        unionName = currentUnion.name || unionName;
+        unionAddIds = extractConceptIds(currentUnion, 'unionConcepts');
+      }
+    }
+
+    if (previousUnionId !== undefined && previousUnionId !== unionId && previousUnionId) {
+      const prevUnion = await tx.union.findUnique({
         where: { id: previousUnionId },
         include: { unionConcepts: true },
       });
-      const prevConceptIds = (prevUnion?.unionConcepts && prevUnion.unionConcepts.length > 0)
-        ? prevUnion.unionConcepts.map((uc) => uc.conceptId)
-        : (prevUnion?.conceptId ? [prevUnion.conceptId] : []);
-
-      let nextConceptIds = [];
-      if (unionId) {
-        const nextUnion = await tenantPrisma.union.findUnique({
-          where: { id: unionId },
-          include: { unionConcepts: true },
-        });
-        nextConceptIds = (nextUnion?.unionConcepts && nextUnion.unionConcepts.length > 0)
-          ? nextUnion.unionConcepts.map((uc) => uc.conceptId)
-          : (nextUnion?.conceptId ? [nextUnion.conceptId] : []);
-      }
-
-      const conceptsToRemove = prevConceptIds.filter((cid) => !nextConceptIds.includes(cid));
-
-      for (const oldConceptId of conceptsToRemove) {
-        // Opción B: Eliminar físicamente si aún no fue liquidado en período cerrado
-        const inClosedPaySlip = await tenantPrisma.paySlipItem.findFirst({
-          where: {
-            conceptId: oldConceptId,
-            paySlip: {
-              employeeId,
-              status: { in: ['ISSUED', 'SIGNED'] },
-              payrollPeriod: { status: 'CLOSED' },
-            },
-          },
-        });
-        if (!inClosedPaySlip) {
-          await tenantPrisma.employeeConcept.deleteMany({
-            where: { employeeId, conceptId: oldConceptId },
-          });
-        } else {
-          await tenantPrisma.employeeConcept.updateMany({
-            where: { employeeId, conceptId: oldConceptId },
-            data: { isActive: false },
-          });
-        }
-      }
+      const prevConceptIds = extractConceptIds(prevUnion, 'unionConcepts');
+      unionRemoveIds = prevConceptIds.filter((cid) => !unionAddIds.includes(cid));
     }
-  }
 
-  if (unionId) {
-    const currentUnion = await tenantPrisma.union.findFirst({
-      where: { id: unionId, deletedAt: null },
-      include: { unionConcepts: true },
-    });
-    const unionConceptIds = (currentUnion?.unionConcepts && currentUnion.unionConcepts.length > 0)
-      ? currentUnion.unionConcepts.map((uc) => uc.conceptId)
-      : (currentUnion?.conceptId ? [currentUnion.conceptId] : []);
-
-    for (const conceptId of unionConceptIds) {
-      const existing = await tenantPrisma.employeeConcept.findUnique({
-        where: {
-          employeeId_conceptId: {
-            employeeId,
-            conceptId,
-          },
-        },
+    if (unionAddIds.length > 0 || unionRemoveIds.length > 0) {
+      await batchSyncEmployeeAffiliationConcepts(tx, {
+        employeeIds: [employeeId],
+        entityName: unionName,
+        addConceptIds: unionAddIds,
+        removeConceptIds: unionRemoveIds,
       });
-      if (!existing) {
-        await tenantPrisma.employeeConcept.create({
-          data: {
-            id: crypto.randomUUID(),
-            employeeId,
-            conceptId,
-            amount: null,
-            units: null,
-            notes: `Afiliación a ${currentUnion.name}`,
-            isActive: true,
-          },
-        });
-      } else if (!existing.isActive) {
-        await tenantPrisma.employeeConcept.update({
-          where: { id: existing.id },
-          data: { isActive: true },
-        });
+    }
+
+    // 2. Sincronizar Mutual
+    let mutualName = 'Mutual';
+    let mutualAddIds = [];
+    let mutualRemoveIds = [];
+
+    if (mutualId) {
+      const currentMutual = await tx.mutual.findFirst({
+        where: { id: mutualId, deletedAt: null },
+        include: { mutualConcepts: true },
+      });
+      if (currentMutual) {
+        mutualName = currentMutual.name || mutualName;
+        mutualAddIds = extractConceptIds(currentMutual, 'mutualConcepts');
       }
     }
-  }
 
-  // 2. Sincronizar Mutual
-  if (previousMutualId !== undefined && previousMutualId !== mutualId) {
-    if (previousMutualId) {
-      const prevMutual = await tenantPrisma.mutual.findUnique({
+    if (previousMutualId !== undefined && previousMutualId !== mutualId && previousMutualId) {
+      const prevMutual = await tx.mutual.findUnique({
         where: { id: previousMutualId },
         include: { mutualConcepts: true },
       });
-      const prevConceptIds = (prevMutual?.mutualConcepts && prevMutual.mutualConcepts.length > 0)
-        ? prevMutual.mutualConcepts.map((mc) => mc.conceptId)
-        : (prevMutual?.conceptId ? [prevMutual.conceptId] : []);
-
-      let nextConceptIds = [];
-      if (mutualId) {
-        const nextMutual = await tenantPrisma.mutual.findUnique({
-          where: { id: mutualId },
-          include: { mutualConcepts: true },
-        });
-        nextConceptIds = (nextMutual?.mutualConcepts && nextMutual.mutualConcepts.length > 0)
-          ? nextMutual.mutualConcepts.map((mc) => mc.conceptId)
-          : (nextMutual?.conceptId ? [nextMutual.conceptId] : []);
-      }
-
-      const conceptsToRemove = prevConceptIds.filter((cid) => !nextConceptIds.includes(cid));
-
-      for (const oldConceptId of conceptsToRemove) {
-        const inClosedPaySlip = await tenantPrisma.paySlipItem.findFirst({
-          where: {
-            conceptId: oldConceptId,
-            paySlip: {
-              employeeId,
-              status: { in: ['ISSUED', 'SIGNED'] },
-              payrollPeriod: { status: 'CLOSED' },
-            },
-          },
-        });
-        if (!inClosedPaySlip) {
-          await tenantPrisma.employeeConcept.deleteMany({
-            where: { employeeId, conceptId: oldConceptId },
-          });
-        } else {
-          await tenantPrisma.employeeConcept.updateMany({
-            where: { employeeId, conceptId: oldConceptId },
-            data: { isActive: false },
-          });
-        }
-      }
+      const prevConceptIds = extractConceptIds(prevMutual, 'mutualConcepts');
+      mutualRemoveIds = prevConceptIds.filter((cid) => !mutualAddIds.includes(cid));
     }
-  }
 
-  if (mutualId) {
-    const currentMutual = await tenantPrisma.mutual.findFirst({
-      where: { id: mutualId, deletedAt: null },
-      include: { mutualConcepts: true },
-    });
-    const mutualConceptIds = (currentMutual?.mutualConcepts && currentMutual.mutualConcepts.length > 0)
-      ? currentMutual.mutualConcepts.map((mc) => mc.conceptId)
-      : (currentMutual?.conceptId ? [currentMutual.conceptId] : []);
-
-    for (const conceptId of mutualConceptIds) {
-      const existing = await tenantPrisma.employeeConcept.findUnique({
-        where: {
-          employeeId_conceptId: {
-            employeeId,
-            conceptId,
-          },
-        },
+    if (mutualAddIds.length > 0 || mutualRemoveIds.length > 0) {
+      await batchSyncEmployeeAffiliationConcepts(tx, {
+        employeeIds: [employeeId],
+        entityName: mutualName,
+        addConceptIds: mutualAddIds,
+        removeConceptIds: mutualRemoveIds,
       });
-      if (!existing) {
-        await tenantPrisma.employeeConcept.create({
-          data: {
-            id: crypto.randomUUID(),
-            employeeId,
-            conceptId,
-            amount: null,
-            units: null,
-            notes: `Afiliación a ${currentMutual.name}`,
-            isActive: true,
-          },
-        });
-      } else if (!existing.isActive) {
-        await tenantPrisma.employeeConcept.update({
-          where: { id: existing.id },
-          data: { isActive: true },
-        });
-      }
     }
+  };
+
+  if (typeof tenantPrisma.$transaction === 'function') {
+    await tenantPrisma.$transaction(runSync);
+  } else {
+    await runSync(tenantPrisma);
   }
 }
 
@@ -538,23 +448,28 @@ export async function createEmployee(tenantPrisma, employeeData, actor = null) {
   const cleanCuil = employeeData.cuil.replace(/\D/g, '');
   const cleanDoc = employeeData.documentNumber ? employeeData.documentNumber.trim() : '';
 
-  // Verificar unicidad de CUIL y Legajo
+  // Verificar unicidad de CUIL y Legajo (incluyendo registros con baja lógica por @unique en BD)
+  const cleanFileNumber = employeeData.fileNumber.trim();
   const existing = await tenantPrisma.employee.findFirst({
     where: {
       OR: [
         { cuil: cleanCuil },
-        { fileNumber: employeeData.fileNumber.trim() },
+        { fileNumber: cleanFileNumber },
       ],
-      deletedAt: null,
     },
+    select: { id: true, cuil: true, fileNumber: true, firstName: true, lastName: true, deletedAt: true },
   });
 
   if (existing) {
-    const error = new Error(
-      existing.cuil === cleanCuil
-        ? 'Ya existe un empleado registrado con ese CUIL en esta empresa'
-        : 'Ya existe un empleado registrado con ese número de legajo en esta empresa'
-    );
+    const isCuilCollision = existing.cuil === cleanCuil;
+    const msg = existing.deletedAt
+      ? (isCuilCollision
+          ? `El CUIL ingresado pertenece a un colaborador dado de baja lógicamente ("${existing.lastName}, ${existing.firstName}"). Utilizá otro CUIL o reactivá el legajo previo.`
+          : `El número de legajo "${cleanFileNumber}" pertenece a un colaborador eliminado lógicamente. Utilizá otro número de legajo.`)
+      : (isCuilCollision
+          ? 'Ya existe un empleado registrado con ese CUIL en esta empresa'
+          : 'Ya existe un empleado registrado con ese número de legajo en esta empresa');
+    const error = new Error(msg);
     error.status = 409;
     throw error;
   }
@@ -894,7 +809,7 @@ export async function updateEmployee(tenantPrisma, employeeId, data, actor = nul
   const cleanDoc = data.documentNumber ? data.documentNumber.trim() : undefined;
   const fileNum = data.fileNumber ? data.fileNumber.trim() : undefined;
 
-  // Si se modificó el CUIL o el legajo, validar unicidad
+  // Si se modificó el CUIL o el legajo, validar unicidad (incluyendo soft-deleted por restricción @unique)
   if ((cleanCuil && cleanCuil !== current.cuil) || (fileNum && fileNum !== current.fileNumber)) {
     const existing = await tenantPrisma.employee.findFirst({
       where: {
@@ -903,16 +818,20 @@ export async function updateEmployee(tenantPrisma, employeeId, data, actor = nul
           ...(fileNum ? [{ fileNumber: fileNum }] : []),
         ],
         NOT: { id: employeeId },
-        deletedAt: null,
       },
+      select: { id: true, cuil: true, fileNumber: true, firstName: true, lastName: true, deletedAt: true },
     });
 
     if (existing) {
-      const error = new Error(
-        existing.cuil === cleanCuil
-          ? 'Ya existe otro empleado registrado con ese CUIL en esta empresa'
-          : 'Ya existe otro empleado con ese número de legajo en esta empresa'
-      );
+      const isCuilCollision = cleanCuil && existing.cuil === cleanCuil;
+      const msg = existing.deletedAt
+        ? (isCuilCollision
+            ? `El CUIL pertenece a un colaborador eliminado lógicamente ("${existing.lastName}, ${existing.firstName}"). Utilizá otro CUIL.`
+            : `El número de legajo "${fileNum}" pertenece a un colaborador eliminado lógicamente. Elegí otro legajo.`)
+        : (isCuilCollision
+            ? 'Ya existe otro empleado registrado con ese CUIL en esta empresa'
+            : 'Ya existe otro empleado con ese número de legajo en esta empresa');
+      const error = new Error(msg);
       error.status = 409;
       throw error;
     }
@@ -1362,16 +1281,15 @@ export async function importEmployees(tenantPrisma, employees, actor = null) {
     }),
     tenantPrisma.union.findMany({
       where: { deletedAt: null },
-      select: { id: true, code: true, name: true },
+      include: { unionConcepts: { select: { conceptId: true } } },
     }),
     tenantPrisma.mutual.findMany({
       where: { deletedAt: null },
-      select: { id: true, code: true, name: true },
+      include: { mutualConcepts: { select: { conceptId: true } } },
     }),
     listMasterArcaContractModalities(),
     tenantPrisma.employee.findMany({
-      where: { deletedAt: null },
-      select: { id: true, fileNumber: true, cuil: true },
+      select: { id: true, fileNumber: true, cuil: true, deletedAt: true },
     }),
   ]);
 
@@ -1414,13 +1332,13 @@ export async function importEmployees(tenantPrisma, employees, actor = null) {
     if (mod.name) modalityMap.set(mod.name.trim().toLowerCase(), mod.code);
   }
 
-  // Conjuntos existentes en base de datos para unicidad
-  const existingFilesSet = new Set(
-    existingEmployees.map((e) => (e.fileNumber || '').trim().toLowerCase())
-  );
-  const existingCuilsSet = new Set(
-    existingEmployees.map((e) => (e.cuil || '').trim())
-  );
+  // Mapas existentes en base de datos para unicidad (activos + eliminados lógicos por restricción @unique)
+  const existingFilesMap = new Map();
+  const existingCuilsMap = new Map();
+  for (const e of existingEmployees) {
+    if (e.fileNumber) existingFilesMap.set(e.fileNumber.trim().toLowerCase(), e);
+    if (e.cuil) existingCuilsMap.set(e.cuil.trim(), e);
+  }
 
   const toCreate = [];
   const skipped = [];
@@ -1614,14 +1532,28 @@ export async function importEmployees(tenantPrisma, employees, actor = null) {
       }
     }
 
-    // Control de Duplicados contra BD
+    // Control de Duplicados contra BD (activos y eliminados lógicos)
     const fileLower = fileNumber.toLowerCase();
-    if (existingFilesSet.has(fileLower)) {
-      skipped.push({ fileNumber, name: labelName, reason: `Ya existe un empleado con el legajo "${fileNumber}" en esta empresa` });
+    const existingByFile = existingFilesMap.get(fileLower);
+    if (existingByFile) {
+      skipped.push({
+        fileNumber,
+        name: labelName,
+        reason: existingByFile.deletedAt
+          ? `El legajo "${fileNumber}" pertenece a un colaborador dado de baja lógicamente`
+          : `Ya existe un empleado con el legajo "${fileNumber}" en esta empresa`,
+      });
       continue;
     }
-    if (existingCuilsSet.has(cleanCuil)) {
-      skipped.push({ fileNumber, name: labelName, reason: `Ya existe un empleado registrado con el CUIL "${rawCuil}" en esta empresa` });
+    const existingByCuil = existingCuilsMap.get(cleanCuil);
+    if (existingByCuil) {
+      skipped.push({
+        fileNumber,
+        name: labelName,
+        reason: existingByCuil.deletedAt
+          ? `El CUIL "${rawCuil}" pertenece a un colaborador dado de baja lógicamente`
+          : `Ya existe un empleado registrado con el CUIL "${rawCuil}" en esta empresa`,
+      });
       continue;
     }
 
@@ -1729,14 +1661,13 @@ export async function importEmployees(tenantPrisma, employees, actor = null) {
     const unionById = new Map(unions.map((u) => [u.id, u]));
     const mutualById = new Map(mutuals.map((m) => [m.id, m]));
 
-    const createdEmployees = await tenantPrisma.$transaction(async (tx) => {
-      const inserted = [];
-      for (const emp of toCreate) {
-        inserted.push(await tx.employee.create({ data: emp }));
+    await tenantPrisma.$transaction(async (tx) => {
+      for (let i = 0; i < toCreate.length; i += 200) {
+        await tx.employee.createMany({ data: toCreate.slice(i, i + 200) });
       }
       if (tx.employeeCareerHistory?.createMany) {
         const historyRows = [];
-        for (const emp of inserted) {
+        for (const emp of toCreate) {
           const job = emp.jobPositionId ? jobById.get(emp.jobPositionId) || null : null;
           const deptName = emp.departmentId ? deptNameById.get(emp.departmentId) || null : null;
           const hireEffDate = emp.hireDate || new Date();
@@ -1844,19 +1775,53 @@ export async function importEmployees(tenantPrisma, employees, actor = null) {
           }
         }
 
-        await tx.employeeCareerHistory.createMany({ data: historyRows });
+        for (let i = 0; i < historyRows.length; i += 500) {
+          await tx.employeeCareerHistory.createMany({ data: historyRows.slice(i, i + 500) });
+        }
       }
-      return inserted;
-    });
 
-    for (const emp of createdEmployees) {
-      if (emp.unionId || emp.mutualId) {
-        await syncAffiliationConcepts(tenantPrisma, emp.id, {
-          unionId: emp.unionId,
-          mutualId: emp.mutualId,
-        });
+      // Sincronización en lote de conceptos de afiliación (agrupado por sindicato y mutual)
+      const empsByUnion = new Map();
+      const empsByMutual = new Map();
+      for (const emp of toCreate) {
+        if (emp.unionId) {
+          if (!empsByUnion.has(emp.unionId)) empsByUnion.set(emp.unionId, []);
+          empsByUnion.get(emp.unionId).push(emp.id);
+        }
+        if (emp.mutualId) {
+          if (!empsByMutual.has(emp.mutualId)) empsByMutual.set(emp.mutualId, []);
+          empsByMutual.get(emp.mutualId).push(emp.id);
+        }
       }
-    }
+
+      for (const [uId, empIds] of empsByUnion.entries()) {
+        const union = unionById.get(uId);
+        const addConceptIds = (union?.unionConcepts && union.unionConcepts.length > 0)
+          ? union.unionConcepts.map((uc) => uc.conceptId)
+          : (union?.conceptId ? [union.conceptId] : []);
+        if (addConceptIds.length > 0) {
+          await batchSyncEmployeeAffiliationConcepts(tx, {
+            employeeIds: empIds,
+            entityName: union?.name || 'Sindicato',
+            addConceptIds,
+          });
+        }
+      }
+
+      for (const [mId, empIds] of empsByMutual.entries()) {
+        const mutual = mutualById.get(mId);
+        const addConceptIds = (mutual?.mutualConcepts && mutual.mutualConcepts.length > 0)
+          ? mutual.mutualConcepts.map((mc) => mc.conceptId)
+          : (mutual?.conceptId ? [mutual.conceptId] : []);
+        if (addConceptIds.length > 0) {
+          await batchSyncEmployeeAffiliationConcepts(tx, {
+            employeeIds: empIds,
+            entityName: mutual?.name || 'Mutual',
+            addConceptIds,
+          });
+        }
+      }
+    });
   }
 
   return {

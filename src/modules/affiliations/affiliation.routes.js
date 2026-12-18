@@ -15,8 +15,7 @@ import {
 
 const router = Router();
 
-router.use(authenticate);
-router.use(resolveTenant);
+router.use(['/health-insurances', '/unions', '/mutuals'], authenticate, resolveTenant);
 
 // --- Rutas de Obras Sociales ---
 router.get('/health-insurances', affiliationController.listHealthInsurances);

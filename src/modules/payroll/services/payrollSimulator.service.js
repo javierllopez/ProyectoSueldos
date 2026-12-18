@@ -12,6 +12,7 @@ import {
   resolveSettlementTypeConfig,
 } from './conceptsAndRules.service.js';
 import { loadSameMonthCapsAndPluriempleo } from './monthlyCapsLoader.service.js';
+import { loadBoundedHistoricalSlips } from './payrollContextLoader.service.js';
 
 function createHttpError(message, status = 400) {
   const err = new Error(message);
@@ -234,27 +235,11 @@ export async function loadEmployeeSimulationContext(
     notes: n.notes,
   }));
 
-  const historicalSlips = await tenantPrisma.paySlip.findMany({
-    where: {
-      employeeId,
-      ...(period.id ? { payrollPeriodId: { not: period.id } } : {}),
-      deletedAt: null,
-      payrollPeriod: {
-        OR: [
-          { year: { lt: period.year } },
-          { year: period.year, month: { lte: period.month } },
-        ],
-      },
-    },
-    include: {
-      payrollPeriod: true,
-      items: true,
-    },
-    orderBy: [
-      { payrollPeriod: { year: 'desc' } },
-      { payrollPeriod: { month: 'desc' } },
-      { payrollPeriod: { settlementNumber: 'desc' } },
-    ],
+  const historicalSlips = await loadBoundedHistoricalSlips(tenantPrisma, {
+    employeeIds: [employeeId],
+    year: period.year,
+    month: period.month,
+    excludePeriodId: period.id || null,
   });
 
   const activeEmbargoesList = await tenantPrisma.employeeEmbargo.findMany({

@@ -13,7 +13,6 @@
 
   <!-- Tabler Icons -->
   <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
 
   <!-- Estilos Corporativos Elegantes -->
   <link rel="stylesheet" href="/css/login.css">
@@ -88,7 +87,6 @@
                 id="btn-toggle-password"
                 class="btn-password-toggle"
                 aria-label="Mostrar u ocultar contraseña"
-                onclick="togglePasswordVisibility()"
               >
                 <i class="ti ti-eye" id="password-toggle-icon"></i>
               </button>
@@ -99,21 +97,6 @@
             <i class="ti ti-login"></i> Iniciar Sesión
           </button>
         </form>
-
-        <!-- Separador -->
-        <div class="login-divider">
-          <span>o acceso de evaluación</span>
-        </div>
-
-        <!-- Acceso Rápido para Pruebas / Demo -->
-        <div class="login-demo-box">
-          <div class="login-demo-hint">
-            <i class="ti ti-database"></i> Usuario verificado en base de datos local
-          </div>
-          <button type="button" id="btn-demo-creds" class="btn-demo-fill">
-            <i class="ti ti-key"></i> Cargar datos de Javier (Demo)
-          </button>
-        </div>
 
         <!-- Enlaces Secundarios -->
         <nav class="login-card-footer" aria-label="Navegación secundaria de cuenta">
@@ -202,19 +185,20 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <!-- Scripts: Lógica desacoplada < 70 líneas de código -->
-  <script>
-    function togglePasswordVisibility() {
-      const passwordInput = document.getElementById('password');
-      const icon = document.getElementById('password-toggle-icon');
-      if (!passwordInput || !icon) return;
-      const isPassword = passwordInput.type === 'password';
-      passwordInput.type = isPassword ? 'text' : 'password';
-      icon.className = isPassword ? 'ti ti-eye-off' : 'ti ti-eye';
-    }
-  </script>
+  <!-- Scripts: Lógica desacoplada -->
   <script type="module">
-    import { initLoginForm, checkAlreadyAuthenticated } from '/js/auth.js?v=2.1';
+    import { initLoginForm, checkAlreadyAuthenticated } from '/js/auth.js?v=2.3';
+    const toggleBtn = document.getElementById('btn-toggle-password');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const passwordInput = document.getElementById('password');
+        const icon = document.getElementById('password-toggle-icon');
+        if (!passwordInput || !icon) return;
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        icon.className = isPassword ? 'ti ti-eye-off' : 'ti ti-eye';
+      });
+    }
     checkAlreadyAuthenticated();
     initLoginForm();
   </script>

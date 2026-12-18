@@ -262,3 +262,55 @@ export const voidCareerHistorySchema = z.object({
     .max(300),
 });
 
+export const massAssignConceptSchema = z.object({
+  conceptId: z.string().uuid('El concepto es inválido'),
+  employeeIds: z.array(z.string().uuid()).max(2000).optional(),
+  filterDepartmentId: z.string().optional().nullable(),
+  filterPayrollGroup: z.string().optional().nullable(),
+  amount: z.coerce.number().min(0).optional().nullable(),
+  units: z.coerce.number().min(0).optional().nullable(),
+  notes: z.string().trim().max(255).optional().nullable(),
+  validFrom: z.coerce.date().optional().nullable().or(z.literal('')),
+  validTo: z.coerce.date().optional().nullable().or(z.literal('')),
+  startDate: z.coerce.date().optional().nullable().or(z.literal('')),
+  endDate: z.coerce.date().optional().nullable().or(z.literal('')),
+});
+
+export const assignEmployeesToConceptSchema = z.object({
+  employeeIds: z.array(z.string().uuid()).max(2000).optional(),
+  employeeId: z.string().uuid().optional(),
+  amount: z.coerce.number().min(0).optional().nullable(),
+  units: z.coerce.number().min(0).optional().nullable(),
+  notes: z.string().trim().max(255).optional().nullable(),
+  validFrom: z.coerce.date().optional().nullable().or(z.literal('')),
+  validTo: z.coerce.date().optional().nullable().or(z.literal('')),
+  isActive: z.boolean().optional(),
+});
+
+export const assignConceptByCctSchema = z.object({
+  cctCode: z.string().trim().min(1, 'El código de CCT es obligatorio'),
+  amount: z.coerce.number().min(0).optional().nullable(),
+  units: z.coerce.number().min(0).optional().nullable(),
+  value: z.coerce.number().min(0).optional().nullable(),
+  notes: z.string().trim().max(255).optional().nullable(),
+  validFrom: z.coerce.date().optional().nullable().or(z.literal('')),
+  validTo: z.coerce.date().optional().nullable().or(z.literal('')),
+  isActive: z.boolean().optional(),
+});
+
+export const batchImportNoveltiesSchema = z.object({
+  rows: z
+    .array(
+      z.object({
+        fileNumber: z.coerce.string().trim().min(1),
+        value: z.coerce.number().finite().min(0),
+        validFrom: z.any().optional().nullable(),
+        validTo: z.any().optional().nullable(),
+        notes: z.string().trim().max(255).optional().nullable(),
+      })
+    )
+    .min(1, 'Debe enviar al menos una fila')
+    .max(5000, 'Máximo 5000 filas por importación'),
+  defaultNotes: z.string().trim().max(255).optional().nullable(),
+});
+

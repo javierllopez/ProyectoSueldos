@@ -1,5 +1,97 @@
 import crypto from 'crypto';
+import { XMLParser } from 'fast-xml-parser';
 import { ensureTenantIncomeTaxSchema } from '../../services/tenantProvisioner.service.js';
+
+const SIRADIG_ARRAY_TAGS = new Set([
+  'presentacion',
+  'cargaFamilia',
+  'deduccion',
+  'detalle',
+  'periodo',
+  'empleador',
+  'empresa',
+  'ingreso',
+  'pagoACuenta',
+  'retencion',
+]);
+
+const siradigXmlParser = new XMLParser({
+  ignoreAttributes: false,
+  attributeNamePrefix: '@_',
+  textNodeName: '#text',
+  processEntities: true,
+  trimValues: true,
+  parseTagValue: false,
+  parseAttributeValue: false,
+  isArray: (tagName) => SIRADIG_ARRAY_TAGS.has(tagName),
+});
+
+function asArray(val) {
+  if (val === undefined || val === null) return [];
+  return Array.isArray(val) ? val : [val];
+}
+
+function textVal(val) {
+  if (val === undefined || val === null) return null;
+  if (typeof val === 'object') {
+    if (val['#text'] !== undefined) return String(val['#text']).trim();
+    return null;
+  }
+  const s = String(val).trim();
+  return s.length > 0 ? s : null;
+}
+
+function getField(node, ...names) {
+  if (!node || typeof node !== 'object') return null;
+  for (const name of names) {
+    if (Object.hasOwn(node, name)) {
+      const v = textVal(node[name]);
+      if (v !== null) return v;
+    }
+    const attrKey = `@_${name}`;
+    if (Object.hasOwn(node, attrKey)) {
+      const v = textVal(node[attrKey]);
+      if (v !== null) return v;
+    }
+  }
+  // Búsqueda case-insensitive como fallback para variantes XML
+  const entries = Object.entries(node);
+  for (const name of names) {
+    const target = name.toLowerCase();
+    const attrTarget = `@_${target}`;
+    for (const [k, v] of entries) {
+      const lk = k.toLowerCase();
+      if (lk === target || lk === attrTarget) {
+        const tv = textVal(v);
+        if (tv !== null) return tv;
+      }
+    }
+  }
+  return null;
+}
+
+function getNode(node, ...names) {
+  if (!node || typeof node !== 'object') return null;
+  for (const name of names) {
+    if (Object.hasOwn(node, name) && node[name] !== undefined && node[name] !== null) {
+      return node[name];
+    }
+  }
+  const entries = Object.entries(node);
+  for (const name of names) {
+    const target = name.toLowerCase();
+    for (const [k, v] of entries) {
+      if (k.toLowerCase() === target && v !== undefined && v !== null) return v;
+    }
+  }
+  return null;
+}
+
+function parseNumberEs(raw, fallback = 0) {
+  if (raw === null || raw === undefined) return fallback;
+  const n = parseFloat(String(raw).trim().replace(',', '.'));
+  return Number.isFinite(n) ? n : fallback;
+}
 
 // Mapeo oficial de códigos de deducción de SiRADIG (F. 572 Web) a códigos internos
 export const SIRADIG_DEDUCTION_CODE_MAP = {
@@ -108,57 +200,32 @@ export const DEDUCTION_LABELS = {
 };
 
 /**
- * Helper para extraer el contenido de una etiqueta XML simple.
- */
-function getTagValue(xml, tag) {
-  if (!xml) return null;
-  const match = xml.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'i'));
-  return match ? match[1].trim() : null;
-}
-
-/**
- * Helper para extraer el valor de un atributo XML.
- */
-function getAttrValue(attributesStr, attrName) {
-  if (!attributesStr) return null;
-  const match = attributesStr.match(new RegExp(`${attrName}=["']([^"']+)["']`, 'i'));
-  return match ? match[1].trim() : null;
-}
-
-/**
- * Helper para extraer bloques repetitivos entre <tag>...</tag> o autocerrados <tag ... /> capturando atributos y contenido interno.
- */
-function getTagBlocks(xml, tag) {
-  if (!xml) return [];
-  const regex = new RegExp(`<${tag}([^>]*?)(?:\\/>|>([\\s\\S]*?)<\\/${tag}>)`, 'gi');
-  const blocks = [];
-  let match;
-  while ((match = regex.exec(xml)) !== null) {
-    blocks.push({
-      attributes: match[1] || '',
-      innerXml: match[2] || '',
-      fullXml: match[0],
-    });
-  }
-  return blocks;
-}
-
-/**
- * Clasifica y normaliza exhaustivamente el tipo de deducción general a partir del XML.
+ * Clasifica y normaliza exhaustivamente el tipo de deducción general a partir del objeto/XML.
  */
 export function classifySiradigDeduction(dBlock) {
-  const innerXml = typeof dBlock === 'string' ? dBlock : dBlock.innerXml || '';
-  const attributes = typeof dBlock === 'string' ? '' : dBlock.attributes || '';
+  let dNode = dBlock;
+  if (typeof dBlock === 'string') {
+    const parsed = siradigXmlParser.parse(`<deduccionWrapper>${dBlock}</deduccionWrapper>`);
+    dNode = parsed?.deduccionWrapper?.deduccion || parsed?.deduccionWrapper || {};
+  } else if (dBlock && typeof dBlock === 'object' && ('innerXml' in dBlock || 'fullXml' in dBlock)) {
+    const raw = dBlock.fullXml || `<deduccion ${dBlock.attributes || ''}>${dBlock.innerXml || ''}</deduccion>`;
+    const parsed = siradigXmlParser.parse(`<deduccionWrapper>${raw}</deduccionWrapper>`);
+    dNode = parsed?.deduccionWrapper?.deduccion?.[0] || parsed?.deduccionWrapper || {};
+  }
 
   // 1. Extraer datos anidados de <detalles><detalle nombre="..." valor="..."/></detalles>
   let detailProviderName = null;
   let detailProviderCuit = null;
   let detailDesc = null;
   let detailMonth = null;
-  const detalleBlocks = getTagBlocks(innerXml, 'detalle');
-  for (const det of detalleBlocks) {
-    const dName = (getAttrValue(det.attributes, 'nombre') || getTagValue(det.innerXml, 'nombre') || '').toLowerCase();
-    const dVal = (getAttrValue(det.attributes, 'valor') || getTagValue(det.innerXml, 'valor') || '').trim();
+  const detallesParent = getNode(dNode, 'detalles');
+  const detalleItems = detallesParent
+    ? asArray(getNode(detallesParent, 'detalle'))
+    : asArray(getNode(dNode, 'detalle'));
+
+  for (const det of detalleItems) {
+    const dName = (getField(det, 'nombre') || '').toLowerCase();
+    const dVal = (getField(det, 'valor') || '').trim();
     if (/cuit/i.test(dName) && !detailProviderCuit) {
       detailProviderCuit = dVal;
     } else if (/razonsocial|denominacion|prestador|entidad|nombre/i.test(dName) && !detailProviderName) {
@@ -171,44 +238,32 @@ export function classifySiradigDeduction(dBlock) {
     }
   }
 
-  // 2. Buscar código o tipo en etiquetas internas y atributos
-  // NOTA CRÍTICA: Se excluye intencionalmente "tipoDoc" ya que en XML de AFIP
-  // indica el tipo de documento del comprobante (80 = CUIT, 96 = DNI), NO el código de deducción.
-  const rawTipo =
-    getTagValue(innerXml, 'tipoDeduccion') ||
-    getTagValue(innerXml, 'codigoDeduccion') ||
-    getTagValue(innerXml, 'tipo') ||
-    getTagValue(innerXml, 'codigo') ||
-    getTagValue(innerXml, 'codDeduccion') ||
-    getTagValue(innerXml, 'tipoConcepto') ||
-    getTagValue(innerXml, 'concepto') ||
-    getAttrValue(attributes, 'tipoDeduccion') ||
-    getAttrValue(attributes, 'codigoDeduccion') ||
-    getAttrValue(attributes, 'tipo') ||
-    getAttrValue(attributes, 'codigo');
+  // 2. Buscar código o tipo en etiquetas internas y atributos (excluyendo tipoDoc)
+  const rawTipo = getField(
+    dNode,
+    'tipoDeduccion',
+    'codigoDeduccion',
+    'tipo',
+    'codigo',
+    'codDeduccion',
+    'tipoConcepto',
+    'concepto'
+  );
 
   const providerName =
-    getTagValue(innerXml, 'denominacion') ||
-    getTagValue(innerXml, 'razonSocial') ||
-    getTagValue(innerXml, 'proveedor') ||
-    getTagValue(innerXml, 'entidad') ||
-    getTagValue(innerXml, 'nombre') ||
-    detailProviderName ||
-    getAttrValue(attributes, 'denominacion');
+    getField(dNode, 'denominacion', 'razonSocial', 'proveedor', 'entidad', 'nombre') ||
+    detailProviderName;
 
-  const descTipoDeduccion = getTagValue(innerXml, 'descTipoDeduccion') || '';
-  const descBasica = getTagValue(innerXml, 'descBasica') || '';
-  const descAdicional = getTagValue(innerXml, 'descAdicional') || '';
+  const descTipoDeduccion = getField(dNode, 'descTipoDeduccion') || '';
+  const descBasica = getField(dNode, 'descBasica') || '';
+  const descAdicional = getField(dNode, 'descAdicional') || '';
 
   const descriptionText =
     descTipoDeduccion ||
     descBasica ||
     descAdicional ||
     detailDesc ||
-    getTagValue(innerXml, 'motivo') ||
-    getTagValue(innerXml, 'detalle') ||
-    getTagValue(innerXml, 'descripcion') ||
-    getTagValue(innerXml, 'observaciones') ||
+    getField(dNode, 'motivo', 'detalle', 'descripcion', 'observaciones') ||
     '';
 
   const cleanCode = (rawTipo || '').trim().replace(/^0+/, ''); // Normalizar '01' -> '1'
@@ -288,130 +343,109 @@ export function classifySiradigDeduction(dBlock) {
 }
 
 /**
- * Parsea el contenido XML de un archivo SiRADIG F. 572 Web.
+ * Parsea el contenido XML de un archivo SiRADIG F. 572 Web mediante fast-xml-parser (seguro ante XXE y entidades).
  */
 export function parseSiradigXml(xmlContent) {
   if (!xmlContent || typeof xmlContent !== 'string') {
     throw new Error('El contenido del archivo XML de SiRADIG es inválido o está vacío');
   }
 
-  // Buscar bloque(s) de presentación
-  let presentations = getTagBlocks(xmlContent, 'presentacion');
-  if (presentations.length === 0) {
-    // Si no está envuelto en <presentacion>, probar si el archivo completo es una única presentación
-    presentations = [{ attributes: '', innerXml: xmlContent, fullXml: xmlContent }];
+  const parsedDoc = siradigXmlParser.parse(xmlContent);
+  if (!parsedDoc || typeof parsedDoc !== 'object') {
+    throw new Error('No se pudo interpretar la estructura XML del archivo SiRADIG');
   }
 
+  const rootPresentations = asArray(getNode(parsedDoc, 'presentacion'));
+  const presentations = rootPresentations.length > 0 ? rootPresentations : [parsedDoc];
+  const rootPeriodo = getField(parsedDoc, 'periodo');
   const parsedPresentations = [];
 
-  for (const presBlock of presentations) {
-    const presXml = presBlock.innerXml;
-    const rawPeriodo = getTagValue(presXml, 'periodo') || getTagValue(xmlContent, 'periodo');
+  for (const presNode of presentations) {
+    const rawPeriodo = getField(presNode, 'periodo') || rootPeriodo;
     const fiscalYear = parseInt(rawPeriodo || new Date().getFullYear(), 10);
-    const nroPresentacion = getTagValue(presXml, 'nroPresentacion') || getTagValue(presXml, 'numeroPresentacion');
-    const fechaPresentacionStr = getTagValue(presXml, 'fechaPresentacion') || getTagValue(presXml, 'fecha');
+    const nroPresentacion = getField(presNode, 'nroPresentacion', 'numeroPresentacion');
+    const fechaPresentacionStr = getField(presNode, 'fechaPresentacion', 'fecha');
     const presentationDate = fechaPresentacionStr ? new Date(fechaPresentacionStr) : new Date();
 
-    // Empleado / Sujeto retenido
-    let employeeCuil = getTagValue(presXml, 'cuit') || getTagValue(presXml, 'cuil');
-    if (!employeeCuil) {
-      const empBlock = getTagValue(presXml, 'empleado');
-      if (empBlock) {
-        employeeCuil = getTagValue(empBlock, 'cuit') || getTagValue(empBlock, 'cuil');
-      }
-    }
+    const empNode = getNode(presNode, 'empleado');
+    const employeeCuil =
+      getField(presNode, 'cuit', 'cuil') ||
+      (empNode ? getField(empNode, 'cuit', 'cuil') : null);
     const cleanCuil = employeeCuil ? employeeCuil.replace(/\D/g, '') : null;
 
     // 1. Cargas de Familia
     const familyCharges = [];
-    const cargasBlock = getTagValue(presXml, 'cargasFamilia');
-    if (cargasBlock) {
-      const cargaItems = getTagBlocks(cargasBlock, 'cargaFamilia');
-      for (const cBlock of cargaItems) {
-        const cXml = cBlock.innerXml;
-        const parentescoCode = (
-          getTagValue(cXml, 'parentesco') ||
-          getTagValue(cXml, 'tipo') ||
-          getAttrValue(cBlock.attributes, 'parentesco') ||
-          getAttrValue(cBlock.attributes, 'tipo') ||
-          '3'
-        ).trim();
+    const cargasParent = getNode(presNode, 'cargasFamilia');
+    const cargaItems = cargasParent ? asArray(getNode(cargasParent, 'cargaFamilia')) : [];
+    for (const cNode of cargaItems) {
+      const parentescoCode = (getField(cNode, 'parentesco', 'tipo') || '3').trim();
+      const deductionType = SIRADIG_KINSHIP_MAP[parentescoCode] || 'CHILD';
+      const docNum = (getField(cNode, 'nroDoc', 'documento') || '').replace(/\D/g, '');
+      const lastName = getField(cNode, 'apellido') || '';
+      const firstName = getField(cNode, 'nombre') || '';
+      const rawBirthDate = getField(cNode, 'fechaNac', 'fechaNacimiento');
+      const pctRaw = getField(cNode, 'porcentajeDeduccion', 'porcentaje');
+      const deductionPercentage = pctRaw ? parseNumberEs(pctRaw, 100.0) : 100.0;
+      const fromMonth = parseInt(getField(cNode, 'mesDesde') || '1', 10);
+      const toMonth = parseInt(getField(cNode, 'mesHasta') || '12', 10);
+      const isDisability = deductionType === 'DISABLED_CHILD' || getField(cNode, 'incapacidad') === '1';
 
-        const deductionType = SIRADIG_KINSHIP_MAP[parentescoCode] || 'CHILD';
-        const docNum = (getTagValue(cXml, 'nroDoc') || getTagValue(cXml, 'documento') || '').replace(/\D/g, '');
-        const lastName = getTagValue(cXml, 'apellido') || '';
-        const firstName = getTagValue(cXml, 'nombre') || '';
-        const rawBirthDate = getTagValue(cXml, 'fechaNac') || getTagValue(cXml, 'fechaNacimiento');
-        const pctRaw = getTagValue(cXml, 'porcentajeDeduccion') || getTagValue(cXml, 'porcentaje');
-        const deductionPercentage = pctRaw ? parseFloat(pctRaw.replace(',', '.')) : 100.0;
-        const fromMonth = parseInt(getTagValue(cXml, 'mesDesde') || '1', 10);
-        const toMonth = parseInt(getTagValue(cXml, 'mesHasta') || '12', 10);
-        const isDisability = deductionType === 'DISABLED_CHILD' || getTagValue(cXml, 'incapacidad') === '1';
-
-        familyCharges.push({
-          parentescoCode,
-          deductionType,
-          documentNumber: docNum,
-          lastName,
-          firstName,
-          birthDate: rawBirthDate ? new Date(rawBirthDate) : null,
-          deductionPercentage,
-          fromMonth,
-          toMonth,
-          isDisability,
-        });
-      }
+      familyCharges.push({
+        parentescoCode,
+        deductionType,
+        documentNumber: docNum,
+        lastName,
+        firstName,
+        birthDate: rawBirthDate ? new Date(rawBirthDate) : null,
+        deductionPercentage,
+        fromMonth,
+        toMonth,
+        isDisability,
+      });
     }
 
     // 2. Deducciones Generales con discriminación precisa
     const generalDeductions = [];
-    const dedBlock = getTagValue(presXml, 'deducciones');
-    if (dedBlock) {
-      const dedItems = getTagBlocks(dedBlock, 'deduccion');
-      for (const dBlock of dedItems) {
-        const dXml = dBlock.innerXml;
-        const classified = classifySiradigDeduction(dBlock);
+    const dedParent = getNode(presNode, 'deducciones');
+    const dedItems = dedParent ? asArray(getNode(dedParent, 'deduccion')) : [];
+    for (const dNode of dedItems) {
+      const classified = classifySiradigDeduction(dNode);
+      const providerCuit =
+        getField(dNode, 'cuit', 'cuitDoc', 'nroDoc', 'numeroDoc') || classified.providerCuit;
+      const monthRaw = getField(dNode, 'periodoDoc', 'mes', 'mesHasta') || classified.detailMonth;
+      const defaultMonth = monthRaw ? parseInt(monthRaw, 10) : null;
+      const totalAmount = parseNumberEs(getField(dNode, 'montoTotal', 'monto', 'importe'), 0.0);
+      const voucherType = getField(dNode, 'tipoComprobante');
+      const voucherNumber = getField(dNode, 'nroComprobante');
 
-        const providerCuit =
-          getTagValue(dXml, 'cuit') ||
-          getTagValue(dXml, 'cuitDoc') ||
-          getTagValue(dXml, 'nroDoc') ||
-          getTagValue(dXml, 'numeroDoc') ||
-          classified.providerCuit;
+      const periodosParent = getNode(dNode, 'periodos');
+      const periodoItems = periodosParent ? asArray(getNode(periodosParent, 'periodo')) : [];
 
-        const monthRaw =
-          getTagValue(dXml, 'periodoDoc') ||
-          getTagValue(dXml, 'mes') ||
-          getTagValue(dXml, 'mesHasta') ||
-          classified.detailMonth;
-        const defaultMonth = monthRaw ? parseInt(monthRaw, 10) : null;
-        const totalAmountRaw = getTagValue(dXml, 'montoTotal') || getTagValue(dXml, 'monto') || getTagValue(dXml, 'importe');
-        const totalAmount = totalAmountRaw ? parseFloat(totalAmountRaw.replace(',', '.')) : 0.0;
-        const voucherType = getTagValue(dXml, 'tipoComprobante');
-        const voucherNumber = getTagValue(dXml, 'nroComprobante');
+      if (periodoItems.length > 0) {
+        for (const pItem of periodoItems) {
+          const pMes = getField(pItem, 'mes');
+          const pMesDesde = getField(pItem, 'mesDesde');
+          const pMesHasta = getField(pItem, 'mesHasta');
+          const pAmount = parseNumberEs(getField(pItem, 'montoMensual', 'monto', 'importe'), 0.0);
 
-        // Evaluar desglose mensual en <periodos><periodo .../></periodos> (Opción A aprobada)
-        const periodosBlock = getTagValue(dXml, 'periodos');
-        const periodoItems = periodosBlock ? getTagBlocks(periodosBlock, 'periodo') : [];
-
-        if (periodoItems.length > 0) {
-          for (const pItem of periodoItems) {
-            const pXml = pItem.innerXml;
-            const pAttrs = pItem.attributes;
-            const pMes = getAttrValue(pAttrs, 'mes') || getTagValue(pXml, 'mes');
-            const pMesDesde = getAttrValue(pAttrs, 'mesDesde') || getTagValue(pXml, 'mesDesde');
-            const pMesHasta = getAttrValue(pAttrs, 'mesHasta') || getTagValue(pXml, 'mesHasta');
-            const pMontoRaw =
-              getAttrValue(pAttrs, 'montoMensual') ||
-              getAttrValue(pAttrs, 'monto') ||
-              getTagValue(pXml, 'montoMensual') ||
-              getTagValue(pXml, 'monto') ||
-              getAttrValue(pAttrs, 'importe') ||
-              getTagValue(pXml, 'importe');
-            const pAmount = pMontoRaw ? parseFloat(pMontoRaw.replace(',', '.')) : 0.0;
-
-            if (pMes) {
-              const m = parseInt(pMes, 10);
+          if (pMes) {
+            const m = parseInt(pMes, 10);
+            if (pAmount > 0) {
+              generalDeductions.push({
+                rawTipo: classified.rawTipo,
+                deductionType: classified.deductionType,
+                providerCuit: providerCuit ? providerCuit.replace(/\D/g, '') : null,
+                providerName: classified.providerName,
+                voucherType,
+                voucherNumber,
+                month: m,
+                amount: pAmount,
+              });
+            }
+          } else if (pMesDesde && pMesHasta) {
+            const fromM = parseInt(pMesDesde, 10);
+            const toM = parseInt(pMesHasta, 10);
+            if (fromM === toM) {
               if (pAmount > 0) {
                 generalDeductions.push({
                   rawTipo: classified.rawTipo,
@@ -420,15 +454,15 @@ export function parseSiradigXml(xmlContent) {
                   providerName: classified.providerName,
                   voucherType,
                   voucherNumber,
-                  month: m,
+                  month: fromM,
                   amount: pAmount,
                 });
               }
-            } else if (pMesDesde && pMesHasta) {
-              const fromM = parseInt(pMesDesde, 10);
-              const toM = parseInt(pMesHasta, 10);
-              if (fromM === toM) {
-                if (pAmount > 0) {
+            } else {
+              const countMonths = Math.max(1, toM - fromM + 1);
+              const monthlyAmount = Math.round((pAmount / countMonths) * 100) / 100;
+              for (let m = fromM; m <= toM; m++) {
+                if (monthlyAmount > 0) {
                   generalDeductions.push({
                     rawTipo: classified.rawTipo,
                     deductionType: classified.deductionType,
@@ -436,78 +470,62 @@ export function parseSiradigXml(xmlContent) {
                     providerName: classified.providerName,
                     voucherType,
                     voucherNumber,
-                    month: fromM,
-                    amount: pAmount,
+                    month: m,
+                    amount: monthlyAmount,
                   });
                 }
-              } else {
-                const countMonths = Math.max(1, toM - fromM + 1);
-                const monthlyAmount = Math.round((pAmount / countMonths) * 100) / 100;
-                for (let m = fromM; m <= toM; m++) {
-                  if (monthlyAmount > 0) {
-                    generalDeductions.push({
-                      rawTipo: classified.rawTipo,
-                      deductionType: classified.deductionType,
-                      providerCuit: providerCuit ? providerCuit.replace(/\D/g, '') : null,
-                      providerName: classified.providerName,
-                      voucherType,
-                      voucherNumber,
-                      month: m,
-                      amount: monthlyAmount,
-                    });
-                  }
-                }
               }
-            } else if (pAmount > 0) {
-              generalDeductions.push({
-                rawTipo: classified.rawTipo,
-                deductionType: classified.deductionType,
-                providerCuit: providerCuit ? providerCuit.replace(/\D/g, '') : null,
-                providerName: classified.providerName,
-                voucherType,
-                voucherNumber,
-                month: defaultMonth,
-                amount: pAmount,
-              });
             }
+          } else if (pAmount > 0) {
+            generalDeductions.push({
+              rawTipo: classified.rawTipo,
+              deductionType: classified.deductionType,
+              providerCuit: providerCuit ? providerCuit.replace(/\D/g, '') : null,
+              providerName: classified.providerName,
+              voucherType,
+              voucherNumber,
+              month: defaultMonth,
+              amount: pAmount,
+            });
           }
-        } else if (totalAmount > 0) {
-          generalDeductions.push({
-            rawTipo: classified.rawTipo,
-            deductionType: classified.deductionType,
-            providerCuit: providerCuit ? providerCuit.replace(/\D/g, '') : null,
-            providerName: classified.providerName,
-            voucherType,
-            voucherNumber,
-            month: defaultMonth,
-            amount: totalAmount,
-          });
         }
+      } else if (totalAmount > 0) {
+        generalDeductions.push({
+          rawTipo: classified.rawTipo,
+          deductionType: classified.deductionType,
+          providerCuit: providerCuit ? providerCuit.replace(/\D/g, '') : null,
+          providerName: classified.providerName,
+          voucherType,
+          voucherNumber,
+          month: defaultMonth,
+          amount: totalAmount,
+        });
       }
     }
 
     // 3. Otros Empleadores (Pluriempleo)
     const otherIncomes = [];
-    const otrosBlock = getTagValue(presXml, 'otrosEmpleadores') || getTagValue(presXml, 'pluriempleo');
-    if (otrosBlock) {
-      const empItems = getTagBlocks(otrosBlock, 'empleador').concat(getTagBlocks(otrosBlock, 'empresa'));
-      for (const eBlock of empItems) {
-        const eXml = eBlock.innerXml;
-        const employerCuit = getTagValue(eXml, 'cuit');
-        const employerName = getTagValue(eXml, 'denominacion') || getTagValue(eXml, 'razonSocial') || 'Otro Empleador';
-        const ingresosBlock = getTagValue(eXml, 'ingresos') || eXml;
-        const ingresos = getTagBlocks(ingresosBlock, 'ingreso');
+    const otrosParent = getNode(presNode, 'otrosEmpleadores', 'pluriempleo');
+    if (otrosParent) {
+      const empItems = [
+        ...asArray(getNode(otrosParent, 'empleador')),
+        ...asArray(getNode(otrosParent, 'empresa')),
+      ];
+      for (const eNode of empItems) {
+        const employerCuit = getField(eNode, 'cuit');
+        const employerName = getField(eNode, 'denominacion', 'razonSocial') || 'Otro Empleador';
+        const ingresosParent = getNode(eNode, 'ingresos') || eNode;
+        const ingresos = asArray(getNode(ingresosParent, 'ingreso'));
 
         if (ingresos.length > 0) {
-          for (const iBlock of ingresos) {
-            const iXml = iBlock.innerXml;
-            const m = parseInt(getTagValue(iXml, 'mes') || '1', 10);
-            const gross = parseFloat((getTagValue(iXml, 'gananciaBruta') || getTagValue(iXml, 'bruto') || '0').replace(',', '.'));
-            const sac = parseFloat((getTagValue(iXml, 'sac') || '0').replace(',', '.'));
-            const pension = parseFloat((getTagValue(iXml, 'jubilacion') || '0').replace(',', '.'));
-            const os = parseFloat((getTagValue(iXml, 'obraSocial') || '0').replace(',', '.'));
-            const union = parseFloat((getTagValue(iXml, 'cuotaSindical') || '0').replace(',', '.'));
-            const withheld = parseFloat((getTagValue(iXml, 'retencionGanancias') || getTagValue(iXml, 'retencion') || '0').replace(',', '.'));
+          for (const iNode of ingresos) {
+            const m = parseInt(getField(iNode, 'mes') || '1', 10);
+            const gross = parseNumberEs(getField(iNode, 'gananciaBruta', 'bruto'), 0);
+            const sac = parseNumberEs(getField(iNode, 'sac'), 0);
+            const pension = parseNumberEs(getField(iNode, 'jubilacion'), 0);
+            const os = parseNumberEs(getField(iNode, 'obraSocial'), 0);
+            const union = parseNumberEs(getField(iNode, 'cuotaSindical'), 0);
+            const withheld = parseNumberEs(getField(iNode, 'retencionGanancias', 'retencion'), 0);
 
             otherIncomes.push({
               employerCuit: employerCuit ? employerCuit.replace(/\D/g, '') : null,
@@ -521,29 +539,9 @@ export function parseSiradigXml(xmlContent) {
             });
           }
         } else {
-          const gross = parseFloat(
-            (
-              getTagValue(eXml, 'gananciaBruta') ||
-              getTagValue(eXml, 'bruto') ||
-              getTagValue(eXml, 'ingresosBrutos') ||
-              '0'
-            ).replace(',', '.')
-          );
-          const withheld = parseFloat(
-            (
-              getTagValue(eXml, 'retencionGanancias') ||
-              getTagValue(eXml, 'retGanancias') ||
-              getTagValue(eXml, 'retencion') ||
-              '0'
-            ).replace(',', '.')
-          );
-          const m = parseInt(
-            getTagValue(eXml, 'mes') ||
-              getTagValue(eXml, 'mesHasta') ||
-              getTagValue(eXml, 'mesDesde') ||
-              '10',
-            10
-          );
+          const gross = parseNumberEs(getField(eNode, 'gananciaBruta', 'bruto', 'ingresosBrutos'), 0);
+          const withheld = parseNumberEs(getField(eNode, 'retencionGanancias', 'retGanancias', 'retencion'), 0);
+          const m = parseInt(getField(eNode, 'mes', 'mesHasta', 'mesDesde') || '10', 10);
           if (gross > 0) {
             otherIncomes.push({
               employerCuit: employerCuit ? employerCuit.replace(/\D/g, '') : null,
@@ -562,16 +560,18 @@ export function parseSiradigXml(xmlContent) {
 
     // 4. Pagos a Cuenta
     const paymentsOnAccount = [];
-    const pagosBlock = getTagValue(presXml, 'pagosACuenta') || getTagValue(presXml, 'retenciones');
-    if (pagosBlock) {
-      const pagoItems = getTagBlocks(pagosBlock, 'pagoACuenta').concat(getTagBlocks(pagosBlock, 'retencion'));
-      for (const pBlock of pagoItems) {
-        const pXml = pBlock.innerXml;
-        const paymentType = getTagValue(pXml, 'tipo') || 'PERCEPCION_DIVISAS';
-        const cuitAgent = getTagValue(pXml, 'cuitAgente') || getTagValue(pXml, 'cuit');
-        const agentName = getTagValue(pXml, 'denominacionAgente') || getTagValue(pXml, 'agente');
-        const month = parseInt(getTagValue(pXml, 'mes') || '1', 10);
-        const amount = parseFloat((getTagValue(pXml, 'monto') || getTagValue(pXml, 'importe') || '0').replace(',', '.'));
+    const pagosParent = getNode(presNode, 'pagosACuenta', 'retenciones');
+    if (pagosParent) {
+      const pagoItems = [
+        ...asArray(getNode(pagosParent, 'pagoACuenta')),
+        ...asArray(getNode(pagosParent, 'retencion')),
+      ];
+      for (const pNode of pagoItems) {
+        const paymentType = getField(pNode, 'tipo') || 'PERCEPCION_DIVISAS';
+        const cuitAgent = getField(pNode, 'cuitAgente', 'cuit');
+        const agentName = getField(pNode, 'denominacionAgente', 'agente');
+        const month = parseInt(getField(pNode, 'mes') || '1', 10);
+        const amount = parseNumberEs(getField(pNode, 'monto', 'importe'), 0);
 
         if (amount > 0) {
           paymentsOnAccount.push({
@@ -622,23 +622,21 @@ export async function previewSiradigPresentation(tenantPrisma, { xmlContent, fil
   let matchedEmployees = 0;
   const notFoundCuils = [];
 
+  const uniqueCuils = [...new Set(presentations.map((p) => p.cleanCuil).filter(Boolean))];
+  const employees = uniqueCuils.length > 0
+    ? await tenantPrisma.employee.findMany({
+        where: { cuil: { in: uniqueCuils }, deletedAt: null },
+        include: { relatives: { where: { deletedAt: null } } },
+      })
+    : [];
+  const empByCuil = new Map(employees.map((e) => [e.cuil, e]));
+
   for (const pres of presentations) {
     totalDeductions += pres.generalDeductions.length;
     totalOtherIncomes += pres.otherIncomes.length;
     totalFamilyCharges += pres.familyCharges.length;
 
-    const employee = await tenantPrisma.employee.findFirst({
-      where: {
-        cuil: pres.cleanCuil,
-        deletedAt: null,
-      },
-      include: {
-        relatives: {
-          where: { deletedAt: null },
-        },
-      },
-    });
-
+    const employee = empByCuil.get(pres.cleanCuil);
     if (!employee) {
       notFoundCuils.push(pres.cleanCuil);
       continue;
@@ -646,7 +644,6 @@ export async function previewSiradigPresentation(tenantPrisma, { xmlContent, fil
 
     matchedEmployees++;
 
-    // Verificar cargas familiares contra los familiares ya registrados en el legajo
     for (const fc of pres.familyCharges) {
       const cleanDoc = (fc.documentNumber || '').replace(/\D/g, '');
       const exists = employee.relatives.some((r) => {
@@ -683,9 +680,7 @@ export async function previewSiradigPresentation(tenantPrisma, { xmlContent, fil
 }
 
 /**
- * Importa y almacena en la base de datos las presentaciones de SiRADIG F. 572 Web.
- * Si incorporateToPersonnel es true, crea los familiares no registrados en employee_relatives.
- * Si es false, crea la deducción familiar exclusivamente en employee_income_tax_deductions para el año fiscal.
+ * Importa y almacena en la base de datos las presentaciones de SiRADIG F. 572 Web dentro de $transaction batch.
  */
 export async function importSiradigPresentation(
   tenantPrisma,
@@ -699,7 +694,7 @@ export async function importSiradigPresentation(
     throw new Error('No se encontraron presentaciones de empleados válidas en el archivo XML provisto');
   }
 
-  const fiscalYear = presentations[0].fiscalYear;
+  const defaultFiscalYear = presentations[0].fiscalYear;
   const siradigImportId = crypto.randomUUID();
 
   let processedCount = 0;
@@ -711,22 +706,29 @@ export async function importSiradigPresentation(
   let fiscalOnlyRelativesCount = 0;
   const notFoundCuils = [];
 
-  // Precargar o verificar parentescos en la BD
-  let kinships = await tenantPrisma.kinship.findMany({ where: { deletedAt: null } });
+  const uniqueCuils = [...new Set(presentations.map((p) => p.cleanCuil).filter(Boolean))];
+  const [kinships, employees] = await Promise.all([
+    tenantPrisma.kinship.findMany({ where: { deletedAt: null } }),
+    uniqueCuils.length > 0
+      ? tenantPrisma.employee.findMany({
+          where: { cuil: { in: uniqueCuils }, deletedAt: null },
+          include: { relatives: { where: { deletedAt: null } } },
+        })
+      : [],
+  ]);
+  const empByCuil = new Map(employees.map((e) => [e.cuil, e]));
+
+  const cleanupPairsByYear = new Map();
+  const relativeUpdates = [];
+  const newKinships = [];
+  const relativesToCreate = [];
+  const deductionsToCreate = [];
+  const otherIncomesToCreate = [];
+  const paymentsToCreate = [];
 
   for (const pres of presentations) {
-    // Buscar empleado por CUIL
-    const employee = await tenantPrisma.employee.findFirst({
-      where: {
-        cuil: pres.cleanCuil,
-        deletedAt: null,
-      },
-      include: {
-        relatives: {
-          where: { deletedAt: null },
-        },
-      },
-    });
+    const presYear = pres.fiscalYear || defaultFiscalYear;
+    const employee = empByCuil.get(pres.cleanCuil);
 
     if (!employee) {
       notFoundCuils.push(pres.cleanCuil);
@@ -734,38 +736,14 @@ export async function importSiradigPresentation(
     }
 
     processedCount++;
-
-    // Limpiar registros previos originados en SiRADIG para este empleado y año fiscal
-    await tenantPrisma.employeeIncomeTaxDeduction.deleteMany({
-      where: {
-        employeeId: employee.id,
-        fiscalYear,
-        source: 'SIRADIG',
-      },
-    });
-
-    await tenantPrisma.employeeOtherIncome.deleteMany({
-      where: {
-        employeeId: employee.id,
-        fiscalYear,
-        source: 'SIRADIG',
-      },
-    });
-
-    await tenantPrisma.employeeIncomeTaxPaymentOnAccount.deleteMany({
-      where: {
-        employeeId: employee.id,
-        fiscalYear,
-        source: 'SIRADIG',
-      },
-    });
+    if (!cleanupPairsByYear.has(presYear)) cleanupPairsByYear.set(presYear, new Set());
+    cleanupPairsByYear.get(presYear).add(employee.id);
 
     // 1. Procesar Cargas de Familia
     for (const fc of pres.familyCharges) {
       familyChargesCount++;
       const cleanDoc = (fc.documentNumber || '').replace(/\D/g, '');
 
-      // Verificar si ya existe en familiares de personal
       const existingRelative = employee.relatives.find((r) => {
         const rDoc = (r.documentNumber || '').replace(/\D/g, '');
         const rCuil = (r.cuil || '').replace(/\D/g, '');
@@ -773,9 +751,8 @@ export async function importSiradigPresentation(
       });
 
       if (existingRelative) {
-        // Actualizar deducción fiscal en el familiar existente
-        await tenantPrisma.employeeRelative.update({
-          where: { id: existingRelative.id },
+        relativeUpdates.push({
+          id: existingRelative.id,
           data: {
             appliesIncomeTax: true,
             incomeTaxDeductionType: fc.deductionType,
@@ -785,86 +762,76 @@ export async function importSiradigPresentation(
             isDisability: fc.isDisability,
           },
         });
-      } else {
-        // Persona no registrada previamente como familiar
-        if (incorporateToPersonnel) {
-          // Opción SÍ: Dar de alta formalmente en la nómina de familiares de Personal
-          let targetKinship = kinships.find((k) => {
-            if (fc.deductionType === 'SPOUSE') {
-              return k.code === 'CONYUGE' || k.code === 'CONVIVIENTE' || /c[oó]nyuge|conviv/i.test(k.name);
-            }
-            if (fc.deductionType === 'DISABLED_CHILD') {
-              return k.code === 'HIJO_INCAPACITADO' || /incapac/i.test(k.name);
-            }
-            return k.code === 'HIJO_MENOR_21' || k.code === 'HIJO' || /hijo/i.test(k.name);
-          });
-
-          if (!targetKinship) {
-            targetKinship = await tenantPrisma.kinship.create({
-              data: {
-                id: crypto.randomUUID(),
-                code: fc.deductionType === 'SPOUSE' ? 'CONYUGE' : 'HIJO_MENOR_21',
-                name: fc.deductionType === 'SPOUSE' ? 'Cónyuge' : 'Hijo/a menor de 21 años',
-              },
-            });
-            kinships.push(targetKinship);
+      } else if (incorporateToPersonnel) {
+        let targetKinship = kinships.find((k) => {
+          if (fc.deductionType === 'SPOUSE') {
+            return k.code === 'CONYUGE' || k.code === 'CONVIVIENTE' || /c[oó]nyuge|conviv/i.test(k.name);
           }
+          if (fc.deductionType === 'DISABLED_CHILD') {
+            return k.code === 'HIJO_INCAPACITADO' || /incapac/i.test(k.name);
+          }
+          return k.code === 'HIJO_MENOR_21' || k.code === 'HIJO' || /hijo/i.test(k.name);
+        });
 
-          await tenantPrisma.employeeRelative.create({
-            data: {
-              id: crypto.randomUUID(),
-              employeeId: employee.id,
-              kinshipId: targetKinship.id,
-              lastName: fc.lastName || employee.lastName,
-              firstName: fc.firstName || 'Familiar',
-              documentType: 'DNI',
-              documentNumber: cleanDoc || '0',
-              cuil: cleanDoc.length === 11 ? cleanDoc : null,
-              birthDate: fc.birthDate || new Date(fiscalYear - 10, 0, 1),
-              isAdherent: false,
-              appliesIncomeTax: true,
-              incomeTaxDeductionType: fc.deductionType,
-              deductionPercentage: fc.deductionPercentage,
-              isDisability: fc.isDisability,
-              hasNoIncomeOrBelowMni: true,
-              validFromMonth: fc.fromMonth,
-              validToMonth: fc.toMonth,
-            },
-          });
-          incorporatedRelativesCount++;
-        } else {
-          // Opción NO: Incorporar la deducción fiscal para el año pero NO agregarla como familiar en Personal
-          await tenantPrisma.employeeIncomeTaxDeduction.create({
-            data: {
-              id: crypto.randomUUID(),
-              employeeId: employee.id,
-              fiscalYear,
-              deductionType: `CARGA_FAMILIA_${fc.deductionType}`,
-              providerName: `${fc.lastName}, ${fc.firstName} (Carga SiRADIG F.572)`.trim(),
-              voucherNumber: cleanDoc || null,
-              month: fc.toMonth || 12,
-              amount: 0,
-              source: 'SIRADIG',
-              siradigPresentationId: pres.nroPresentacion || siradigImportId,
-              notes: JSON.stringify({
-                documentNumber: cleanDoc,
-                firstName: fc.firstName,
-                lastName: fc.lastName,
-                birthDate: fc.birthDate ? fc.birthDate.toISOString() : null,
-                deductionPercentage: fc.deductionPercentage,
-                fromMonth: fc.fromMonth,
-                toMonth: fc.toMonth,
-                isDisability: fc.isDisability,
-                kinshipCode: fc.parentescoCode,
-              }),
-            },
-          });
-          fiscalOnlyRelativesCount++;
+        if (!targetKinship) {
+          targetKinship = {
+            id: crypto.randomUUID(),
+            code: fc.deductionType === 'SPOUSE' ? 'CONYUGE' : 'HIJO_MENOR_21',
+            name: fc.deductionType === 'SPOUSE' ? 'Cónyuge' : 'Hijo/a menor de 21 años',
+          };
+          kinships.push(targetKinship);
+          newKinships.push(targetKinship);
         }
+
+        relativesToCreate.push({
+          id: crypto.randomUUID(),
+          employeeId: employee.id,
+          kinshipId: targetKinship.id,
+          lastName: fc.lastName || employee.lastName,
+          firstName: fc.firstName || 'Familiar',
+          documentType: 'DNI',
+          documentNumber: cleanDoc || '0',
+          cuil: cleanDoc.length === 11 ? cleanDoc : null,
+          birthDate: fc.birthDate || new Date(presYear - 10, 0, 1),
+          isAdherent: false,
+          appliesIncomeTax: true,
+          incomeTaxDeductionType: fc.deductionType,
+          deductionPercentage: fc.deductionPercentage,
+          isDisability: fc.isDisability,
+          hasNoIncomeOrBelowMni: true,
+          validFromMonth: fc.fromMonth,
+          validToMonth: fc.toMonth,
+        });
+        incorporatedRelativesCount++;
+      } else {
+        deductionsToCreate.push({
+          id: crypto.randomUUID(),
+          employeeId: employee.id,
+          fiscalYear: presYear,
+          deductionType: `CARGA_FAMILIA_${fc.deductionType}`,
+          providerName: `${fc.lastName}, ${fc.firstName} (Carga SiRADIG F.572)`.trim(),
+          voucherNumber: cleanDoc || null,
+          month: fc.toMonth || 12,
+          amount: 0,
+          source: 'SIRADIG',
+          siradigPresentationId: pres.nroPresentacion || siradigImportId,
+          notes: JSON.stringify({
+            documentNumber: cleanDoc,
+            firstName: fc.firstName,
+            lastName: fc.lastName,
+            birthDate: fc.birthDate ? fc.birthDate.toISOString() : null,
+            deductionPercentage: fc.deductionPercentage,
+            fromMonth: fc.fromMonth,
+            toMonth: fc.toMonth,
+            isDisability: fc.isDisability,
+            kinshipCode: fc.parentescoCode,
+          }),
+        });
+        fiscalOnlyRelativesCount++;
       }
     }
 
-    // 2. Guardar Deducciones Generales correctamente discriminadas
+    // 2. Deducciones Generales
     for (const d of pres.generalDeductions) {
       let notes = d.rawTipo ? `Código original SiRADIG: ${d.rawTipo}` : null;
       if (d.deductionType === 'HONORARIOS_MEDICOS') {
@@ -873,93 +840,124 @@ export async function importSiradigPresentation(
         notes = notes ? `${notes} · ${noteText}` : noteText;
       }
 
-      await tenantPrisma.employeeIncomeTaxDeduction.create({
-        data: {
-          id: crypto.randomUUID(),
-          employeeId: employee.id,
-          fiscalYear,
-          deductionType: d.deductionType,
-          providerCuit: d.providerCuit,
-          providerName: d.providerName,
-          voucherType: d.voucherType,
-          voucherNumber: d.voucherNumber,
-          month: d.month,
-          amount: d.amount,
-          source: 'SIRADIG',
-          siradigPresentationId: pres.nroPresentacion || siradigImportId,
-          notes,
-        },
+      deductionsToCreate.push({
+        id: crypto.randomUUID(),
+        employeeId: employee.id,
+        fiscalYear: presYear,
+        deductionType: d.deductionType,
+        providerCuit: d.providerCuit,
+        providerName: d.providerName,
+        voucherType: d.voucherType,
+        voucherNumber: d.voucherNumber,
+        month: d.month,
+        amount: d.amount,
+        source: 'SIRADIG',
+        siradigPresentationId: pres.nroPresentacion || siradigImportId,
+        notes,
       });
       deductionsCount++;
     }
 
-    // 3. Guardar Otros Ingresos (Pluriempleo)
+    // 3. Otros Ingresos (Pluriempleo)
     for (const oi of pres.otherIncomes) {
-      await tenantPrisma.employeeOtherIncome.create({
-        data: {
-          id: crypto.randomUUID(),
-          employeeId: employee.id,
-          fiscalYear,
-          month: oi.month,
-          employerCuit: oi.employerCuit || '00000000000',
-          employerName: oi.employerName || 'Otro Empleador',
-          grossIncome: oi.grossIncome,
-          pensionContrib: oi.pensionContrib,
-          healthInsuranceContrib: oi.healthInsuranceContrib,
-          unionContrib: oi.unionContrib,
-          withheldTax: oi.withheldTax,
-          source: 'SIRADIG',
-        },
+      otherIncomesToCreate.push({
+        id: crypto.randomUUID(),
+        employeeId: employee.id,
+        fiscalYear: presYear,
+        month: oi.month,
+        employerCuit: oi.employerCuit || '00000000000',
+        employerName: oi.employerName || 'Otro Empleador',
+        grossIncome: oi.grossIncome,
+        pensionContrib: oi.pensionContrib,
+        healthInsuranceContrib: oi.healthInsuranceContrib,
+        unionContrib: oi.unionContrib,
+        withheldTax: oi.withheldTax,
+        source: 'SIRADIG',
       });
       otherIncomesCount++;
     }
 
-    // 4. Guardar Pagos a Cuenta
+    // 4. Pagos a Cuenta
     for (const p of pres.paymentsOnAccount) {
-      await tenantPrisma.employeeIncomeTaxPaymentOnAccount.create({
-        data: {
-          id: crypto.randomUUID(),
-          employeeId: employee.id,
-          fiscalYear,
-          paymentType: p.paymentType,
-          cuitAgent: p.cuitAgent,
-          agentName: p.agentName,
-          month: p.month,
-          amount: p.amount,
-          source: 'SIRADIG',
-        },
+      paymentsToCreate.push({
+        id: crypto.randomUUID(),
+        employeeId: employee.id,
+        fiscalYear: presYear,
+        paymentType: p.paymentType,
+        cuitAgent: p.cuitAgent,
+        agentName: p.agentName,
+        month: p.month,
+        amount: p.amount,
+        source: 'SIRADIG',
       });
       paymentsCount++;
     }
   }
 
-  // Registrar auditoría de importación
-  const importRecord = await tenantPrisma.siradigImport.create({
-    data: {
-      id: siradigImportId,
-      fiscalYear,
-      filename: filename || `siradig_${fiscalYear}.xml`,
-      presentationDate: new Date(),
-      totalRecords: presentations.length,
-      processedEmployees: processedCount,
-      status: 'PROCESSED',
-      summary: {
-        totalPresentations: presentations.length,
-        processedEmployees: processedCount,
-        deductionsCount,
-        otherIncomesCount,
-        paymentsCount,
-        familyChargesCount,
-        incorporatedRelativesCount,
-        fiscalOnlyRelativesCount,
-        notFoundCuils,
-      },
+  const importRecord = await tenantPrisma.$transaction(
+    async (tx) => {
+      for (const [fy, empSet] of cleanupPairsByYear.entries()) {
+        const empIds = [...empSet];
+        if (empIds.length === 0) continue;
+        await tx.employeeIncomeTaxDeduction.deleteMany({
+          where: { employeeId: { in: empIds }, fiscalYear: fy, source: 'SIRADIG' },
+        });
+        await tx.employeeOtherIncome.deleteMany({
+          where: { employeeId: { in: empIds }, fiscalYear: fy, source: 'SIRADIG' },
+        });
+        await tx.employeeIncomeTaxPaymentOnAccount.deleteMany({
+          where: { employeeId: { in: empIds }, fiscalYear: fy, source: 'SIRADIG' },
+        });
+      }
+
+      if (newKinships.length > 0) {
+        await tx.kinship.createMany({ data: newKinships, skipDuplicates: true });
+      }
+      for (const upd of relativeUpdates) {
+        await tx.employeeRelative.update({ where: { id: upd.id }, data: upd.data });
+      }
+      for (let i = 0; i < relativesToCreate.length; i += 500) {
+        await tx.employeeRelative.createMany({ data: relativesToCreate.slice(i, i + 500) });
+      }
+      for (let i = 0; i < deductionsToCreate.length; i += 500) {
+        await tx.employeeIncomeTaxDeduction.createMany({ data: deductionsToCreate.slice(i, i + 500) });
+      }
+      for (let i = 0; i < otherIncomesToCreate.length; i += 500) {
+        await tx.employeeOtherIncome.createMany({ data: otherIncomesToCreate.slice(i, i + 500) });
+      }
+      for (let i = 0; i < paymentsToCreate.length; i += 500) {
+        await tx.employeeIncomeTaxPaymentOnAccount.createMany({ data: paymentsToCreate.slice(i, i + 500) });
+      }
+
+      return tx.siradigImport.create({
+        data: {
+          id: siradigImportId,
+          fiscalYear: defaultFiscalYear,
+          filename: filename || `siradig_${defaultFiscalYear}.xml`,
+          presentationDate: new Date(),
+          totalRecords: presentations.length,
+          processedEmployees: processedCount,
+          status: 'PROCESSED',
+          summary: {
+            totalPresentations: presentations.length,
+            processedEmployees: processedCount,
+            deductionsCount,
+            otherIncomesCount,
+            paymentsCount,
+            familyChargesCount,
+            incorporatedRelativesCount,
+            fiscalOnlyRelativesCount,
+            notFoundCuils,
+          },
+        },
+      });
     },
-  });
+    { timeout: 60000 }
+  );
 
   return {
     importId: importRecord.id,
-    fiscalYear,
+    fiscalYear: defaultFiscalYear,
     totalPresentations: presentations.length,
     processedEmployees: processedCount,
     deductionsCount,

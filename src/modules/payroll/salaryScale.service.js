@@ -10,6 +10,7 @@ import {
   resolveSalaryScaleAmountForPeriod,
 } from './payroll.calculator.js';
 import { recordBulkScaleCareerEvents } from '../employees/services/employeeCareerHistory.service.js';
+import { normalizeUtcNoonDate } from '../../utils/dateFormat.js';
 
 /**
  * Determina el período de referencia vigente:
@@ -393,14 +394,23 @@ function buildSalaryScaleWhere({ search, cctCode, isInternOnly, isDirectorOnly, 
   return where;
 }
 
+export async function syncSalaryScalesForActivePeriod(
+  tenantPrisma,
+  { year, month, actor = null } = {}
+) {
+  return validateAndSyncSalaryScalesForPeriod(tenantPrisma, {
+    year,
+    month,
+    requireExplicitPeriodMatch: false,
+    actor,
+  });
+}
+
 /**
- * Lista las nóminas / escalas salariales activas con conteo de colaboradores asignados.
+ * Lista las nóminas / escalas salariales activas con conteo de colaboradores asignados (solo lectura).
  */
 export async function listSalaryScales(tenantPrisma, { search, cctCode, isInternOnly, isDirectorOnly } = {}) {
   await ensureTenantPersonnelSchema(tenantPrisma);
-
-  // Sincronizar en BD cualquier desfasaje respecto al período fiscal abierto (o fecha actual)
-  await validateAndSyncSalaryScalesForPeriod(tenantPrisma, { requireExplicitPeriodMatch: false });
 
   const where = buildSalaryScaleWhere({ search, cctCode, isInternOnly, isDirectorOnly });
 
@@ -808,8 +818,10 @@ function normalizeMassIncreasePeriods(options = {}) {
 }
 
 function parseLocalDateNoon(isoDateStr) {
+  const normalized = normalizeUtcNoonDate(isoDateStr);
+  if (normalized) return normalized;
   const [y, m, d] = String(isoDateStr).slice(0, 10).split('-').map(Number);
-  return new Date(y, (m || 1) - 1, d || 1, 12, 0, 0, 0);
+  return new Date(Date.UTC(y || 1970, (m || 1) - 1, d || 1, 12, 0, 0, 0));
 }
 
 /**
@@ -959,7 +971,7 @@ export async function applyMassScaleIncrease(tenantPrisma, options, actor = null
   const batchId = crypto.randomUUID();
   const scaleIdsList = scales.map((s) => s.id);
   const employeesBefore = await tenantPrisma.employee.findMany({
-    where: { salaryScaleId: { in: scaleIdsList }, deletedAt: null },
+    where: { salaryScaleId: { in: scaleIdsList }, deletedAt: null, status: { not: 'INACTIVE' } },
     select: {
       id: true,
       departmentId: true,
@@ -1043,8 +1055,8 @@ export async function applyMassScaleIncrease(tenantPrisma, options, actor = null
     for (const pv of periodValues) {
       const fromDate = parseLocalDateNoon(pv.validFrom);
       const toDate = parseLocalDateNoon(pv.validTo);
-      const startWindow = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate(), 0, 0, 0, 0);
-      const endWindow = new Date(toDate.getFullYear(), toDate.getMonth(), toDate.getDate(), 23, 59, 59, 999);
+      const startWindow = new Date(Date.UTC(fromDate.getUTCFullYear(), fromDate.getUTCMonth(), fromDate.getUTCDate(), 0, 0, 0, 0));
+      const endWindow = new Date(Date.UTC(toDate.getUTCFullYear(), toDate.getUTCMonth(), toDate.getUTCDate(), 23, 59, 59, 999));
 
       scalePeriodOps.push({
         deleteWhere: {
@@ -1084,7 +1096,7 @@ export async function applyMassScaleIncrease(tenantPrisma, options, actor = null
         data: { amount: upd.nominalTargetAmount },
       });
       await tx.employee.updateMany({
-        where: { salaryScaleId: upd.scaleId, deletedAt: null },
+        where: { salaryScaleId: upd.scaleId, deletedAt: null, status: { not: 'INACTIVE' } },
         data: { basicSalary: upd.nominalTargetAmount },
       });
     }

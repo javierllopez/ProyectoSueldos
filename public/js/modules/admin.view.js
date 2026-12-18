@@ -1,10 +1,10 @@
-import { apiRequest, storage, showToast } from '../api.js?v=2.1';
+import { apiRequest, storage, showToast } from '../api.js?v=2.2';
 import {
   isValidCuit,
   formatCuit,
   escapeHtml,
   getBootstrapModal,
-} from '../utils/helpers.js';
+} from '../utils/helpers.js?v=helpers-2.1';
 
 class AdminMethods {
   renderDashboard() {
@@ -1196,7 +1196,7 @@ class AdminMethods {
     const datalist = document.getElementById('clae-suggestions');
     if (!datalist || !this.claeActivities) return;
     datalist.innerHTML = this.claeActivities
-      .map((a) => `<option value="${a.code} - ${a.description}">[${a.code}] ${a.description}</option>`)
+      .map((a) => `<option value="${escapeHtml(a.code)} - ${escapeHtml(a.description)}">[${escapeHtml(a.code)}] ${escapeHtml(a.description)}</option>`)
       .join('');
   }
 

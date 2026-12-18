@@ -163,11 +163,15 @@ export async function createRelative(tenantPrisma, employeeId, data) {
 /**
  * Modifica los datos de un familiar de empleado.
  */
-export async function updateRelative(tenantPrisma, relativeId, data) {
+export async function updateRelative(tenantPrisma, relativeId, data, employeeId = null) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
   const existing = await tenantPrisma.employeeRelative.findFirst({
-    where: { id: relativeId, deletedAt: null },
+    where: {
+      id: relativeId,
+      ...(employeeId ? { employeeId } : {}),
+      deletedAt: null,
+    },
     include: { kinship: true },
   });
   if (!existing) {
@@ -237,11 +241,15 @@ export async function updateRelative(tenantPrisma, relativeId, data) {
 /**
  * Da de baja lógica a un familiar de un empleado.
  */
-export async function deleteRelative(tenantPrisma, relativeId) {
+export async function deleteRelative(tenantPrisma, relativeId, employeeId = null) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
   const existing = await tenantPrisma.employeeRelative.findFirst({
-    where: { id: relativeId, deletedAt: null },
+    where: {
+      id: relativeId,
+      ...(employeeId ? { employeeId } : {}),
+      deletedAt: null,
+    },
   });
   if (!existing) {
     const error = new Error('Familiar no encontrado');

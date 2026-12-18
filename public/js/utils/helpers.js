@@ -1,5 +1,4 @@
-// public/js/utils/helpers.js
-// Funciones de validación, formateo de CUIT/CBU/Horas, utilidades DOM y TomSelect
+import { escapeHtml } from './sanitize.js?v=sanitize-1.0';
 
 // CUIT/CUIL validator (Algoritmo Módulo 11 oficial de AFIP/ARCA/ANSES)
 const VALID_CUIT_PREFIXES = new Set(['20', '23', '24', '25', '26', '27', '30', '33', '34']);
@@ -25,7 +24,7 @@ function isValidCuit(cuit) {
 function formatCuit(cuit) {
   if (!cuit) return '-';
   const clean = String(cuit).replace(/\D/g, '');
-  if (clean.length !== 11) return cuit;
+  if (clean.length !== 11) return escapeHtml(cuit);
   return `${clean.slice(0, 2)}-${clean.slice(2, 10)}-${clean.slice(10)}`;
 }
 
@@ -341,23 +340,46 @@ function formatCurrency(val) {
 }
 if (typeof window !== 'undefined') window.formatCurrency = formatCurrency;
 
-// Sanitizador seguro para interpolación en templates HTML
-function escapeHtml(str) {
-  if (str === null || str === undefined) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
-
 // Helper universal para modales (compatible con Tabler y Bootstrap)
 function getBootstrapModal(element) {
   if (!element) return null;
   const ModalClass = window.bootstrap?.Modal || window.tabler?.Modal || window.tabler?.bootstrap?.Modal;
   if (!ModalClass) return null;
   return ModalClass.getOrCreateInstance ? ModalClass.getOrCreateInstance(element) : new ModalClass(element);
+}
+
+function getBootstrapTab(element) {
+  if (!element) return null;
+  const TabClass = window.bootstrap?.Tab || window.tabler?.Tab || window.tabler?.bootstrap?.Tab;
+  if (!TabClass) return null;
+  return TabClass.getOrCreateInstance ? TabClass.getOrCreateInstance(element) : new TabClass(element);
+}
+
+const _submitLockElements = new WeakSet();
+async function withSubmitLock(buttonEl, asyncFn, { loadingHtml = null } = {}) {
+  if (buttonEl && _submitLockElements.has(buttonEl)) {
+    return;
+  }
+  const prevDisabled = buttonEl ? buttonEl.disabled : false;
+  const prevHtml = buttonEl ? buttonEl.innerHTML : null;
+  if (buttonEl) {
+    _submitLockElements.add(buttonEl);
+    buttonEl.disabled = true;
+    if (loadingHtml) {
+      buttonEl.innerHTML = loadingHtml;
+    }
+  }
+  try {
+    return await asyncFn();
+  } finally {
+    if (buttonEl) {
+      _submitLockElements.delete(buttonEl);
+      buttonEl.disabled = prevDisabled;
+      if (loadingHtml && prevHtml !== null) {
+        buttonEl.innerHTML = prevHtml;
+      }
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -843,6 +865,8 @@ export {
   formatCurrency,
   escapeHtml,
   getBootstrapModal,
+  getBootstrapTab,
+  withSubmitLock,
   isValidTimeFormat,
   hoursToDecimal,
   decimalToHours,

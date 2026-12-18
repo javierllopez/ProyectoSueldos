@@ -4,6 +4,7 @@ import tenantConnectionManager from '../services/tenantConnectionManager.js';
 const companyCache = new Map();
 const accessCache = new Map();
 const CACHE_TTL_MS = 30 * 1000;
+const MAX_CACHE_ENTRIES = 500;
 
 function getCached(map, key) {
   const entry = map.get(key);
@@ -16,7 +17,30 @@ function getCached(map, key) {
 }
 
 function setCached(map, key, data) {
+  if (map.size >= MAX_CACHE_ENTRIES && !map.has(key)) {
+    const oldestKey = map.keys().next().value;
+    if (oldestKey !== undefined) map.delete(oldestKey);
+  }
   map.set(key, { data, expiresAt: Date.now() + CACHE_TTL_MS });
+}
+
+setInterval(() => {
+  const now = Date.now();
+  for (const map of [companyCache, accessCache]) {
+    for (const [key, entry] of map.entries()) {
+      if (now > entry.expiresAt) map.delete(key);
+    }
+  }
+}, 60 * 1000).unref();
+
+export function invalidateUserTenantCache(userId) {
+  if (!userId) return;
+  const prefix = `${userId}:`;
+  for (const key of accessCache.keys()) {
+    if (key.startsWith(prefix)) {
+      accessCache.delete(key);
+    }
+  }
 }
 
 export function invalidateTenantCache(companyId = null) {
@@ -39,6 +63,10 @@ export function invalidateTenantCache(companyId = null) {
  */
 export async function resolveTenant(req, res, next) {
   try {
+    if (req.tenantPrisma && req.company) {
+      return next();
+    }
+
     const companyId = req.headers['x-company-id'] || req.params.companyId;
 
     if (!companyId) {

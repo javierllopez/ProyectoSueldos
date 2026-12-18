@@ -30,3 +30,12 @@ export async function comparePassword(password, hash) {
 export function generateRandomToken(bytes = 32) {
   return crypto.randomBytes(bytes).toString('hex');
 }
+
+/**
+ * Genera el hash SHA-256 determinístico de un token opaco para almacenamiento seguro en BD.
+ * @param {string} rawToken - Token en texto plano.
+ * @returns {string} Hash hexadecimal SHA-256.
+ */
+export function hashToken(rawToken) {
+  return crypto.createHash('sha256').update(String(rawToken || '')).digest('hex');
+}

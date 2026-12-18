@@ -749,7 +749,7 @@ export async function updateConcept(tenantPrisma, conceptId, data) {
   const concept = await tenantPrisma.concept.findUnique({
     where: { id: conceptId },
   });
-  if (!concept) {
+  if (!concept || concept.deletedAt) {
     const err = new Error('El concepto solicitado no existe');
     err.status = 404;
     throw err;
@@ -913,9 +913,61 @@ export async function deleteConcept(tenantPrisma, conceptId) {
   const concept = await tenantPrisma.concept.findUnique({
     where: { id: conceptId },
   });
-  if (!concept) {
+  if (!concept || concept.deletedAt) {
     const err = new Error('El concepto solicitado no existe');
     err.status = 404;
+    throw err;
+  }
+
+  const [assignedCount, embargoCount, formulaRefs] = await Promise.all([
+    tenantPrisma.employeeConcept.count({
+      where: {
+        conceptId,
+        employee: { deletedAt: null },
+      },
+    }),
+    tenantPrisma.employeeEmbargoConcept?.count
+      ? tenantPrisma.employeeEmbargoConcept.count({
+          where: {
+            conceptId,
+            embargo: { status: 'ACTIVE' },
+          },
+        })
+      : Promise.resolve(0),
+    tenantPrisma.concept.findMany({
+      where: {
+        deletedAt: null,
+        id: { not: conceptId },
+        calculationType: 'FORMULA',
+        formula: { contains: `[${concept.code}]` },
+      },
+      select: { code: true, name: true },
+      take: 5,
+    }),
+  ]);
+
+  if (assignedCount > 0) {
+    const err = new Error(
+      `No se puede eliminar el concepto "${concept.code}" porque está asignado a ${assignedCount} colaborador(es) activo(s). Desasignalo primero.`
+    );
+    err.status = 409;
+    throw err;
+  }
+
+  if (embargoCount > 0) {
+    const err = new Error(
+      `No se puede eliminar el concepto "${concept.code}" porque está vinculado a ${embargoCount} embargo(s) judicial(es) activo(s).`
+    );
+    err.status = 409;
+    throw err;
+  }
+
+  if (formulaRefs.length > 0) {
+    const refsStr = formulaRefs.map((c) => `${c.code} (${c.name})`).join(', ');
+    const err = new Error(
+      `No se puede eliminar el concepto "${concept.code}" porque está referenciado en la fórmula de: ${refsStr}.`
+    );
+    err.status = 409;
     throw err;
   }
 
@@ -1026,8 +1078,12 @@ export async function createPayrollMatrix(tenantPrisma, data) {
     where: { code },
   });
 
-  if (existing && !existing.deletedAt) {
-    const err = new Error(`Ya existe una matriz con el código "${code}"`);
+  if (existing) {
+    const err = new Error(
+      existing.deletedAt
+        ? `El código de matriz "${code}" perteneció a una matriz eliminada. Elegí otro código único.`
+        : `Ya existe una matriz con el código "${code}"`
+    );
     err.status = 409;
     throw err;
   }
@@ -1226,8 +1282,12 @@ export async function updatePayrollFixedValue(tenantPrisma, id, data) {
       const codeConflict = await tenantPrisma.payrollFixedValue.findUnique({
         where: { code: newCode },
       });
-      if (codeConflict && codeConflict.id !== id && !codeConflict.deletedAt) {
-        const err = new Error(`Ya existe otro valor fijo con el código "${newCode}"`);
+      if (codeConflict && codeConflict.id !== id) {
+        const err = new Error(
+          codeConflict.deletedAt
+            ? `El código "${newCode}" pertenece a un valor fijo eliminado y no puede reutilizarse.`
+            : `Ya existe otro valor fijo con el código "${newCode}"`
+        );
         err.status = 409;
         throw err;
       }

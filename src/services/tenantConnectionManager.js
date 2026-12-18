@@ -35,31 +35,37 @@ class TenantConnectionManager {
   async getTenantClient(company) {
     const { dbName } = company;
 
-    // 1. Si ya existe en el pool, refrescar timestamp, incrementar uso y retornar
+    // 1. Si ya existe en el pool y no está en disposición, refrescar timestamp, incrementar uso y retornar
     if (this.pool.has(dbName)) {
       const entry = this.pool.get(dbName);
-      entry.lastAccessed = Date.now();
-      entry.inUseCount++;
-      return entry.client;
+      if (!entry.disposing) {
+        entry.lastAccessed = Date.now();
+        entry.inUseCount++;
+        return entry.client;
+      }
     }
 
     // 2. Si ya hay una inicialización en curso para este tenant (race condition), esperar la misma promesa
     if (this.pendingConnections.has(dbName)) {
-      const client = await this.pendingConnections.get(dbName);
+      try {
+        await this.pendingConnections.get(dbName);
+      } catch (_) {}
       const entry = this.pool.get(dbName);
-      if (entry) {
+      if (entry && !entry.disposing) {
         entry.lastAccessed = Date.now();
         entry.inUseCount++;
+        return entry.client;
       }
-      return client;
+      // Si fue desalojado o falló justo entre microtasks, reintentar flujo normal
+      return this.getTenantClient(company);
     }
 
     // 3. Crear promesa atómica de inicialización
     const connectionPromise = (async () => {
-      // Si el pool alcanzó el límite, desalojar el más antiguo que NO esté en uso
-      if (this.pool.size >= this.maxClients) {
+      // Evaluar capacidad total considerando conexiones en pool y en curso
+      if (this.pool.size + this.pendingConnections.size >= this.maxClients) {
         const evicted = await this.evictOldestIdle();
-        if (!evicted && this.pool.size >= this.maxClients) {
+        if (!evicted && this.pool.size + this.pendingConnections.size >= this.maxClients) {
           const busyError = new Error(
             'Capacidad máxima de conexiones multi-empresa alcanzada temporalmente. Reintente en unos segundos.'
           );
@@ -79,12 +85,18 @@ class TenantConnectionManager {
         log: env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
       });
 
-      await client.$connect();
+      try {
+        await client.$connect();
+      } catch (connErr) {
+        await client.$disconnect().catch(() => {});
+        throw connErr;
+      }
 
       this.pool.set(dbName, {
         client,
         lastAccessed: Date.now(),
         inUseCount: 1,
+        disposing: false,
       });
 
       return client;
@@ -109,6 +121,12 @@ class TenantConnectionManager {
       const entry = this.pool.get(dbName);
       entry.inUseCount = Math.max(0, entry.inUseCount - 1);
       entry.lastAccessed = Date.now();
+      if (entry.disposing && entry.inUseCount === 0) {
+        this.pool.delete(dbName);
+        entry.client.$disconnect().catch((err) => {
+          console.error(`Error al desconectar cliente tenant diferido para ${dbName}:`, err);
+        });
+      }
     }
   }
 
@@ -135,9 +153,17 @@ class TenantConnectionManager {
     const dbName = typeof dbNameOrCompany === 'string' ? dbNameOrCompany : dbNameOrCompany?.dbName;
     if (!dbName) return;
 
-    this.pendingConnections.delete(dbName);
+    const pending = this.pendingConnections.get(dbName);
+    if (pending) {
+      await pending.catch(() => null);
+    }
     const entry = this.pool.get(dbName);
     if (!entry) return;
+
+    if (entry.inUseCount > 0) {
+      entry.disposing = true;
+      return;
+    }
 
     this.pool.delete(dbName);
     try {

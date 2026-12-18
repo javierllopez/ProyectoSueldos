@@ -25,28 +25,43 @@ async function bootstrap() {
       console.log(`🌍 Entorno: ${env.NODE_ENV}`);
     });
 
-    // 3. Graceful shutdown
-    const shutdown = async (signal) => {
+    // 3. Graceful shutdown idempotente con cierre de keep-alive y timeout
+    let isShuttingDown = false;
+    const shutdown = async (signal, exitCode = 0) => {
+      if (isShuttingDown) return;
+      isShuttingDown = true;
       console.log(`\n🛑 Recibida señal ${signal}. Cerrando servidor limpiamente...`);
+
+      const forceTimer = setTimeout(() => {
+        console.error('⏱️ Timeout durante el cierre. Forzando terminación de conexiones...');
+        server.closeAllConnections?.();
+        process.exit(1);
+      }, 10000);
+      forceTimer.unref();
+
+      server.closeIdleConnections?.();
       server.close(async () => {
         try {
           await tenantConnectionManager.disconnectAll();
           await prisma.$disconnect();
+          clearTimeout(forceTimer);
           console.log('🔌 Conexiones de base de datos cerradas con éxito.');
-          process.exit(0);
+          process.exit(exitCode);
         } catch (err) {
+          clearTimeout(forceTimer);
           console.error('Error durante el cierre:', err);
           process.exit(1);
         }
       });
     };
 
-    process.on('SIGINT', () => shutdown('SIGINT'));
-    process.on('SIGTERM', () => shutdown('SIGTERM'));
+    process.on('SIGINT', () => shutdown('SIGINT', 0));
+    process.on('SIGTERM', () => shutdown('SIGTERM', 0));
 
     // 4. Manejadores globales para resiliencia del proceso Node.js
     process.on('unhandledRejection', (reason, promise) => {
       console.error('💥 Promesa rechazada no capturada (unhandledRejection):', promise, 'Motivo:', reason);
+      shutdown('unhandledRejection', 1);
     });
 
     process.on('uncaughtException', (error) => {

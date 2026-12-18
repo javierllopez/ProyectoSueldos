@@ -5,6 +5,19 @@ export async function list(req, res) {
   res.status(200).json({ data: result });
 }
 
+export async function sync(req, res) {
+  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  const result = await salaryScaleService.syncSalaryScalesForActivePeriod(req.tenantPrisma, {
+    year: req.body?.year,
+    month: req.body?.month,
+    actor,
+  });
+  res.status(200).json({
+    data: result,
+    message: 'Nóminas sincronizadas con el período vigente',
+  });
+}
+
 export async function getById(req, res) {
   const result = await salaryScaleService.getSalaryScaleById(req.tenantPrisma, req.params.id);
   res.status(200).json({ data: result });

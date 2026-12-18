@@ -9,8 +9,63 @@
  * - lsdExporter.service.js (exportación y validación mensual F.931)
  */
 
-export function round2(val) {
-  return Math.round((Number(val) || 0) * 100) / 100;
+import {
+  round2,
+  isInternWithOsEmployee,
+  isInternEmployee,
+  isDirectorEmployee,
+} from './payrollDomain.utils.js';
+
+export { round2 };
+
+export function computeMaxAllowedDetraction({
+  detractionBase = 7003.68,
+  isPartTime = false,
+  partTimePercentage = 100,
+  contractModality = '001',
+  workedDays = 30,
+  isVacationPeriod = false,
+  isRetroactivePeriod = false,
+  hasFullSac = false,
+  sacPropDays = 0,
+  bi2 = Infinity,
+  minFloor = 0,
+} = {}) {
+  if (isRetroactivePeriod || isInternEmployee(contractModality) || isDirectorEmployee(contractModality)) {
+    return 0;
+  }
+  const base = Number(detractionBase) || 7003.68;
+  const ptRatio = resolvePartTimeDetractionRatio({
+    isPartTime,
+    partTimePercentage,
+    contractModality,
+  });
+  const baseDetrFull = round2(base * ptRatio);
+  const days = Math.max(0, Math.round(Number(workedDays) || 0));
+
+  let ordinaryDetr = 0;
+  if (isVacationPeriod || days >= 30) {
+    ordinaryDetr = baseDetrFull;
+  } else if (days > 0) {
+    ordinaryDetr = round2(baseDetrFull * (days / 30));
+  }
+
+  const normalizedSacDays = hasFullSac ? 180 : Math.max(0, Math.min(180, Math.round(Number(sacPropDays) || 0)));
+  const sacDetr = hasFullSac
+    ? round2(baseDetrFull * 0.5)
+    : (normalizedSacDays > 0 ? round2(baseDetrFull * 0.5 * (normalizedSacDays / 180)) : 0);
+
+  let detraction = round2(ordinaryDetr + sacDetr);
+
+  if (bi2 !== undefined && bi2 !== null && bi2 !== Infinity) {
+    const bi2Val = Math.max(0, Number(bi2) || 0);
+    detraction = Math.min(detraction, bi2Val);
+    if (Number(minFloor) > 0) {
+      detraction = Math.min(detraction, Math.max(0, round2(bi2Val - Number(minFloor))));
+    }
+  }
+
+  return Math.max(0, round2(detraction));
 }
 
 export function isArcaSacCode(arcaConceptCode) {
@@ -433,8 +488,12 @@ export function consolidateMonthlyLsdCaps({
   const validSlips = (empSlips || []).filter((s) => !s.deletedAt);
   const latestBasis = validSlips[validSlips.length - 1]?.basis || {};
 
-  const isIntern = Boolean(employee.salaryScale?.isInternOnly || employee.contractModalityCode === '027');
-  const isDirector = Boolean(employee.salaryScale?.isDirectorOnly || employee.contractModalityCode === '099');
+  const isInternWithOs = Boolean(
+    isInternWithOsEmployee(employee) ||
+      (employee.salaryScale?.isInternOnly && (!employee.contractModalityCode || isInternWithOsEmployee(employee)))
+  );
+  const isIntern = Boolean(employee.salaryScale?.isInternOnly || isInternEmployee(employee));
+  const isDirector = Boolean(employee.salaryScale?.isDirectorOnly || isDirectorEmployee(employee));
 
   const cumulativeWorkedDays = validSlips.reduce((sum, s) => sum + (Number(s.workedDays) || 0), 0);
   const consolidatedDays = Math.min(30, Math.max(0, Math.round(cumulativeWorkedDays)));
@@ -518,19 +577,37 @@ export function consolidateMonthlyLsdCaps({
   const maxDetrByFloor = Math.max(0, round2(bi2 - effectiveMinCap));
   const maxConsolidatedDetraction = round2(Math.min(maxAllowedMonthlyDetraction, bi2, maxDetrByFloor));
 
+  const hasExplicitBi4 = validSlips.some((s) => s.basis?.baseImponible4 !== undefined && s.basis?.baseImponible4 !== null);
+  const hasExplicitBi8 = validSlips.some((s) => s.basis?.baseImponible8 !== undefined && s.basis?.baseImponible8 !== null);
+  const rawMonthlyBi4 = hasExplicitBi4
+    ? round2(validSlips.reduce((sum, s) => sum + Number(s.basis?.baseImponible4 ?? s.remunerativeSalary ?? 0), 0))
+    : monthlyRemunerative;
+  const rawMonthlyBi8 = hasExplicitBi8
+    ? round2(validSlips.reduce((sum, s) => sum + Number(s.basis?.baseImponible8 ?? s.basis?.baseImponible4 ?? s.remunerativeSalary ?? 0), 0))
+    : monthlyRemunerative;
+
   const bi1 = (!isIntern && !isDirector && monthlyRemunerative > 0)
     ? round2(Math.min(Math.max(monthlyRemunerative, effectiveFloorForPersonal), maxCapAfterPluriempleo))
     : 0;
-  const bi4 = isIntern
-    ? (monthlyRemunerative > 0 ? round2(Math.min(Math.max(monthlyRemunerative, effectiveFloorForPersonal), maxCapAfterPluriempleo)) : 0)
-    : bi1;
-  // BI 8 (Contribuciones Obra Social y FSR) SIN tope máximo (Decreto 491/2004 / Art. 16 Ley 23.660)
-  const bi8 = isIntern
-    ? bi4
-    : (!isDirector && monthlyRemunerative > 0 ? round2(Math.max(monthlyRemunerative, effectiveMinCap)) : 0);
+
+  let bi4 = 0;
+  let bi8 = 0;
+  if (isIntern) {
+    if (isInternWithOs && rawMonthlyBi4 > 0) {
+      bi4 = round2(Math.min(Math.max(rawMonthlyBi4, effectiveFloorForPersonal), maxCapAfterPluriempleo));
+      bi8 = round2(Math.max(rawMonthlyBi8, effectiveMinCap));
+    }
+  } else if (!isDirector && (monthlyRemunerative > 0 || rawMonthlyBi4 > 0)) {
+    bi4 = rawMonthlyBi4 > 0
+      ? round2(Math.min(Math.max(rawMonthlyBi4, effectiveFloorForPersonal), maxCapAfterPluriempleo))
+      : 0;
+    // BI 8 (Contribuciones Obra Social y FSR) SIN tope máximo (Decreto 491/2004 / Art. 16 Ley 23.660)
+    bi8 = rawMonthlyBi8 > 0 ? round2(Math.max(rawMonthlyBi8, effectiveMinCap)) : 0;
+  }
 
   return {
     isIntern,
+    isInternWithOs,
     isDirector,
     cumulativeWorkedDays,
     consolidatedDays,

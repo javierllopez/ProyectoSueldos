@@ -1,4 +1,5 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.1';
+import { apiRequest, storage, showToast } from '../../api.js?v=2.2';
+import { sanitizeImageUrl } from '../../utils/sanitize.js?v=sanitize-1.0';
 import {
   isValidCuit,
   formatCuit,
@@ -9,6 +10,7 @@ import {
   formatNumber,
   escapeHtml,
   getBootstrapModal,
+  getBootstrapTab,
   isValidTimeFormat,
   hoursToDecimal,
   decimalToHours,
@@ -23,7 +25,7 @@ import {
   getDynamicNoveltyControlValue,
   ARCA_T03_ACTIVITIES,
   getArcaActivityInfo,
-} from '../../utils/helpers.js';
+} from '../../utils/helpers.js?v=helpers-2.1';
 
 
 class MixinMethods {
@@ -55,6 +57,7 @@ class MixinMethods {
 
     const params = new URLSearchParams();
     params.append('limit', '5000');
+    params.append('includePhoto', 'true');
     if (search.trim()) params.append('search', search.trim());
     if (departmentId && departmentId !== 'ALL') params.append('departmentId', departmentId);
     if (status && status !== 'ALL') params.append('status', status);
@@ -116,7 +119,7 @@ class MixinMethods {
               </div>
               <div class="pers-empty-title">No se encontraron colaboradores registrados</div>
               <div class="pers-empty-desc">No hay empleados que coincidan con los filtros seleccionados. Comienza creando un nuevo legajo o ajusta los criterios de búsqueda.</div>
-              <button type="button" class="btn-pers-primary" onclick="document.getElementById('btn-open-new-employee-modal').click()">
+              <button type="button" class="btn-pers-primary" data-trigger-click="btn-open-new-employee-modal">
                 <i class="ti ti-user-plus"></i>
                 <span>Nuevo Legajo</span>
               </button>
@@ -175,8 +178,9 @@ class MixinMethods {
         const cuitFormatted = emp.cuil ? formatCuit(emp.cuil) : '-';
         const docFormatted = `${emp.documentType || 'DNI'} ${emp.documentNumber || ''}`;
 
-        const photoAvatarHtml = emp.photo
-          ? `<span class="avatar avatar-md rounded-circle me-2 border border-2 border-teal shadow-xs emp-table-photo-avatar cursor-pointer" data-emp-id="${emp.id}" style="background-image: url('${escapeHtml(emp.photo)}'); background-size: cover; background-position: center;"></span>`
+        const safePhotoUrl = sanitizeImageUrl(emp.photo);
+        const photoAvatarHtml = safePhotoUrl
+          ? `<span class="avatar avatar-md rounded-circle me-2 border border-2 border-teal shadow-xs emp-table-photo-avatar cursor-pointer" data-emp-id="${emp.id}" style="background-image: url('${escapeHtml(safePhotoUrl)}'); background-size: cover; background-position: center;"></span>`
           : `<span class="avatar avatar-md bg-teal-lt text-teal rounded-circle me-2 fw-bold border border-teal-lt">${initials}</span>`;
 
         return `
@@ -962,7 +966,7 @@ class MixinMethods {
     if (deptSelect) {
       const optsHtml =
         '<option value="">Seleccionar Sector...</option>' +
-        this.departments.map((d) => `<option value="${d.id}" ${d.id === selectedDept ? 'selected' : ''}>${d.name}</option>`).join('');
+        this.departments.map((d) => `<option value="${escapeHtml(d.id)}" ${d.id === selectedDept ? 'selected' : ''}>${escapeHtml(d.name)}</option>`).join('');
       updateSearchableSelect(deptSelect, optsHtml, selectedDept);
     }
 
@@ -970,7 +974,7 @@ class MixinMethods {
     if (jobSelect) {
       const optsHtml =
         '<option value="">Seleccionar Puesto...</option>' +
-        this.jobPositions.map((p) => `<option value="${p.id}" ${p.id === selectedJob ? 'selected' : ''}>${p.name}</option>`).join('');
+        this.jobPositions.map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === selectedJob ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
       updateSearchableSelect(jobSelect, optsHtml, selectedJob);
     }
 
@@ -978,7 +982,7 @@ class MixinMethods {
     if (hiSelect) {
       const optsHtml =
         '<option value="">Seleccionar Obra Social...</option>' +
-        this.healthInsurances.map((h) => `<option value="${h.id}" ${h.id === selectedHi ? 'selected' : ''}>${h.code ? `[${h.code}] ` : ''}${escapeHtml(h.name)}</option>`).join('');
+        this.healthInsurances.map((h) => `<option value="${escapeHtml(h.id)}" ${h.id === selectedHi ? 'selected' : ''}>${h.code ? `[${escapeHtml(h.code)}] ` : ''}${escapeHtml(h.name)}</option>`).join('');
       updateSearchableSelect(hiSelect, optsHtml, selectedHi);
     }
 
@@ -986,7 +990,7 @@ class MixinMethods {
     if (unionSelect) {
       const optsHtml =
         '<option value="">Ninguno / No Afiliado</option>' +
-        this.unions.map((u) => `<option value="${u.id}" ${u.id === selectedUnion ? 'selected' : ''}>${u.name}</option>`).join('');
+        this.unions.map((u) => `<option value="${escapeHtml(u.id)}" ${u.id === selectedUnion ? 'selected' : ''}>${escapeHtml(u.name)}</option>`).join('');
       updateSearchableSelect(unionSelect, optsHtml, selectedUnion);
     }
 
@@ -994,7 +998,7 @@ class MixinMethods {
     if (mutualSelect) {
       const optsHtml =
         '<option value="">Ninguna / No Afiliado</option>' +
-        this.mutuals.map((m) => `<option value="${m.id}" ${m.id === selectedMutual ? 'selected' : ''}>${m.name}</option>`).join('');
+        this.mutuals.map((m) => `<option value="${escapeHtml(m.id)}" ${m.id === selectedMutual ? 'selected' : ''}>${escapeHtml(m.name)}</option>`).join('');
       updateSearchableSelect(mutualSelect, optsHtml, selectedMutual);
     }
 
@@ -1713,9 +1717,7 @@ class MixinMethods {
     this._refreshEmpIdentityUI?.({ triggerAutoFill: false });
 
     const firstTab = document.getElementById('tab-btn-emp-personal');
-    if (firstTab && window.bootstrap?.Tab) {
-      new window.bootstrap.Tab(firstTab).show();
-    }
+    getBootstrapTab(firstTab)?.show();
     getBootstrapModal(document.getElementById('modal-employee-form'))?.show();
   }
 
@@ -1751,10 +1753,11 @@ class MixinMethods {
     const btnRemovePhoto = document.getElementById('btn-remove-employee-photo');
 
     if (photoFileInput) photoFileInput.value = '';
-    if (fullEmp.photo) {
-      if (photoDataInput) photoDataInput.value = fullEmp.photo;
+    const safeFullPhoto = sanitizeImageUrl(fullEmp.photo);
+    if (safeFullPhoto) {
+      if (photoDataInput) photoDataInput.value = safeFullPhoto;
       if (photoPreviewAvatar) {
-        photoPreviewAvatar.style.backgroundImage = `url('${fullEmp.photo}')`;
+        photoPreviewAvatar.style.backgroundImage = `url('${safeFullPhoto}')`;
         photoPreviewAvatar.style.backgroundSize = 'cover';
         photoPreviewAvatar.style.backgroundPosition = 'center';
       }
@@ -1876,9 +1879,7 @@ class MixinMethods {
     }
 
     const firstTab = document.getElementById('tab-btn-emp-personal');
-    if (firstTab && window.bootstrap?.Tab) {
-      new window.bootstrap.Tab(firstTab).show();
-    }
+    getBootstrapTab(firstTab)?.show();
     getBootstrapModal(document.getElementById('modal-employee-form'))?.show();
   }
 

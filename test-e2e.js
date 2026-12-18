@@ -145,7 +145,7 @@ async function runTests() {
         activityStart: '2022-06-01',
         artName: 'Prevención ART',
         bankName: 'Banco de la Nación Argentina',
-        bankCbu: '0110012300000012345678',
+        bankCbu: '0110012900000123456784',
       }),
     });
     const profPutJson = await profPutRes.json();
@@ -1325,6 +1325,7 @@ async function runTests() {
         type: 'REMUNERATIVE',
         calculationType: 'MATRIX',
         matrixId: matrixId,
+        arcaConceptCode: '110000',
         appliesSipaAporte: true,
         appliesSipaContrib: true,
         appliesOsAporte: true,
@@ -1350,6 +1351,7 @@ async function runTests() {
         type: 'REMUNERATIVE',
         calculationType: 'FORMULA',
         formula: '[SU1000] * 0.05 + [MATRIZ:MAT_ANTIGUEDAD]',
+        arcaConceptCode: '120000',
         appliesSipaAporte: true,
         appliesSipaContrib: true,
         appliesOsAporte: true,

@@ -133,6 +133,29 @@ export const TENANT_TABLE_DEFINITIONS = [
     INDEX \`salary_scales_cct_code_idx\` (\`cct_code\`)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;`,
 
+  `CREATE TABLE IF NOT EXISTS \`job_position_categories\` (
+    \`id\` VARCHAR(191) NOT NULL PRIMARY KEY,
+    \`job_position_id\` VARCHAR(191) NOT NULL,
+    \`category_code\` VARCHAR(50) NOT NULL,
+    \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    UNIQUE KEY \`uniq_job_pos_category\` (\`job_position_id\`, \`category_code\`),
+    INDEX \`job_position_categories_job_position_id_idx\` (\`job_position_id\`),
+    INDEX \`job_position_categories_category_code_idx\` (\`category_code\`),
+    CONSTRAINT \`job_position_categories_job_position_id_fkey\` FOREIGN KEY (\`job_position_id\`) REFERENCES \`job_positions\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;`,
+
+  `CREATE TABLE IF NOT EXISTS \`job_position_salary_scales\` (
+    \`id\` VARCHAR(191) NOT NULL PRIMARY KEY,
+    \`job_position_id\` VARCHAR(191) NOT NULL,
+    \`salary_scale_id\` VARCHAR(191) NOT NULL,
+    \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    UNIQUE KEY \`uniq_job_pos_salary_scale\` (\`job_position_id\`, \`salary_scale_id\`),
+    INDEX \`job_position_salary_scales_job_position_id_idx\` (\`job_position_id\`),
+    INDEX \`job_position_salary_scales_salary_scale_id_idx\` (\`salary_scale_id\`),
+    CONSTRAINT \`job_position_salary_scales_job_position_id_fkey\` FOREIGN KEY (\`job_position_id\`) REFERENCES \`job_positions\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT \`job_position_salary_scales_salary_scale_id_fkey\` FOREIGN KEY (\`salary_scale_id\`) REFERENCES \`salary_scales\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;`,
+
   `CREATE TABLE IF NOT EXISTS \`salary_scale_periods\` (
     \`id\` VARCHAR(191) NOT NULL PRIMARY KEY,
     \`salary_scale_id\` VARCHAR(191) NOT NULL,
@@ -185,6 +208,7 @@ export const TENANT_TABLE_DEFINITIONS = [
     \`phone\` VARCHAR(191) NULL,
     \`department_id\` VARCHAR(191) NULL,
     \`job_position_id\` VARCHAR(191) NULL,
+    \`category_code\` VARCHAR(50) NULL,
     \`health_insurance_id\` VARCHAR(191) NULL,
     \`union_id\` VARCHAR(191) NULL,
     \`mutual_id\` VARCHAR(191) NULL,
@@ -206,6 +230,8 @@ export const TENANT_TABLE_DEFINITIONS = [
     \`deleted_at\` DATETIME(3) NULL,
     INDEX \`employees_department_id_idx\` (\`department_id\`),
     INDEX \`employees_job_position_id_idx\` (\`job_position_id\`),
+    INDEX \`employees_category_code_idx\` (\`category_code\`),
+    INDEX \`employees_deleted_status_idx\` (\`deleted_at\`, \`status\`),
     INDEX \`employees_health_insurance_id_idx\` (\`health_insurance_id\`),
     INDEX \`employees_union_id_idx\` (\`union_id\`),
     INDEX \`employees_mutual_id_idx\` (\`mutual_id\`),
@@ -288,9 +314,12 @@ export const TENANT_TABLE_DEFINITIONS = [
     \`applies_reg_esp_aporte\` BOOLEAN NOT NULL DEFAULT FALSE,
     \`applies_detraccion\` BOOLEAN NOT NULL DEFAULT FALSE,
     \`is_repeatable\` BOOLEAN NOT NULL DEFAULT FALSE,
+    \`income_tax_treatment\` VARCHAR(40) NOT NULL DEFAULT 'GRAVADO_HABITUAL',
     \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     \`updated_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
-    \`deleted_at\` DATETIME(3) NULL
+    \`deleted_at\` DATETIME(3) NULL,
+    INDEX \`concepts_deleted_active_period_idx\` (\`deleted_at\`, \`is_active\`, \`period_type\`),
+    INDEX \`concepts_matrix_id_idx\` (\`matrix_id\`)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;`,
 
   `CREATE TABLE IF NOT EXISTS \`payroll_fiscal_periods\` (
@@ -380,8 +409,8 @@ export const TENANT_TABLE_DEFINITIONS = [
     INDEX \`pay_slips_period_status_deleted_idx\` (\`payroll_period_id\`, \`status\`, \`deleted_at\`),
     INDEX \`pay_slips_emp_status_deleted_idx\` (\`employee_id\`, \`status\`, \`deleted_at\`),
     UNIQUE KEY \`pay_slips_period_employee_key\` (\`payroll_period_id\`, \`employee_id\`),
-    CONSTRAINT \`pay_slips_payroll_period_id_fkey\` FOREIGN KEY (\`payroll_period_id\`) REFERENCES \`payroll_periods\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT \`pay_slips_employee_id_fkey\` FOREIGN KEY (\`employee_id\`) REFERENCES \`employees\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE
+    CONSTRAINT \`pay_slips_payroll_period_id_fkey\` FOREIGN KEY (\`payroll_period_id\`) REFERENCES \`payroll_periods\`(\`id\`) ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT \`pay_slips_employee_id_fkey\` FOREIGN KEY (\`employee_id\`) REFERENCES \`employees\`(\`id\`) ON DELETE RESTRICT ON UPDATE CASCADE
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;`,
 
   `CREATE TABLE IF NOT EXISTS \`pay_slip_items\` (
@@ -403,6 +432,8 @@ export const TENANT_TABLE_DEFINITIONS = [
     \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     \`updated_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
     INDEX \`pay_slip_items_pay_slip_id_idx\` (\`pay_slip_id\`),
+    INDEX \`pay_slip_items_concept_id_idx\` (\`concept_id\`),
+    INDEX \`pay_slip_items_concept_code_idx\` (\`concept_code\`),
     CONSTRAINT \`pay_slip_items_pay_slip_id_fkey\` FOREIGN KEY (\`pay_slip_id\`) REFERENCES \`pay_slips\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;`,
 
@@ -491,7 +522,7 @@ export const TENANT_TABLE_DEFINITIONS = [
     \`employee_id\` VARCHAR(191) NOT NULL,
     \`concept_id\` VARCHAR(191) NOT NULL,
     \`amount\` DECIMAL(12, 2) NULL,
-    \`units\` DECIMAL(8, 2) NULL,
+    \`units\` DECIMAL(12, 2) NULL,
     \`notes\` VARCHAR(255) NULL,
     \`valid_from\` DATETIME(3) NULL,
     \`valid_to\` DATETIME(3) NULL,
@@ -701,6 +732,7 @@ export const TENANT_TABLE_DEFINITIONS = [
     \`health_insurance_contrib\` DECIMAL(12, 2) NULL DEFAULT 0.00,
     \`union_contrib\` DECIMAL(12, 2) NULL DEFAULT 0.00,
     \`withheld_tax\` DECIMAL(12, 2) NULL DEFAULT 0.00,
+    \`apply_social_security_cap\` TINYINT(1) NOT NULL DEFAULT 0,
     \`source\` VARCHAR(20) NOT NULL DEFAULT 'SIRADIG',
     \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     \`updated_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
@@ -767,6 +799,13 @@ export const TENANT_TABLE_DEFINITIONS = [
     \`sac_projected_month\` DECIMAL(12, 2) NOT NULL DEFAULT 0.00,
     \`sac_projected_accumulated\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
     \`other_employers_gross\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+    \`non_habitual_gross_month\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+    \`non_habitual_prorated_accumulated\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+    \`non_habitual_deferred_balance\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+    \`exempt_gross_accumulated\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+    \`actual_sac_accumulated\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+    \`special_deduction_twelfth\` DECIMAL(14, 2) NOT NULL DEFAULT 0.00,
+    \`concept_breakdown\` JSON NULL,
     \`legal_deductions_accumulated\` DECIMAL(14, 2) NOT NULL,
     \`general_deductions_accumulated\` DECIMAL(14, 2) NOT NULL,
     \`personal_deductions_accumulated\` DECIMAL(14, 2) NOT NULL,
@@ -1021,6 +1060,7 @@ export const TENANT_TABLE_DEFINITIONS = [
     \`created_by\` VARCHAR(191) NULL,
     \`created_by_name\` VARCHAR(191) NULL,
     \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    UNIQUE KEY \`uniq_bank_acc_seq\` (\`bank_channel\`, \`accreditation_date\`, \`sequence_number\`),
     INDEX \`idx_bank_acc_period\` (\`payroll_period_id\`),
     INDEX \`idx_bank_acc_fiscal\` (\`fiscal_period_id\`),
     INDEX \`idx_bank_acc_channel_date\` (\`bank_channel\`, \`accreditation_date\`),

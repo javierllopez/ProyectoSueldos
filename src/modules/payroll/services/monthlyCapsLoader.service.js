@@ -82,11 +82,10 @@ export async function loadSameMonthCapsAndPluriempleo(
     const sibNum = Number(sibPeriod.settlementNumber || 0);
     const sibCreatedAtMs = sibPeriod.createdAt ? new Date(sibPeriod.createdAt).getTime() : 0;
 
-    // Se considera previo si tiene número de liquidación menor, o igual número creada antes, o ya está CLOSED
+    // Se considera previo si tiene número de liquidación menor, o igual número creada antes
     const isPrior =
       sibNum < currentSettlementNum ||
-      (sibNum === currentSettlementNum && sibCreatedAtMs < currentCreatedAtMs) ||
-      sibPeriod.status === 'CLOSED';
+      (sibNum === currentSettlementNum && sibCreatedAtMs < currentCreatedAtMs);
 
     if (isPrior) {
       if (!priorSlipsByEmp.has(slip.employeeId)) {
@@ -105,31 +104,12 @@ export async function loadSameMonthCapsAndPluriempleo(
   }
 
   // Cargar pluriempleo con opt-in formal para el mismo año y mes
-  await ensureTenantIncomeTaxSchema(tenantPrisma);
-  try {
-    const placeholders = empIds.map(() => '?').join(', ');
-    const rows = await tenantPrisma.$queryRawUnsafe(
-      `SELECT employee_id AS employeeId, SUM(gross_income) AS totalGross
-       FROM employee_other_incomes
-       WHERE employee_id IN (${placeholders})
-         AND fiscal_year = ?
-         AND month = ?
-         AND apply_social_security_cap = 1
-       GROUP BY employee_id`,
-      ...empIds,
-      Number(period.year),
-      Number(period.month)
-    );
-    for (const r of rows || []) {
-      const eId = r.employeeId || r.employee_id;
-      const tot = Number(r.totalGross || r.totalgross || 0);
-      if (eId && tot > 0) {
-        pluriempleoByEmp.set(eId, Math.round(tot * 100) / 100);
-      }
-    }
-  } catch {
-    // Fallback tolerante si el motor mock no implementa $queryRawUnsafe
-  }
+  await queryMonthlyPluriempleoByEmp(tenantPrisma, {
+    year: period.year,
+    month: period.month,
+    employeeIds: empIds,
+    targetMap: pluriempleoByEmp,
+  });
 
   return {
     priorSlipsByEmp,
@@ -139,38 +119,52 @@ export async function loadSameMonthCapsAndPluriempleo(
   };
 }
 
+async function queryMonthlyPluriempleoByEmp(
+  tenantPrisma,
+  { year, month, employeeIds = [], targetMap = new Map() }
+) {
+  const empIds = Array.from(new Set((employeeIds || []).filter(Boolean)));
+  if (!year || !month || empIds.length === 0) return targetMap;
+
+  if (typeof tenantPrisma?.employeeOtherIncome?.groupBy !== 'function') {
+    return targetMap;
+  }
+
+  await ensureTenantIncomeTaxSchema(tenantPrisma);
+  try {
+    const grouped = await tenantPrisma.employeeOtherIncome.groupBy({
+      by: ['employeeId'],
+      where: {
+        employeeId: { in: empIds },
+        fiscalYear: Number(year),
+        month: Number(month),
+        applySocialSecurityCap: true,
+      },
+      _sum: { grossIncome: true },
+    });
+    for (const row of grouped || []) {
+      const tot = Number(row?._sum?.grossIncome || 0);
+      if (row?.employeeId && tot > 0) {
+        targetMap.set(row.employeeId, Math.round(tot * 100) / 100);
+      }
+    }
+  } catch (err) {
+    if (err?.code === 'P2021') {
+      return targetMap;
+    }
+    throw err;
+  }
+  return targetMap;
+}
+
 /**
  * Carga en lote únicamente los montos de pluriempleo con opt-in formal para LSD mensual consolidado.
  */
 export async function loadMonthlyPluriempleoMap(tenantPrisma, { year, month, employeeIds = [] }) {
-  const empIds = Array.from(new Set((employeeIds || []).filter(Boolean)));
-  const pluriempleoByEmp = new Map();
-  if (!year || !month || empIds.length === 0) return pluriempleoByEmp;
-
-  await ensureTenantIncomeTaxSchema(tenantPrisma);
-  try {
-    const placeholders = empIds.map(() => '?').join(', ');
-    const rows = await tenantPrisma.$queryRawUnsafe(
-      `SELECT employee_id AS employeeId, SUM(gross_income) AS totalGross
-       FROM employee_other_incomes
-       WHERE employee_id IN (${placeholders})
-         AND fiscal_year = ?
-         AND month = ?
-         AND apply_social_security_cap = 1
-       GROUP BY employee_id`,
-      ...empIds,
-      Number(year),
-      Number(month)
-    );
-    for (const r of rows || []) {
-      const eId = r.employeeId || r.employee_id;
-      const tot = Number(r.totalGross || r.totalgross || 0);
-      if (eId && tot > 0) {
-        pluriempleoByEmp.set(eId, Math.round(tot * 100) / 100);
-      }
-    }
-  } catch {
-    // Tolerancia entornos mock
-  }
-  return pluriempleoByEmp;
+  return queryMonthlyPluriempleoByEmp(tenantPrisma, {
+    year,
+    month,
+    employeeIds,
+    targetMap: new Map(),
+  });
 }

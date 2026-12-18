@@ -312,6 +312,11 @@ router.delete(
 // --- Nóminas y Escalas Salariales (Sueldos Básicos) ---
 router.get('/salary-scales', salaryScaleController.list);
 router.post(
+  '/salary-scales/sync',
+  requireCompanyRole('ADMIN', 'OPERATOR'),
+  salaryScaleController.sync
+);
+router.post(
   '/salary-scales',
   requireCompanyRole('ADMIN', 'OPERATOR'),
   validate(createSalaryScaleSchema),

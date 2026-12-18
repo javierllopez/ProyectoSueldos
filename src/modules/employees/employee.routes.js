@@ -15,6 +15,10 @@ import {
   massWageIncreaseSchema,
   createCareerHistorySchema,
   voidCareerHistorySchema,
+  massAssignConceptSchema,
+  assignEmployeesToConceptSchema,
+  assignConceptByCctSchema,
+  batchImportNoveltiesSchema,
 } from './employee.validation.js';
 
 const router = Router();
@@ -44,6 +48,7 @@ router.post(
 router.post(
   '/mass-assign-concept',
   requireCompanyRole('ADMIN', 'OPERATOR'),
+  validate(massAssignConceptSchema),
   employeeController.massAssign
 );
 
@@ -53,16 +58,19 @@ router.get('/by-concept/:conceptId', employeeController.listEmployeesByConcept);
 router.post(
   '/by-concept/:conceptId',
   requireCompanyRole('ADMIN', 'OPERATOR'),
+  validate(assignEmployeesToConceptSchema),
   employeeController.assignEmployeesToConcept
 );
 router.post(
   '/by-concept/:conceptId/assign-by-cct',
   requireCompanyRole('ADMIN', 'OPERATOR'),
+  validate(assignConceptByCctSchema),
   employeeController.assignConceptByCct
 );
 router.post(
   '/by-concept/:conceptId/batch-import-novelties',
   requireCompanyRole('ADMIN', 'OPERATOR'),
+  validate(batchImportNoveltiesSchema),
   employeeController.batchImportNovelties
 );
 router.delete(

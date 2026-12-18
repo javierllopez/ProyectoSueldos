@@ -568,6 +568,7 @@ export async function exportDisciplinaryReportToPdf(report) {
       });
 
       // Fila total
+      ensureSpace(24);
       const ty = doc.y + 2;
       doc
         .font('Helvetica-Bold')
@@ -840,6 +841,7 @@ export async function exportDisciplinaryReportToPdf(report) {
         doc.y = ry + 15;
       });
 
+      ensureSpace(24);
       const ty = doc.y + 2;
       doc
         .font('Helvetica-Bold')

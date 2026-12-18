@@ -6,6 +6,10 @@ import prisma from '../config/prisma.js';
  * Valida el token del header Authorization, busca al usuario en la base MASTER y lo inyecta en req.user.
  */
 export async function authenticate(req, res, next) {
+  if (req.user) {
+    return next();
+  }
+
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -50,8 +54,9 @@ export async function authenticate(req, res, next) {
     return next(error);
   }
 
-  if (user.account.status === 'SUSPENDED' || user.account.status === 'CANCELLED') {
-    const error = new Error(`La cuenta del cliente se encuentra ${user.account.status.toLowerCase()}`);
+  if (!user.account || user.account.deletedAt || user.account.status === 'SUSPENDED' || user.account.status === 'CANCELLED') {
+    const statusLabel = user.account?.status ? user.account.status.toLowerCase() : 'inactiva';
+    const error = new Error(`La cuenta del cliente se encuentra ${statusLabel}`);
     error.status = 403;
     return next(error);
   }

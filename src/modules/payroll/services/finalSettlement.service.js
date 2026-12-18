@@ -8,6 +8,7 @@ import {
   resolveSettlementTypeConfig,
 } from './conceptsAndRules.service.js';
 import { calculatePeriod } from './periodsAndCalculation.service.js';
+import { loadBoundedHistoricalSlips } from './payrollContextLoader.service.js';
 
 export const FINAL_SETTLEMENT_CAUSES = [
   {
@@ -852,7 +853,7 @@ async function assertTerminalOpenPeriod(tenantPrisma, periodId, { requireOpen = 
   return { period, settlementType };
 }
 
-async function resolveFinalConceptCatalogMap(tenantPrisma, prefix = 'FI') {
+async function resolveFinalConceptCatalogMap(tenantPrisma, prefix = 'FI', { createMissing = false } = {}) {
   const concepts = await tenantPrisma.concept.findMany({
     where: { deletedAt: null, isActive: true },
   });
@@ -864,7 +865,7 @@ async function resolveFinalConceptCatalogMap(tenantPrisma, prefix = 'FI') {
     const numSuffix = baseCode.replace(/^[A-Z]{2}/, '');
     const customCode = `${normPrefix}${numSuffix}`;
     let found = byCode.get(customCode) || byCode.get(baseCode) || null;
-    if (!found) {
+    if (!found && createMissing) {
       const def = DEFAULT_CONCEPTS.find((d) => d.code === baseCode);
       if (def) {
         found = await tenantPrisma.concept.create({
@@ -915,23 +916,11 @@ export async function previewFinalSettlement(tenantPrisma, periodId, params = {}
         },
       },
     }),
-    tenantPrisma.paySlip.findMany({
-      where: {
-        employeeId,
-        payrollPeriodId: { not: periodId },
-        deletedAt: null,
-        payrollPeriod: {
-          OR: [
-            { year: { lt: period.year } },
-            { year: period.year, month: { lte: period.month } },
-          ],
-        },
-      },
-      include: {
-        payrollPeriod: true,
-        items: true,
-      },
-      orderBy: [{ payrollPeriod: { year: 'desc' } }, { payrollPeriod: { month: 'desc' } }],
+    loadBoundedHistoricalSlips(tenantPrisma, {
+      employeeIds: [employeeId],
+      year: period.year,
+      month: period.month,
+      excludePeriodId: periodId,
     }),
     tenantPrisma.paySlip.findMany({
       where: {
@@ -1047,7 +1036,9 @@ export async function previewFinalSettlement(tenantPrisma, periodId, params = {}
     existingMonthWorkedDays,
   });
 
-  const conceptMap = await resolveFinalConceptCatalogMap(tenantPrisma, settlementType?.conceptPrefix || 'FI');
+  const conceptMap = await resolveFinalConceptCatalogMap(tenantPrisma, settlementType?.conceptPrefix || 'FI', {
+    createMissing: false,
+  });
   const rubrosWithConcept = calc.rubros.map((r) => {
     const matched = conceptMap.get(r.conceptCode);
     return {
@@ -1122,7 +1113,10 @@ export async function applyFinalSettlement(tenantPrisma, periodId, params = {}) 
   const preview = await previewFinalSettlement(tenantPrisma, periodId, params);
 
   const normTermDate = normalizeUtcNoonDate(params.terminationDate);
-  const causeMeta = FINAL_SETTLEMENT_CAUSE_MAP.get(String(params.terminationCause || '').toUpperCase());
+  const causeMeta =
+    FINAL_SETTLEMENT_CAUSE_MAP.get(String(params.terminationCause || '').toUpperCase()) ||
+    preview.cause ||
+    FINAL_SETTLEMENT_CAUSES[0];
   const terminationReasonLabel = String(
     (params.terminationReasonLabel && String(params.terminationReasonLabel).trim()) ||
       causeMeta?.shortLabel ||
@@ -1161,7 +1155,9 @@ export async function applyFinalSettlement(tenantPrisma, periodId, params = {}) 
     )
   );
 
-  const conceptMap = await resolveFinalConceptCatalogMap(tenantPrisma, settlementType?.conceptPrefix || 'FI');
+  const conceptMap = await resolveFinalConceptCatalogMap(tenantPrisma, settlementType?.conceptPrefix || 'FI', {
+    createMissing: true,
+  });
   const managedConceptIds = Array.from(conceptMap.values()).map((c) => c.id);
 
   // Persistir worksheet y novedades en transacción atómica (luego calculatePayroll corre fuera de esta tx)
@@ -1226,33 +1222,27 @@ export async function applyFinalSettlement(tenantPrisma, periodId, params = {}) 
       });
     }
 
+    const noveltiesToCreate = [];
     for (const r of finalRubros) {
       if (!r.included || round2(r.amount) <= 0) continue;
       const targetConcept = conceptMap.get(r.conceptCode);
       if (!targetConcept) continue;
 
-      await tx.periodNovelty.upsert({
-        where: {
-          payrollPeriodId_employeeId_conceptId: {
-            payrollPeriodId: periodId,
-            employeeId: params.employeeId,
-            conceptId: targetConcept.id,
-          },
-        },
-        create: {
-          id: crypto.randomUUID(),
-          payrollPeriodId: periodId,
-          employeeId: params.employeeId,
-          conceptId: targetConcept.id,
-          amount: round2(r.amount),
-          units: r.units !== undefined && r.units !== null ? Number(r.units) : 1,
-          notes: `Asistente Final: ${causeMeta.shortLabel}`,
-        },
-        update: {
-          amount: round2(r.amount),
-          units: r.units !== undefined && r.units !== null ? Number(r.units) : 1,
-          notes: `Asistente Final: ${causeMeta.shortLabel}`,
-        },
+      noveltiesToCreate.push({
+        id: crypto.randomUUID(),
+        payrollPeriodId: periodId,
+        employeeId: params.employeeId,
+        conceptId: targetConcept.id,
+        amount: round2(r.amount),
+        units: r.units !== undefined && r.units !== null ? Number(r.units) : 1,
+        notes: `Asistente Final: ${causeMeta.shortLabel}`,
+      });
+    }
+
+    if (noveltiesToCreate.length > 0) {
+      await tx.periodNovelty.createMany({
+        data: noveltiesToCreate,
+        skipDuplicates: true,
       });
     }
 

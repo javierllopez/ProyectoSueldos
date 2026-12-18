@@ -33,36 +33,44 @@ export async function seedArcaMaster({ verbose = true } = {}) {
     if (verbose) console.log(...args);
   };
 
-  log('Iniciando carga de catálogos oficiales ARCA en base MASTER...');
+  log('Iniciando carga de catálogos oficiales ARCA en base MASTER (secuencial)...');
 
-  const [ccts, categories, positions, serviceTypes, cctCatPos, modalities] = await Promise.all([
-    readCatalogFile('arcaCcts.json'),
-    readCatalogFile('arcaCategories.json'),
-    readCatalogFile('arcaPositions.json'),
-    readCatalogFile('arcaServiceTypes.json'),
-    readCatalogFile('arcaCctCategoryPositions.json'),
-    readCatalogFile('arcaContractModalities.json'),
-  ]);
-
+  const ccts = await readCatalogFile('arcaCcts.json');
   const insertedCcts = await seedInChunks(prisma.arcaCct, ccts, null, 1000);
+  const cctsCount = ccts.length;
+
+  const categories = await readCatalogFile('arcaCategories.json');
   const insertedCats = await seedInChunks(prisma.arcaCategory, categories, null, 1000);
+  const categoriesCount = categories.length;
+
+  const positions = await readCatalogFile('arcaPositions.json');
   const insertedPos = await seedInChunks(prisma.arcaPosition, positions, null, 1000);
+  const positionsCount = positions.length;
+
+  const serviceTypes = await readCatalogFile('arcaServiceTypes.json');
   const insertedServ = await seedInChunks(prisma.arcaServiceType, serviceTypes, null, 500);
+  const serviceTypesCount = serviceTypes.length;
+
+  const cctCatPos = await readCatalogFile('arcaCctCategoryPositions.json');
   const insertedRel = await seedInChunks(
     prisma.arcaCctCategoryPosition,
     cctCatPos,
     (r) => ({ id: crypto.randomUUID(), ...r }),
     1000
   );
+  const relationsCount = cctCatPos.length;
+
+  const modalities = await readCatalogFile('arcaContractModalities.json');
   const insertedMod = await seedInChunks(prisma.arcaContractModality, modalities, null, 500);
+  const modalitiesCount = modalities.length;
 
   const summary = {
-    ccts: { source: ccts.length, inserted: insertedCcts },
-    categories: { source: categories.length, inserted: insertedCats },
-    positions: { source: positions.length, inserted: insertedPos },
-    serviceTypes: { source: serviceTypes.length, inserted: insertedServ },
-    relations: { source: cctCatPos.length, inserted: insertedRel },
-    contractModalities: { source: modalities.length, inserted: insertedMod },
+    ccts: { source: cctsCount, inserted: insertedCcts },
+    categories: { source: categoriesCount, inserted: insertedCats },
+    positions: { source: positionsCount, inserted: insertedPos },
+    serviceTypes: { source: serviceTypesCount, inserted: insertedServ },
+    relations: { source: relationsCount, inserted: insertedRel },
+    contractModalities: { source: modalitiesCount, inserted: insertedMod },
   };
 
   log('Carga ARCA en MASTER completada:', JSON.stringify(summary));

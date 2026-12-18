@@ -1,6 +1,13 @@
 import prisma from '../../config/prisma.js';
-import { hashPassword, comparePassword, generateRandomToken } from '../../utils/crypto.js';
+import env from '../../config/env.js';
+import { hashPassword, comparePassword, generateRandomToken, hashToken } from '../../utils/crypto.js';
 import { generateAccessToken } from '../../utils/jwt.js';
+import { parseDurationMs } from '../../utils/cookies.js';
+
+function getRefreshExpiresAt() {
+  const ms = parseDurationMs(env.JWT_REFRESH_EXPIRES_IN, 7 * 24 * 60 * 60 * 1000);
+  return { expiresAt: new Date(Date.now() + ms), maxAgeMs: ms };
+}
 
 /**
  * Registra una nueva cuenta de cliente junto a su usuario Administrador / Propietario (OWNER).
@@ -40,13 +47,12 @@ export async function register({ accountName, email, password, firstName, lastNa
     });
 
     const refreshTokenString = generateRandomToken(40);
-    const expiresAt = new Date();
-    expiresAt.setDate(expiresAt.getDate() + 7); // 7 días de validez
+    const { expiresAt } = getRefreshExpiresAt();
 
     await tx.refreshToken.create({
       data: {
         userId: user.id,
-        token: refreshTokenString,
+        token: hashToken(refreshTokenString),
         expiresAt,
       },
     });
@@ -92,12 +98,13 @@ export async function login({ email, password, ipAddress, userAgent }) {
       companyAccesses: {
         include: {
           company: {
-            select: {
+              select: {
               id: true,
               name: true,
               tradeName: true,
               cuit: true,
               status: true,
+              deletedAt: true,
             },
           },
         },
@@ -124,8 +131,9 @@ export async function login({ email, password, ipAddress, userAgent }) {
     throw error;
   }
 
-  if (user.account.status === 'SUSPENDED' || user.account.status === 'CANCELLED') {
-    const error = new Error(`La cuenta del cliente se encuentra ${user.account.status.toLowerCase()}`);
+  if (!user.account || user.account.deletedAt || user.account.status === 'SUSPENDED' || user.account.status === 'CANCELLED') {
+    const statusLabel = user.account?.status ? user.account.status.toLowerCase() : 'inactiva';
+    const error = new Error(`La cuenta del cliente se encuentra ${statusLabel}`);
     error.status = 403;
     throw error;
   }
@@ -138,14 +146,13 @@ export async function login({ email, password, ipAddress, userAgent }) {
   });
 
   const refreshTokenString = generateRandomToken(40);
-  const expiresAt = new Date();
-  expiresAt.setDate(expiresAt.getDate() + 7);
+  const { expiresAt } = getRefreshExpiresAt();
 
   await prisma.$transaction([
     prisma.refreshToken.create({
       data: {
         userId: user.id,
-        token: refreshTokenString,
+        token: hashToken(refreshTokenString),
         expiresAt,
       },
     }),
@@ -185,10 +192,10 @@ export async function login({ email, password, ipAddress, userAgent }) {
     }));
   } else {
     companies = user.companyAccesses
-      .filter((ca) => ca.company.status === 'ACTIVE')
-      .map((ca) => ({
-        ...ca.company,
-        roleInCompany: ca.role,
+      .filter((ca) => !ca.company.deletedAt && ca.company.status === 'ACTIVE')
+      .map(({ company: { deletedAt: _d, ...comp }, role }) => ({
+        ...comp,
+        roleInCompany: role,
       }));
   }
 
@@ -204,58 +211,111 @@ export async function login({ email, password, ipAddress, userAgent }) {
 }
 
 /**
- * Renueva el token de acceso utilizando un Refresh Token válido.
+ * Renueva el token de acceso utilizando un Refresh Token válido con rotación atómica y detección de replay.
  */
 export async function refreshAccessToken({ refreshTokenString }) {
-  const tokenRecord = await prisma.refreshToken.findUnique({
-    where: { token: refreshTokenString },
-    include: {
-      user: {
-        include: { account: true },
-      },
-    },
-  });
-
-  if (!tokenRecord || tokenRecord.revokedAt || tokenRecord.expiresAt < new Date()) {
-    const error = new Error('Refresh token inválido o expirado');
+  if (!refreshTokenString) {
+    const error = new Error('Refresh token no proporcionado');
     error.status = 401;
     throw error;
   }
 
-  const { user } = tokenRecord;
-
-  if (!user.isActive || user.deletedAt) {
-    const error = new Error('Usuario inactivo');
-    error.status = 401;
-    throw error;
-  }
-
-  // Rotación del refresh token para mayor seguridad
+  const hashedToken = hashToken(refreshTokenString);
+  const now = new Date();
   const newRefreshTokenString = generateRandomToken(40);
-  const newExpiresAt = new Date();
-  newExpiresAt.setDate(newExpiresAt.getDate() + 7);
+  const { expiresAt: newExpiresAt } = getRefreshExpiresAt();
 
-  await prisma.$transaction([
-    prisma.refreshToken.update({
-      where: { id: tokenRecord.id },
-      data: { revokedAt: new Date() },
-    }),
-    prisma.refreshToken.create({
+  const txResult = await prisma.$transaction(async (tx) => {
+    const tokenRecord = await tx.refreshToken.findUnique({
+      where: { token: hashedToken },
+      include: {
+        user: {
+          include: { account: true },
+        },
+      },
+    });
+
+    if (!tokenRecord) {
+      const error = new Error('Refresh token inválido o expirado');
+      error.status = 401;
+      throw error;
+    }
+
+    if (tokenRecord.revokedAt) {
+      // Detección de replay/reuso: revocar toda la familia de tokens activos del usuario y confirmar commit
+      await tx.refreshToken.updateMany({
+        where: { userId: tokenRecord.userId, revokedAt: null },
+        data: { revokedAt: now },
+      });
+      return {
+        replayRevoked: true,
+        message: 'Sesión revocada por reuso de token. Iniciá sesión nuevamente.',
+      };
+    }
+
+    if (tokenRecord.expiresAt < now) {
+      const error = new Error('Refresh token expirado');
+      error.status = 401;
+      throw error;
+    }
+
+    const { user } = tokenRecord;
+
+    if (!user.isActive || user.deletedAt) {
+      const error = new Error('Usuario inactivo');
+      error.status = 401;
+      throw error;
+    }
+
+    if (!user.account || user.account.deletedAt || user.account.status === 'SUSPENDED' || user.account.status === 'CANCELLED') {
+      const error = new Error('La cuenta se encuentra suspendida o inactiva');
+      error.status = 403;
+      throw error;
+    }
+
+    // Revocación atómica (previene race condition TOCTOU entre dos refresh concurrentes)
+    const revoked = await tx.refreshToken.updateMany({
+      where: { id: tokenRecord.id, revokedAt: null },
+      data: { revokedAt: now },
+    });
+
+    if (revoked.count === 0) {
+      await tx.refreshToken.updateMany({
+        where: { userId: tokenRecord.userId, revokedAt: null },
+        data: { revokedAt: now },
+      });
+      return {
+        replayRevoked: true,
+        message: 'Sesión revocada por rotación concurrente. Iniciá sesión nuevamente.',
+      };
+    }
+
+    await tx.refreshToken.create({
       data: {
         userId: user.id,
-        token: newRefreshTokenString,
+        token: hashToken(newRefreshTokenString),
         expiresAt: newExpiresAt,
       },
-    }),
-  ]);
+    });
 
+    return { user };
+  });
+
+  if (txResult.replayRevoked) {
+    const error = new Error(txResult.message);
+    error.status = 401;
+    throw error;
+  }
+
+  const { passwordHash: _, ...safeUser } = txResult.user;
   const newAccessToken = generateAccessToken({
-    userId: user.id,
-    accountId: user.accountId,
-    role: user.role,
+    userId: safeUser.id,
+    accountId: safeUser.accountId,
+    role: safeUser.role,
   });
 
   return {
+    user: safeUser,
     accessToken: newAccessToken,
     refreshToken: newRefreshTokenString,
   };
@@ -268,7 +328,7 @@ export async function logout({ refreshTokenString }) {
   if (!refreshTokenString) return;
 
   await prisma.refreshToken.updateMany({
-    where: { token: refreshTokenString, revokedAt: null },
+    where: { token: hashToken(refreshTokenString), revokedAt: null },
     data: { revokedAt: new Date() },
   });
 }

@@ -1,4 +1,4 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.1';
+import { apiRequest, storage, showToast } from '../../api.js?v=2.2';
 import {
   isValidCuit,
   formatCuit,
@@ -9,6 +9,8 @@ import {
   formatNumber,
   escapeHtml,
   getBootstrapModal,
+  getBootstrapTab,
+  withSubmitLock,
   isValidTimeFormat,
   hoursToDecimal,
   decimalToHours,
@@ -23,7 +25,7 @@ import {
   getDynamicNoveltyControlValue,
   ARCA_T03_ACTIVITIES,
   getArcaActivityInfo,
-} from '../../utils/helpers.js';
+} from '../../utils/helpers.js?v=helpers-2.1';
 
 
 class MixinMethods {
@@ -216,7 +218,7 @@ class MixinMethods {
       const currentVal = deptFilter.value;
       const opts =
         '<option value="ALL">Todos los Sectores</option>' +
-        this.departments.map((d) => `<option value="${d.id}">${d.name}</option>`).join('');
+        this.departments.map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.name)}</option>`).join('');
       updateSearchableSelect(deptFilter, opts, currentVal || 'ALL');
     }
 
@@ -225,7 +227,7 @@ class MixinMethods {
       const currentVal = slipsDept.value;
       const opts =
         '<option value="ALL">Todos los Sectores</option>' +
-        this.departments.map((d) => `<option value="${d.id}">${d.name}</option>`).join('');
+        this.departments.map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.name)}</option>`).join('');
       updateSearchableSelect(slipsDept, opts, currentVal || 'ALL');
     }
 
@@ -789,8 +791,7 @@ class MixinMethods {
 
         // Validación Pestaña 1: Datos Personales
         if (!lastName || !firstName || !docNumber || !birthDate) {
-          const tabBtn = document.getElementById('tab-btn-emp-personal');
-          if (tabBtn && window.bootstrap?.Tab) new window.bootstrap.Tab(tabBtn).show();
+          getBootstrapTab(document.getElementById('tab-btn-emp-personal'))?.show();
           showToast('Faltan completar datos personales obligatorios (*)', 'warning');
           if (alertBox) {
             alertBox.textContent = 'Por favor completa Apellido, Nombre, Documento y Fecha de Nacimiento.';
@@ -801,8 +802,7 @@ class MixinMethods {
         }
 
         if (!isValidCuit(cuilRaw)) {
-          const tabBtn = document.getElementById('tab-btn-emp-personal');
-          if (tabBtn && window.bootstrap?.Tab) new window.bootstrap.Tab(tabBtn).show();
+          getBootstrapTab(document.getElementById('tab-btn-emp-personal'))?.show();
           document.getElementById('employee-input-cuil')?.focus();
           showToast('El CUIL ingresado no es válido según el algoritmo de AFIP/ARCA', 'warning');
           if (alertBox) {
@@ -815,8 +815,7 @@ class MixinMethods {
 
         // Validación Pestaña 2: Datos Laborales
         if (!fileNumber || !hireDate || !departmentId || !jobPositionId || !healthInsuranceId) {
-          const tabBtn = document.getElementById('tab-btn-emp-job');
-          if (tabBtn && window.bootstrap?.Tab) new window.bootstrap.Tab(tabBtn).show();
+          getBootstrapTab(document.getElementById('tab-btn-emp-job'))?.show();
           showToast('Faltan campos obligatorios en la pestaña Laboral (*)', 'warning');
           if (alertBox) {
             alertBox.textContent = 'Por favor selecciona Legajo, Fecha de Ingreso, Sector, Puesto y Obra Social.';
@@ -829,8 +828,7 @@ class MixinMethods {
         const selectedJobObj = (this.jobPositions || []).find((p) => p.id === jobPositionId);
         const jobAllowedCats = selectedJobObj?.categories || [];
         if (jobAllowedCats.length > 0 && !categoryCode) {
-          const tabBtn = document.getElementById('tab-btn-emp-job');
-          if (tabBtn && window.bootstrap?.Tab) new window.bootstrap.Tab(tabBtn).show();
+          getBootstrapTab(document.getElementById('tab-btn-emp-job'))?.show();
           categorySelect?.focus();
           showToast('Debés seleccionar una Categoría Profesional habilitada para el puesto', 'warning');
           if (alertBox) {
@@ -846,15 +844,13 @@ class MixinMethods {
         const monthlyWorkingHours = document.getElementById('employee-input-monthly-hours')?.value?.trim() || '200:00';
         const timeRegex = /^\d{1,3}:[0-5]\d$/;
         if (!timeRegex.test(weeklyWorkingHours)) {
-          const tabBtn = document.getElementById('tab-btn-emp-payroll');
-          if (tabBtn && window.bootstrap?.Tab) new window.bootstrap.Tab(tabBtn).show();
+          getBootstrapTab(document.getElementById('tab-btn-emp-payroll'))?.show();
           document.getElementById('employee-input-weekly-hours')?.focus();
           showToast('Las horas semanales deben ingresarse en formato horario HH:MM (ej. 48:00)', 'warning');
           return;
         }
         if (!timeRegex.test(monthlyWorkingHours)) {
-          const tabBtn = document.getElementById('tab-btn-emp-payroll');
-          if (tabBtn && window.bootstrap?.Tab) new window.bootstrap.Tab(tabBtn).show();
+          getBootstrapTab(document.getElementById('tab-btn-emp-payroll'))?.show();
           document.getElementById('employee-input-monthly-hours')?.focus();
           showToast('Las horas mensuales deben ingresarse en formato horario HH:MM (ej. 200:00)', 'warning');
           return;
@@ -880,8 +876,7 @@ class MixinMethods {
           if (!isLegacyUntouched) {
             const cbuCheck = validateCbu(cbuRaw);
             if (!cbuCheck.valid) {
-              const tabBtn = document.getElementById('tab-btn-emp-payroll');
-              if (tabBtn && window.bootstrap?.Tab) new window.bootstrap.Tab(tabBtn).show();
+              getBootstrapTab(document.getElementById('tab-btn-emp-payroll'))?.show();
               document.getElementById('employee-input-cbu')?.focus();
               if (alertBox) {
                 alertBox.innerHTML = escapeHtml(
@@ -894,8 +889,7 @@ class MixinMethods {
               return;
             }
             if (cbuCheck.isCvu && !allowCvuException && !isExemptCvuScale) {
-              const tabBtn = document.getElementById('tab-btn-emp-payroll');
-              if (tabBtn && window.bootstrap?.Tab) new window.bootstrap.Tab(tabBtn).show();
+              getBootstrapTab(document.getElementById('tab-btn-emp-payroll'))?.show();
               document.getElementById('employee-input-allow-cvu-exception')?.focus();
               if (alertBox) {
                 alertBox.innerHTML =
@@ -988,48 +982,45 @@ class MixinMethods {
             : '<span class="spinner-border spinner-border-sm me-1"></span> Guardando...';
         }
 
-        try {
-          if (id) {
-            const updateRes = await apiRequest(`/employees/${id}`, {
-              method: 'PATCH',
-              body: JSON.stringify(payload),
-            });
-            this.invalidateCareerHistoryCache?.(id);
-            showToast('Legajo de empleado actualizado correctamente', 'success');
-            if (Array.isArray(updateRes?.warnings)) {
-              updateRes.warnings.forEach((w) => showToast(w, 'warning'));
+        await withSubmitLock(submitBtn, async () => {
+          try {
+            if (id) {
+              const updateRes = await apiRequest(`/employees/${id}`, {
+                method: 'PATCH',
+                body: JSON.stringify(payload),
+              });
+              this.invalidateCareerHistoryCache?.(id);
+              showToast('Legajo de empleado actualizado correctamente', 'success');
+              if (Array.isArray(updateRes?.warnings)) {
+                updateRes.warnings.forEach((w) => showToast(w, 'warning'));
+              }
+            } else {
+              await apiRequest('/employees', {
+                method: 'POST',
+                body: JSON.stringify(payload),
+              });
+              showToast('Empleado dado de alta exitosamente', 'success');
             }
-          } else {
-            await apiRequest('/employees', {
-              method: 'POST',
-              body: JSON.stringify(payload),
-            });
-            showToast('Empleado dado de alta exitosamente', 'success');
-          }
 
-          const modalEl = document.getElementById('modal-employee-form');
-          getBootstrapModal(modalEl)?.hide();
-          await this.loadPersonnelAuxiliaryData();
-          await this.loadEmployees();
-        } catch (err) {
-          let errorMsg = err.message || 'Error al guardar el empleado';
-          if (err.details && Array.isArray(err.details) && err.details.length > 0) {
-            errorMsg = err.details.map((d) => `• ${escapeHtml(d.message)}`).join('<br>');
+            const modalEl = document.getElementById('modal-employee-form');
+            getBootstrapModal(modalEl)?.hide();
+            await this.loadPersonnelAuxiliaryData();
+            await this.loadEmployees();
+          } catch (err) {
+            let errorMsg = err.message || 'Error al guardar el empleado';
+            if (err.details && Array.isArray(err.details) && err.details.length > 0) {
+              errorMsg = err.details.map((d) => `• ${escapeHtml(d.message)}`).join('<br>');
+            }
+            if (alertBox) {
+              alertBox.innerHTML = errorMsg;
+              alertBox.classList.remove('d-none');
+              alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            showToast(err.message || 'Error al guardar el empleado', 'danger');
           }
-          if (alertBox) {
-            alertBox.innerHTML = errorMsg;
-            alertBox.classList.remove('d-none');
-            alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-          showToast(err.message || 'Error al guardar el empleado', 'danger');
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = id
-              ? '<i class="ti ti-device-floppy me-1"></i> Actualizar Legajo'
-              : '<i class="ti ti-device-floppy me-1"></i> Guardar Legajo';
-          }
-        }
+        }, {
+          loadingHtml: '<span class="spinner-border spinner-border-sm me-1"></span> Guardando...',
+        });
       });
 
       // Asegurar que el click en el botón dispare la validación y submit del form

@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import env from '../config/env.js';
 import prismaMaster from '../config/prisma.js';
 import tenantConnectionManager from './tenantConnectionManager.js';
 import { ensureMasterArcaSeeded } from './arcaCatalog.service.js';
@@ -16,13 +17,7 @@ import {
   DEFAULT_INCIDENT_TYPES,
   DEFAULT_SANCTION_TYPES,
   getHealthInsurancesData,
-  getArcaServiceTypesData,
-  getArcaPositionsData,
   getArcaActivitiesData,
-  getArcaCctsData,
-  getArcaCategoriesData,
-  getArcaCctCategoryPositionsData,
-  getArcaContractModalitiesData,
 } from './provisioner/defaultCatalogs.js';
 import { ensureTenantProfileSchema, ensureTenantPersonnelSchema } from './provisioner/personnelAndProfile.ensurer.js';
 import { ensureTenantPayrollSchema, DEFAULT_SETTLEMENT_TYPES } from './provisioner/payroll.ensurer.js';
@@ -36,13 +31,7 @@ export {
   DEFAULT_INCIDENT_TYPES,
   DEFAULT_SANCTION_TYPES,
   getHealthInsurancesData,
-  getArcaServiceTypesData,
-  getArcaPositionsData,
   getArcaActivitiesData,
-  getArcaCctsData,
-  getArcaCategoriesData,
-  getArcaCctCategoryPositionsData,
-  getArcaContractModalitiesData,
   ensureTenantProfileSchema,
   ensureTenantPersonnelSchema,
   ensureTenantPayrollSchema,
@@ -50,6 +39,20 @@ export {
   ensureTenantReportsSchema,
   ensureTenantDisciplinarySchema,
 };
+
+function resolveTenantDbTarget() {
+  let fallbackHost = 'localhost';
+  let fallbackPort = 3306;
+  try {
+    const parsed = new URL(env.DATABASE_URL);
+    if (parsed.hostname) fallbackHost = parsed.hostname;
+    if (parsed.port) fallbackPort = Number(parsed.port) || 3306;
+  } catch (_) {}
+  return {
+    dbHost: env.TENANT_DB_HOST || fallbackHost,
+    dbPort: env.TENANT_DB_PORT || fallbackPort,
+  };
+}
 
 /**
  * Aprovisiona automáticamente una base de datos física para una nueva empresa.
@@ -60,8 +63,7 @@ export async function provisionTenantDatabase({ cuit, name, activityCode = null,
   const cleanCuit = cuit.replace(/\D/g, '');
   const randomSuffix = crypto.randomBytes(3).toString('hex');
   const dbName = `sueldos_emp_${cleanCuit}_${randomSuffix}`;
-  const dbHost = 'localhost';
-  const dbPort = 3306;
+  const { dbHost, dbPort } = resolveTenantDbTarget();
 
   // 1. Crear la base de datos física en MySQL usando la conexión Master
   await prismaMaster.$executeRawUnsafe(
@@ -89,13 +91,14 @@ export async function provisionTenantDatabase({ cuit, name, activityCode = null,
           },
         });
 
-        // 5. Cargar conceptos básicos iniciales de sueldo
-        for (const concept of DEFAULT_CONCEPTS) {
-          await tenantClient.concept.create({
-            data: {
+        // 5. Cargar conceptos básicos iniciales de sueldo en lote
+        if (DEFAULT_CONCEPTS.length > 0) {
+          await tenantClient.concept.createMany({
+            data: DEFAULT_CONCEPTS.map((concept) => ({
               id: crypto.randomUUID(),
               ...concept,
-            },
+            })),
+            skipDuplicates: true,
           });
         }
 
@@ -110,13 +113,25 @@ export async function provisionTenantDatabase({ cuit, name, activityCode = null,
           await tenantClient.healthInsurance.createMany({ data: hiBatch });
         }
 
-        // 7. Cargar Parentescos predeterminados
-        for (const kin of DEFAULT_KINSHIPS) {
-          await tenantClient.kinship.create({
-            data: {
+        // 7. Cargar Parentescos y Formas de Pago predeterminados en lote
+        if (DEFAULT_KINSHIPS.length > 0) {
+          await tenantClient.kinship.createMany({
+            data: DEFAULT_KINSHIPS.map((kin) => ({
               id: crypto.randomUUID(),
               ...kin,
-            },
+            })),
+            skipDuplicates: true,
+          });
+        }
+
+        if (DEFAULT_PAYMENT_METHODS.length > 0) {
+          await tenantClient.paymentMethod.createMany({
+            data: DEFAULT_PAYMENT_METHODS.map((pm) => ({
+              id: crypto.randomUUID(),
+              name: pm.name,
+              description: pm.description,
+            })),
+            skipDuplicates: true,
           });
         }
 

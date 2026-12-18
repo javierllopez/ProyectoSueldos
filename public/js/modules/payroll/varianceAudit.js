@@ -1,5 +1,5 @@
-import { apiRequest, showToast } from '../../api.js?v=2.1';
-import { formatNumber, escapeHtml, getBootstrapModal, formatCuit } from '../../utils/helpers.js';
+import { apiRequest, showToast } from '../../api.js?v=2.2';
+import { formatNumber, escapeHtml, getBootstrapModal, formatCuit } from '../../utils/helpers.js?v=helpers-2.1';
 
 function getVariancePrefsStorageKey(companyId) {
   return `ps_variance_prefs_${companyId || 'default'}`;

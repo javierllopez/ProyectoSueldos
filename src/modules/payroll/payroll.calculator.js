@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { evaluateFormula, evaluateSafeExpression, substituteTokens, resolveFormulaExpression } from './formulaEvaluator.js';
+import { evaluateFormulaWithExplanation, evaluateSafeExpression } from './formulaEvaluator.js';
 import { hoursToDecimal } from '../../utils/timeFormat.js';
 import {
   computeMonthlyCapContext,
@@ -16,9 +16,9 @@ export { evaluateSafeExpression } from './formulaEvaluator.js';
 export function numberToSpanishWords(amount) {
   if (amount === undefined || amount === null || isNaN(amount)) return 'PESOS CERO CON 00/100';
 
-  const num = Math.abs(Number(amount));
-  const integerPart = Math.floor(num);
-  const cents = Math.round((num - integerPart) * 100);
+  const totalCents = Math.round(Math.abs(Number(amount)) * 100);
+  const integerPart = Math.floor(totalCents / 100);
+  const cents = totalCents % 100;
   const centsStr = String(cents).padStart(2, '0');
 
   if (integerPart === 0) {
@@ -1056,7 +1056,7 @@ export function calculateEmployeePayroll({
       context.VALOR_BASE = Number(concept.defaultValue || 0);
       context.VALOR_DEFECTO = context.VALOR_BASE;
       context.DEFECTO = context.VALOR_BASE;
-      return evaluateFormula(
+      const evalRes = evaluateFormulaWithExplanation(
         concept.formula,
         context,
         historicalData,
@@ -1072,10 +1072,14 @@ export function calculateEmployeePayroll({
           return s !== null && s !== undefined ? s : 0;
         }
       );
+      lastEvaluatedFormula = { conceptId: concept.id, explanation: evalRes.explanation };
+      return evalRes.amount;
     }
 
     return Number(concept.defaultValue || 0);
   }
+
+  let lastEvaluatedFormula = null;
 
   // --- Helper: Resuelve la explicación de la fórmula con los valores numéricos calculados ---
   const resolveFormulaExplanation = (concept, inputOverride, baseAmount = null) => {
@@ -1084,13 +1088,16 @@ export function calculateEmployeePayroll({
       return `Novedad ingresada: $ ${Number(inputOverride.amount).toLocaleString('es-AR', { minimumFractionDigits: 2 })}`;
     }
     if (calcType === 'FORMULA' && concept.formula) {
+      if (lastEvaluatedFormula && lastEvaluatedFormula.conceptId === concept.id) {
+        return lastEvaluatedFormula.explanation;
+      }
       context.CURRENT_CONCEPT_CODE = concept.code;
       context.CURRENT_PERIOD = period;
       context.defaultValue = Number(concept.defaultValue || 0);
       context.VALOR_BASE = Number(concept.defaultValue || 0);
       context.VALOR_DEFECTO = context.VALOR_BASE;
       context.DEFECTO = context.VALOR_BASE;
-      return resolveFormulaExpression(
+      const evalRes = evaluateFormulaWithExplanation(
         concept.formula,
         context,
         historicalData,
@@ -1106,6 +1113,7 @@ export function calculateEmployeePayroll({
           return s !== null && s !== undefined ? s : 0;
         }
       );
+      return evalRes.explanation;
     }
     if (calcType === 'PERCENTAGE') {
       const pct = Number(concept.defaultValue || 0);
@@ -1192,6 +1200,21 @@ export function calculateEmployeePayroll({
   let totalDeductions = 0;
 
   for (const concept of applicableConcepts) {
+    lastEvaluatedFormula = null;
+    for (const ephemeralKey of [
+      'HORAS',
+      'IMPORTE',
+      'MONTO',
+      'VALOR_NOVEDAD',
+      'PORCENTAJE',
+      'PORCENTAJE_ENTERO',
+      'PROPIO_VALOR',
+      'SALDO_EMBARGO',
+      'TOPE_EMBARGO',
+    ]) {
+      delete context[ephemeralKey];
+    }
+
     const manualOverride = inputsMap.get(concept.code);
     const assignedRecord = assignedConceptsMap.get(concept.code);
     const inputOverride = manualOverride || (assignedRecord ? {
@@ -1415,8 +1438,8 @@ export function calculateEmployeePayroll({
       context.TOPE_EMBARGO = linkedEmbargo.hasCap ? (linkedEmbargo.totalAmount ?? 0) : 999999999;
     }
 
-    // Poblar variables de contexto para la novedad
-    context.HORAS = noveltyType === 'HORAS' ? units : (context.HORAS || 0);
+    // Poblar variables de contexto para la novedad (sin arrastrar horas del concepto anterior)
+    context.HORAS = noveltyType === 'HORAS' ? units : 0;
     context.CANTIDAD = units;
     context.UNIDADES = units;
     if (noveltyType === 'PORCENTAJE') {
@@ -1833,14 +1856,14 @@ export function calculateEmployeePayroll({
     diffOsContrib = Math.max(0, round2(Math.max(fullTimeOsUncapped - biOsContrib, 0)));
   }
 
-  const sipaRate = Number(payrollSettings.sipaRate || 10.77) / 100;
-  const inssjypRate = Number(payrollSettings.inssjypRate || 1.58) / 100;
-  const osRate = Number(payrollSettings.osRate || 6.00) / 100;
-  const fneRate = Number(payrollSettings.fneRate || 0.94) / 100;
-  const aaffRate = Number(payrollSettings.aaffRate || 4.70) / 100;
-  const artRate = Number(payrollSettings.artRate || 3.50) / 100;
-  const artFixed = Number(payrollSettings.artFixedFee || 850.00);
-  const scvoFee = Number(payrollSettings.scvoFee || 650.00);
+  const sipaRate = Number(payrollSettings.sipaRate ?? 10.77) / 100;
+  const inssjypRate = Number(payrollSettings.inssjypRate ?? 1.58) / 100;
+  const osRate = Number(payrollSettings.osRate ?? 6.00) / 100;
+  const fneRate = Number(payrollSettings.fneRate ?? 0.94) / 100;
+  const aaffRate = Number(payrollSettings.aaffRate ?? 4.70) / 100;
+  const artRate = Number(payrollSettings.artRate ?? 3.50) / 100;
+  const artFixed = Number(payrollSettings.artFixedFee ?? 850.00);
+  const scvoFee = Number(payrollSettings.scvoFee ?? 650.00);
 
   const sipaContrib = (!isIntern && !isDirector && hasSipaBase) ? Math.round(biSipaWithDetraction * sipaRate * 100) / 100 : 0.00;
   const inssjypContrib = (!isIntern && !isDirector && hasSipaBase) ? Math.round(biSipaContrib * inssjypRate * 100) / 100 : 0.00;

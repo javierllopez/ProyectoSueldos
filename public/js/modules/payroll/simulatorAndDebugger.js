@@ -1,10 +1,10 @@
-import { apiRequest, showToast } from '../../api.js?v=2.1';
+import { apiRequest, showToast } from '../../api.js?v=2.2';
 import {
   formatNumber,
   escapeHtml,
   getBootstrapModal,
   formatCuit,
-} from '../../utils/helpers.js';
+} from '../../utils/helpers.js?v=helpers-2.1';
 
 function formatPeriodStatusBadge(status) {
   const s = String(status || '').toUpperCase();

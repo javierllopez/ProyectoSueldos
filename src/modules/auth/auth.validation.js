@@ -14,8 +14,8 @@ export const loginSchema = z.object({
 });
 
 export const refreshTokenSchema = z.object({
-  refreshToken: z.string().min(1, 'El refreshToken es obligatorio'),
-});
+  refreshToken: z.string().min(1).optional(),
+}).optional().default({});
 
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1, 'La contraseña actual es requerida'),

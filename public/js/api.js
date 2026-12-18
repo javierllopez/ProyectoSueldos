@@ -1,16 +1,31 @@
+import { escapeHtml } from './utils/sanitize.js?v=sanitize-1.0';
+
 /**
  * Cliente HTTP para consumir la API REST de ProyectoSueldos.
- * Administra tokens JWT, empresa activa y redirecciones automáticas.
+ * Administra Access Token solo en memoria JS (Refresh Token vía cookie HttpOnly SameSite=Strict).
  */
 
 const API_BASE = '/api/v1';
 
+let _accessToken = null;
 let refreshInFlightPromise = null;
 let redirectingToLogin = false;
 
+function clearLegacyTokenStorage() {
+  try {
+    localStorage.removeItem('ps_access_token');
+    localStorage.removeItem('ps_refresh_token');
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('refreshToken');
+  } catch (_) {
+    // Storage no disponible
+  }
+}
+clearLegacyTokenStorage();
+
 export const storage = {
-  getToken: () => localStorage.getItem('ps_access_token'),
-  getRefreshToken: () => localStorage.getItem('ps_refresh_token'),
+  getToken: () => _accessToken,
+  getRefreshToken: () => null,
   getUser: () => {
     try {
       return JSON.parse(localStorage.getItem('ps_user'));
@@ -20,14 +35,16 @@ export const storage = {
   },
   getActiveCompanyId: () => localStorage.getItem('ps_active_company_id'),
 
-  setSession: ({ accessToken, refreshToken, user }) => {
-    if (accessToken) localStorage.setItem('ps_access_token', accessToken);
-    if (refreshToken) localStorage.setItem('ps_refresh_token', refreshToken);
+  setSession: ({ accessToken, user }) => {
+    clearLegacyTokenStorage();
+    if (accessToken) _accessToken = accessToken;
     if (user) localStorage.setItem('ps_user', JSON.stringify(user));
   },
 
   setUser: (user) => {
-    localStorage.setItem('ps_user', JSON.stringify(user));
+    if (user) {
+      localStorage.setItem('ps_user', JSON.stringify(user));
+    }
   },
 
   setActiveCompanyId: (companyId) => {
@@ -39,33 +56,33 @@ export const storage = {
   },
 
   clearSession: () => {
-    localStorage.removeItem('ps_access_token');
-    localStorage.removeItem('ps_refresh_token');
+    _accessToken = null;
+    clearLegacyTokenStorage();
     localStorage.removeItem('ps_user');
     localStorage.removeItem('ps_active_company_id');
   },
 };
 
-/**
- * Realiza una petición a la API REST inyectando cabeceras de auth y tenant.
- */
-export async function apiRequest(endpoint, options = {}) {
-  const url = `${API_BASE}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
+function buildApiHeaders(options = {}) {
   const token = storage.getToken();
   const activeCompanyId = storage.getActiveCompanyId();
-
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
   const headers = {
-    'Content-Type': 'application/json',
+    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
     ...(options.headers || {}),
   };
-
   if (token) {
     headers['Authorization'] = `Bearer ${token}`;
   }
-
   if (activeCompanyId) {
     headers['x-company-id'] = activeCompanyId;
   }
+  return headers;
+}
+
+async function fetchWithAuthRetry(endpoint, options = {}) {
+  const url = `${API_BASE}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
+  const headers = buildApiHeaders(options);
 
   const fetchOptions = { ...options };
   let body = fetchOptions.body;
@@ -73,77 +90,104 @@ export async function apiRequest(endpoint, options = {}) {
     body = JSON.stringify(body);
   }
 
-  try {
-    let response = await fetch(url, {
-      ...fetchOptions,
-      headers,
-      body,
-    });
+  let response = await fetch(url, {
+    ...fetchOptions,
+    credentials: 'same-origin',
+    headers,
+    body,
+  });
 
-    // Si recibimos 401 y tenemos refresh token, intentar renovar la sesión
-    if (response.status === 401 && storage.getRefreshToken() && !endpoint.includes('/auth/')) {
-      const refreshed = await attemptTokenRefresh();
-      if (refreshed) {
-        // Reintentar la petición original con el nuevo token
-        headers['Authorization'] = `Bearer ${storage.getToken()}`;
-        response = await fetch(url, {
-          ...fetchOptions,
-          headers,
-          body,
-        });
-      } else {
-        storage.clearSession();
-        if (!redirectingToLogin) {
-          redirectingToLogin = true;
-          window.location.href = '/login.html?expired=1';
-        }
-        const authError = new Error('Tu sesión ha expirado. Por favor, iniciá sesión nuevamente.');
-        authError.status = 401;
-        throw authError;
-      }
-    }
-
-    if (response.status === 204) {
-      return null;
-    }
-
-    let data;
-    const contentType = response.headers.get('content-type') || '';
-    if (contentType.includes('application/json')) {
-      data = await response.json();
+  if (response.status === 401 && !endpoint.includes('/auth/')) {
+    const refreshed = await attemptTokenRefresh();
+    if (refreshed) {
+      const retryHeaders = {
+        ...headers,
+        Authorization: `Bearer ${storage.getToken()}`,
+      };
+      response = await fetch(url, {
+        ...fetchOptions,
+        credentials: 'same-origin',
+        headers: retryHeaders,
+        body,
+      });
     } else {
-      const text = await response.text();
-      data = { error: { message: text || response.statusText || 'Error en la petición' } };
+      storage.clearSession();
+      if (!redirectingToLogin) {
+        redirectingToLogin = true;
+        window.location.href = '/login.html?expired=1';
+      }
+      const authError = new Error('Tu sesión ha expirado. Por favor, iniciá sesión nuevamente.');
+      authError.status = 401;
+      throw authError;
     }
-
-    if (!response.ok) {
-      const rawDetails = data.error?.details;
-      const detailsList = Array.isArray(rawDetails) ? rawDetails : [];
-      const detailsText =
-        detailsList.length > 0
-          ? ` (${detailsList.map((d) => (d.field ? `${d.field}: ${d.message}` : d.message)).join('; ')})`
-          : '';
-      const baseMsg = data.error?.message || `Error ${response.status}: ${response.statusText}`;
-      const error = new Error(`${baseMsg}${detailsText}`);
-      error.status = response.status;
-      error.details = rawDetails !== undefined ? rawDetails : detailsList;
-      throw error;
-    }
-
-    return data;
-  } catch (error) {
-    throw error;
   }
+
+  return response;
 }
 
 /**
- * Intenta refrescar el Access Token usando el Refresh Token almacenado.
+ * Realiza una petición a la API REST inyectando cabeceras de auth y tenant.
+ */
+export async function apiRequest(endpoint, options = {}) {
+  const response = await fetchWithAuthRetry(endpoint, options);
+
+  if (response.status === 204) {
+    return null;
+  }
+
+  let data;
+  const contentType = response.headers.get('content-type') || '';
+  if (contentType.includes('application/json')) {
+    data = await response.json();
+  } else {
+    const text = await response.text();
+    data = { error: { message: text || response.statusText || 'Error en la petición' } };
+  }
+
+  if (!response.ok) {
+    const rawDetails = data.error?.details;
+    const detailsList = Array.isArray(rawDetails) ? rawDetails : [];
+    const detailsText =
+      detailsList.length > 0
+        ? ` (${detailsList.map((d) => (d.field ? `${d.field}: ${d.message}` : d.message)).join('; ')})`
+        : '';
+    const baseMsg = data.error?.message || `Error ${response.status}: ${response.statusText}`;
+    const error = new Error(`${baseMsg}${detailsText}`);
+    error.status = response.status;
+    error.details = rawDetails !== undefined ? rawDetails : detailsList;
+    throw error;
+  }
+
+  return data;
+}
+
+export async function apiRequestBlob(endpoint, options = {}) {
+  const response = await fetchWithAuthRetry(endpoint, options);
+  if (!response.ok) {
+    const errJson = await response.json().catch(() => ({}));
+    const error = new Error(errJson?.error?.message || errJson?.message || `Error ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
+  return {
+    blob: await response.blob(),
+    headers: response.headers,
+  };
+}
+
+/**
+ * Inicializa sesión en memoria a partir de la cookie HttpOnly /auth/refresh.
+ */
+export async function bootstrapSession() {
+  if (_accessToken) return true;
+  return attemptTokenRefresh();
+}
+
+/**
+ * Intenta refrescar el Access Token usando la cookie HttpOnly SameSite=Strict.
  * Implementa Mutex con promesa compartida para evitar carreras ante múltiples 401 simultáneos.
  */
 async function attemptTokenRefresh() {
-  const refreshToken = storage.getRefreshToken();
-  if (!refreshToken) return false;
-
   if (refreshInFlightPromise) {
     return refreshInFlightPromise;
   }
@@ -152,18 +196,19 @@ async function attemptTokenRefresh() {
     try {
       const res = await fetch(`${API_BASE}/auth/refresh`, {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ refreshToken }),
+        body: '{}',
       });
 
       if (!res.ok) return false;
 
       const data = await res.json();
-      if (!storage.getRefreshToken()) return false;
+      if (!data?.data?.accessToken) return false;
 
       storage.setSession({
         accessToken: data.data.accessToken,
-        refreshToken: data.data.refreshToken,
+        user: data.data.user || storage.getUser(),
       });
 
       return true;
@@ -227,16 +272,5 @@ export function showToast(message, type = 'success') {
   }, 4000);
 }
 
-/**
- * Sanitiza texto para evitar inyecciones HTML en strings dinámicos.
- */
-export function escapeHtml(str) {
-  if (str === null || str === undefined) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
+export { escapeHtml };
 

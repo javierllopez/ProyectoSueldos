@@ -1,6 +1,7 @@
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
+import rateLimit from 'express-rate-limit';
 import routes from './routes/index.js';
 import manualRoutes from './routes/manual.routes.js';
 import errorHandler from './middlewares/errorHandler.js';
@@ -10,24 +11,100 @@ import path from 'path';
 
 const app = express();
 
-// Seguridad con Helmet (permitiendo assets locales y fuentes)
+// Trust proxy configurable para rate limiting y req.ip detrás de reverse proxy
+if (env.TRUST_PROXY === 'true' || env.TRUST_PROXY === '1') {
+  app.set('trust proxy', 1);
+} else if (env.TRUST_PROXY && env.TRUST_PROXY !== 'false' && env.TRUST_PROXY !== '0') {
+  app.set('trust proxy', Number.isNaN(Number(env.TRUST_PROXY)) ? env.TRUST_PROXY : Number(env.TRUST_PROXY));
+}
+
+// Seguridad con Helmet (permitiendo assets locales, estilos del tema y bloqueando orígenes externos de scripts/objetos)
 app.use(
   helmet({
-    contentSecurityPolicy: false,
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'"],
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+        imgSrc: ["'self'", 'data:', 'blob:'],
+        fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com'],
+        connectSrc: ["'self'"],
+        frameSrc: [
+          "'self'",
+          'blob:',
+          'data:',
+          'https://maps.google.com',
+          'https://www.google.com',
+          'https://maps.google.com.ar',
+          'https://www.google.com.ar',
+        ],
+        objectSrc: ["'none'"],
+        baseUri: ["'self'"],
+        frameAncestors: ["'self'"],
+      },
+    },
   })
 );
 
-// CORS
+// CORS explícito (prohibido reflejar cualquier Origin con credentials: true)
+const rawCors = String(env.CORS_ORIGIN || '').trim();
+let corsOriginOption;
+if (!rawCors || rawCors === '*') {
+  if (env.NODE_ENV === 'production') {
+    corsOriginOption = false; // Solo same-origin en producción si no se declaran orígenes explícitos
+  } else {
+    const devOrigins = new Set([`http://localhost:${env.PORT}`, `http://127.0.0.1:${env.PORT}`]);
+    corsOriginOption = (origin, callback) => {
+      if (!origin || devOrigins.has(origin)) return callback(null, true);
+      return callback(null, false);
+    };
+  }
+} else {
+  const allowedOrigins = rawCors.split(',').map((s) => s.trim()).filter(Boolean);
+  corsOriginOption = allowedOrigins;
+}
+
 app.use(
   cors({
-    origin: env.CORS_ORIGIN === '*' ? true : env.CORS_ORIGIN.split(','),
+    origin: corsOriginOption,
     credentials: true,
   })
 );
 
-// Parseo de cuerpo JSON y urlencoded (límite ampliado a 50MB para importaciones masivas y fotos)
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+// Límites diferenciados de body: 64KB en auth, 50MB solo en rutas de importación masiva/fotos/XML, 2MB global
+const bulkJsonParser = express.json({ limit: '50mb' });
+const bulkUrlencodedParser = express.urlencoded({ extended: true, limit: '50mb' });
+app.use('/api/v1/auth', express.json({ limit: '64kb' }), express.urlencoded({ extended: true, limit: '64kb' }));
+app.use(
+  [
+    '/api/v1/employees',
+    '/api/v1/departments/import',
+    '/api/v1/job-positions/import',
+    '/api/v1/income-tax/siradig',
+    '/api/v1/disciplinary',
+    '/api/v1/payroll',
+  ],
+  bulkJsonParser,
+  bulkUrlencodedParser
+);
+app.use(express.json({ limit: '2mb' }));
+app.use(express.urlencoded({ extended: true, limit: '2mb' }));
+
+// Rate limiter global para /api/v1 (excluyendo health check)
+const apiGlobalLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 600,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => req.path === '/health',
+  message: {
+    error: {
+      message: 'Demasiadas solicitudes a la API. Por favor, reintentá en unos segundos.',
+      status: 429,
+    },
+  },
+});
+app.use('/api/v1', apiGlobalLimiter);
 
 // Servir archivos estáticos del frontend y dependencias de Tabler y utilidades
 app.use(express.static('public'));

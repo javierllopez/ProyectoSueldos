@@ -54,9 +54,10 @@ export default function errorHandler(err, req, res, next) {
   }
 
   if (err.code === 'P2003') {
+    const fieldName = err.meta?.field_name ? ` (${err.meta.field_name})` : '';
     return res.status(400).json({
       error: {
-        message: 'Error de relación de datos: el Sector, Puesto de Trabajo u Obra Social seleccionada no es válida',
+        message: `Error de relación de datos: una de las referencias seleccionadas no existe o es inválida${fieldName}.`,
         status: 400,
       },
     });

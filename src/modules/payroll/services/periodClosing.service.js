@@ -373,7 +373,8 @@ async function evaluateClosing(dbClient, { fiscalPeriodId = null, periodId = nul
   if (dbClient.payrollSettlementType?.findMany) {
     try {
       settlementTypesList = await dbClient.payrollSettlementType.findMany();
-    } catch (_) {
+    } catch (err) {
+      if (err?.code && err.code !== 'P2021') throw err;
       settlementTypesList = [];
     }
   }
@@ -396,7 +397,8 @@ async function evaluateClosing(dbClient, { fiscalPeriodId = null, periodId = nul
       for (const ws of wsList || []) {
         finalWorksheetsByKey.set(`${ws.payrollPeriodId}::${ws.employeeId}`, ws);
       }
-    } catch (_) {
+    } catch (err) {
+      if (err?.code && err.code !== 'P2021') throw err;
       // Fallback tolerante si no existe la tabla o está mockeada
     }
   }
@@ -638,7 +640,8 @@ async function evaluateClosing(dbClient, { fiscalPeriodId = null, periodId = nul
           count: errs.length,
         });
       }
-    } catch (_) {
+    } catch (err) {
+      console.warn('[periodClosing] Error en pre-flight LSD (no bloqueante para preview):', err?.message || err);
       lsdValidationSummary = null;
     }
   }
@@ -750,6 +753,15 @@ async function executeClosingTransaction(tenantPrisma, { fiscalPeriodId = null, 
 
   return tenantPrisma.$transaction(
     async (tx) => {
+      // Adquirir lock pesimista FOR UPDATE antes de evaluar para evitar carrera TOCTOU en cierres paralelos
+      if (typeof tx.$queryRaw === 'function') {
+        if (fiscalPeriodId) {
+          await tx.$queryRaw`SELECT id, status FROM payroll_fiscal_periods WHERE id = ${fiscalPeriodId} FOR UPDATE`;
+        } else if (periodId) {
+          await tx.$queryRaw`SELECT id, status FROM payroll_periods WHERE id = ${periodId} FOR UPDATE`;
+        }
+      }
+
       const evaluation = await evaluateClosing(tx, {
         fiscalPeriodId,
         periodId,

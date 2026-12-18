@@ -102,7 +102,7 @@ export class ReportsService {
         name: data.name,
         description: data.description || null,
         category: data.category || 'PAYROLL',
-        isSystem: data.isSystem || false,
+        isSystem: false,
         config: data.config,
       },
     });

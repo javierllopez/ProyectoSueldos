@@ -1,4 +1,4 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.1';
+import { apiRequest, storage, showToast } from '../../api.js?v=2.2';
 import {
   isValidCuit,
   formatCuit,
@@ -22,7 +22,7 @@ import {
   getDynamicNoveltyControlValue,
   ARCA_T03_ACTIVITIES,
   getArcaActivityInfo,
-} from '../../utils/helpers.js';
+} from '../../utils/helpers.js?v=helpers-2.1';
 
 
 class MixinMethods {
@@ -64,7 +64,7 @@ class MixinMethods {
               <i class="ti ti-sitemap fs-1 d-block mb-2 text-teal opacity-50"></i>
               <div class="fw-bold mb-1">No hay sectores registrados en la empresa</div>
               <small class="d-block mb-3">Comienza creando el primer sector de la estructura funcional.</small>
-              <button class="btn btn-sm btn-personnel" onclick="document.getElementById('btn-open-new-department-modal').click()">
+              <button class="btn btn-sm btn-personnel" data-trigger-click="btn-open-new-department-modal">
                 <i class="ti ti-plus me-1"></i> Crear Primer Sector
               </button>
             </td>
@@ -215,7 +215,7 @@ class MixinMethods {
               <i class="ti ti-briefcase fs-1 d-block mb-2 text-teal opacity-50"></i>
               <div class="fw-bold mb-1">No hay puestos de trabajo registrados en la empresa</div>
               <small class="d-block mb-3">Define los cargos y roles operativos con su encuadre ARCA para asignarlos a los empleados.</small>
-              <button class="btn btn-sm btn-personnel" onclick="document.getElementById('btn-open-new-job-position-modal').click()">
+              <button class="btn btn-sm btn-personnel" data-trigger-click="btn-open-new-job-position-modal">
                 <i class="ti ti-plus me-1"></i> Crear Primer Puesto
               </button>
             </td>
@@ -383,7 +383,7 @@ class MixinMethods {
               <i class="ti ti-clock-play fs-1 d-block mb-2 text-teal opacity-50"></i>
               <div class="fw-bold mb-1">No hay jornadas de trabajo registradas en la empresa</div>
               <small class="d-block mb-3">Define los tipos de jornada (normales, nocturnas, franqueros o rotativas) para asociarlas a los colaboradores y utilizarlas en las fórmulas de nómina.</small>
-              <button class="btn btn-sm btn-personnel" onclick="document.getElementById('btn-open-new-work-shift-modal').click()">
+              <button class="btn btn-sm btn-personnel" data-trigger-click="btn-open-new-work-shift-modal">
                 <i class="ti ti-plus me-1"></i> Crear Primera Jornada
               </button>
             </td>

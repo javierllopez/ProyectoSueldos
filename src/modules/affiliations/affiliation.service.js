@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import { ensureTenantPersonnelSchema } from '../../services/tenantProvisioner.service.js';
+import { batchSyncEmployeeAffiliationConcepts } from './affiliationConceptSync.service.js';
 
 // --- OBRAS SOCIALES (HEALTH INSURANCES) ---
 
@@ -77,7 +78,14 @@ export async function updateHealthInsurance(tenantPrisma, id, data) {
 
 export async function deleteHealthInsurance(tenantPrisma, id) {
   await ensureTenantPersonnelSchema(tenantPrisma);
-  await getHealthInsuranceById(tenantPrisma, id);
+  const item = await getHealthInsuranceById(tenantPrisma, id);
+  if ((item.employeeCount || 0) > 0) {
+    const error = new Error(
+      `No se puede eliminar la Obra Social "${item.name}" porque tiene ${item.employeeCount} colaborador(es) asociado(s). Reasignalos primero.`
+    );
+    error.status = 409;
+    throw error;
+  }
 
   return tenantPrisma.healthInsurance.update({
     where: { id },
@@ -139,63 +147,20 @@ async function propagateAffiliationConceptsToEmployees(tenantPrisma, {
     select: { id: true },
   });
 
+  const employeeIds = affiliatedEmployees.map((e) => e.id);
   const removedConceptIds = previousConceptIds.filter((id) => !newConceptIds.includes(id));
-
-  for (const emp of affiliatedEmployees) {
-    // 1. Asegurar conceptos activos asignados
-    for (const conceptId of newConceptIds) {
-      const existing = await tenantPrisma.employeeConcept.findUnique({
-        where: {
-          employeeId_conceptId: {
-            employeeId: emp.id,
-            conceptId,
-          },
-        },
-      });
-      if (!existing) {
-        await tenantPrisma.employeeConcept.create({
-          data: {
-            id: crypto.randomUUID(),
-            employeeId: emp.id,
-            conceptId,
-            amount: null,
-            units: null,
-            notes: `Afiliación a ${entityName}`,
-            isActive: true,
-          },
-        });
-      } else if (!existing.isActive) {
-        await tenantPrisma.employeeConcept.update({
-          where: { id: existing.id },
-          data: { isActive: true },
-        });
-      }
-    }
-
-    // 2. Desasignar conceptos removidos aplicando Opción B
-    for (const oldConceptId of removedConceptIds) {
-      const inClosedPaySlip = await tenantPrisma.paySlipItem.findFirst({
-        where: {
-          conceptId: oldConceptId,
-          paySlip: {
-            employeeId: emp.id,
-            status: { in: ['ISSUED', 'SIGNED'] },
-            payrollPeriod: { status: 'CLOSED' },
-          },
-        },
-      });
-      if (!inClosedPaySlip) {
-        await tenantPrisma.employeeConcept.deleteMany({
-          where: { employeeId: emp.id, conceptId: oldConceptId },
-        });
-      } else {
-        await tenantPrisma.employeeConcept.updateMany({
-          where: { employeeId: emp.id, conceptId: oldConceptId },
-          data: { isActive: false },
-        });
-      }
-    }
+  if (employeeIds.length === 0 || (newConceptIds.length === 0 && removedConceptIds.length === 0)) {
+    return;
   }
+
+  await tenantPrisma.$transaction(async (tx) => {
+    await batchSyncEmployeeAffiliationConcepts(tx, {
+      employeeIds,
+      entityName,
+      addConceptIds: newConceptIds,
+      removeConceptIds: removedConceptIds,
+    });
+  });
 }
 
 function formatUnionResponse(item) {
@@ -399,7 +364,14 @@ export async function updateUnion(tenantPrisma, id, data) {
 
 export async function deleteUnion(tenantPrisma, id) {
   await ensureTenantPersonnelSchema(tenantPrisma);
-  await getUnionById(tenantPrisma, id);
+  const item = await getUnionById(tenantPrisma, id);
+  if ((item.employeeCount || 0) > 0) {
+    const error = new Error(
+      `No se puede eliminar el Sindicato "${item.name}" porque tiene ${item.employeeCount} colaborador(es) afiliado(s). Reasignalos primero.`
+    );
+    error.status = 409;
+    throw error;
+  }
 
   return tenantPrisma.union.update({
     where: { id },
@@ -560,7 +532,14 @@ export async function updateMutual(tenantPrisma, id, data) {
 
 export async function deleteMutual(tenantPrisma, id) {
   await ensureTenantPersonnelSchema(tenantPrisma);
-  await getMutualById(tenantPrisma, id);
+  const item = await getMutualById(tenantPrisma, id);
+  if ((item.employeeCount || 0) > 0) {
+    const error = new Error(
+      `No se puede eliminar la Mutual "${item.name}" porque tiene ${item.employeeCount} colaborador(es) afiliado(s). Reasignalos primero.`
+    );
+    error.status = 409;
+    throw error;
+  }
 
   return tenantPrisma.mutual.update({
     where: { id },

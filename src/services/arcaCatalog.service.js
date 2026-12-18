@@ -14,8 +14,15 @@ export async function ensureMasterArcaSeeded() {
 
   pendingMasterArcaSeed = (async () => {
     try {
-      const count = await prisma.arcaCct.count();
-      if (count === 0) {
+      const counts = await Promise.all([
+        prisma.arcaCct.count(),
+        prisma.arcaCategory.count(),
+        prisma.arcaPosition.count(),
+        prisma.arcaServiceType.count(),
+        prisma.arcaCctCategoryPosition.count(),
+        prisma.arcaContractModality.count(),
+      ]);
+      if (counts.some((c) => c === 0)) {
         await seedArcaMaster({ verbose: false });
       }
       masterArcaSeedVerified = true;
@@ -320,7 +327,15 @@ export async function hydratePaySlips(slips) {
   });
 }
 
-export async function listMasterArcaCcts({ search = '', limit } = {}) {
+const MAX_ARCA_CATALOG_LIMIT = 200;
+
+function normalizeArcaLimit(limit, defaultLimit = MAX_ARCA_CATALOG_LIMIT) {
+  const num = Number(limit);
+  if (!Number.isFinite(num) || num <= 0) return defaultLimit;
+  return Math.min(Math.floor(num), MAX_ARCA_CATALOG_LIMIT);
+}
+
+export async function listMasterArcaCcts({ search = '', limit = MAX_ARCA_CATALOG_LIMIT } = {}) {
   await ensureMasterArcaSeeded();
   const where = {};
   if (search && search.trim()) {
@@ -332,17 +347,14 @@ export async function listMasterArcaCcts({ search = '', limit } = {}) {
       { description: { contains: q } },
     ];
   }
-  const queryOptions = {
+  return prisma.arcaCct.findMany({
     where,
     orderBy: [{ code: 'asc' }],
-  };
-  if (limit && Number(limit) > 0) {
-    queryOptions.take = Number(limit);
-  }
-  return prisma.arcaCct.findMany(queryOptions);
+    take: normalizeArcaLimit(limit),
+  });
 }
 
-export async function listMasterArcaCategories({ search = '', limit = 200, cctCode } = {}) {
+export async function listMasterArcaCategories({ search = '', limit = MAX_ARCA_CATALOG_LIMIT, cctCode } = {}) {
   await ensureMasterArcaSeeded();
   const conditions = [];
 
@@ -388,16 +400,16 @@ export async function listMasterArcaCategories({ search = '', limit = 200, cctCo
   }
 
   const where = conditions.length === 1 ? conditions[0] : conditions.length > 1 ? { AND: conditions } : {};
-  const queryOptions = { where, orderBy: [{ code: 'asc' }] };
-  const effectiveLimit = cctCode && (!limit || limit === 200) ? 500 : limit;
-  if (effectiveLimit && effectiveLimit !== 'all' && Number(effectiveLimit) > 0) {
-    queryOptions.take = Number(effectiveLimit);
-  }
+  const queryOptions = {
+    where,
+    orderBy: [{ code: 'asc' }],
+    take: normalizeArcaLimit(limit),
+  };
 
   return prisma.arcaCategory.findMany(queryOptions);
 }
 
-export async function listMasterArcaPositions({ search = '', limit, cctCode } = {}) {
+export async function listMasterArcaPositions({ search = '', limit = MAX_ARCA_CATALOG_LIMIT, cctCode } = {}) {
   await ensureMasterArcaSeeded();
   const conditions = [];
 
@@ -429,15 +441,11 @@ export async function listMasterArcaPositions({ search = '', limit, cctCode } = 
   }
 
   const where = conditions.length === 1 ? conditions[0] : conditions.length > 1 ? { AND: conditions } : {};
-  const queryOptions = {
+  return prisma.arcaPosition.findMany({
     where,
     orderBy: [{ groupCode: 'asc' }, { name: 'asc' }],
-  };
-  if (limit && limit !== 'all' && Number(limit) > 0) {
-    queryOptions.take = Number(limit);
-  }
-
-  return prisma.arcaPosition.findMany(queryOptions);
+    take: normalizeArcaLimit(limit),
+  });
 }
 
 export async function listMasterArcaServiceTypes() {
@@ -505,6 +513,55 @@ export async function assertMasterArcaContractModalityExists(rawCode) {
     throw error;
   }
   return modality.code;
+}
+
+export async function validateArcaCodesExist({
+  cctCodes = [],
+  categoryCodes = [],
+  positionCodes = [],
+  serviceTypeCodes = [],
+} = {}) {
+  await ensureMasterArcaSeeded();
+
+  const uniq = (arr) =>
+    Array.from(
+      new Set(
+        (arr || [])
+          .filter((v) => v !== null && v !== undefined && String(v).trim() !== '')
+          .map((v) => String(v).trim())
+      )
+    );
+
+  const uCcts = uniq(cctCodes);
+  const uCats = uniq(categoryCodes);
+  const uPos = uniq(positionCodes);
+  const uServ = uniq(serviceTypeCodes);
+
+  const [ccts, categories, arcaPositions, serviceTypes] = await Promise.all([
+    uCcts.length > 0
+      ? prisma.arcaCct.findMany({ where: { code: { in: uCcts } }, select: { code: true } })
+      : Promise.resolve([]),
+    uCats.length > 0
+      ? prisma.arcaCategory.findMany({ where: { code: { in: uCats } }, select: { code: true } })
+      : Promise.resolve([]),
+    uPos.length > 0
+      ? prisma.arcaPosition.findMany({ where: { code: { in: uPos } }, select: { code: true } })
+      : Promise.resolve([]),
+    uServ.length > 0
+      ? prisma.arcaServiceType.findMany({ where: { code: { in: uServ } }, select: { code: true } })
+      : Promise.resolve([]),
+  ]);
+
+  return {
+    validCctCodes: new Set(ccts.map((c) => c.code.toLowerCase())),
+    validCategoryCodes: new Set(categories.map((c) => c.code.toLowerCase())),
+    validArcaPosCodes: new Set(arcaPositions.map((p) => p.code.toLowerCase())),
+    validServiceTypeCodes: new Set(serviceTypes.map((s) => s.code.toLowerCase())),
+    cctOriginalMap: new Map(ccts.map((c) => [c.code.toLowerCase(), c.code])),
+    categoryOriginalMap: new Map(categories.map((c) => [c.code.toLowerCase(), c.code])),
+    posOriginalMap: new Map(arcaPositions.map((p) => [p.code.toLowerCase(), p.code])),
+    servOriginalMap: new Map(serviceTypes.map((s) => [s.code.toLowerCase(), s.code])),
+  };
 }
 
 export async function getMasterArcaValidationSets() {

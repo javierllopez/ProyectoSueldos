@@ -1,4 +1,4 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.1';
+import { apiRequest, storage, showToast } from '../../api.js?v=2.2';
 import {
   isValidCuit,
   formatCuit,
@@ -22,7 +22,7 @@ import {
   getDynamicNoveltyControlValue,
   ARCA_T03_ACTIVITIES,
   getArcaActivityInfo,
-} from '../../utils/helpers.js';
+} from '../../utils/helpers.js?v=helpers-2.1';
 
 
 class MixinMethods {
@@ -67,7 +67,7 @@ class MixinMethods {
               <i class="ti ti-first-aid-kit fs-1 d-block mb-2 text-teal opacity-50"></i>
               <div class="fw-bold mb-1">No hay obras sociales registradas</div>
               <small class="d-block mb-3">Registra agentes del seguro de salud para la cobertura del personal.</small>
-              <button class="btn btn-sm btn-personnel" onclick="document.getElementById('btn-open-new-health-insurance-modal').click()">
+              <button class="btn btn-sm btn-personnel" data-trigger-click="btn-open-new-health-insurance-modal">
                 <i class="ti ti-plus me-1"></i> Registrar Primera Obra Social
               </button>
             </td>
@@ -199,7 +199,7 @@ class MixinMethods {
               <i class="ti ti-certificate fs-1 d-block mb-2 text-teal opacity-50"></i>
               <div class="fw-bold mb-1">No hay sindicatos registrados</div>
               <small class="d-block mb-3">Registra los convenios y entidades gremiales a las que adhiere la empresa.</small>
-              <button class="btn btn-sm btn-personnel" onclick="document.getElementById('btn-open-new-union-modal').click()">
+              <button class="btn btn-sm btn-personnel" data-trigger-click="btn-open-new-union-modal">
                 <i class="ti ti-plus me-1"></i> Registrar Primer Sindicato
               </button>
             </td>
@@ -252,7 +252,7 @@ class MixinMethods {
                   <span class="badge bg-indigo-lt text-indigo px-2 py-1 mb-1 me-1" title="${escapeHtml(unionConceptsList[0].name)}">
                     <i class="ti ti-receipt-2 me-1"></i><strong>${escapeHtml(unionConceptsList[0].code)}</strong> [${escapeHtml(unionConceptsList[0].periodType || 'MENSUAL')}]
                   </span>
-                  <span class="badge bg-secondary-lt text-dark px-2 py-1 mb-1" title="${unionConceptsList.slice(1).map((c) => `${c.code}: ${c.name}`).join(' | ')}">
+                  <span class="badge bg-secondary-lt text-dark px-2 py-1 mb-1" title="${escapeHtml(unionConceptsList.slice(1).map((c) => `${c.code}: ${c.name}`).join(' | '))}">
                     +${unionConceptsList.length - 1} más
                   </span>
                 `)
@@ -353,7 +353,7 @@ class MixinMethods {
               <i class="ti ti-heart-handshake fs-1 d-block mb-2 text-teal opacity-50"></i>
               <div class="fw-bold mb-1">No hay mutuales registradas</div>
               <small class="d-block mb-3">Registra mutuales o beneficios complementarios para el personal.</small>
-              <button class="btn btn-sm btn-personnel" onclick="document.getElementById('btn-open-new-mutual-modal').click()">
+              <button class="btn btn-sm btn-personnel" data-trigger-click="btn-open-new-mutual-modal">
                 <i class="ti ti-plus me-1"></i> Registrar Primera Mutual
               </button>
             </td>
@@ -406,7 +406,7 @@ class MixinMethods {
                   <span class="badge bg-indigo-lt text-indigo px-2 py-1 mb-1 me-1" title="${escapeHtml(mutualConceptsList[0].name)}">
                     <i class="ti ti-receipt-2 me-1"></i><strong>${escapeHtml(mutualConceptsList[0].code)}</strong> [${escapeHtml(mutualConceptsList[0].periodType || 'MENSUAL')}]
                   </span>
-                  <span class="badge bg-secondary-lt text-dark px-2 py-1 mb-1" title="${mutualConceptsList.slice(1).map((c) => `${c.code}: ${c.name}`).join(' | ')}">
+                  <span class="badge bg-secondary-lt text-dark px-2 py-1 mb-1" title="${escapeHtml(mutualConceptsList.slice(1).map((c) => `${c.code}: ${c.name}`).join(' | '))}">
                     +${mutualConceptsList.length - 1} más
                   </span>
                 `)
@@ -507,7 +507,7 @@ class MixinMethods {
               <i class="ti ti-heart-handshake fs-1 d-block mb-2 text-teal opacity-50"></i>
               <div class="fw-bold mb-1">No hay parentescos registrados</div>
               <small class="d-block mb-3">Registra los vínculos familiares para asignar a los colaboradores.</small>
-              <button class="btn btn-sm btn-personnel" onclick="document.getElementById('btn-open-new-kinship-modal').click()">
+              <button class="btn btn-sm btn-personnel" data-trigger-click="btn-open-new-kinship-modal">
                 <i class="ti ti-plus me-1"></i> Registrar Primer Parentesco
               </button>
             </td>

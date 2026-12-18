@@ -312,6 +312,7 @@ model Employee {
   @@index([salaryScaleId])
   @@index([workShiftId])
   @@index([paymentMethodId])
+  @@index([deletedAt, status])
   @@map("employees")
 }
 
@@ -508,6 +509,8 @@ model Concept {
   updatedAt DateTime  @updatedAt @map("updated_at")
   deletedAt DateTime? @map("deleted_at")
 
+  @@index([deletedAt, isActive, periodType])
+  @@index([matrixId])
   @@map("concepts")
 }
 
@@ -702,6 +705,8 @@ model PaySlipItem {
   paySlip PaySlip @relation(fields: [paySlipId], references: [id], onDelete: Cascade)
 
   @@index([paySlipId])
+  @@index([conceptId])
+  @@index([conceptCode])
   @@map("pay_slip_items")
 }
 
@@ -1299,6 +1304,7 @@ model BankAccreditationBatch {
   createdByName         String?  @map("created_by_name") @db.VarChar(191)
   createdAt             DateTime @default(now()) @map("created_at")
 
+  @@unique([bankChannel, accreditationDate, sequenceNumber], map: "uniq_bank_acc_seq")
   @@index([payrollPeriodId], map: "idx_bank_acc_period")
   @@index([fiscalPeriodId], map: "idx_bank_acc_fiscal")
   @@index([bankChannel, accreditationDate], map: "idx_bank_acc_channel_date")

@@ -1,3 +1,4 @@
+import { Prisma } from '../../generated/tenant-client/index.js';
 import { ensureTenantPayrollSchema } from '../../services/tenantProvisioner.service.js';
 
 export async function listEmbargoes(tenantPrisma, { employeeId, status, search, page = 1, limit = 50 } = {}) {
@@ -55,47 +56,57 @@ export async function listEmbargoes(tenantPrisma, { employeeId, status, search, 
     }),
   ]);
 
-  // Calcular acumulado histórico y saldo para cada embargo
-  const embargoesWithBalances = await Promise.all(
-    embargoes.map(async (embargo) => {
-      const conceptIds = embargo.concepts.map((c) => c.conceptId);
-      let accumulatedAmount = 0;
-
-      if (conceptIds.length > 0) {
-        const items = await tenantPrisma.paySlipItem.findMany({
-          where: {
-            conceptId: { in: conceptIds },
-            paySlip: {
-              employeeId: embargo.employeeId,
-              deletedAt: null,
-            },
-          },
-          select: {
-            amount: true,
-          },
-        });
-
-        accumulatedAmount = items.reduce((sum, it) => sum + Number(it.amount || 0), 0);
-      }
-
-      const totalAmount = embargo.totalAmount !== null ? Number(embargo.totalAmount) : null;
-      const remainingBalance = embargo.hasCap && totalAmount !== null
-        ? Math.max(0, Number((totalAmount - accumulatedAmount).toFixed(2)))
-        : null;
-
-      const progressPercent = embargo.hasCap && totalAmount && totalAmount > 0
-        ? Math.min(100, Math.round((accumulatedAmount / totalAmount) * 100))
-        : null;
-
-      return {
-        ...embargo,
-        totalAmount,
-        accumulatedAmount: Number(accumulatedAmount.toFixed(2)),
-        remainingBalance,
-        progressPercent,
-      };
-    })
+  // Calcular acumulado histórico y saldo en 1 consulta agregada (evita N+1 por embargo)
+  const accumulatedByKey = new Map();
+  const empIds = Array.from(new Set(embargoes.map((e) => e.employeeId).filter(Boolean)));
+  const allConceptIds = Array.from(
+    new Set(embargoes.flatMap((e) => (e.concepts || []).map((c) => c.conceptId)).filter(Boolean))
   );
+
+  if (empIds.length > 0 && allConceptIds.length > 0 && typeof tenantPrisma.$queryRaw === 'function') {
+    const aggRows = await tenantPrisma.$queryRaw`
+      SELECT ps.employee_id AS employeeId, psi.concept_id AS conceptId, COALESCE(SUM(psi.amount), 0) AS totalAmount
+      FROM pay_slip_items psi
+      INNER JOIN pay_slips ps ON ps.id = psi.pay_slip_id
+      WHERE ps.deleted_at IS NULL
+        AND ps.employee_id IN (${Prisma.join(empIds)})
+        AND psi.concept_id IN (${Prisma.join(allConceptIds)})
+      GROUP BY ps.employee_id, psi.concept_id
+    `;
+    for (const row of aggRows || []) {
+      const eId = row.employeeId || row.employee_id;
+      const cId = row.conceptId || row.concept_id;
+      const amt = Number(row.totalAmount || row.totalamount || 0);
+      if (eId && cId) {
+        accumulatedByKey.set(`${eId}::${cId}`, amt);
+      }
+    }
+  }
+
+  const embargoesWithBalances = embargoes.map((embargo) => {
+    const conceptIds = embargo.concepts.map((c) => c.conceptId);
+    const accumulatedAmount = conceptIds.reduce(
+      (sum, cid) => sum + Number(accumulatedByKey.get(`${embargo.employeeId}::${cid}`) || 0),
+      0
+    );
+
+    const totalAmount = embargo.totalAmount !== null ? Number(embargo.totalAmount) : null;
+    const remainingBalance = embargo.hasCap && totalAmount !== null
+      ? Math.max(0, Number((totalAmount - accumulatedAmount).toFixed(2)))
+      : null;
+
+    const progressPercent = embargo.hasCap && totalAmount && totalAmount > 0
+      ? Math.min(100, Math.round((accumulatedAmount / totalAmount) * 100))
+      : null;
+
+    return {
+      ...embargo,
+      totalAmount,
+      accumulatedAmount: Number(accumulatedAmount.toFixed(2)),
+      remainingBalance,
+      progressPercent,
+    };
+  });
 
   // Estadísticas globales del panel
   const allActiveEmbargoes = await tenantPrisma.employeeEmbargo.findMany({
@@ -342,16 +353,33 @@ export async function updateEmbargo(tenantPrisma, id, data) {
       }
     }
 
-    // 2. Si el embargo se pasa a CANCELLED o COMPLETED, podemos desactivar los EmployeeConcept si ya no aplican
+    // 2. Si el embargo se pasa a CANCELLED o COMPLETED, desactivar solo conceptos que no sigan en otro embargo ACTIVE
     if (data.status === 'COMPLETED' || data.status === 'CANCELLED') {
-      const conceptsToDeactivate = data.conceptIds || existing.concepts.map((c) => c.conceptId);
-      await tx.employeeConcept.updateMany({
-        where: {
-          employeeId: existing.employeeId,
-          conceptId: { in: conceptsToDeactivate },
-        },
-        data: { isActive: false },
-      });
+      const candidateIds = data.conceptIds || existing.concepts.map((c) => c.conceptId);
+      if (candidateIds.length > 0) {
+        const stillActiveLinks = await tx.employeeEmbargoConcept.findMany({
+          where: {
+            conceptId: { in: candidateIds },
+            embargoId: { not: id },
+            embargo: {
+              employeeId: existing.employeeId,
+              status: 'ACTIVE',
+            },
+          },
+          select: { conceptId: true },
+        });
+        const protectedSet = new Set(stillActiveLinks.map((l) => l.conceptId));
+        const conceptsToDeactivate = candidateIds.filter((cid) => !protectedSet.has(cid));
+        if (conceptsToDeactivate.length > 0) {
+          await tx.employeeConcept.updateMany({
+            where: {
+              employeeId: existing.employeeId,
+              conceptId: { in: conceptsToDeactivate },
+            },
+            data: { isActive: false },
+          });
+        }
+      }
     } else if (data.status === 'ACTIVE') {
       const conceptsToActivate = data.conceptIds || existing.concepts.map((c) => c.conceptId);
       await tx.employeeConcept.updateMany({
@@ -408,18 +436,43 @@ export async function deleteEmbargo(tenantPrisma, id) {
   }
 
   const conceptIds = embargo.concepts.map((c) => c.conceptId);
-  const itemsCount = await tenantPrisma.paySlipItem.count({
-    where: {
-      conceptId: { in: conceptIds },
-      paySlip: { employeeId: embargo.employeeId },
-    },
-  });
+  const itemsCount = conceptIds.length > 0
+    ? await tenantPrisma.paySlipItem.count({
+        where: {
+          conceptId: { in: conceptIds },
+          paySlip: {
+            employeeId: embargo.employeeId,
+            deletedAt: null,
+          },
+        },
+      })
+    : 0;
 
   if (itemsCount > 0) {
     // Si ya tiene recibos emitidos con retenciones, no se borra físicamente para no romper auditoría contable
-    const updated = await tenantPrisma.employeeEmbargo.update({
-      where: { id },
-      data: { status: 'CANCELLED' },
+    const updated = await tenantPrisma.$transaction(async (tx) => {
+      if (conceptIds.length > 0) {
+        const otherActive = await tx.employeeEmbargoConcept.findMany({
+          where: {
+            conceptId: { in: conceptIds },
+            embargoId: { not: id },
+            embargo: { employeeId: embargo.employeeId, status: 'ACTIVE' },
+          },
+          select: { conceptId: true },
+        });
+        const protectedSet = new Set(otherActive.map((x) => x.conceptId));
+        const toDeactivate = conceptIds.filter((cid) => !protectedSet.has(cid));
+        if (toDeactivate.length > 0) {
+          await tx.employeeConcept.updateMany({
+            where: { employeeId: embargo.employeeId, conceptId: { in: toDeactivate } },
+            data: { isActive: false },
+          });
+        }
+      }
+      return tx.employeeEmbargo.update({
+        where: { id },
+        data: { status: 'CANCELLED' },
+      });
     });
     return {
       message: 'El embargo posee liquidaciones históricas emitidas. Se ha marcado su estado como CANCELADO.',
@@ -427,8 +480,28 @@ export async function deleteEmbargo(tenantPrisma, id) {
     };
   }
 
-  await tenantPrisma.employeeEmbargo.delete({
-    where: { id },
+  await tenantPrisma.$transaction(async (tx) => {
+    if (conceptIds.length > 0) {
+      const otherActive = await tx.employeeEmbargoConcept.findMany({
+        where: {
+          conceptId: { in: conceptIds },
+          embargoId: { not: id },
+          embargo: { employeeId: embargo.employeeId, status: 'ACTIVE' },
+        },
+        select: { conceptId: true },
+      });
+      const protectedSet = new Set(otherActive.map((x) => x.conceptId));
+      const toDeactivate = conceptIds.filter((cid) => !protectedSet.has(cid));
+      if (toDeactivate.length > 0) {
+        await tx.employeeConcept.updateMany({
+          where: { employeeId: embargo.employeeId, conceptId: { in: toDeactivate } },
+          data: { isActive: false },
+        });
+      }
+    }
+    await tx.employeeEmbargo.delete({
+      where: { id },
+    });
   });
 
   return { message: 'Embargo judicial eliminado correctamente.' };

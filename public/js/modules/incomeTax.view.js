@@ -1,5 +1,5 @@
-import { apiRequest, showToast } from '../api.js?v=2.1';
-import { formatNumber, formatCuit, escapeHtml } from '../utils/helpers.js';
+import { apiRequest, showToast } from '../api.js?v=2.2';
+import { formatNumber, formatCuit, escapeHtml, getBootstrapModal, withSubmitLock } from '../utils/helpers.js?v=helpers-2.1';
 
 function formatCurrency(val) {
   const num = Number(val !== undefined && val !== null ? val : 0);
@@ -238,7 +238,8 @@ export function registerIncomeTaxMethods(proto) {
     if (formExport) {
       formExport.addEventListener('submit', async (e) => {
         e.preventDefault();
-        await this.confirmExportToPayroll();
+        const submitBtn = formExport.querySelector('button[type="submit"]');
+        await withSubmitLock(submitBtn, () => this.confirmExportToPayroll());
       });
     }
 
@@ -619,7 +620,7 @@ export function registerIncomeTaxMethods(proto) {
           statusBadge = `<span class="badge bg-teal-lt fw-bold font-monospace" title="Saldo a Reintegrar al Colaborador">- ${formatCurrency(Math.abs(net))}</span>`;
         }
 
-        const fullName = `${emp.lastName || ''}, ${emp.firstName || ''}`;
+        const fullName = escapeHtml(`${emp.lastName || ''}, ${emp.firstName || ''}`);
 
         return `
           <tr>
@@ -628,7 +629,7 @@ export function registerIncomeTaxMethods(proto) {
                 ${fullName}
               </div>
               <div class="text-muted font-monospace small" style="font-size: 0.72rem;">
-                Leg. ${emp.fileNumber || '-'} · ${formatCuit(emp.cuil || '')}
+                Leg. ${escapeHtml(emp.fileNumber || '-')} · ${formatCuit(emp.cuil || '')}
               </div>
             </td>
             <td class="text-end">
@@ -1465,10 +1466,7 @@ export function registerIncomeTaxMethods(proto) {
 
       // Cerrar modal
       const modalEl = document.getElementById('modal-income-tax-export-payroll');
-      if (modalEl && window.bootstrap) {
-        const modal = window.bootstrap.Modal.getInstance(modalEl);
-        if (modal) modal.hide();
-      }
+      getBootstrapModal(modalEl)?.hide();
 
       // Si requiere recálculo, alertar al usuario y ofrecer redirigir
       if (res.data?.requiresRecalculation) {
@@ -1499,7 +1497,7 @@ export function registerIncomeTaxMethods(proto) {
 
       select.innerHTML = '<option value="">Seleccione un colaborador...</option>' +
         employees
-          .map((e) => `<option value="${e.id}">${e.lastName}, ${e.firstName} (${formatCuit(e.cuil || '')})</option>`)
+          .map((e) => `<option value="${escapeHtml(e.id)}">${escapeHtml(e.lastName)}, ${escapeHtml(e.firstName)} (${formatCuit(e.cuil || '')})</option>`)
           .join('');
 
       if (this.incomeTaxState.selectedProfileEmployeeId) {
@@ -1679,15 +1677,15 @@ export function registerIncomeTaxMethods(proto) {
                             (d) => `
                         <tr>
                           <td>
-                            <div class="fw-bold text-dark text-truncate" title="${formatDeductionType(d.deductionType)}">${formatDeductionType(d.deductionType)}</div>
-                            <div class="text-muted small text-truncate" title="${d.providerName || '-'} · ${d.providerCuit ? formatCuit(d.providerCuit) : ''}">
-                              ${d.providerName || 'S/D'} ${d.providerCuit ? `(${formatCuit(d.providerCuit)})` : ''}
+                            <div class="fw-bold text-dark text-truncate" title="${escapeHtml(formatDeductionType(d.deductionType))}">${escapeHtml(formatDeductionType(d.deductionType))}</div>
+                            <div class="text-muted small text-truncate" title="${escapeHtml(d.providerName || '-')} · ${d.providerCuit ? formatCuit(d.providerCuit) : ''}">
+                              ${escapeHtml(d.providerName || 'S/D')} ${d.providerCuit ? `(${formatCuit(d.providerCuit)})` : ''}
                             </div>
                             ${d.notes ? `<div class="text-muted small font-italic" style="font-size: 0.68rem;" title="${escapeHtml(d.notes)}">${escapeHtml(d.notes)}</div>` : ''}
                           </td>
                           <td class="small text-muted">${d.month ? `Mes ${d.month}` : 'Anual'}</td>
                           <td class="text-end font-monospace fw-bold text-dark text-nowrap">${formatCurrency(d.amount)}</td>
-                          <td class="text-end"><span class="badge ${d.source === 'SIRADIG' ? 'bg-primary-lt' : 'bg-secondary-lt'}">${d.source}</span></td>
+                          <td class="text-end"><span class="badge ${d.source === 'SIRADIG' ? 'bg-primary-lt' : 'bg-secondary-lt'}">${escapeHtml(d.source)}</span></td>
                         </tr>
                       `
                           )
@@ -1780,8 +1778,8 @@ export function registerIncomeTaxMethods(proto) {
                     .map(
                       (p) => `
                     <tr>
-                      <td class="fw-bold text-dark text-truncate" title="${p.paymentType}">${p.paymentType}</td>
-                      <td class="small text-muted">${p.agencyName || '-'}</td>
+                      <td class="fw-bold text-dark text-truncate" title="${escapeHtml(p.paymentType)}">${escapeHtml(p.paymentType)}</td>
+                      <td class="small text-muted">${escapeHtml(p.agencyName || '-')}</td>
                       <td>Mes ${p.month || '-'}</td>
                       <td class="text-end font-monospace fw-bold text-warning text-nowrap">${formatCurrency(p.amount)}</td>
                     </tr>
@@ -2514,7 +2512,7 @@ export function registerIncomeTaxMethods(proto) {
         resultBox.innerHTML = `
           <div class="alert alert-success d-flex align-items-center justify-content-between mb-3">
             <div>
-              <h4 class="alert-heading mb-1"><i class="ti ti-check me-1"></i> ${res.message}</h4>
+              <h4 class="alert-heading mb-1"><i class="ti ti-check me-1"></i> ${escapeHtml(res.message)}</h4>
               <div class="small">
                 Presentaciones: <strong>${res.data.totalPresentations}</strong> | 
                 Colaboradores impactados: <strong>${res.data.processedEmployees}</strong> | 

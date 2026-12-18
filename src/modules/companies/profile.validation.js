@@ -28,6 +28,9 @@ export const updateCompanyProfileSchema = z.object({
   activityDescription: z.string().trim().optional().nullable(),
   artName: z.string().trim().optional().nullable(),
   bankName: z.string().trim().optional().nullable(),
+  bankAccountNumber: z.string().trim().max(30, 'El número de cuenta no puede superar 30 caracteres').optional().nullable(),
+  bankBranchCode: z.string().trim().max(15, 'El código de sucursal no puede superar 15 caracteres').optional().nullable(),
+  bankAgreementCode: z.string().trim().max(30, 'El código de convenio no puede superar 30 caracteres').optional().nullable(),
   bankCbu: z
     .string()
     .trim()

@@ -31,6 +31,7 @@ Analiza el código base y elabora un reporte detallado cubriendo los siguientes 
 - Propón mejoras arquitectónicas que aumenten la robustez y la tolerancia a fallos.
 
 **Formato de entrega estricto:**
+- **Entrega obligatoria en Artifact:** Presenta el reporte completo de la auditoría mediante un **artifact Markdown** (`UserFacing: true`) en el directorio de artefactos de la conversación (por ejemplo, `auditoria_profunda_<modulo_o_sistema>.md`), usando tablas resumen de criticidad, alertas GFM, enlaces clicables `file:///` con número de línea y bloques de código legibles. En el mensaje directo del chat, incluye únicamente el enlace al artifact, un breve resumen cuantitativo por nivel de criticidad y la propuesta de próximos pasos (sin duplicar el informe completo en la respuesta).
 - Categoriza cada hallazgo por Nivel de Criticidad (CRÍTICO, ALTO, MEDIO, BAJO).
 - Para cada problema, indica claramente el Archivo y/o Función afectada.
 - Explica la causa raíz del problema de forma técnica y directa.

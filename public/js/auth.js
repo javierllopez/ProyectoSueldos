@@ -1,10 +1,15 @@
-import { apiRequest, storage, showToast } from './api.js?v=2.1';
+import { apiRequest, bootstrapSession, storage } from './api.js?v=2.2';
 
 // Si el usuario ya está autenticado y accede a login o register, redirigir a app.html
-export function checkAlreadyAuthenticated() {
-  const token = storage.getToken();
-  if (token) {
-    window.location.href = '/app.html';
+export async function checkAlreadyAuthenticated() {
+  if (!storage.getUser()) return;
+  try {
+    const ok = await bootstrapSession();
+    if (ok) {
+      window.location.href = '/app.html';
+    }
+  } catch (_) {
+    // Sin sesión activa
   }
 }
 
@@ -12,14 +17,6 @@ export function checkAlreadyAuthenticated() {
 export function initLoginForm() {
   const form = document.getElementById('login-form');
   const alertBox = document.getElementById('login-alert');
-  const demoBtn = document.getElementById('btn-demo-creds');
-
-  if (demoBtn) {
-    demoBtn.addEventListener('click', () => {
-      document.getElementById('email').value = 'javier_l@yahoo.com';
-      document.getElementById('password').value = 'Munrito19!';
-    });
-  }
 
   if (form) {
     form.addEventListener('submit', async (e) => {
@@ -40,7 +37,6 @@ export function initLoginForm() {
 
         storage.setSession({
           accessToken: res.data.accessToken,
-          refreshToken: res.data.refreshToken,
           user: res.data.user,
         });
 
@@ -103,7 +99,6 @@ export function initRegisterForm() {
 
         storage.setSession({
           accessToken: res.data.accessToken,
-          refreshToken: res.data.refreshToken,
           user: res.data.user,
         });
 
@@ -125,14 +120,10 @@ export function initRegisterForm() {
 
 // Cierre de sesión
 export async function logout() {
-  const refreshToken = storage.getRefreshToken();
   try {
-    if (refreshToken) {
-      await apiRequest('/auth/logout', {
-        method: 'POST',
-        body: JSON.stringify({ refreshToken }),
-      });
-    }
+    await apiRequest('/auth/logout', {
+      method: 'POST',
+    });
   } catch (err) {
     console.warn('Error al revocar refresh token:', err.message);
   } finally {

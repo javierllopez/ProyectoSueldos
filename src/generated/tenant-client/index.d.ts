@@ -70208,6 +70208,7 @@ export namespace Prisma {
 
   export type BankAccreditationBatchWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    bankChannel_accreditationDate_sequenceNumber?: BankAccreditationBatchBankChannelAccreditationDateSequenceNumberCompoundUniqueInput
     AND?: BankAccreditationBatchWhereInput | BankAccreditationBatchWhereInput[]
     OR?: BankAccreditationBatchWhereInput[]
     NOT?: BankAccreditationBatchWhereInput | BankAccreditationBatchWhereInput[]
@@ -70235,7 +70236,7 @@ export namespace Prisma {
     createdBy?: StringNullableFilter<"BankAccreditationBatch"> | string | null
     createdByName?: StringNullableFilter<"BankAccreditationBatch"> | string | null
     createdAt?: DateTimeFilter<"BankAccreditationBatch"> | Date | string
-  }, "id">
+  }, "id" | "bankChannel_accreditationDate_sequenceNumber">
 
   export type BankAccreditationBatchOrderByWithAggregationInput = {
     id?: SortOrder
@@ -81287,6 +81288,12 @@ export namespace Prisma {
     fields: BankAccreditationBatchOrderByRelevanceFieldEnum | BankAccreditationBatchOrderByRelevanceFieldEnum[]
     sort: SortOrder
     search: string
+  }
+
+  export type BankAccreditationBatchBankChannelAccreditationDateSequenceNumberCompoundUniqueInput = {
+    bankChannel: string
+    accreditationDate: Date | string
+    sequenceNumber: number
   }
 
   export type BankAccreditationBatchCountOrderByAggregateInput = {

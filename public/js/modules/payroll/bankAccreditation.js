@@ -1,5 +1,5 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.1';
-import { escapeHtml, getBootstrapModal, formatCuit } from '../../utils/helpers.js';
+import { apiRequest, apiRequestBlob, storage, showToast } from '../../api.js?v=2.2';
+import { escapeHtml, getBootstrapModal, formatCuit } from '../../utils/helpers.js?v=helpers-2.1';
 
 function fmtMoney(val) {
   const num = Number(val || 0);
@@ -163,6 +163,14 @@ class MixinMethods {
 
   async loadBankAccreditationPreview() {
     if (!this._bankAccCtx?.id) return;
+    if (this._bankAccAbortController) {
+      try {
+        this._bankAccAbortController.abort();
+      } catch (_) {}
+    }
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    this._bankAccAbortController = controller;
+
     const loadingEl = document.getElementById('bank-acc-loading');
     const contentEl = document.getElementById('bank-acc-content');
     if (loadingEl) loadingEl.classList.remove('d-none');
@@ -173,15 +181,19 @@ class MixinMethods {
       const res = await apiRequest('/payroll/bank-accreditation/preview', {
         method: 'POST',
         body: payload,
+        ...(controller ? { signal: controller.signal } : {}),
       });
       const data = res?.data || res;
       this._bankAccData = data;
       this.renderBankAccreditationPreview(data);
     } catch (err) {
+      if (err?.name === 'AbortError') return;
       showToast(err.message || 'No se pudo previsualizar el lote bancario', 'danger');
     } finally {
-      if (loadingEl) loadingEl.classList.add('d-none');
-      if (contentEl) contentEl.classList.remove('d-none');
+      if (!controller || this._bankAccAbortController === controller) {
+        if (loadingEl) loadingEl.classList.add('d-none');
+        if (contentEl) contentEl.classList.remove('d-none');
+      }
     }
   }
 
@@ -516,30 +528,17 @@ class MixinMethods {
         expectedTotalCents: data.summary.readyTotalCents,
       };
 
-      const token = storage.getToken();
-      const companyId = storage.getActiveCompanyId();
-      const response = await fetch('/api/v1/payroll/bank-accreditation/export', {
+      const { blob, headers } = await apiRequestBlob('/payroll/bank-accreditation/export', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'x-company-id': companyId,
-        },
-        body: JSON.stringify(payload),
+        body: payload,
       });
 
-      if (!response.ok) {
-        const errJson = await response.json().catch(() => ({}));
-        throw new Error(errJson?.error?.message || errJson?.message || 'Error al generar el archivo TXT bancario');
-      }
-
-      const disposition = response.headers.get('Content-Disposition') || '';
+      const disposition = headers.get('Content-Disposition') || '';
       const fnMatch = /filename="([^"]+)"/i.exec(disposition);
       const fileName = fnMatch ? fnMatch[1] : `HABERES_${payload.bankChannel}.txt`;
-      const sha256 = response.headers.get('X-Batch-Sha256') || '';
-      const seq = response.headers.get('X-Batch-Sequence') || String(payload.sequenceNumber);
+      const sha256 = headers.get('X-Batch-Sha256') || '';
+      const seq = headers.get('X-Batch-Sequence') || String(payload.sequenceNumber);
 
-      const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;

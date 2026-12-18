@@ -46,14 +46,17 @@ export async function exportReportToExcel(reportData, chartImageBase64 = null) {
   // 1. Cabecera Institucional
   worksheet.mergeCells(currentRow, 1, currentRow, Math.max(columns.length, 6));
   const titleCell = worksheet.getCell(currentRow, 1);
-  titleCell.value = `${meta.companyName.toUpperCase()} - CUIT: ${meta.cuit}`;
+  const companyLabel = String(meta?.companyName || 'EMPRESA').toUpperCase();
+  titleCell.value = sanitizeExcelText(`${companyLabel} - CUIT: ${meta?.cuit || 'S/D'}`);
   titleCell.font = { name: 'Arial', size: 14, bold: true, color: { argb: 'FF1F2937' } };
   titleCell.alignment = { vertical: 'middle', horizontal: 'left' };
   currentRow++;
 
   worksheet.mergeCells(currentRow, 1, currentRow, Math.max(columns.length, 6));
   const subCell = worksheet.getCell(currentRow, 1);
-  subCell.value = `${meta.reportTitle || 'Informe de Liquidación de Haberes'} | Período: ${meta.periodName} | Emisión: ${new Date(meta.generatedAt).toLocaleString('es-AR')}`;
+  subCell.value = sanitizeExcelText(
+    `${meta?.reportTitle || 'Informe de Liquidación de Haberes'} | Período: ${meta?.periodName || '-'} | Emisión: ${new Date(meta?.generatedAt || Date.now()).toLocaleString('es-AR')}`
+  );
   subCell.font = { name: 'Arial', size: 10, italic: true, color: { argb: 'FF4B5563' } };
   currentRow += 2;
 
@@ -84,7 +87,7 @@ export async function exportReportToExcel(reportData, chartImageBase64 = null) {
   worksheet.pageSetup.printTitlesRow = `${headerRowIndex}:${headerRowIndex}`;
   columns.forEach((col, idx) => {
     const cell = worksheet.getCell(headerRowIndex, idx + 1);
-    cell.value = col.title;
+    cell.value = sanitizeExcelText(col.title);
     cell.font = { name: 'Arial', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
     cell.fill = {
       type: 'pattern',
@@ -154,7 +157,7 @@ export async function exportReportToExcel(reportData, chartImageBase64 = null) {
       columns.forEach((col, idx) => {
         const cell = worksheet.getCell(currentRow, idx + 1);
         if (idx === 0) {
-          cell.value = `Subtotal ${group.groupKey}:`;
+          cell.value = sanitizeExcelText(`Subtotal ${group.groupKey}:`);
           cell.font = { name: 'Arial', size: 10, bold: true, italic: true };
         } else if ((col.totalize || col.format === 'PERCENT_GROUP' || col.format === 'PERCENT_TOTAL') && group.subtotals[col.id] !== undefined) {
           const pct = group.groupPercentages ? group.groupPercentages[col.id] : undefined;
@@ -180,7 +183,7 @@ export async function exportReportToExcel(reportData, chartImageBase64 = null) {
       worksheet.mergeCells(currentRow, 1, currentRow, columns.length);
       const groupCell = worksheet.getCell(currentRow, 1);
       const label = group.groupFieldLabel || group.groupField;
-      groupCell.value = `${'  '.repeat(depth)}▶ ${label}: ${group.groupKey} (${group.count} empleados)`;
+      groupCell.value = sanitizeExcelText(`${'  '.repeat(depth)}▶ ${label}: ${group.groupKey} (${group.count} empleados)`);
       groupCell.font = { name: 'Arial', size: 10, bold: true, color: { argb: 'FF1E40AF' } };
       groupCell.fill = {
         type: 'pattern',

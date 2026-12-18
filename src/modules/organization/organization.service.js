@@ -1,10 +1,10 @@
 import crypto from 'crypto';
-import { ensureTenantPersonnelSchema, getArcaActivitiesData, DEFAULT_PAYMENT_METHODS } from '../../services/tenantProvisioner.service.js';
+import { ensureTenantPersonnelSchema, getArcaActivitiesData } from '../../services/tenantProvisioner.service.js';
 import { recordBulkJobPositionCareerEvents } from '../employees/services/employeeCareerHistory.service.js';
 import {
   hydrateJobPosition,
   hydrateJobPositions,
-  getMasterArcaValidationSets,
+  validateArcaCodesExist,
   listMasterArcaCcts,
   listMasterArcaCategories,
   listMasterArcaPositions,
@@ -285,7 +285,7 @@ function resolveSalaryScaleIdsPayload(data) {
 async function validateJobPositionAssignments(tenantPrisma, { categoryCodes, salaryScaleIds }) {
   let canonicalCategories = categoryCodes;
   if (Array.isArray(categoryCodes) && categoryCodes.length > 0) {
-    const { validCategoryCodes, categoryOriginalMap } = await getMasterArcaValidationSets();
+    const { validCategoryCodes, categoryOriginalMap } = await validateArcaCodesExist({ categoryCodes });
     const invalidCats = [];
     canonicalCategories = [];
     for (const code of categoryCodes) {
@@ -467,7 +467,23 @@ export async function importJobPositions(tenantPrisma, jobPositions) {
       .map((p) => p.code.trim().toLowerCase())
   );
 
-  // 2. Pre-cargar catálogos ARCA desde base MASTER para validación referencial
+  // 2. Pre-cargar exclusivamente los códigos ARCA candidatos en lote desde MASTER
+  const candidateCcts = [];
+  const candidateCats = [];
+  const candidatePositions = [];
+  const candidateServiceTypes = [];
+  for (const item of jobPositions) {
+    if (item.cctCode) candidateCcts.push(String(item.cctCode).trim());
+    if (item.categoryCode) {
+      for (const tok of String(item.categoryCode).split(/[,;]/)) {
+        const cleanTok = tok.trim();
+        if (cleanTok) candidateCats.push(cleanTok);
+      }
+    }
+    if (item.positionCode) candidatePositions.push(String(item.positionCode).trim());
+    if (item.serviceTypeCode) candidateServiceTypes.push(String(item.serviceTypeCode).trim());
+  }
+
   const {
     validCctCodes,
     validCategoryCodes,
@@ -477,7 +493,12 @@ export async function importJobPositions(tenantPrisma, jobPositions) {
     categoryOriginalMap,
     posOriginalMap,
     servOriginalMap,
-  } = await getMasterArcaValidationSets();
+  } = await validateArcaCodesExist({
+    cctCodes: candidateCcts,
+    categoryCodes: candidateCats,
+    positionCodes: candidatePositions,
+    serviceTypeCodes: candidateServiceTypes,
+  });
 
   const toCreate = [];
   const skipped = [];
@@ -877,28 +898,10 @@ export async function listArcaActivities() {
 export async function listPaymentMethods(tenantPrisma) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
-  let methods = await tenantPrisma.paymentMethod.findMany({
+  return tenantPrisma.paymentMethod.findMany({
     where: { deletedAt: null },
     orderBy: { name: 'asc' },
   });
-
-  if (methods.length === 0 && Array.isArray(DEFAULT_PAYMENT_METHODS) && DEFAULT_PAYMENT_METHODS.length > 0) {
-    for (const pm of DEFAULT_PAYMENT_METHODS) {
-      await tenantPrisma.paymentMethod.create({
-        data: {
-          id: crypto.randomUUID(),
-          name: pm.name,
-          description: pm.description,
-        },
-      });
-    }
-    methods = await tenantPrisma.paymentMethod.findMany({
-      where: { deletedAt: null },
-      orderBy: { name: 'asc' },
-    });
-  }
-
-  return methods;
 }
 
 

@@ -78,6 +78,7 @@ model User {
   refreshTokens   RefreshToken[]
 
   @@index([accountId])
+  @@index([accountId, deletedAt])
   @@map("users")
 }
 
@@ -149,6 +150,8 @@ model RefreshToken {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+  @@index([expiresAt])
+  @@index([userId, revokedAt])
   @@map("refresh_tokens")
 }
 
@@ -166,6 +169,8 @@ model AuditLog {
 
   @@index([accountId])
   @@index([userId])
+  @@index([accountId, createdAt])
+  @@index([entity, entityId])
   @@map("audit_logs")
 }
 
@@ -181,6 +186,7 @@ model ArcaCct {
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
+  @@index([name])
   @@map("arca_ccts")
 }
 
@@ -192,6 +198,8 @@ model ArcaCategory {
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
+  @@index([name])
+  @@index([cct])
   @@map("arca_categories")
 }
 
@@ -204,6 +212,7 @@ model ArcaPosition {
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
+  @@index([name])
   @@map("arca_positions")
 }
 

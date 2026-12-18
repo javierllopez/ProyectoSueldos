@@ -1,4 +1,4 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.1';
+import { apiRequest, storage, showToast } from '../../api.js?v=2.2';
 import {
   isValidCuit,
   formatCuit,
@@ -22,7 +22,7 @@ import {
   getDynamicNoveltyControlValue,
   ARCA_T03_ACTIVITIES,
   getArcaActivityInfo,
-} from '../../utils/helpers.js';
+} from '../../utils/helpers.js?v=helpers-2.1';
 
 class MixinMethods {
   async loadPayrollSlips(periodId) {
@@ -305,8 +305,9 @@ class MixinMethods {
       this.renderPayslipVector(res.data);
       this.renderPayslipAudit(res.data);
     } catch (err) {
-      if (area) area.innerHTML = `<div class="alert alert-danger m-3">${err.message}</div>`;
-      if (auditArea) auditArea.innerHTML = `<div class="alert alert-danger m-3">${err.message}</div>`;
+      const safeErr = escapeHtml(err.message || 'Error al cargar el recibo');
+      if (area) area.innerHTML = `<div class="alert alert-danger m-3">${safeErr}</div>`;
+      if (auditArea) auditArea.innerHTML = `<div class="alert alert-danger m-3">${safeErr}</div>`;
       showToast(err.message, 'danger');
     }
   }
@@ -406,13 +407,13 @@ class MixinMethods {
           <div class="row g-2">
             <div class="col-7">
               <div style="font-size: 13px; font-weight: 800; color: #2b3a8c;">${escapeHtml(comp.legalName || comp.name)}</div>
-              <div class="small"><strong>CUIT:</strong> ${formatCuit(comp.cuit)} &bull; <strong>Cond. IVA:</strong> ${comp.taxCondition || 'Resp. Inscripto'}</div>
+              <div class="small"><strong>CUIT:</strong> ${formatCuit(comp.cuit)} &bull; <strong>Cond. IVA:</strong> ${escapeHtml(comp.taxCondition || 'Resp. Inscripto')}</div>
               <div class="small"><strong>Domicilio:</strong> ${escapeHtml(comp.address || 'Domicilio Legal Registrado')} - ${escapeHtml(comp.city || '')}</div>
               <div class="small"><strong>ART:</strong> ${escapeHtml(comp.artName || 'Prevención ART')}</div>
             </div>
             <div class="col-5 border-start ps-3">
-              <div class="small"><strong>Período Liquidado:</strong> ${periodLabel}</div>
-              <div class="small"><strong>Tipo Liquidación:</strong> ${period.settlementName || 'Mensual Ordinario'}</div>
+              <div class="small"><strong>Período Liquidado:</strong> ${escapeHtml(periodLabel)}</div>
+              <div class="small"><strong>Tipo Liquidación:</strong> ${escapeHtml(period.settlementName || 'Mensual Ordinario')}</div>
               <div class="small"><strong>Fecha de Pago:</strong> ${slip.paymentDate ? slip.paymentDate.split('T')[0] : 'Al cobro'}</div>
               <div class="small"><strong>Banco / Cuenta:</strong> ${escapeHtml(slip.bankName || 'Acreditación Bancaria')}</div>
             </div>

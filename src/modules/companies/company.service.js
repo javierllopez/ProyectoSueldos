@@ -1,7 +1,7 @@
 import prisma from '../../config/prisma.js';
 import { provisionTenantDatabase, ensureTenantProfileSchema } from '../../services/tenantProvisioner.service.js';
 import tenantConnectionManager from '../../services/tenantConnectionManager.js';
-import { invalidateTenantCache } from '../../middlewares/tenant.middleware.js';
+import { invalidateTenantCache, invalidateUserTenantCache } from '../../middlewares/tenant.middleware.js';
 import crypto from 'crypto';
 
 /**
@@ -46,7 +46,7 @@ export async function listCompanies(user, { page = 1, limit = 20 } = {}) {
   const where = {
     accountId: user.accountId,
     deletedAt: null,
-    ...(user.role === 'MEMBER' ? { userAccesses: { some: { userId: user.id } } } : {}),
+    ...(user.role !== 'OWNER' ? { userAccesses: { some: { userId: user.id } } } : {}),
   };
 
   const [companies, total] = await Promise.all([
@@ -94,7 +94,23 @@ export async function listCompanies(user, { page = 1, limit = 20 } = {}) {
 /**
  * Obtiene los detalles de una empresa por ID verificando pertenencia a la cuenta.
  */
-export async function getCompanyById(accountId, companyId) {
+export async function getCompanyById(accountId, companyId, actor = null) {
+  if (actor && actor.role !== 'OWNER') {
+    const access = await prisma.userCompanyAccess.findUnique({
+      where: {
+        userId_companyId: {
+          userId: actor.id,
+          companyId,
+        },
+      },
+    });
+    if (!access) {
+      const error = new Error('No tienes acceso asignado a esta empresa');
+      error.status = 403;
+      throw error;
+    }
+  }
+
   const company = await prisma.companyRegistry.findFirst({
     where: { id: companyId, accountId, deletedAt: null },
     select: {
@@ -111,7 +127,6 @@ export async function getCompanyById(accountId, companyId) {
         },
       },
       status: true,
-      dbName: true,
       createdAt: true,
       updatedAt: true,
       userAccesses: {
@@ -145,30 +160,19 @@ export async function getCompanyById(accountId, companyId) {
 export async function createCompany({ accountId, userId, name, tradeName, cuit, activityCode = null }) {
   const cleanCuit = cuit.replace(/\D/g, '');
 
-  // 1. Validar límite de empresas según el plan de la cuenta
-  const account = await prisma.account.findUnique({
-    where: { id: accountId },
-  });
-
-  if (!account || account.deletedAt) {
-    const error = new Error('Cuenta no encontrada');
-    error.status = 404;
-    throw error;
+  // 1. Validar activityCode si fue provisto ANTES de crear base física
+  let activityDescription = null;
+  if (activityCode) {
+    const clae = await prisma.claeActivity.findUnique({ where: { code: activityCode } });
+    if (!clae) {
+      const error = new Error(`El código de actividad CLAE '${activityCode}' no existe en el catálogo.`);
+      error.status = 400;
+      throw error;
+    }
+    activityDescription = clae.description;
   }
 
-  const currentCount = await prisma.companyRegistry.count({
-    where: { accountId, deletedAt: null },
-  });
-
-  if (currentCount >= account.maxCompanies) {
-    const error = new Error(
-      `Has alcanzado el límite de ${account.maxCompanies} empresa(s) permitido por tu plan actual. Contacta soporte para ampliar tu suscripción.`
-    );
-    error.status = 403;
-    throw error;
-  }
-
-  // 2. Verificar que no exista otra empresa con el mismo CUIT en la cuenta
+  // 2. Verificar que no exista otra empresa con el mismo CUIT en la cuenta (y rechazar soft-deleted previo si bloquea @@unique)
   const existing = await prisma.companyRegistry.findUnique({
     where: {
       accountId_cuit: {
@@ -183,61 +187,108 @@ export async function createCompany({ accountId, userId, name, tradeName, cuit, 
     error.status = 409;
     throw error;
   }
-
-  // Obtener descripción de la actividad si se especificó código CLAE
-  let activityDescription = null;
-  if (activityCode) {
-    const clae = await prisma.claeActivity.findUnique({ where: { code: activityCode } });
-    if (clae) activityDescription = clae.description;
+  if (existing && existing.deletedAt) {
+    const error = new Error(
+      `Ya existía una empresa archivada con el CUIT ${cleanCuit} en tu cuenta. Contactá soporte para reactivarla.`
+    );
+    error.status = 409;
+    throw error;
   }
 
-  // 3. Aprovisionar físicamente la base de datos de la empresa en MySQL
-  const { dbName, dbHost, dbPort } = await provisionTenantDatabase({
-    cuit: cleanCuit,
-    name,
-    activityCode: activityCode || null,
-    activityDescription,
-  });
+  // 3. Reservar cupo y registro en MASTER de forma atómica con lock sobre Account (evita TOCTOU en maxCompanies)
+  const tempDbName = `sueldos_pending_${cleanCuit}_${crypto.randomBytes(4).toString('hex')}`;
+  const reservedCompany = await prisma.$transaction(async (tx) => {
+    const [lockedAccount] = await tx.$queryRaw`
+      SELECT id, max_companies AS maxCompanies, deleted_at AS deletedAt
+      FROM accounts
+      WHERE id = ${accountId}
+      FOR UPDATE
+    `;
+    if (!lockedAccount || lockedAccount.deletedAt) {
+      const error = new Error('Cuenta no encontrada');
+      error.status = 404;
+      throw error;
+    }
 
-  // 4. Registrar la empresa en la base MASTER y asignar permisos al creador
-  const company = await prisma.$transaction(async (tx) => {
-    const newCompany = await tx.companyRegistry.create({
+    const currentCount = await tx.companyRegistry.count({
+      where: { accountId, deletedAt: null },
+    });
+
+    if (currentCount >= Number(lockedAccount.maxCompanies || 1)) {
+      const error = new Error(
+        `Has alcanzado el límite de ${lockedAccount.maxCompanies} empresa(s) permitido por tu plan actual. Contacta soporte para ampliar tu suscripción.`
+      );
+      error.status = 403;
+      throw error;
+    }
+
+    return tx.companyRegistry.create({
       data: {
         accountId,
         name,
         tradeName: tradeName || null,
         cuit: cleanCuit,
         activityCode: activityCode || null,
-        dbName,
-        dbHost,
-        dbPort,
-        status: 'ACTIVE',
+        dbName: tempDbName,
+        status: 'PROVISIONING',
       },
     });
-
-    await tx.userCompanyAccess.create({
-      data: {
-        userId,
-        companyId: newCompany.id,
-        role: 'ADMIN',
-      },
-    });
-
-    await tx.auditLog.create({
-      data: {
-        accountId,
-        userId,
-        action: 'COMPANY_CREATED',
-        entity: 'CompanyRegistry',
-        entityId: newCompany.id,
-        details: JSON.stringify({ name, cuit: cleanCuit, dbName, activityCode }),
-      },
-    });
-
-    return newCompany;
   });
 
-  return company;
+  // 4. Aprovisionar físicamente la base de datos de la empresa en MySQL
+  let provisioned = null;
+  try {
+    provisioned = await provisionTenantDatabase({
+      cuit: cleanCuit,
+      name,
+      activityCode: activityCode || null,
+      activityDescription,
+    });
+
+    // 5. Activar la empresa en la base MASTER y asignar permisos al creador
+    const company = await prisma.$transaction(async (tx) => {
+      const activeCompany = await tx.companyRegistry.update({
+        where: { id: reservedCompany.id },
+        data: {
+          dbName: provisioned.dbName,
+          dbHost: provisioned.dbHost,
+          dbPort: provisioned.dbPort,
+          status: 'ACTIVE',
+        },
+      });
+
+      await tx.userCompanyAccess.create({
+        data: {
+          userId,
+          companyId: activeCompany.id,
+          role: 'ADMIN',
+        },
+      });
+
+      await tx.auditLog.create({
+        data: {
+          accountId,
+          userId,
+          action: 'COMPANY_CREATED',
+          entity: 'CompanyRegistry',
+          entityId: activeCompany.id,
+          details: JSON.stringify({ name, cuit: cleanCuit, dbName: provisioned.dbName, activityCode }),
+        },
+      });
+
+      return activeCompany;
+    });
+
+    return company;
+  } catch (err) {
+    // Compensación estricta: limpiar reserva MASTER y eliminar BD física huérfana si alcanzó a crearse
+    if (provisioned?.dbName) {
+      await tenantConnectionManager.disposeClient(provisioned.dbName).catch(() => {});
+      await prisma.$executeRawUnsafe(`DROP DATABASE IF EXISTS \`${provisioned.dbName}\`;`).catch(() => {});
+    }
+    await prisma.companyRegistry.delete({ where: { id: reservedCompany.id } }).catch(() => {});
+    throw err;
+  }
 }
 
 /**
@@ -317,10 +368,28 @@ export async function deleteCompany(accountId, companyId, userId) {
   await tenantConnectionManager.disposeClient(company);
 }
 
+async function assertCanManageCompanyAccess(actor, companyId) {
+  if (!actor || actor.role === 'OWNER') return;
+  const actorAccess = await prisma.userCompanyAccess.findUnique({
+    where: {
+      userId_companyId: {
+        userId: actor.id,
+        companyId,
+      },
+    },
+  });
+  if (!actorAccess || actorAccess.role !== 'ADMIN') {
+    const error = new Error('No tenés permisos de Administrador asignados sobre esta empresa.');
+    error.status = 403;
+    throw error;
+  }
+}
+
 /**
  * Asigna o actualiza el rol de un usuario en una empresa.
  */
-export async function assignUserToCompany({ accountId, companyId, targetUserId, role }) {
+export async function assignUserToCompany({ accountId, actor = null, companyId, targetUserId, role }) {
+  await assertCanManageCompanyAccess(actor, companyId);
   await Promise.all([
     assertCompanyInAccount(accountId, companyId),
     assertUserInAccount(accountId, targetUserId),
@@ -344,13 +413,15 @@ export async function assignUserToCompany({ accountId, companyId, targetUserId, 
   });
 
   invalidateTenantCache(companyId);
+  invalidateUserTenantCache(targetUserId);
   return access;
 }
 
 /**
  * Quita el acceso de un usuario a una empresa.
  */
-export async function removeUserFromCompany({ accountId, companyId, targetUserId }) {
+export async function removeUserFromCompany({ accountId, actor = null, companyId, targetUserId }) {
+  await assertCanManageCompanyAccess(actor, companyId);
   await Promise.all([
     assertCompanyInAccount(accountId, companyId),
     assertUserInAccount(accountId, targetUserId),
@@ -364,6 +435,7 @@ export async function removeUserFromCompany({ accountId, companyId, targetUserId
   });
 
   invalidateTenantCache(companyId);
+  invalidateUserTenantCache(targetUserId);
 }
 
 /**

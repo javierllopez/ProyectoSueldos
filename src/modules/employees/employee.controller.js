@@ -1,9 +1,11 @@
 import * as employeeService from './employee.service.js';
 
 export async function list(req, res) {
-  const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 50;
-  const { search, departmentId, status } = req.query;
+  const rawPage = parseInt(req.query.page, 10);
+  const rawLimit = parseInt(req.query.limit, 10);
+  const page = Number.isFinite(rawPage) && rawPage >= 1 ? rawPage : 1;
+  const limit = Number.isFinite(rawLimit) && rawLimit >= 1 ? Math.min(rawLimit, 200) : 50;
+  const { search, departmentId, status, includePhoto } = req.query;
 
   const result = await employeeService.listEmployees(req.tenantPrisma, {
     page,
@@ -11,6 +13,7 @@ export async function list(req, res) {
     search,
     departmentId,
     status,
+    includePhoto: includePhoto === 'true',
   });
   return res.status(200).json(result);
 }
@@ -117,7 +120,12 @@ export async function createRelative(req, res) {
 }
 
 export async function updateRelative(req, res) {
-  const relative = await employeeService.updateRelative(req.tenantPrisma, req.params.relativeId, req.body);
+  const relative = await employeeService.updateRelative(
+    req.tenantPrisma,
+    req.params.relativeId,
+    req.body,
+    req.params.id
+  );
   return res.status(200).json({
     data: relative,
     message: 'Familiar actualizado exitosamente',
@@ -125,7 +133,7 @@ export async function updateRelative(req, res) {
 }
 
 export async function deleteRelative(req, res) {
-  await employeeService.deleteRelative(req.tenantPrisma, req.params.relativeId);
+  await employeeService.deleteRelative(req.tenantPrisma, req.params.relativeId, req.params.id);
   return res.status(200).json({ message: 'Familiar eliminado exitosamente' });
 }
 

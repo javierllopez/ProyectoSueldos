@@ -285,10 +285,13 @@ export async function exportReportPdf(req, res, next) {
       req.company
     );
     const pdfBuffer = await exportDisciplinaryReportToPdf(reportData);
+    const safeType = String(payload.reportType || 'REPORTE').replace(/[^a-zA-Z0-9_-]/g, '_');
+    const safeFrom = String(payload.dateFrom || '').slice(0, 10).replace(/[^0-9-]/g, '');
+    const safeTo = String(payload.dateTo || '').slice(0, 10).replace(/[^0-9-]/g, '');
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader(
       'Content-Disposition',
-      `attachment; filename="Informe_Disciplinario_${payload.reportType}_${payload.dateFrom}_${payload.dateTo}.pdf"`
+      `attachment; filename="Informe_Disciplinario_${safeType}_${safeFrom}_${safeTo}.pdf"`
     );
     res.send(pdfBuffer);
   } catch (err) {
