@@ -2,6 +2,7 @@ node_modules
 
 # Variables de entorno fuera del control de versiones
 .env
+.env.gcp*.ps1
 
 # Logs
 *.log

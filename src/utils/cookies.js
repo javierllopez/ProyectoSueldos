@@ -1,7 +1,9 @@
 import env from '../config/env.js';
 
-export const REFRESH_COOKIE_NAME = 'ps_refresh_token';
-export const PORTAL_REFRESH_COOKIE_NAME = 'ps_portal_refresh_token';
+// Firebase Hosting solo reenvía la cookie `__session` hacia Cloud Run.
+// El aislamiento Backoffice vs Portal se mantiene mediante paths disjuntos (/api/v1/auth vs /api/v1/portal/auth).
+export const REFRESH_COOKIE_NAME = '__session';
+export const PORTAL_REFRESH_COOKIE_NAME = '__session';
 
 /**
  * Parsea el header Cookie en un diccionario clave-valor sin dependencias externas.

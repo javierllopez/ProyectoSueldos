@@ -9,7 +9,7 @@ export default withMermaid(
     description:
       'Guía operativa exhaustiva 1-a-1 para liquidación de haberes, Libro de Sueldos Digital (ARCA), Ganancias 4ta Categoría, Acreditación Bancaria y Tesorería',
     cleanUrls: true,
-    lastUpdated: true,
+    lastUpdated: globalThis.process?.env?.VITEPRESS_NO_GIT !== 'true',
     ignoreDeadLinks: ['/volver-app'],
 
     mermaid: {

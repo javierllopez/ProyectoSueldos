@@ -16,7 +16,7 @@ COPY . .
 
 # prisma.config.ts evalúa DATABASE_URL al ejecutar `prisma generate`.
 # Este valor dummy existe solo durante el build y no queda en la imagen final.
-RUN DATABASE_URL="mysql://build:build@localhost:3306/build" npm run build
+RUN DATABASE_URL="mysql://build:build@localhost:3306/build" VITEPRESS_NO_GIT=true npm run build
 
 # ---- Stage 2: Runtime liviano de producción ----
 FROM node:22-bookworm-slim AS runner

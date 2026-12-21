@@ -112,6 +112,12 @@ app.use(
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 
+// Evitar caché en CDN/Firebase Hosting para respuestas de API
+app.use('/api/v1', (req, res, next) => {
+  res.setHeader('Cache-Control', 'private, no-store, no-cache, must-revalidate');
+  next();
+});
+
 // Rate limiter global para /api/v1 (excluyendo health check)
 const apiGlobalLimiter = rateLimit({
   windowMs: 60 * 1000,

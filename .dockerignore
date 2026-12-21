@@ -2,6 +2,7 @@
 node_modules
 Docs/ManualUsuario/node_modules
 Docs/ManualUsuario/.vitepress/cache
+Docs/ManualUsuario/.vitepress/dist
 
 # Control de versiones, CI y configuraciones de agentes
 .git
@@ -18,6 +19,7 @@ CLAUDE.md
 storage
 scratch
 *.log
+*.node
 
 # Tests y scripts de verificación local
 tests
