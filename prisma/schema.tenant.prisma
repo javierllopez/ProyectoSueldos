@@ -301,6 +301,10 @@ model Employee {
   sanctions                     EmployeeSanction[]
   finalSettlementWorksheets     FinalSettlementWorksheet[]
   careerHistory                 EmployeeCareerHistory[]
+  portalPayslipPublications     PortalPayslipPublication[]
+  portalNotificationRecipients  PortalNotificationRecipient[]
+  portalDocumentSubmissions     PortalDocumentSubmission[]
+  portalEmailLogs               PortalEmailLog[]
 
   @@index([departmentId])
   @@index([jobPositionId])
@@ -616,6 +620,7 @@ model PayrollPeriod {
   periodNovelties           PeriodNovelty[]
   finalSettlementWorksheets FinalSettlementWorksheet[]
   retroactiveAdjustmentRuns RetroactiveAdjustmentRun[]
+  portalPayslipPublications PortalPayslipPublication[]
 
   @@unique([year, month, periodType, settlementNumber])
   @@index([fiscalPeriodId])
@@ -672,8 +677,9 @@ model PaySlip {
 
   payrollPeriod PayrollPeriod  @relation(fields: [payrollPeriodId], references: [id])
   employee      Employee       @relation(fields: [employeeId], references: [id])
-  items         PaySlipItem[]
-  basis         PaySlipBasis?
+  items              PaySlipItem[]
+  basis              PaySlipBasis?
+  portalPublication  PortalPayslipPublication?
 
   @@unique([payrollPeriodId, employeeId])
   @@index([payrollPeriodId])
@@ -1311,6 +1317,206 @@ model BankAccreditationBatch {
   @@index([createdAt], map: "idx_bank_acc_created_at")
   @@map("bank_accreditation_batches")
 }
+
+// =========================================================================
+// MÓDULO PORTAL DEL PERSONAL (Aislado por Tenant)
+// =========================================================================
+
+model PortalConfig {
+  id                  String   @id @default(uuid())
+  autoInviteOnHire    Boolean  @default(true) @map("auto_invite_on_hire")
+  autoPublishOnClose  Boolean  @default(false) @map("auto_publish_on_close")
+  postTerminationDays Int      @default(90) @map("post_termination_days")
+  legalNoticeText     String?  @db.Text @map("legal_notice_text")
+  replyToEmail        String?  @db.VarChar(191) @map("reply_to_email")
+  portalWelcomeNote   String?  @db.Text @map("portal_welcome_note")
+  brandingJson        Json?    @map("branding_json")
+  logoStoredPath      String?  @db.VarChar(500) @map("logo_stored_path")
+  logoMimeType        String?  @db.VarChar(100) @map("logo_mime_type")
+  logoHashSha256      String?  @db.VarChar(64) @map("logo_hash_sha256")
+  updatedByUserId     String?  @db.VarChar(191) @map("updated_by_user_id")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  @@map("portal_configs")
+}
+
+model PortalPayslipPublication {
+  id                          String    @id @default(uuid())
+  paySlipId                   String    @unique @map("pay_slip_id")
+  payrollPeriodId             String    @map("payroll_period_id")
+  employeeId                  String    @map("employee_id")
+  status                      String    @default("PUBLISHED") @db.VarChar(30) @map("status")
+  snapshotJson                Json      @map("snapshot_json")
+  documentHashSha256          String    @db.VarChar(64) @map("document_hash_sha256")
+  publishedAt                 DateTime  @default(now()) @map("published_at")
+  publishedByUserId           String?   @db.VarChar(191) @map("published_by_user_id")
+  firstViewedAt               DateTime? @map("first_viewed_at")
+  signedAt                    DateTime? @map("signed_at")
+  signatureConformity         Boolean?  @map("signature_conformity")
+  employeeObservation         String?   @db.Text @map("employee_observation")
+  signatureVerificationMethod String?   @db.VarChar(30) @map("signature_verification_method")
+  signatureHashSha256         String?   @db.VarChar(64) @map("signature_hash_sha256")
+  signerIp                    String?   @db.VarChar(64) @map("signer_ip")
+  signerUserAgent             String?   @db.VarChar(500) @map("signer_user_agent")
+  createdAt                   DateTime  @default(now()) @map("created_at")
+  updatedAt                   DateTime  @updatedAt @map("updated_at")
+
+  paySlip       PaySlip       @relation(fields: [paySlipId], references: [id], onDelete: Restrict)
+  payrollPeriod PayrollPeriod @relation(fields: [payrollPeriodId], references: [id], onDelete: Restrict)
+  employee      Employee      @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+
+  @@index([payrollPeriodId, status], map: "idx_portal_pub_period_status")
+  @@index([employeeId, publishedAt], map: "idx_portal_pub_emp_date")
+  @@map("portal_payslip_publications")
+}
+
+model PortalNotification {
+  id                      String    @id @default(uuid())
+  title                   String    @db.VarChar(200) @map("title")
+  body                    String    @db.Text @map("body")
+  contentMode             String    @default("PLAIN_TEXT") @db.VarChar(20) @map("content_mode")
+  bodyHtml                String?   @db.LongText @map("body_html")
+  bannerMediaId           String?   @db.VarChar(191) @map("banner_media_id")
+  bannerAltText           String?   @db.VarChar(300) @map("banner_alt_text")
+  ctaLabel                String?   @db.VarChar(80) @map("cta_label")
+  ctaUrl                  String?   @db.VarChar(500) @map("cta_url")
+  category                String    @default("GENERAL") @db.VarChar(30) @map("category")
+  priority                String    @default("INFO") @db.VarChar(20) @map("priority")
+  targetScope             String    @default("ALL_ACTIVE") @db.VarChar(30) @map("target_scope")
+  targetRefIds            Json?     @map("target_ref_ids")
+  requiresAcknowledgement Boolean   @default(false) @map("requires_acknowledgement")
+  publishedAt             DateTime  @default(now()) @map("published_at")
+  expiresAt               DateTime? @map("expires_at")
+  createdByUserId         String?   @db.VarChar(191) @map("created_by_user_id")
+  createdByName           String?   @db.VarChar(191) @map("created_by_name")
+  createdAt               DateTime  @default(now()) @map("created_at")
+  updatedAt               DateTime  @updatedAt @map("updated_at")
+  deletedAt               DateTime? @map("deleted_at")
+
+  recipients PortalNotificationRecipient[]
+  media      PortalNotificationMedia[]
+
+  @@index([deletedAt, publishedAt], map: "idx_portal_notif_active_date")
+  @@index([category], map: "idx_portal_notif_category")
+  @@map("portal_notifications")
+}
+
+model PortalNotificationMedia {
+  id               String   @id @default(uuid())
+  notificationId   String?  @map("notification_id")
+  originalFileName String   @db.VarChar(255) @map("original_file_name")
+  storedPath       String   @db.VarChar(500) @map("stored_path")
+  mimeType         String   @db.VarChar(100) @map("mime_type")
+  sizeBytes        Int      @map("size_bytes")
+  fileHashSha256   String   @db.VarChar(64) @map("file_hash_sha256")
+  createdByUserId  String?  @db.VarChar(191) @map("created_by_user_id")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  notification PortalNotification? @relation(fields: [notificationId], references: [id], onDelete: SetNull)
+
+  @@index([notificationId], map: "idx_portal_notif_media_nid")
+  @@map("portal_notification_media")
+}
+
+model PortalNotificationRecipient {
+  id             String    @id @default(uuid())
+  notificationId String    @map("notification_id")
+  employeeId     String    @map("employee_id")
+  deliveredAt    DateTime  @default(now()) @map("delivered_at")
+  readAt         DateTime? @map("read_at")
+  acknowledgedAt DateTime? @map("acknowledged_at")
+  ackIp          String?   @db.VarChar(64) @map("ack_ip")
+  ackUserAgent   String?   @db.VarChar(500) @map("ack_user_agent")
+
+  notification PortalNotification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  employee     Employee           @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@unique([notificationId, employeeId], map: "uniq_portal_notif_emp")
+  @@index([employeeId, readAt], map: "idx_portal_nr_emp_read")
+  @@map("portal_notification_recipients")
+}
+
+model PortalDocumentSubmission {
+  id                   String    @id @default(uuid())
+  trackingCode         String    @unique @db.VarChar(32) @map("tracking_code")
+  employeeId           String    @map("employee_id")
+  documentType         String    @db.VarChar(40) @map("document_type")
+  title                String    @db.VarChar(200) @map("title")
+  notes                String?   @db.Text @map("notes")
+  metadataJson         Json?     @map("metadata_json")
+  status               String    @default("SUBMITTED") @db.VarChar(30) @map("status")
+  submissionHashSha256 String    @db.VarChar(64) @map("submission_hash_sha256")
+  submittedAt          DateTime  @default(now()) @map("submitted_at")
+  submitterIp          String?   @db.VarChar(64) @map("submitter_ip")
+  submitterUserAgent   String?   @db.VarChar(500) @map("submitter_user_agent")
+  reviewedAt           DateTime? @map("reviewed_at")
+  reviewedByUserId     String?   @db.VarChar(191) @map("reviewed_by_user_id")
+  reviewedByName       String?   @db.VarChar(191) @map("reviewed_by_name")
+  reviewNotes          String?   @db.Text @map("review_notes")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
+
+  employee Employee              @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  files    PortalDocumentFile[]
+  events   PortalDocumentEvent[]
+
+  @@index([employeeId, submittedAt], map: "idx_portal_doc_emp_date")
+  @@index([status, documentType], map: "idx_portal_doc_status_type")
+  @@map("portal_document_submissions")
+}
+
+model PortalDocumentFile {
+  id               String   @id @default(uuid())
+  submissionId     String   @map("submission_id")
+  originalFileName String   @db.VarChar(255) @map("original_file_name")
+  storedPath       String   @db.VarChar(500) @map("stored_path")
+  mimeType         String   @db.VarChar(100) @map("mime_type")
+  sizeBytes        Int      @map("size_bytes")
+  fileHashSha256   String   @db.VarChar(64) @map("file_hash_sha256")
+  uploadedAt       DateTime @default(now()) @map("uploaded_at")
+
+  submission PortalDocumentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId], map: "idx_portal_doc_file_sub")
+  @@map("portal_document_files")
+}
+
+model PortalDocumentEvent {
+  id           String   @id @default(uuid())
+  submissionId String   @map("submission_id")
+  eventType    String   @db.VarChar(40) @map("event_type")
+  fromStatus   String?  @db.VarChar(30) @map("from_status")
+  toStatus     String?  @db.VarChar(30) @map("to_status")
+  actorType    String   @db.VarChar(20) @map("actor_type")
+  actorId      String?  @db.VarChar(191) @map("actor_id")
+  actorName    String?  @db.VarChar(191) @map("actor_name")
+  notes        String?  @db.Text @map("notes")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  submission PortalDocumentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId, createdAt], map: "idx_portal_doc_ev_sub")
+  @@map("portal_document_events")
+}
+
+model PortalEmailLog {
+  id             String   @id @default(uuid())
+  employeeId     String?  @map("employee_id")
+  recipientEmail String   @db.VarChar(191) @map("recipient_email")
+  template       String   @db.VarChar(40) @map("template")
+  subject        String?  @db.VarChar(255) @map("subject")
+  status         String   @db.VarChar(20) @map("status")
+  errorMessage   String?  @db.Text @map("error_message")
+  sentAt         DateTime @default(now()) @map("sent_at")
+
+  employee Employee? @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+
+  @@index([employeeId, sentAt], map: "idx_portal_email_emp")
+  @@index([status, sentAt], map: "idx_portal_email_status")
+  @@map("portal_email_logs")
+}
+
 
 
 

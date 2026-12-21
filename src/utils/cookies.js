@@ -1,6 +1,7 @@
 import env from '../config/env.js';
 
 export const REFRESH_COOKIE_NAME = 'ps_refresh_token';
+export const PORTAL_REFRESH_COOKIE_NAME = 'ps_portal_refresh_token';
 
 /**
  * Parsea el header Cookie en un diccionario clave-valor sin dependencias externas.
@@ -69,5 +70,30 @@ export function clearRefreshTokenCookie(res) {
     secure: env.NODE_ENV === 'production',
     sameSite: 'strict',
     path: '/api/v1/auth',
+  });
+}
+
+/**
+ * Establece la cookie HttpOnly dedicada del Portal del Personal (aislada del backoffice).
+ */
+export function setPortalRefreshTokenCookie(res, rawToken, maxAgeMs) {
+  res.cookie(PORTAL_REFRESH_COOKIE_NAME, rawToken, {
+    httpOnly: true,
+    secure: env.NODE_ENV === 'production',
+    sameSite: 'strict',
+    path: '/api/v1/portal/auth',
+    maxAge: maxAgeMs,
+  });
+}
+
+/**
+ * Limpia la cookie HttpOnly dedicada del Portal del Personal.
+ */
+export function clearPortalRefreshTokenCookie(res) {
+  res.clearCookie(PORTAL_REFRESH_COOKIE_NAME, {
+    httpOnly: true,
+    secure: env.NODE_ENV === 'production',
+    sameSite: 'strict',
+    path: '/api/v1/portal/auth',
   });
 }

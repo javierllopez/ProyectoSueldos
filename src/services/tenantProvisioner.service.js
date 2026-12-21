@@ -9,6 +9,7 @@ import {
   verifiedPersonnelClients,
   verifiedProfileClients,
   verifiedIncomeTaxClients,
+  verifiedPortalClients,
 } from './provisioner/schemaMutex.js';
 import {
   DEFAULT_KINSHIPS,
@@ -23,6 +24,7 @@ import { ensureTenantProfileSchema, ensureTenantPersonnelSchema } from './provis
 import { ensureTenantPayrollSchema, DEFAULT_SETTLEMENT_TYPES } from './provisioner/payroll.ensurer.js';
 import { ensureTenantIncomeTaxSchema } from './provisioner/incomeTax.ensurer.js';
 import { ensureTenantReportsSchema, ensureTenantDisciplinarySchema } from './provisioner/reportsAndDisciplinary.ensurer.js';
+import { ensureTenantPortalSchema } from './provisioner/portal.ensurer.js';
 
 export {
   DEFAULT_KINSHIPS,
@@ -38,6 +40,7 @@ export {
   ensureTenantIncomeTaxSchema,
   ensureTenantReportsSchema,
   ensureTenantDisciplinarySchema,
+  ensureTenantPortalSchema,
 };
 
 function resolveTenantDbTarget() {
@@ -185,11 +188,15 @@ export async function provisionTenantDatabase({ cuit, name, activityCode = null,
         // 11. Precargar esquema y tablas oficiales de Impuesto a las Ganancias
         await ensureTenantIncomeTaxSchema(tenantClient);
 
+        // 12. Precargar configuración inicial del Portal del Personal
+        await ensureTenantPortalSchema(tenantClient);
+
         // Registrar clientes en caché de verificación para prevenir DDL en caliente
         verifiedPayrollClients.add(tenantClient);
         verifiedPersonnelClients.add(tenantClient);
         verifiedProfileClients.add(tenantClient);
         verifiedIncomeTaxClients.add(tenantClient);
+        verifiedPortalClients.add(tenantClient);
 
         return { dbName, dbHost, dbPort };
       }

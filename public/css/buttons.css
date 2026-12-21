@@ -225,6 +225,38 @@
   --ui-outline-hover-color: #1e1b4b;
 }
 
+/* Portal del Personal (Copper Slate / Terracota Ejecutiva — Opción 3A) */
+#view-portal,
+#modal-portal-publish-payslips,
+#modal-portal-notification-form,
+#modal-portal-notification-recipients,
+#modal-portal-document-review,
+#modal-portal-dev-link,
+[data-ui-module="portal"] {
+  --ui-accent-start: #b45309;
+  --ui-accent-end: #9a3412;
+  --ui-accent-border: #7c2d12;
+  --ui-accent-text: #9a3412;
+  --ui-accent-soft: #fff7ed;
+  --ui-accent-soft-border: #fdba74;
+  --ui-accent-glow: rgba(180, 83, 9, 0.24);
+  --ui-focus-ring: rgba(217, 119, 6, 0.4);
+
+  --ui-row-bg: #ffffff;
+  --ui-row-border: #cbd5e1;
+  --ui-row-color: #9a3412;
+  --ui-row-hover-bg: #fff7ed;
+  --ui-row-hover-border: #fdba74;
+  --ui-row-hover-color: #7c2d12;
+
+  --ui-outline-bg: #ffffff;
+  --ui-outline-border: #b45309;
+  --ui-outline-color: #9a3412;
+  --ui-outline-hover-bg: #fff7ed;
+  --ui-outline-hover-border: #9a3412;
+  --ui-outline-hover-color: #7c2d12;
+}
+
 /* ==========================================================================
    2. G1 — BOTONES PRIMARIOS Y SECUNDARIOS DE ENCABEZADO / ACCIÓN PRINCIPAL (36px)
    ========================================================================== */

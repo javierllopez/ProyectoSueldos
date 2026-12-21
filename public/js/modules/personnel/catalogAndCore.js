@@ -950,6 +950,7 @@ class MixinMethods {
           allowCvuException,
           email: document.getElementById('employee-input-email')?.value?.trim() || null,
           phone: document.getElementById('employee-input-phone')?.value?.trim() || null,
+          ...(id ? {} : { sendPortalInvite: Boolean(document.getElementById('employee-input-send-portal-invite')?.checked ?? true) }),
         };
 
         if (id) {

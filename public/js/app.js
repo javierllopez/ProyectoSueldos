@@ -1,7 +1,7 @@
 import { apiRequest, bootstrapSession, storage, showToast, escapeHtml } from './api.js?v=2.2';
 import { logout } from './auth.js?v=2.3';
 import { formatCuit, ARCA_T03_ACTIVITIES, getArcaActivityInfo } from './utils/helpers.js?v=helpers-2.1';
-import { initContextualHelp } from './utils/helpContext.js?v=help-2.2';
+import { initContextualHelp } from './utils/helpContext.js?v=help-2.3';
 
 // Submódulos desacoplados de vistas
 import { registerAdminMethods } from './modules/admin.view.js?v=admin-2.3';
@@ -15,6 +15,7 @@ import { registerMatricesAndSettingsMethods } from './modules/matricesAndSetting
 import { registerEmbargoesMethods } from './modules/embargoes.view.js?v=embargoes-2.3';
 import { registerIncomeTaxMethods } from './modules/incomeTax.view.js?v=payroll-2.10';
 import { registerReportsMethods } from './modules/reports.view.js?v=reports-2.7';
+import { registerPortalMethods } from './modules/portal.view.js?v=portal-1.3';
 
 export { ARCA_T03_ACTIVITIES, getArcaActivityInfo };
 
@@ -103,16 +104,18 @@ class AppController {
     if (this._partialsLoaded) return;
     if (this._partialsPromise) return this._partialsPromise;
 
-    const PARTIALS_VERSION = 'partials-4.9';
+    const PARTIALS_VERSION = 'partials-5.5';
     const viewFiles = [
       '/partials/core-views.html',
       '/partials/personnel-view.html',
       '/partials/payroll-view.html',
+      '/partials/portal-view.html',
     ];
     const modalFiles = [
       '/partials/personnel-modals.html',
       '/partials/payroll-modals.html',
       '/partials/reports-disciplinary-modals.html',
+      '/partials/portal-modals.html',
     ];
 
     const fetchHtml = async (url) => {
@@ -200,6 +203,7 @@ class AppController {
       this.setupDisciplinaryModals?.();
       this.setupPayrollModals();
       this.setupPayrollNavigation();
+      this.setupPortalModals?.();
       initContextualHelp();
 
       // 5. Cargar vista inicial
@@ -333,6 +337,8 @@ class AppController {
     document.querySelectorAll('.payroll-active-company-name-sync').forEach((el) => {
       el.textContent = this.activeCompany.name;
     });
+    const portalTenantName = document.getElementById('portal-header-company-name');
+    if (portalTenantName) portalTenantName.textContent = this.activeCompany.name;
 
     // Llenar dropdown
     this.companies.forEach((company) => {
@@ -447,13 +453,15 @@ class AppController {
 
     // Actualizar clases activas en navegación
     document.querySelectorAll('[data-view-target]').forEach((link) => {
-      link.classList.remove('active', 'active-personnel', 'active-payroll');
+      link.classList.remove('active', 'active-personnel', 'active-payroll', 'active-portal');
       if (link.getAttribute('data-view-target') === viewName) {
         link.classList.add('active');
         if (viewName === 'employees') {
           link.classList.add('active-personnel');
         } else if (viewName === 'payroll') {
           link.classList.add('active-payroll');
+        } else if (viewName === 'portal') {
+          link.classList.add('active-portal');
         }
       }
     });
@@ -486,6 +494,8 @@ class AppController {
       this.renderPersonnelView();
     } else if (viewName === 'payroll') {
       this.renderPayrollView();
+    } else if (viewName === 'portal') {
+      this.renderPortalView();
     } else if (viewName === 'account') {
       this.renderAccountView();
     }
@@ -512,6 +522,7 @@ registerMatricesAndSettingsMethods(AppController.prototype);
 registerEmbargoesMethods(AppController.prototype);
 registerIncomeTaxMethods(AppController.prototype);
 registerReportsMethods(AppController.prototype);
+registerPortalMethods(AppController.prototype);
 
 export { AppController };
 

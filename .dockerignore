@@ -1,0 +1,25 @@
+# Dependencias y cachés locales
+node_modules
+Docs/ManualUsuario/node_modules
+Docs/ManualUsuario/.vitepress/cache
+
+# Control de versiones, CI y configuraciones de agentes
+.git
+.github
+.agents
+CLAUDE.md
+
+# Variables de entorno y secretos (nunca incluir en la imagen)
+.env
+.env.*
+!.env.example
+
+# Almacenamiento local y archivos temporales
+storage
+scratch
+*.log
+
+# Tests y scripts de verificación local
+tests
+test-*.js
+playwright.config.ts

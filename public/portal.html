@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal del Personal — ProyectoSueldos</title>
+  <link rel="stylesheet" href="/vendor/tabler/css/tabler.min.css">
+  <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css">
+  <link rel="stylesheet" href="/css/employee-portal.css?v=ep-1.2">
+</head>
+
+<body class="ep-body">
+  <!-- PANTALLA 1: ACCESO, ACTIVACIÓN Y RECUPERACIÓN -->
+  <div id="ep-auth-screen" class="ep-auth-shell">
+    <div class="ep-auth-card">
+      <div class="ep-auth-header">
+        <div class="ep-brand-row">
+          <div class="ep-brand-mark" id="ep-auth-brand-monogram">PS</div>
+          <img id="ep-auth-brand-logo" class="ep-brand-logo d-none" alt="Logo de la empresa">
+          <div class="min-w-0">
+            <h1 class="ep-auth-title text-truncate" id="ep-auth-title">Portal del Personal</h1>
+            <p class="ep-auth-subtitle" id="ep-auth-subtitle">Autogestión de recibos, notificaciones y documentación</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4">
+        <div id="ep-auth-alert" class="alert d-none" role="alert"></div>
+
+        <!-- MODO LOGIN -->
+        <form id="ep-form-login">
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="ep-login-identifier">Correo electrónico o CUIL</label>
+            <input type="text" class="form-control" id="ep-login-identifier" autocomplete="username" required
+              placeholder="tu@correo.com o 20-30111222-3">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="ep-login-password">Contraseña</label>
+            <input type="password" class="form-control" id="ep-login-password" autocomplete="current-password" required
+              placeholder="Tu contraseña">
+          </div>
+          <div class="mb-3 d-none" id="ep-login-company-wrap">
+            <label class="form-label fw-semibold" for="ep-login-company-select">Seleccioná la empresa</label>
+            <select class="form-select" id="ep-login-company-select"></select>
+          </div>
+          <button type="submit" class="btn ep-btn-primary w-100 mb-3" id="ep-btn-login">
+            <i class="ti ti-login me-1"></i> Ingresar al Portal
+          </button>
+          <div class="d-flex justify-content-between align-items-center small">
+            <a href="#" id="ep-link-forgot" class="text-decoration-none fw-semibold" style="color: #9a3412;">¿Olvidaste tu contraseña?</a>
+            <a href="/login.html" class="text-muted text-decoration-none">Acceso Empresas</a>
+          </div>
+        </form>
+
+        <!-- MODO ACTIVAR CUENTA (ONBOARDING) -->
+        <form id="ep-form-activate" class="d-none">
+          <div class="ep-step-list">
+            <div class="ep-step-item"><span class="ep-step-num">1</span><span>Activá tu cuenta creando una contraseña personal segura.</span></div>
+            <div class="ep-step-item"><span class="ep-step-num">2</span><span>Consultá, descargá y firmá electrónicamente tus recibos.</span></div>
+            <div class="ep-step-item"><span class="ep-step-num">3</span><span>Enviá certificados y documentación con constancia PDF.</span></div>
+          </div>
+          <div class="small text-muted mb-3" id="ep-activate-company-label"></div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="ep-activate-password">Nueva contraseña</label>
+            <input type="password" class="form-control" id="ep-activate-password" autocomplete="new-password" required
+              placeholder="Mín. 8 caracteres, mayúscula, minúscula y número">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="ep-activate-password2">Confirmar contraseña</label>
+            <input type="password" class="form-control" id="ep-activate-password2" autocomplete="new-password" required
+              placeholder="Repetí tu contraseña">
+          </div>
+          <button type="submit" class="btn ep-btn-primary w-100 mb-2" id="ep-btn-activate">
+            <i class="ti ti-check me-1"></i> Activar mi cuenta
+          </button>
+          <div class="text-center small mt-2">
+            <a href="/portal.html" class="text-muted text-decoration-none">Volver al inicio de sesión</a>
+          </div>
+        </form>
+
+        <!-- MODO OLVIDÉ MI CONTRASEÑA -->
+        <form id="ep-form-forgot" class="d-none">
+          <p class="small text-muted mb-3">
+            Ingresá tu correo electrónico o CUIL. Si existe una cuenta activa, te enviaremos un enlace seguro para crear una nueva contraseña.
+          </p>
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="ep-forgot-identifier">Correo electrónico o CUIL</label>
+            <input type="text" class="form-control" id="ep-forgot-identifier" required placeholder="tu@correo.com o CUIL">
+          </div>
+          <button type="submit" class="btn ep-btn-primary w-100 mb-3" id="ep-btn-forgot">
+            <i class="ti ti-mail me-1"></i> Enviar instrucciones
+          </button>
+          <div class="text-center small">
+            <a href="#" id="ep-link-back-login" class="text-muted text-decoration-none">Volver a iniciar sesión</a>
+          </div>
+        </form>
+
+        <!-- MODO RESTABLECER CONTRASEÑA -->
+        <form id="ep-form-reset" class="d-none">
+          <p class="small text-muted mb-3">Creá tu nueva contraseña (mínimo 8 caracteres, mayúscula, minúscula y número).</p>
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="ep-reset-password">Nueva contraseña</label>
+            <input type="password" class="form-control" id="ep-reset-password" autocomplete="new-password" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="ep-reset-password2">Confirmar contraseña</label>
+            <input type="password" class="form-control" id="ep-reset-password2" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="btn ep-btn-primary w-100 mb-2" id="ep-btn-reset">
+            <i class="ti ti-key me-1"></i> Guardar nueva contraseña
+          </button>
+          <div class="text-center small mt-2">
+            <a href="/portal.html" class="text-muted text-decoration-none">Volver al inicio de sesión</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANTALLA 2: WORKSPACE DEL COLABORADOR -->
+  <div id="ep-workspace" class="d-none">
+    <header class="ep-topbar">
+      <div class="container-lg d-flex flex-wrap align-items-center justify-content-between gap-2 px-3">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <div class="ep-brand-mark flex-shrink-0" id="ep-top-brand-monogram">PS</div>
+          <img id="ep-top-brand-logo" class="ep-brand-logo ep-brand-logo--top d-none flex-shrink-0" alt="Logo de la empresa">
+          <div class="min-w-0">
+            <div class="fw-bold text-truncate" id="ep-top-company">Empresa</div>
+            <div class="small text-truncate ep-top-user-sub" id="ep-top-user">Colaborador</div>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-warning text-dark d-none" id="ep-readonly-badge">Solo lectura (post-egreso)</span>
+          <select class="form-select form-select-sm d-none" id="ep-company-switcher" style="max-width: 200px;"></select>
+          <button type="button" class="btn btn-sm btn-outline-light" id="ep-btn-logout">
+            <i class="ti ti-logout me-1"></i> Salir
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container-lg py-3 px-3">
+      <div id="ep-toast-zone" class="mb-3"></div>
+
+      <ul class="nav ep-nav-pills mb-3" id="ep-main-tabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="ep-tab-payslips" data-bs-toggle="tab" data-bs-target="#ep-pane-payslips" type="button" role="tab">
+            <i class="ti ti-file-certificate"></i>
+            <span class="ep-tab-label-full">Mis Recibos</span>
+            <span class="ep-tab-label-short">Recibos</span>
+            <span class="badge bg-warning text-dark d-none" id="ep-badge-unsigned">0</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="ep-tab-notifs" data-bs-toggle="tab" data-bs-target="#ep-pane-notifs" type="button" role="tab">
+            <i class="ti ti-bell"></i>
+            <span class="ep-tab-label-full">Notificaciones</span>
+            <span class="ep-tab-label-short">Avisos</span>
+            <span class="badge bg-danger text-white d-none" id="ep-badge-unread">0</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="ep-tab-docs" data-bs-toggle="tab" data-bs-target="#ep-pane-docs" type="button" role="tab">
+            <i class="ti ti-upload"></i>
+            <span class="ep-tab-label-full">Documentación</span>
+            <span class="ep-tab-label-short">Docs</span>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="ep-tab-profile" data-bs-toggle="tab" data-bs-target="#ep-pane-profile" type="button" role="tab">
+            <i class="ti ti-user"></i>
+            <span class="ep-tab-label-full">Mi Perfil</span>
+            <span class="ep-tab-label-short">Perfil</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- MIS RECIBOS -->
+        <div class="tab-pane fade show active" id="ep-pane-payslips" role="tabpanel">
+          <div class="ep-legal-note mb-3" id="ep-legal-notice-box">
+            La firma electrónica acredita la entrega y recepción del recibo digital conforme Arts. 138–140 LCT y Res. MTEySS 346/2019, sin implicar renuncia a derechos laborales (Arts. 12 y 145 LCT). Podés firmar en <strong>conformidad</strong> o en <strong>disconformidad</strong>.
+          </div>
+          <div id="ep-payslips-list" class="row g-3">
+            <div class="col-12 text-center text-muted py-4">Cargando tus recibos...</div>
+          </div>
+        </div>
+
+        <!-- NOTIFICACIONES -->
+        <div class="tab-pane fade" id="ep-pane-notifs" role="tabpanel">
+          <div class="ep-legal-note mb-3">
+            Las notificaciones de este portal corresponden a comunicaciones internas de la empresa y no sustituyen telegrama colacionado ni carta documento para actos extintivos o sanciones impugnables.
+          </div>
+          <div id="ep-notifs-list" class="d-flex flex-column gap-3">
+            <div class="text-center text-muted py-4">Cargando notificaciones...</div>
+          </div>
+        </div>
+
+        <!-- ENVIAR DOCUMENTACIÓN FEHACIENTE -->
+        <div class="tab-pane fade" id="ep-pane-docs" role="tabpanel">
+          <div class="ep-card p-3 mb-3" id="ep-doc-form-card">
+            <h2 class="fs-4 fw-bold mb-2"><i class="ti ti-file-upload me-1" style="color: #9a3412;"></i>Presentar Documentación Fehaciente</h2>
+            <p class="small text-muted mb-3">
+              Cada envío genera un código de seguimiento único, huella criptográfica SHA-256 por archivo y constancia PDF descargable al instante. Para certificados médicos (Art. 210 LCT / Dec. 407/2026) se prioriza el formato digital emitido en plataformas ReNaPDiS / REFEPS.
+            </p>
+            <form id="ep-form-document">
+              <div class="row g-3 mb-3">
+                <div class="col-md-5">
+                  <label class="form-label fw-semibold" for="ep-doc-type">Tipo de documento</label>
+                  <select class="form-select" id="ep-doc-type" required>
+                    <option value="MEDICAL_CERTIFICATE">Certificado Médico (Art. 209/210 LCT)</option>
+                    <option value="FAMILY_CERTIFICATE">Constancia de Carga de Familia</option>
+                    <option value="ADDRESS_PROOF">Comprobante de Domicilio</option>
+                    <option value="BANK_CBU">Constancia de CBU / Cuenta Bancaria</option>
+                    <option value="SIRADIG_SUPPORT">Respaldo Impositivo / SiRADIG</option>
+                    <option value="UNION_AFFILIATION">Afiliación / Baja Sindical</option>
+                    <option value="OTHER">Otra Documentación Laboral</option>
+                  </select>
+                </div>
+                <div class="col-md-7">
+                  <label class="form-label fw-semibold" for="ep-doc-title">Título / Asunto</label>
+                  <input type="text" class="form-control" id="ep-doc-title" maxlength="200" required
+                    placeholder="Ej. Certificado médico reposo 48 hs">
+                </div>
+              </div>
+              <div class="row g-3 mb-3" id="ep-doc-medical-meta">
+                <div class="col-sm-4">
+                  <label class="form-label fw-semibold" for="ep-doc-from">Fecha desde</label>
+                  <input type="date" class="form-control" id="ep-doc-from">
+                </div>
+                <div class="col-sm-4">
+                  <label class="form-label fw-semibold" for="ep-doc-to">Fecha hasta</label>
+                  <input type="date" class="form-control" id="ep-doc-to">
+                </div>
+                <div class="col-sm-4 d-flex align-items-end">
+                  <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="ep-doc-paper-contingency">
+                    <label class="form-check-label small" for="ep-doc-paper-contingency">Papel por contingencia de sistema</label>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold" for="ep-doc-notes">Observaciones (opcional)</label>
+                <textarea class="form-control" id="ep-doc-notes" rows="2" maxlength="2000"></textarea>
+              </div>
+              <div class="ep-dropzone mb-3">
+                <i class="ti ti-cloud-upload fs-1" style="color: #b45309;"></i>
+                <div class="fw-semibold mt-1">Adjuntá archivos PDF, PNG o JPG</div>
+                <div class="small text-muted mb-2">Máximo 5 archivos &bull; hasta 10 MB cada uno</div>
+                <input type="file" class="form-control" id="ep-doc-files" multiple accept=".pdf,.png,.jpg,.jpeg" required>
+              </div>
+              <div class="d-flex justify-content-end">
+                <button type="submit" class="btn ep-btn-primary" id="ep-btn-submit-doc">
+                  <i class="ti ti-send me-1"></i> Enviar y generar constancia
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="ep-card">
+            <div class="p-3 border-bottom fw-bold">Mis Envíos Registrados</div>
+            <div id="ep-docs-list" class="p-3">
+              <div class="text-muted small">Cargando historial...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MI PERFIL -->
+        <div class="tab-pane fade" id="ep-pane-profile" role="tabpanel">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="ep-card p-3 h-100">
+                <h2 class="fs-4 fw-bold mb-3">Mis Datos Registrados</h2>
+                <div id="ep-profile-details" class="small d-flex flex-column gap-2"></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="ep-card p-3 h-100" id="ep-change-pwd-card">
+                <h2 class="fs-4 fw-bold mb-3">Cambiar Contraseña</h2>
+                <form id="ep-form-change-password">
+                  <div class="mb-2">
+                    <label class="form-label fw-semibold" for="ep-cur-pwd">Contraseña actual</label>
+                    <input type="password" class="form-control" id="ep-cur-pwd" required autocomplete="current-password">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold" for="ep-new-pwd">Nueva contraseña</label>
+                    <input type="password" class="form-control" id="ep-new-pwd" required autocomplete="new-password"
+                      placeholder="Mín. 8 caracteres, mayúscula, minúscula y número">
+                  </div>
+                  <button type="submit" class="btn ep-btn-primary" id="ep-btn-change-pwd">Actualizar contraseña</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: FIRMAR RECIBO (CONFORMIDAD O DISCONFORMIDAD) -->
+  <div class="modal fade" id="ep-modal-sign" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <form id="ep-form-sign" class="d-flex flex-column flex-grow-1 m-0" style="min-height: 0; overflow: hidden;">
+          <input type="hidden" id="ep-sign-pub-id">
+          <input type="hidden" id="ep-sign-conformity" value="true">
+          <div class="modal-header flex-shrink-0">
+            <h5 class="modal-title fw-bold" id="ep-sign-modal-title">Firmar Recibo Electrónicamente</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body flex-grow-1" style="overflow-y: auto; min-height: 0;">
+            <div class="ep-legal-note mb-3" id="ep-sign-mode-note"></div>
+            <div class="mb-3" id="ep-sign-obs-wrap">
+              <label class="form-label fw-semibold" for="ep-sign-obs" id="ep-sign-obs-label">Observaciones</label>
+              <textarea class="form-control" id="ep-sign-obs" rows="3" maxlength="1000"
+                placeholder="Detallá el motivo de tu disconformidad u observación..."></textarea>
+            </div>
+            <div class="mb-2">
+              <label class="form-label fw-semibold" for="ep-sign-password">Confirmá tu contraseña actual</label>
+              <input type="password" class="form-control" id="ep-sign-password" autocomplete="current-password" required>
+            </div>
+          </div>
+          <div class="modal-footer flex-shrink-0">
+            <button type="button" class="btn btn-link text-muted" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn ep-btn-primary ms-auto" id="ep-btn-confirm-sign">
+              <i class="ti ti-signature me-1"></i> Confirmar Firma
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DETALLE SIMPLIFICADO DE RECIBO (MOBILE-FIRST; PDF OFICIAL COMPLETO) -->
+  <div class="modal fade" id="ep-modal-payslip-detail" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header flex-shrink-0">
+          <h5 class="modal-title fw-bold" id="ep-detail-title">Detalle de Recibo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body flex-grow-1" id="ep-detail-body" style="overflow-y: auto; min-height: 0;"></div>
+        <div class="modal-footer flex-shrink-0">
+          <button type="button" class="btn btn-link text-muted" data-bs-dismiss="modal">Cerrar</button>
+          <button type="button" class="btn ep-btn-outline ms-auto" id="ep-btn-detail-pdf">
+            <i class="ti ti-file-type-pdf me-1"></i> Descargar PDF Oficial
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VISOR AMPLIADO (LIGHTBOX) DE BANNER -->
+  <div class="modal fade" id="ep-modal-banner-lightbox" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header flex-shrink-0">
+          <h5 class="modal-title fw-bold text-truncate" id="ep-lightbox-title">Imagen del comunicado</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body text-center bg-light">
+          <img id="ep-lightbox-img" src="" alt="" class="ep-lightbox-img rounded">
+          <div id="ep-lightbox-caption" class="small text-muted mt-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/tabler/js/tabler.min.js"></script>
+  <script>
+    if (window.tabler) window.bootstrap = window.tabler.bootstrap || window.tabler;
+  </script>
+  <script type="module" src="/js/portal-app/portalApp.js?v=ep-1.3"></script>
+</body>
+
+</html>

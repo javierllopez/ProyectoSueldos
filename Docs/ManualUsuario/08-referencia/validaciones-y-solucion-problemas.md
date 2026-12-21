@@ -36,3 +36,17 @@ Guía rápida de diagnóstico ante bloqueos normativos, rechazos en exportacione
 
 - **Modo de solo lectura en Mi Empresa:** Solo el usuario `OWNER` puede editar Razón Social, CUIT y parámetros globales de la empresa.
 - **El manual lateral quedó en una pantalla vieja mientras navegás:** Asegurate de tener tildado **`Seguir`** en la cabecera del panel lateral de ayuda, o presioná ![Botón Sincronizar](/img/buttons/btn-manual-sync-context.png) **Sincronizar** / <kbd>F1</kbd>.
+
+## 6. Portal del Personal
+
+| Situación / Mensaje | Causa | Cómo resolverlo |
+|:--- |:--- |:--- |
+| **El enlace de activación o recuperación no es válido o expiró** | Los enlaces de onboarding vencen a las 72 horas, los de recuperación a los 60 minutos y son de un solo uso. | Solicitá un reenvío desde [Cuentas y Onboarding](/09-portal-empleados/panel-y-cuentas) o usá **¿Olvidaste tu contraseña?** en la pantalla de ingreso. |
+| **Archivo rechazado al presentar documentación** | El archivo no corresponde a un PDF, PNG o JPG real o supera el límite de 10 MB / 5 archivos. | Verificá que el documento esté exportado en formato válido (sin extensiones renombradas) y volvé a adjuntarlo. |
+| **Imagen rechazada al crear una notificación o banner** | El archivo es SVG, tiene una extensión renombrada que no coincide con su contenido real, supera los 8 MB o el comunicado incluye más de 8 imágenes. | Exportá la pieza desde Canva u otro editor como **PNG, JPG o WebP** real (menor a 8 MB) y respetá el máximo de 8 imágenes por comunicado enriquecido. |
+| **No puedo publicar una notificación con botón de enlace (CTA)** | Se completó el texto del botón sin enlace o la dirección no comienza con `https://` o `http://`. | Completá ambos campos usando una dirección web segura (`https://...`) o dejalos vacíos si no necesitás botón. |
+| **Logo rechazado en Diseño y Marca** | El archivo es SVG, tiene una extensión renombrada que no coincide con su contenido real o supera los 2 MB. | Subí un logo en formato **PNG, JPG o WebP** real menor a 2 MB desde [Diseño y Marca](/09-portal-empleados/diseno-y-marca). |
+| **El sistema cambió a texto oscuro sobre mi color elegido** | El color seleccionado no alcanza el contraste mínimo legible con texto blanco. | Es una protección automática de accesibilidad (WCAG AA). Elegí un tono más oscuro si preferís texto blanco. |
+| **No puedo eliminar una liquidación con recibos publicados** | Existen recibos ya publicados o firmados en el Portal del Personal para ese período. | Por resguardo legal y trazabilidad (Art. 143 LCT), la liquidación permanece inmutable. |
+| **El colaborador egresado no puede subir documentación** | Al pasar a estado Inactivo, la cuenta opera en modo solo lectura durante la ventana configurada. | Es el comportamiento esperado para permitir la descarga de recibos y constancias históricas. |
+| **El envío de correo aparece como Dev Log o Fallido** | El servidor SMTP no está configurado o rechazó la conexión. | Revisá la configuración SMTP del servidor y validá con **Probar Envío SMTP** en [Configuración y Correo](/09-portal-empleados/configuracion-y-correo). |

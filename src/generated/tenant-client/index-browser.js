@@ -1042,6 +1042,148 @@ exports.Prisma.BankAccreditationBatchScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.PortalConfigScalarFieldEnum = {
+  id: 'id',
+  autoInviteOnHire: 'autoInviteOnHire',
+  autoPublishOnClose: 'autoPublishOnClose',
+  postTerminationDays: 'postTerminationDays',
+  legalNoticeText: 'legalNoticeText',
+  replyToEmail: 'replyToEmail',
+  portalWelcomeNote: 'portalWelcomeNote',
+  brandingJson: 'brandingJson',
+  logoStoredPath: 'logoStoredPath',
+  logoMimeType: 'logoMimeType',
+  logoHashSha256: 'logoHashSha256',
+  updatedByUserId: 'updatedByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PortalPayslipPublicationScalarFieldEnum = {
+  id: 'id',
+  paySlipId: 'paySlipId',
+  payrollPeriodId: 'payrollPeriodId',
+  employeeId: 'employeeId',
+  status: 'status',
+  snapshotJson: 'snapshotJson',
+  documentHashSha256: 'documentHashSha256',
+  publishedAt: 'publishedAt',
+  publishedByUserId: 'publishedByUserId',
+  firstViewedAt: 'firstViewedAt',
+  signedAt: 'signedAt',
+  signatureConformity: 'signatureConformity',
+  employeeObservation: 'employeeObservation',
+  signatureVerificationMethod: 'signatureVerificationMethod',
+  signatureHashSha256: 'signatureHashSha256',
+  signerIp: 'signerIp',
+  signerUserAgent: 'signerUserAgent',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PortalNotificationScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  body: 'body',
+  contentMode: 'contentMode',
+  bodyHtml: 'bodyHtml',
+  bannerMediaId: 'bannerMediaId',
+  bannerAltText: 'bannerAltText',
+  ctaLabel: 'ctaLabel',
+  ctaUrl: 'ctaUrl',
+  category: 'category',
+  priority: 'priority',
+  targetScope: 'targetScope',
+  targetRefIds: 'targetRefIds',
+  requiresAcknowledgement: 'requiresAcknowledgement',
+  publishedAt: 'publishedAt',
+  expiresAt: 'expiresAt',
+  createdByUserId: 'createdByUserId',
+  createdByName: 'createdByName',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+};
+
+exports.Prisma.PortalNotificationMediaScalarFieldEnum = {
+  id: 'id',
+  notificationId: 'notificationId',
+  originalFileName: 'originalFileName',
+  storedPath: 'storedPath',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  fileHashSha256: 'fileHashSha256',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PortalNotificationRecipientScalarFieldEnum = {
+  id: 'id',
+  notificationId: 'notificationId',
+  employeeId: 'employeeId',
+  deliveredAt: 'deliveredAt',
+  readAt: 'readAt',
+  acknowledgedAt: 'acknowledgedAt',
+  ackIp: 'ackIp',
+  ackUserAgent: 'ackUserAgent'
+};
+
+exports.Prisma.PortalDocumentSubmissionScalarFieldEnum = {
+  id: 'id',
+  trackingCode: 'trackingCode',
+  employeeId: 'employeeId',
+  documentType: 'documentType',
+  title: 'title',
+  notes: 'notes',
+  metadataJson: 'metadataJson',
+  status: 'status',
+  submissionHashSha256: 'submissionHashSha256',
+  submittedAt: 'submittedAt',
+  submitterIp: 'submitterIp',
+  submitterUserAgent: 'submitterUserAgent',
+  reviewedAt: 'reviewedAt',
+  reviewedByUserId: 'reviewedByUserId',
+  reviewedByName: 'reviewedByName',
+  reviewNotes: 'reviewNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PortalDocumentFileScalarFieldEnum = {
+  id: 'id',
+  submissionId: 'submissionId',
+  originalFileName: 'originalFileName',
+  storedPath: 'storedPath',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  fileHashSha256: 'fileHashSha256',
+  uploadedAt: 'uploadedAt'
+};
+
+exports.Prisma.PortalDocumentEventScalarFieldEnum = {
+  id: 'id',
+  submissionId: 'submissionId',
+  eventType: 'eventType',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  actorType: 'actorType',
+  actorId: 'actorId',
+  actorName: 'actorName',
+  notes: 'notes',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.PortalEmailLogScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  recipientEmail: 'recipientEmail',
+  template: 'template',
+  subject: 'subject',
+  status: 'status',
+  errorMessage: 'errorMessage',
+  sentAt: 'sentAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1577,6 +1719,114 @@ exports.Prisma.BankAccreditationBatchOrderByRelevanceFieldEnum = {
   createdByName: 'createdByName'
 };
 
+exports.Prisma.PortalConfigOrderByRelevanceFieldEnum = {
+  id: 'id',
+  legalNoticeText: 'legalNoticeText',
+  replyToEmail: 'replyToEmail',
+  portalWelcomeNote: 'portalWelcomeNote',
+  logoStoredPath: 'logoStoredPath',
+  logoMimeType: 'logoMimeType',
+  logoHashSha256: 'logoHashSha256',
+  updatedByUserId: 'updatedByUserId'
+};
+
+exports.Prisma.PortalPayslipPublicationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  paySlipId: 'paySlipId',
+  payrollPeriodId: 'payrollPeriodId',
+  employeeId: 'employeeId',
+  status: 'status',
+  documentHashSha256: 'documentHashSha256',
+  publishedByUserId: 'publishedByUserId',
+  employeeObservation: 'employeeObservation',
+  signatureVerificationMethod: 'signatureVerificationMethod',
+  signatureHashSha256: 'signatureHashSha256',
+  signerIp: 'signerIp',
+  signerUserAgent: 'signerUserAgent'
+};
+
+exports.Prisma.PortalNotificationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  title: 'title',
+  body: 'body',
+  contentMode: 'contentMode',
+  bodyHtml: 'bodyHtml',
+  bannerMediaId: 'bannerMediaId',
+  bannerAltText: 'bannerAltText',
+  ctaLabel: 'ctaLabel',
+  ctaUrl: 'ctaUrl',
+  category: 'category',
+  priority: 'priority',
+  targetScope: 'targetScope',
+  createdByUserId: 'createdByUserId',
+  createdByName: 'createdByName'
+};
+
+exports.Prisma.PortalNotificationMediaOrderByRelevanceFieldEnum = {
+  id: 'id',
+  notificationId: 'notificationId',
+  originalFileName: 'originalFileName',
+  storedPath: 'storedPath',
+  mimeType: 'mimeType',
+  fileHashSha256: 'fileHashSha256',
+  createdByUserId: 'createdByUserId'
+};
+
+exports.Prisma.PortalNotificationRecipientOrderByRelevanceFieldEnum = {
+  id: 'id',
+  notificationId: 'notificationId',
+  employeeId: 'employeeId',
+  ackIp: 'ackIp',
+  ackUserAgent: 'ackUserAgent'
+};
+
+exports.Prisma.PortalDocumentSubmissionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  trackingCode: 'trackingCode',
+  employeeId: 'employeeId',
+  documentType: 'documentType',
+  title: 'title',
+  notes: 'notes',
+  status: 'status',
+  submissionHashSha256: 'submissionHashSha256',
+  submitterIp: 'submitterIp',
+  submitterUserAgent: 'submitterUserAgent',
+  reviewedByUserId: 'reviewedByUserId',
+  reviewedByName: 'reviewedByName',
+  reviewNotes: 'reviewNotes'
+};
+
+exports.Prisma.PortalDocumentFileOrderByRelevanceFieldEnum = {
+  id: 'id',
+  submissionId: 'submissionId',
+  originalFileName: 'originalFileName',
+  storedPath: 'storedPath',
+  mimeType: 'mimeType',
+  fileHashSha256: 'fileHashSha256'
+};
+
+exports.Prisma.PortalDocumentEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  submissionId: 'submissionId',
+  eventType: 'eventType',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  actorType: 'actorType',
+  actorId: 'actorId',
+  actorName: 'actorName',
+  notes: 'notes'
+};
+
+exports.Prisma.PortalEmailLogOrderByRelevanceFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  recipientEmail: 'recipientEmail',
+  template: 'template',
+  subject: 'subject',
+  status: 'status',
+  errorMessage: 'errorMessage'
+};
+
 
 exports.Prisma.ModelName = {
   CompanyProfile: 'CompanyProfile',
@@ -1630,7 +1880,16 @@ exports.Prisma.ModelName = {
   PayrollSettlementType: 'PayrollSettlementType',
   FinalSettlementWorksheet: 'FinalSettlementWorksheet',
   RetroactiveAdjustmentRun: 'RetroactiveAdjustmentRun',
-  BankAccreditationBatch: 'BankAccreditationBatch'
+  BankAccreditationBatch: 'BankAccreditationBatch',
+  PortalConfig: 'PortalConfig',
+  PortalPayslipPublication: 'PortalPayslipPublication',
+  PortalNotification: 'PortalNotification',
+  PortalNotificationMedia: 'PortalNotificationMedia',
+  PortalNotificationRecipient: 'PortalNotificationRecipient',
+  PortalDocumentSubmission: 'PortalDocumentSubmission',
+  PortalDocumentFile: 'PortalDocumentFile',
+  PortalDocumentEvent: 'PortalDocumentEvent',
+  PortalEmailLog: 'PortalEmailLog'
 };
 
 /**

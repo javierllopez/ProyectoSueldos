@@ -1620,6 +1620,9 @@ class MixinMethods {
     document.getElementById('modal-employee-form-title').textContent = 'Ficha de Personal / Legajo';
     document.getElementById('employee-form-alert')?.classList.add('d-none');
     document.getElementById('employee-termination-fields-row')?.classList.add('d-none');
+    document.getElementById('employee-portal-invite-wrap')?.classList.remove('d-none');
+    const inviteChkNew = document.getElementById('employee-input-send-portal-invite');
+    if (inviteChkNew) inviteChkNew.checked = true;
     const termDateNew = document.getElementById('employee-input-termination-date');
     if (termDateNew) termDateNew.value = '';
     const termReasonNew = document.getElementById('employee-input-termination-reason');
@@ -1804,6 +1807,7 @@ class MixinMethods {
 
     document.getElementById('employee-input-email').value = fullEmp.email || '';
     document.getElementById('employee-input-phone').value = fullEmp.phone || '';
+    document.getElementById('employee-portal-invite-wrap')?.classList.add('d-none');
 
     // Tab 6: Cargar valores de nómina, jornada y remuneración
     if (document.getElementById('employee-input-payroll-group')) {

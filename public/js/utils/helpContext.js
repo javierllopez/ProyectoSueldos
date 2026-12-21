@@ -138,6 +138,28 @@ const MODAL_HELP_MAP = {
     label: 'Visor de Adjuntos Disciplinarios',
   },
 
+  // === PORTAL DEL PERSONAL ===
+  'modal-portal-publish-payslips': {
+    path: '09-portal-empleados/recibos-y-firmas#modal-portal-publish-payslips',
+    label: 'Modal: Publicar Recibos en el Portal',
+  },
+  'modal-portal-notification-form': {
+    path: '09-portal-empleados/notificaciones-y-documentacion#modal-portal-notification-form',
+    label: 'Modal: Nueva Notificación',
+  },
+  'modal-portal-notification-recipients': {
+    path: '09-portal-empleados/notificaciones-y-documentacion#modal-portal-notification-recipients',
+    label: 'Trazabilidad de Lecturas y Acuses',
+  },
+  'modal-portal-document-review': {
+    path: '09-portal-empleados/notificaciones-y-documentacion#modal-portal-document-review',
+    label: 'Revisión de Documentación Fehaciente',
+  },
+  'modal-portal-dev-link': {
+    path: '09-portal-empleados/panel-y-cuentas#modal-portal-dev-link',
+    label: 'Enlace de Acceso (Modo Desarrollo)',
+  },
+
   // === ESCALAS, NOVEDADES Y EMBARGOS ===
   'modal-salary-scale': {
     path: '04-novedades/escalas-salariales#modal-salary-scale',
@@ -431,6 +453,15 @@ const PANE_HELP_MAP = {
   'pane-payroll-settings': { path: '07-configuracion-y-reportes/parametros-liquidacion', label: 'Alícuotas Patronales y Topes' },
   'pane-reports-runner': { path: '07-configuracion-y-reportes/generador-reportes', label: 'Emisión de Informes' },
   'pane-reports-builder': { path: '07-configuracion-y-reportes/constructor-reportes', label: 'Diseñador de Plantillas' },
+
+  // Portal del Personal (6 panes)
+  'pane-portal-dashboard': { path: '09-portal-empleados/panel-y-cuentas', label: 'Portal: Resumen' },
+  'pane-portal-accounts': { path: '09-portal-empleados/panel-y-cuentas#pane-portal-accounts', label: 'Portal: Cuentas y Onboarding' },
+  'pane-portal-payslips': { path: '09-portal-empleados/recibos-y-firmas', label: 'Portal: Recibos y Firmas' },
+  'pane-portal-notifications': { path: '09-portal-empleados/notificaciones-y-documentacion', label: 'Portal: Notificaciones' },
+  'pane-portal-documents': { path: '09-portal-empleados/notificaciones-y-documentacion#pane-portal-documents', label: 'Portal: Documentación Fehaciente' },
+  'pane-portal-branding': { path: '09-portal-empleados/diseno-y-marca', label: 'Portal: Diseño y Marca' },
+  'pane-portal-settings': { path: '09-portal-empleados/configuracion-y-correo', label: 'Portal: Configuración y Correo' },
 };
 
 const VIEW_HELP_MAP = {
@@ -441,6 +472,7 @@ const VIEW_HELP_MAP = {
   'view-users': { path: '02-administracion/usuarios-y-roles', label: 'Colaboradores y Permisos RBAC' },
   'view-employees': { path: '03-personal/colaboradores', label: 'Módulo Personal' },
   'view-payroll': { path: '05-liquidacion/periodos-y-liquidaciones', label: 'Módulo Sueldos' },
+  'view-portal': { path: '09-portal-empleados/panel-y-cuentas', label: 'Portal del Personal' },
 };
 
 let modalOpenCounter = 0;

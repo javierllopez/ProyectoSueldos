@@ -27,6 +27,13 @@ export async function authenticate(req, res, next) {
     return next(err); // Capturado por errorHandler (JsonWebTokenError o TokenExpiredError)
   }
 
+  // Aislamiento criptográfico: impedir que un JWT del Portal del Personal acceda al backoffice
+  if (payload?.tokenType === 'EMPLOYEE_PORTAL' || !payload?.userId) {
+    const error = new Error('Acceso no autorizado: tipo de credencial inválido para este recurso');
+    error.status = 401;
+    return next(error);
+  }
+
   const user = await prisma.user.findUnique({
     where: { id: payload.userId },
     include: {

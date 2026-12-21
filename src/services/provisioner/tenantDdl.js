@@ -1,3 +1,5 @@
+import { PORTAL_TABLE_DEFINITIONS } from './portal.ensurer.js';
+
 export const TENANT_TABLE_DEFINITIONS = [
   `CREATE TABLE IF NOT EXISTS \`company_profile\` (
     \`id\` VARCHAR(191) NOT NULL PRIMARY KEY,
@@ -1066,4 +1068,6 @@ export const TENANT_TABLE_DEFINITIONS = [
     INDEX \`idx_bank_acc_channel_date\` (\`bank_channel\`, \`accreditation_date\`),
     INDEX \`idx_bank_acc_created_at\` (\`created_at\`)
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;`,
+
+  ...PORTAL_TABLE_DEFINITIONS,
 ];

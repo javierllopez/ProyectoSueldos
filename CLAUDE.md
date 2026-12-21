@@ -93,6 +93,11 @@ Reglas:
   - **G3 Renglones de browse / tablas:** contenedor `.ui-row-actions` (`gap: 4px`, una línea) y botones `.ui-row-btn` estilo *Crisp Surface* (`28×28px` solo ícono o `height: 28px` con `.ui-row-btn--label`; `26×26px` reservado para la tabla ultra-densa de Períodos). Variantes semánticas estrictas únicamente en `--success` (activar/calcular), `--warn` (pausar/advertir) y `--danger` (eliminar/baja), preservando intactas las clases hook JS (`.btn-edit-*`, `.btn-del-*`, etc.).
   - **G5 Controles inline y `.btn-xs`:** altura `26px`, radio `6px` (excluidos `.btn-close`, `.btn-token-formula`, `.page-link`).
   - **Prohibiciones:** no reintroducir `min-height: 44px !important` global sobre botones en desktop (el soporte táctil se resuelve en `@media (pointer: coarse)` dentro de `buttons.css`) ni mezclar colores arcoíris en tablas. Toda actualización de botones visibles debe reflejarse en `Docs/ManualUsuario/scripts/capture-buttons.mjs` + `npm run docs:build`.
+- **Estándar General de Diseño Frontend ([.agents/rules/estandares-diseno-frontend.md](.agents/rules/estandares-diseno-frontend.md))**: Toda modificación o nueva pantalla (Vanilla JS ES Modules + Bootstrap 5 + Tabler + TomSelect) debe respetar:
+  - **Grilla, Tipografía y a11y:** espaciados múltiplos exactos de `4px`, máximo 2 familias tipográficas y 4 niveles de tamaño/peso por vista, contraste WCAG AA `>= 4.5:1`, estados `:hover` y `:focus-visible` obligatorios.
+  - **Sueldos Argentina y Casos Extremos:** importes de hasta 12 dígitos + 2 decimales con `white-space: nowrap`, `.text-end` y `tabular-nums`; nombres largos truncados a 1 línea con `ellipsis` + `title` escapado; empresa activa siempre visible; evitar scroll horizontal en browses.
+  - **Rendimiento y Feedback:** paginación/carga incremental en listas `> 50` ítems; 3 estados explícitos (**Loading** con `withSubmitLock()`, **Success**/vacío, **Error**); cancelación por cambio de tenant con `getTenantSignal()` y reuso de `getBootstrapModal()`/`getBootstrapTab()`.
+  - **Arquitectura y Seguridad:** `0%` lógica contable/previsional definitiva en vistas, funciones enfocadas (`≤ ~70` líneas, objeto de opciones si `> 4` parámetros), escape XSS con `public/js/utils/sanitize.js`, prohibido `onclick=` inline o CDNs `@latest`, y `?v=` sincronizados en imports ESM.
 
 
 ## Git y flujo de trabajo

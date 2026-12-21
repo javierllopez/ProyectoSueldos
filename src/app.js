@@ -19,32 +19,54 @@ if (env.TRUST_PROXY === 'true' || env.TRUST_PROXY === '1') {
 }
 
 // Seguridad con Helmet (permitiendo assets locales, estilos del tema y bloqueando orígenes externos de scripts/objetos)
-app.use(
-  helmet({
-    contentSecurityPolicy: {
-      directives: {
-        defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'"],
-        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-        imgSrc: ["'self'", 'data:', 'blob:'],
-        fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com'],
-        connectSrc: ["'self'"],
-        frameSrc: [
-          "'self'",
-          'blob:',
-          'data:',
-          'https://maps.google.com',
-          'https://www.google.com',
-          'https://maps.google.com.ar',
-          'https://www.google.com.ar',
-        ],
-        objectSrc: ["'none'"],
-        baseUri: ["'self'"],
-        frameAncestors: ["'self'"],
-      },
+// Nota: HSTS, COOP, Origin-Agent-Cluster y upgrade-insecure-requests se emiten solo bajo HTTPS en producción
+// para no romper el acceso por HTTP plano en red local / desarrollo (ERR_SSL_PROTOCOL_ERROR en CSS/JS).
+const cspBaseDirectives = {
+  defaultSrc: ["'self'"],
+  scriptSrc: ["'self'", "'unsafe-inline'"],
+  styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+  imgSrc: ["'self'", 'data:', 'blob:'],
+  fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com'],
+  connectSrc: ["'self'"],
+  frameSrc: [
+    "'self'",
+    'blob:',
+    'data:',
+    'https://maps.google.com',
+    'https://www.google.com',
+    'https://maps.google.com.ar',
+    'https://www.google.com.ar',
+  ],
+  objectSrc: ["'none'"],
+  baseUri: ["'self'"],
+  frameAncestors: ["'self'"],
+};
+
+const helmetHttpMiddleware = helmet({
+  hsts: false,
+  crossOriginOpenerPolicy: false,
+  originAgentCluster: false,
+  contentSecurityPolicy: {
+    directives: {
+      ...cspBaseDirectives,
+      upgradeInsecureRequests: null,
     },
-  })
-);
+  },
+});
+
+const helmetHttpsMiddleware = helmet({
+  contentSecurityPolicy: {
+    directives: {
+      ...cspBaseDirectives,
+      upgradeInsecureRequests: [],
+    },
+  },
+});
+
+app.use((req, res, next) => {
+  const useHttpsHeaders = env.NODE_ENV === 'production' && req.secure;
+  return (useHttpsHeaders ? helmetHttpsMiddleware : helmetHttpMiddleware)(req, res, next);
+});
 
 // CORS explícito (prohibido reflejar cualquier Origin con credentials: true)
 const rawCors = String(env.CORS_ORIGIN || '').trim();
@@ -111,6 +133,7 @@ app.use(express.static('public'));
 app.use('/vendor/tabler', express.static(path.join(import.meta.dirname, '../node_modules/@tabler/core/dist')));
 app.use('/vendor/tabler-icons', express.static(path.join(import.meta.dirname, '../node_modules/@tabler/icons-webfont/dist')));
 app.use('/vendor/xlsx', express.static(path.join(import.meta.dirname, '../node_modules/xlsx/dist')));
+app.use('/vendor/quill', express.static(path.join(import.meta.dirname, '../node_modules/quill/dist')));
 
 // Montaje de rutas con prefijo versionado
 app.use('/api/v1', routes);

@@ -273,6 +273,51 @@ export type RetroactiveAdjustmentRun = $Result.DefaultSelection<Prisma.$Retroact
  * 
  */
 export type BankAccreditationBatch = $Result.DefaultSelection<Prisma.$BankAccreditationBatchPayload>
+/**
+ * Model PortalConfig
+ * 
+ */
+export type PortalConfig = $Result.DefaultSelection<Prisma.$PortalConfigPayload>
+/**
+ * Model PortalPayslipPublication
+ * 
+ */
+export type PortalPayslipPublication = $Result.DefaultSelection<Prisma.$PortalPayslipPublicationPayload>
+/**
+ * Model PortalNotification
+ * 
+ */
+export type PortalNotification = $Result.DefaultSelection<Prisma.$PortalNotificationPayload>
+/**
+ * Model PortalNotificationMedia
+ * 
+ */
+export type PortalNotificationMedia = $Result.DefaultSelection<Prisma.$PortalNotificationMediaPayload>
+/**
+ * Model PortalNotificationRecipient
+ * 
+ */
+export type PortalNotificationRecipient = $Result.DefaultSelection<Prisma.$PortalNotificationRecipientPayload>
+/**
+ * Model PortalDocumentSubmission
+ * 
+ */
+export type PortalDocumentSubmission = $Result.DefaultSelection<Prisma.$PortalDocumentSubmissionPayload>
+/**
+ * Model PortalDocumentFile
+ * 
+ */
+export type PortalDocumentFile = $Result.DefaultSelection<Prisma.$PortalDocumentFilePayload>
+/**
+ * Model PortalDocumentEvent
+ * 
+ */
+export type PortalDocumentEvent = $Result.DefaultSelection<Prisma.$PortalDocumentEventPayload>
+/**
+ * Model PortalEmailLog
+ * 
+ */
+export type PortalEmailLog = $Result.DefaultSelection<Prisma.$PortalEmailLogPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -911,6 +956,96 @@ export class PrismaClient<
     * ```
     */
   get bankAccreditationBatch(): Prisma.BankAccreditationBatchDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.portalConfig`: Exposes CRUD operations for the **PortalConfig** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PortalConfigs
+    * const portalConfigs = await prisma.portalConfig.findMany()
+    * ```
+    */
+  get portalConfig(): Prisma.PortalConfigDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.portalPayslipPublication`: Exposes CRUD operations for the **PortalPayslipPublication** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PortalPayslipPublications
+    * const portalPayslipPublications = await prisma.portalPayslipPublication.findMany()
+    * ```
+    */
+  get portalPayslipPublication(): Prisma.PortalPayslipPublicationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.portalNotification`: Exposes CRUD operations for the **PortalNotification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PortalNotifications
+    * const portalNotifications = await prisma.portalNotification.findMany()
+    * ```
+    */
+  get portalNotification(): Prisma.PortalNotificationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.portalNotificationMedia`: Exposes CRUD operations for the **PortalNotificationMedia** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PortalNotificationMedias
+    * const portalNotificationMedias = await prisma.portalNotificationMedia.findMany()
+    * ```
+    */
+  get portalNotificationMedia(): Prisma.PortalNotificationMediaDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.portalNotificationRecipient`: Exposes CRUD operations for the **PortalNotificationRecipient** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PortalNotificationRecipients
+    * const portalNotificationRecipients = await prisma.portalNotificationRecipient.findMany()
+    * ```
+    */
+  get portalNotificationRecipient(): Prisma.PortalNotificationRecipientDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.portalDocumentSubmission`: Exposes CRUD operations for the **PortalDocumentSubmission** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PortalDocumentSubmissions
+    * const portalDocumentSubmissions = await prisma.portalDocumentSubmission.findMany()
+    * ```
+    */
+  get portalDocumentSubmission(): Prisma.PortalDocumentSubmissionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.portalDocumentFile`: Exposes CRUD operations for the **PortalDocumentFile** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PortalDocumentFiles
+    * const portalDocumentFiles = await prisma.portalDocumentFile.findMany()
+    * ```
+    */
+  get portalDocumentFile(): Prisma.PortalDocumentFileDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.portalDocumentEvent`: Exposes CRUD operations for the **PortalDocumentEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PortalDocumentEvents
+    * const portalDocumentEvents = await prisma.portalDocumentEvent.findMany()
+    * ```
+    */
+  get portalDocumentEvent(): Prisma.PortalDocumentEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.portalEmailLog`: Exposes CRUD operations for the **PortalEmailLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PortalEmailLogs
+    * const portalEmailLogs = await prisma.portalEmailLog.findMany()
+    * ```
+    */
+  get portalEmailLog(): Prisma.PortalEmailLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1403,7 +1538,16 @@ export namespace Prisma {
     PayrollSettlementType: 'PayrollSettlementType',
     FinalSettlementWorksheet: 'FinalSettlementWorksheet',
     RetroactiveAdjustmentRun: 'RetroactiveAdjustmentRun',
-    BankAccreditationBatch: 'BankAccreditationBatch'
+    BankAccreditationBatch: 'BankAccreditationBatch',
+    PortalConfig: 'PortalConfig',
+    PortalPayslipPublication: 'PortalPayslipPublication',
+    PortalNotification: 'PortalNotification',
+    PortalNotificationMedia: 'PortalNotificationMedia',
+    PortalNotificationRecipient: 'PortalNotificationRecipient',
+    PortalDocumentSubmission: 'PortalDocumentSubmission',
+    PortalDocumentFile: 'PortalDocumentFile',
+    PortalDocumentEvent: 'PortalDocumentEvent',
+    PortalEmailLog: 'PortalEmailLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1422,7 +1566,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "companyProfile" | "department" | "jobPosition" | "jobPositionCategory" | "jobPositionSalaryScale" | "workShift" | "workShiftDetail" | "healthInsurance" | "union" | "unionConcept" | "mutual" | "mutualConcept" | "employee" | "paymentMethod" | "employeeCareerHistory" | "salaryScale" | "salaryScalePeriod" | "kinship" | "employeeRelative" | "concept" | "employeeConcept" | "payrollMatrix" | "payrollFixedValue" | "payrollFiscalPeriod" | "payrollPeriod" | "paySlip" | "paySlipItem" | "payrollClosingAudit" | "paySlipBasis" | "payrollSetting" | "periodNovelty" | "employeeEmbargo" | "employeeEmbargoConcept" | "incomeTaxTable" | "incomeTaxScale" | "incomeTaxGeneralDeductionLimit" | "employeeIncomeTaxDeduction" | "employeeOtherIncome" | "employeeIncomeTaxPaymentOnAccount" | "siradigImport" | "incomeTaxSettlement" | "incomeTaxSettlementDetail" | "reportTemplate" | "incidentType" | "sanctionType" | "employeeIncident" | "employeeSanction" | "sanctionIncidentLink" | "payrollSettlementType" | "finalSettlementWorksheet" | "retroactiveAdjustmentRun" | "bankAccreditationBatch"
+      modelProps: "companyProfile" | "department" | "jobPosition" | "jobPositionCategory" | "jobPositionSalaryScale" | "workShift" | "workShiftDetail" | "healthInsurance" | "union" | "unionConcept" | "mutual" | "mutualConcept" | "employee" | "paymentMethod" | "employeeCareerHistory" | "salaryScale" | "salaryScalePeriod" | "kinship" | "employeeRelative" | "concept" | "employeeConcept" | "payrollMatrix" | "payrollFixedValue" | "payrollFiscalPeriod" | "payrollPeriod" | "paySlip" | "paySlipItem" | "payrollClosingAudit" | "paySlipBasis" | "payrollSetting" | "periodNovelty" | "employeeEmbargo" | "employeeEmbargoConcept" | "incomeTaxTable" | "incomeTaxScale" | "incomeTaxGeneralDeductionLimit" | "employeeIncomeTaxDeduction" | "employeeOtherIncome" | "employeeIncomeTaxPaymentOnAccount" | "siradigImport" | "incomeTaxSettlement" | "incomeTaxSettlementDetail" | "reportTemplate" | "incidentType" | "sanctionType" | "employeeIncident" | "employeeSanction" | "sanctionIncidentLink" | "payrollSettlementType" | "finalSettlementWorksheet" | "retroactiveAdjustmentRun" | "bankAccreditationBatch" | "portalConfig" | "portalPayslipPublication" | "portalNotification" | "portalNotificationMedia" | "portalNotificationRecipient" | "portalDocumentSubmission" | "portalDocumentFile" | "portalDocumentEvent" | "portalEmailLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4858,6 +5002,600 @@ export namespace Prisma {
           }
         }
       }
+      PortalConfig: {
+        payload: Prisma.$PortalConfigPayload<ExtArgs>
+        fields: Prisma.PortalConfigFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PortalConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalConfigPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PortalConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalConfigPayload>
+          }
+          findFirst: {
+            args: Prisma.PortalConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalConfigPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PortalConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalConfigPayload>
+          }
+          findMany: {
+            args: Prisma.PortalConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalConfigPayload>[]
+          }
+          create: {
+            args: Prisma.PortalConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalConfigPayload>
+          }
+          createMany: {
+            args: Prisma.PortalConfigCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.PortalConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalConfigPayload>
+          }
+          update: {
+            args: Prisma.PortalConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalConfigPayload>
+          }
+          deleteMany: {
+            args: Prisma.PortalConfigDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PortalConfigUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PortalConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalConfigPayload>
+          }
+          aggregate: {
+            args: Prisma.PortalConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePortalConfig>
+          }
+          groupBy: {
+            args: Prisma.PortalConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PortalConfigGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PortalConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<PortalConfigCountAggregateOutputType> | number
+          }
+        }
+      }
+      PortalPayslipPublication: {
+        payload: Prisma.$PortalPayslipPublicationPayload<ExtArgs>
+        fields: Prisma.PortalPayslipPublicationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PortalPayslipPublicationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalPayslipPublicationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PortalPayslipPublicationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalPayslipPublicationPayload>
+          }
+          findFirst: {
+            args: Prisma.PortalPayslipPublicationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalPayslipPublicationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PortalPayslipPublicationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalPayslipPublicationPayload>
+          }
+          findMany: {
+            args: Prisma.PortalPayslipPublicationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalPayslipPublicationPayload>[]
+          }
+          create: {
+            args: Prisma.PortalPayslipPublicationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalPayslipPublicationPayload>
+          }
+          createMany: {
+            args: Prisma.PortalPayslipPublicationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.PortalPayslipPublicationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalPayslipPublicationPayload>
+          }
+          update: {
+            args: Prisma.PortalPayslipPublicationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalPayslipPublicationPayload>
+          }
+          deleteMany: {
+            args: Prisma.PortalPayslipPublicationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PortalPayslipPublicationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PortalPayslipPublicationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalPayslipPublicationPayload>
+          }
+          aggregate: {
+            args: Prisma.PortalPayslipPublicationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePortalPayslipPublication>
+          }
+          groupBy: {
+            args: Prisma.PortalPayslipPublicationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PortalPayslipPublicationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PortalPayslipPublicationCountArgs<ExtArgs>
+            result: $Utils.Optional<PortalPayslipPublicationCountAggregateOutputType> | number
+          }
+        }
+      }
+      PortalNotification: {
+        payload: Prisma.$PortalNotificationPayload<ExtArgs>
+        fields: Prisma.PortalNotificationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PortalNotificationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PortalNotificationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationPayload>
+          }
+          findFirst: {
+            args: Prisma.PortalNotificationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PortalNotificationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationPayload>
+          }
+          findMany: {
+            args: Prisma.PortalNotificationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationPayload>[]
+          }
+          create: {
+            args: Prisma.PortalNotificationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationPayload>
+          }
+          createMany: {
+            args: Prisma.PortalNotificationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.PortalNotificationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationPayload>
+          }
+          update: {
+            args: Prisma.PortalNotificationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationPayload>
+          }
+          deleteMany: {
+            args: Prisma.PortalNotificationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PortalNotificationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PortalNotificationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationPayload>
+          }
+          aggregate: {
+            args: Prisma.PortalNotificationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePortalNotification>
+          }
+          groupBy: {
+            args: Prisma.PortalNotificationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PortalNotificationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PortalNotificationCountArgs<ExtArgs>
+            result: $Utils.Optional<PortalNotificationCountAggregateOutputType> | number
+          }
+        }
+      }
+      PortalNotificationMedia: {
+        payload: Prisma.$PortalNotificationMediaPayload<ExtArgs>
+        fields: Prisma.PortalNotificationMediaFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PortalNotificationMediaFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationMediaPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PortalNotificationMediaFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationMediaPayload>
+          }
+          findFirst: {
+            args: Prisma.PortalNotificationMediaFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationMediaPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PortalNotificationMediaFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationMediaPayload>
+          }
+          findMany: {
+            args: Prisma.PortalNotificationMediaFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationMediaPayload>[]
+          }
+          create: {
+            args: Prisma.PortalNotificationMediaCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationMediaPayload>
+          }
+          createMany: {
+            args: Prisma.PortalNotificationMediaCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.PortalNotificationMediaDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationMediaPayload>
+          }
+          update: {
+            args: Prisma.PortalNotificationMediaUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationMediaPayload>
+          }
+          deleteMany: {
+            args: Prisma.PortalNotificationMediaDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PortalNotificationMediaUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PortalNotificationMediaUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationMediaPayload>
+          }
+          aggregate: {
+            args: Prisma.PortalNotificationMediaAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePortalNotificationMedia>
+          }
+          groupBy: {
+            args: Prisma.PortalNotificationMediaGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PortalNotificationMediaGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PortalNotificationMediaCountArgs<ExtArgs>
+            result: $Utils.Optional<PortalNotificationMediaCountAggregateOutputType> | number
+          }
+        }
+      }
+      PortalNotificationRecipient: {
+        payload: Prisma.$PortalNotificationRecipientPayload<ExtArgs>
+        fields: Prisma.PortalNotificationRecipientFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PortalNotificationRecipientFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationRecipientPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PortalNotificationRecipientFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationRecipientPayload>
+          }
+          findFirst: {
+            args: Prisma.PortalNotificationRecipientFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationRecipientPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PortalNotificationRecipientFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationRecipientPayload>
+          }
+          findMany: {
+            args: Prisma.PortalNotificationRecipientFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationRecipientPayload>[]
+          }
+          create: {
+            args: Prisma.PortalNotificationRecipientCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationRecipientPayload>
+          }
+          createMany: {
+            args: Prisma.PortalNotificationRecipientCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.PortalNotificationRecipientDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationRecipientPayload>
+          }
+          update: {
+            args: Prisma.PortalNotificationRecipientUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationRecipientPayload>
+          }
+          deleteMany: {
+            args: Prisma.PortalNotificationRecipientDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PortalNotificationRecipientUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PortalNotificationRecipientUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalNotificationRecipientPayload>
+          }
+          aggregate: {
+            args: Prisma.PortalNotificationRecipientAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePortalNotificationRecipient>
+          }
+          groupBy: {
+            args: Prisma.PortalNotificationRecipientGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PortalNotificationRecipientGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PortalNotificationRecipientCountArgs<ExtArgs>
+            result: $Utils.Optional<PortalNotificationRecipientCountAggregateOutputType> | number
+          }
+        }
+      }
+      PortalDocumentSubmission: {
+        payload: Prisma.$PortalDocumentSubmissionPayload<ExtArgs>
+        fields: Prisma.PortalDocumentSubmissionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PortalDocumentSubmissionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentSubmissionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PortalDocumentSubmissionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentSubmissionPayload>
+          }
+          findFirst: {
+            args: Prisma.PortalDocumentSubmissionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentSubmissionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PortalDocumentSubmissionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentSubmissionPayload>
+          }
+          findMany: {
+            args: Prisma.PortalDocumentSubmissionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentSubmissionPayload>[]
+          }
+          create: {
+            args: Prisma.PortalDocumentSubmissionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentSubmissionPayload>
+          }
+          createMany: {
+            args: Prisma.PortalDocumentSubmissionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.PortalDocumentSubmissionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentSubmissionPayload>
+          }
+          update: {
+            args: Prisma.PortalDocumentSubmissionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentSubmissionPayload>
+          }
+          deleteMany: {
+            args: Prisma.PortalDocumentSubmissionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PortalDocumentSubmissionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PortalDocumentSubmissionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentSubmissionPayload>
+          }
+          aggregate: {
+            args: Prisma.PortalDocumentSubmissionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePortalDocumentSubmission>
+          }
+          groupBy: {
+            args: Prisma.PortalDocumentSubmissionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PortalDocumentSubmissionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PortalDocumentSubmissionCountArgs<ExtArgs>
+            result: $Utils.Optional<PortalDocumentSubmissionCountAggregateOutputType> | number
+          }
+        }
+      }
+      PortalDocumentFile: {
+        payload: Prisma.$PortalDocumentFilePayload<ExtArgs>
+        fields: Prisma.PortalDocumentFileFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PortalDocumentFileFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentFilePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PortalDocumentFileFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentFilePayload>
+          }
+          findFirst: {
+            args: Prisma.PortalDocumentFileFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentFilePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PortalDocumentFileFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentFilePayload>
+          }
+          findMany: {
+            args: Prisma.PortalDocumentFileFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentFilePayload>[]
+          }
+          create: {
+            args: Prisma.PortalDocumentFileCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentFilePayload>
+          }
+          createMany: {
+            args: Prisma.PortalDocumentFileCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.PortalDocumentFileDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentFilePayload>
+          }
+          update: {
+            args: Prisma.PortalDocumentFileUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentFilePayload>
+          }
+          deleteMany: {
+            args: Prisma.PortalDocumentFileDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PortalDocumentFileUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PortalDocumentFileUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentFilePayload>
+          }
+          aggregate: {
+            args: Prisma.PortalDocumentFileAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePortalDocumentFile>
+          }
+          groupBy: {
+            args: Prisma.PortalDocumentFileGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PortalDocumentFileGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PortalDocumentFileCountArgs<ExtArgs>
+            result: $Utils.Optional<PortalDocumentFileCountAggregateOutputType> | number
+          }
+        }
+      }
+      PortalDocumentEvent: {
+        payload: Prisma.$PortalDocumentEventPayload<ExtArgs>
+        fields: Prisma.PortalDocumentEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PortalDocumentEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PortalDocumentEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentEventPayload>
+          }
+          findFirst: {
+            args: Prisma.PortalDocumentEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PortalDocumentEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentEventPayload>
+          }
+          findMany: {
+            args: Prisma.PortalDocumentEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentEventPayload>[]
+          }
+          create: {
+            args: Prisma.PortalDocumentEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentEventPayload>
+          }
+          createMany: {
+            args: Prisma.PortalDocumentEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.PortalDocumentEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentEventPayload>
+          }
+          update: {
+            args: Prisma.PortalDocumentEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.PortalDocumentEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PortalDocumentEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PortalDocumentEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalDocumentEventPayload>
+          }
+          aggregate: {
+            args: Prisma.PortalDocumentEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePortalDocumentEvent>
+          }
+          groupBy: {
+            args: Prisma.PortalDocumentEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PortalDocumentEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PortalDocumentEventCountArgs<ExtArgs>
+            result: $Utils.Optional<PortalDocumentEventCountAggregateOutputType> | number
+          }
+        }
+      }
+      PortalEmailLog: {
+        payload: Prisma.$PortalEmailLogPayload<ExtArgs>
+        fields: Prisma.PortalEmailLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PortalEmailLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalEmailLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PortalEmailLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalEmailLogPayload>
+          }
+          findFirst: {
+            args: Prisma.PortalEmailLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalEmailLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PortalEmailLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalEmailLogPayload>
+          }
+          findMany: {
+            args: Prisma.PortalEmailLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalEmailLogPayload>[]
+          }
+          create: {
+            args: Prisma.PortalEmailLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalEmailLogPayload>
+          }
+          createMany: {
+            args: Prisma.PortalEmailLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.PortalEmailLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalEmailLogPayload>
+          }
+          update: {
+            args: Prisma.PortalEmailLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalEmailLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.PortalEmailLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PortalEmailLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PortalEmailLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PortalEmailLogPayload>
+          }
+          aggregate: {
+            args: Prisma.PortalEmailLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePortalEmailLog>
+          }
+          groupBy: {
+            args: Prisma.PortalEmailLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PortalEmailLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PortalEmailLogCountArgs<ExtArgs>
+            result: $Utils.Optional<PortalEmailLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -5006,6 +5744,15 @@ export namespace Prisma {
     finalSettlementWorksheet?: FinalSettlementWorksheetOmit
     retroactiveAdjustmentRun?: RetroactiveAdjustmentRunOmit
     bankAccreditationBatch?: BankAccreditationBatchOmit
+    portalConfig?: PortalConfigOmit
+    portalPayslipPublication?: PortalPayslipPublicationOmit
+    portalNotification?: PortalNotificationOmit
+    portalNotificationMedia?: PortalNotificationMediaOmit
+    portalNotificationRecipient?: PortalNotificationRecipientOmit
+    portalDocumentSubmission?: PortalDocumentSubmissionOmit
+    portalDocumentFile?: PortalDocumentFileOmit
+    portalDocumentEvent?: PortalDocumentEventOmit
+    portalEmailLog?: PortalEmailLogOmit
   }
 
   /* Types for Logging */
@@ -5330,6 +6077,10 @@ export namespace Prisma {
     sanctions: number
     finalSettlementWorksheets: number
     careerHistory: number
+    portalPayslipPublications: number
+    portalNotificationRecipients: number
+    portalDocumentSubmissions: number
+    portalEmailLogs: number
   }
 
   export type EmployeeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5346,6 +6097,10 @@ export namespace Prisma {
     sanctions?: boolean | EmployeeCountOutputTypeCountSanctionsArgs
     finalSettlementWorksheets?: boolean | EmployeeCountOutputTypeCountFinalSettlementWorksheetsArgs
     careerHistory?: boolean | EmployeeCountOutputTypeCountCareerHistoryArgs
+    portalPayslipPublications?: boolean | EmployeeCountOutputTypeCountPortalPayslipPublicationsArgs
+    portalNotificationRecipients?: boolean | EmployeeCountOutputTypeCountPortalNotificationRecipientsArgs
+    portalDocumentSubmissions?: boolean | EmployeeCountOutputTypeCountPortalDocumentSubmissionsArgs
+    portalEmailLogs?: boolean | EmployeeCountOutputTypeCountPortalEmailLogsArgs
   }
 
   // Custom InputTypes
@@ -5448,6 +6203,34 @@ export namespace Prisma {
    */
   export type EmployeeCountOutputTypeCountCareerHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: EmployeeCareerHistoryWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountPortalPayslipPublicationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalPayslipPublicationWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountPortalNotificationRecipientsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalNotificationRecipientWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountPortalDocumentSubmissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalDocumentSubmissionWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountPortalEmailLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalEmailLogWhereInput
   }
 
 
@@ -5718,6 +6501,7 @@ export namespace Prisma {
     periodNovelties: number
     finalSettlementWorksheets: number
     retroactiveAdjustmentRuns: number
+    portalPayslipPublications: number
   }
 
   export type PayrollPeriodCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5725,6 +6509,7 @@ export namespace Prisma {
     periodNovelties?: boolean | PayrollPeriodCountOutputTypeCountPeriodNoveltiesArgs
     finalSettlementWorksheets?: boolean | PayrollPeriodCountOutputTypeCountFinalSettlementWorksheetsArgs
     retroactiveAdjustmentRuns?: boolean | PayrollPeriodCountOutputTypeCountRetroactiveAdjustmentRunsArgs
+    portalPayslipPublications?: boolean | PayrollPeriodCountOutputTypeCountPortalPayslipPublicationsArgs
   }
 
   // Custom InputTypes
@@ -5764,6 +6549,13 @@ export namespace Prisma {
    */
   export type PayrollPeriodCountOutputTypeCountRetroactiveAdjustmentRunsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RetroactiveAdjustmentRunWhereInput
+  }
+
+  /**
+   * PayrollPeriodCountOutputType without action
+   */
+  export type PayrollPeriodCountOutputTypeCountPortalPayslipPublicationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalPayslipPublicationWhereInput
   }
 
 
@@ -5981,6 +6773,86 @@ export namespace Prisma {
    */
   export type EmployeeSanctionCountOutputTypeCountIncidentLinksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SanctionIncidentLinkWhereInput
+  }
+
+
+  /**
+   * Count Type PortalNotificationCountOutputType
+   */
+
+  export type PortalNotificationCountOutputType = {
+    recipients: number
+    media: number
+  }
+
+  export type PortalNotificationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    recipients?: boolean | PortalNotificationCountOutputTypeCountRecipientsArgs
+    media?: boolean | PortalNotificationCountOutputTypeCountMediaArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PortalNotificationCountOutputType without action
+   */
+  export type PortalNotificationCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationCountOutputType
+     */
+    select?: PortalNotificationCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PortalNotificationCountOutputType without action
+   */
+  export type PortalNotificationCountOutputTypeCountRecipientsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalNotificationRecipientWhereInput
+  }
+
+  /**
+   * PortalNotificationCountOutputType without action
+   */
+  export type PortalNotificationCountOutputTypeCountMediaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalNotificationMediaWhereInput
+  }
+
+
+  /**
+   * Count Type PortalDocumentSubmissionCountOutputType
+   */
+
+  export type PortalDocumentSubmissionCountOutputType = {
+    files: number
+    events: number
+  }
+
+  export type PortalDocumentSubmissionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    files?: boolean | PortalDocumentSubmissionCountOutputTypeCountFilesArgs
+    events?: boolean | PortalDocumentSubmissionCountOutputTypeCountEventsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PortalDocumentSubmissionCountOutputType without action
+   */
+  export type PortalDocumentSubmissionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentSubmissionCountOutputType
+     */
+    select?: PortalDocumentSubmissionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PortalDocumentSubmissionCountOutputType without action
+   */
+  export type PortalDocumentSubmissionCountOutputTypeCountFilesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalDocumentFileWhereInput
+  }
+
+  /**
+   * PortalDocumentSubmissionCountOutputType without action
+   */
+  export type PortalDocumentSubmissionCountOutputTypeCountEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalDocumentEventWhereInput
   }
 
 
@@ -18589,6 +19461,10 @@ export namespace Prisma {
     sanctions?: boolean | Employee$sanctionsArgs<ExtArgs>
     finalSettlementWorksheets?: boolean | Employee$finalSettlementWorksheetsArgs<ExtArgs>
     careerHistory?: boolean | Employee$careerHistoryArgs<ExtArgs>
+    portalPayslipPublications?: boolean | Employee$portalPayslipPublicationsArgs<ExtArgs>
+    portalNotificationRecipients?: boolean | Employee$portalNotificationRecipientsArgs<ExtArgs>
+    portalDocumentSubmissions?: boolean | Employee$portalDocumentSubmissionsArgs<ExtArgs>
+    portalEmailLogs?: boolean | Employee$portalEmailLogsArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employee"]>
 
@@ -18665,6 +19541,10 @@ export namespace Prisma {
     sanctions?: boolean | Employee$sanctionsArgs<ExtArgs>
     finalSettlementWorksheets?: boolean | Employee$finalSettlementWorksheetsArgs<ExtArgs>
     careerHistory?: boolean | Employee$careerHistoryArgs<ExtArgs>
+    portalPayslipPublications?: boolean | Employee$portalPayslipPublicationsArgs<ExtArgs>
+    portalNotificationRecipients?: boolean | Employee$portalNotificationRecipientsArgs<ExtArgs>
+    portalDocumentSubmissions?: boolean | Employee$portalDocumentSubmissionsArgs<ExtArgs>
+    portalEmailLogs?: boolean | Employee$portalEmailLogsArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -18692,6 +19572,10 @@ export namespace Prisma {
       sanctions: Prisma.$EmployeeSanctionPayload<ExtArgs>[]
       finalSettlementWorksheets: Prisma.$FinalSettlementWorksheetPayload<ExtArgs>[]
       careerHistory: Prisma.$EmployeeCareerHistoryPayload<ExtArgs>[]
+      portalPayslipPublications: Prisma.$PortalPayslipPublicationPayload<ExtArgs>[]
+      portalNotificationRecipients: Prisma.$PortalNotificationRecipientPayload<ExtArgs>[]
+      portalDocumentSubmissions: Prisma.$PortalDocumentSubmissionPayload<ExtArgs>[]
+      portalEmailLogs: Prisma.$PortalEmailLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -19100,6 +19984,10 @@ export namespace Prisma {
     sanctions<T extends Employee$sanctionsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$sanctionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeeSanctionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     finalSettlementWorksheets<T extends Employee$finalSettlementWorksheetsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$finalSettlementWorksheetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FinalSettlementWorksheetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     careerHistory<T extends Employee$careerHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Employee$careerHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeeCareerHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    portalPayslipPublications<T extends Employee$portalPayslipPublicationsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$portalPayslipPublicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalPayslipPublicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    portalNotificationRecipients<T extends Employee$portalNotificationRecipientsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$portalNotificationRecipientsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalNotificationRecipientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    portalDocumentSubmissions<T extends Employee$portalDocumentSubmissionsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$portalDocumentSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    portalEmailLogs<T extends Employee$portalEmailLogsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$portalEmailLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalEmailLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -19978,6 +20866,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EmployeeCareerHistoryScalarFieldEnum | EmployeeCareerHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.portalPayslipPublications
+   */
+  export type Employee$portalPayslipPublicationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalPayslipPublication
+     */
+    select?: PortalPayslipPublicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalPayslipPublication
+     */
+    omit?: PortalPayslipPublicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalPayslipPublicationInclude<ExtArgs> | null
+    where?: PortalPayslipPublicationWhereInput
+    orderBy?: PortalPayslipPublicationOrderByWithRelationInput | PortalPayslipPublicationOrderByWithRelationInput[]
+    cursor?: PortalPayslipPublicationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PortalPayslipPublicationScalarFieldEnum | PortalPayslipPublicationScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.portalNotificationRecipients
+   */
+  export type Employee$portalNotificationRecipientsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationRecipient
+     */
+    select?: PortalNotificationRecipientSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationRecipient
+     */
+    omit?: PortalNotificationRecipientOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationRecipientInclude<ExtArgs> | null
+    where?: PortalNotificationRecipientWhereInput
+    orderBy?: PortalNotificationRecipientOrderByWithRelationInput | PortalNotificationRecipientOrderByWithRelationInput[]
+    cursor?: PortalNotificationRecipientWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PortalNotificationRecipientScalarFieldEnum | PortalNotificationRecipientScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.portalDocumentSubmissions
+   */
+  export type Employee$portalDocumentSubmissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentSubmission
+     */
+    select?: PortalDocumentSubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentSubmission
+     */
+    omit?: PortalDocumentSubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentSubmissionInclude<ExtArgs> | null
+    where?: PortalDocumentSubmissionWhereInput
+    orderBy?: PortalDocumentSubmissionOrderByWithRelationInput | PortalDocumentSubmissionOrderByWithRelationInput[]
+    cursor?: PortalDocumentSubmissionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PortalDocumentSubmissionScalarFieldEnum | PortalDocumentSubmissionScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.portalEmailLogs
+   */
+  export type Employee$portalEmailLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalEmailLog
+     */
+    select?: PortalEmailLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalEmailLog
+     */
+    omit?: PortalEmailLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalEmailLogInclude<ExtArgs> | null
+    where?: PortalEmailLogWhereInput
+    orderBy?: PortalEmailLogOrderByWithRelationInput | PortalEmailLogOrderByWithRelationInput[]
+    cursor?: PortalEmailLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PortalEmailLogScalarFieldEnum | PortalEmailLogScalarFieldEnum[]
   }
 
   /**
@@ -32526,6 +33510,7 @@ export namespace Prisma {
     periodNovelties?: boolean | PayrollPeriod$periodNoveltiesArgs<ExtArgs>
     finalSettlementWorksheets?: boolean | PayrollPeriod$finalSettlementWorksheetsArgs<ExtArgs>
     retroactiveAdjustmentRuns?: boolean | PayrollPeriod$retroactiveAdjustmentRunsArgs<ExtArgs>
+    portalPayslipPublications?: boolean | PayrollPeriod$portalPayslipPublicationsArgs<ExtArgs>
     _count?: boolean | PayrollPeriodCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["payrollPeriod"]>
 
@@ -32563,6 +33548,7 @@ export namespace Prisma {
     periodNovelties?: boolean | PayrollPeriod$periodNoveltiesArgs<ExtArgs>
     finalSettlementWorksheets?: boolean | PayrollPeriod$finalSettlementWorksheetsArgs<ExtArgs>
     retroactiveAdjustmentRuns?: boolean | PayrollPeriod$retroactiveAdjustmentRunsArgs<ExtArgs>
+    portalPayslipPublications?: boolean | PayrollPeriod$portalPayslipPublicationsArgs<ExtArgs>
     _count?: boolean | PayrollPeriodCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -32574,6 +33560,7 @@ export namespace Prisma {
       periodNovelties: Prisma.$PeriodNoveltyPayload<ExtArgs>[]
       finalSettlementWorksheets: Prisma.$FinalSettlementWorksheetPayload<ExtArgs>[]
       retroactiveAdjustmentRuns: Prisma.$RetroactiveAdjustmentRunPayload<ExtArgs>[]
+      portalPayslipPublications: Prisma.$PortalPayslipPublicationPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -32943,6 +33930,7 @@ export namespace Prisma {
     periodNovelties<T extends PayrollPeriod$periodNoveltiesArgs<ExtArgs> = {}>(args?: Subset<T, PayrollPeriod$periodNoveltiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PeriodNoveltyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     finalSettlementWorksheets<T extends PayrollPeriod$finalSettlementWorksheetsArgs<ExtArgs> = {}>(args?: Subset<T, PayrollPeriod$finalSettlementWorksheetsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FinalSettlementWorksheetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     retroactiveAdjustmentRuns<T extends PayrollPeriod$retroactiveAdjustmentRunsArgs<ExtArgs> = {}>(args?: Subset<T, PayrollPeriod$retroactiveAdjustmentRunsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RetroactiveAdjustmentRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    portalPayslipPublications<T extends PayrollPeriod$portalPayslipPublicationsArgs<ExtArgs> = {}>(args?: Subset<T, PayrollPeriod$portalPayslipPublicationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalPayslipPublicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -33449,6 +34437,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: RetroactiveAdjustmentRunScalarFieldEnum | RetroactiveAdjustmentRunScalarFieldEnum[]
+  }
+
+  /**
+   * PayrollPeriod.portalPayslipPublications
+   */
+  export type PayrollPeriod$portalPayslipPublicationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalPayslipPublication
+     */
+    select?: PortalPayslipPublicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalPayslipPublication
+     */
+    omit?: PortalPayslipPublicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalPayslipPublicationInclude<ExtArgs> | null
+    where?: PortalPayslipPublicationWhereInput
+    orderBy?: PortalPayslipPublicationOrderByWithRelationInput | PortalPayslipPublicationOrderByWithRelationInput[]
+    cursor?: PortalPayslipPublicationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PortalPayslipPublicationScalarFieldEnum | PortalPayslipPublicationScalarFieldEnum[]
   }
 
   /**
@@ -34032,6 +35044,7 @@ export namespace Prisma {
     employee?: boolean | EmployeeDefaultArgs<ExtArgs>
     items?: boolean | PaySlip$itemsArgs<ExtArgs>
     basis?: boolean | PaySlip$basisArgs<ExtArgs>
+    portalPublication?: boolean | PaySlip$portalPublicationArgs<ExtArgs>
     _count?: boolean | PaySlipCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["paySlip"]>
 
@@ -34085,6 +35098,7 @@ export namespace Prisma {
     employee?: boolean | EmployeeDefaultArgs<ExtArgs>
     items?: boolean | PaySlip$itemsArgs<ExtArgs>
     basis?: boolean | PaySlip$basisArgs<ExtArgs>
+    portalPublication?: boolean | PaySlip$portalPublicationArgs<ExtArgs>
     _count?: boolean | PaySlipCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -34095,6 +35109,7 @@ export namespace Prisma {
       employee: Prisma.$EmployeePayload<ExtArgs>
       items: Prisma.$PaySlipItemPayload<ExtArgs>[]
       basis: Prisma.$PaySlipBasisPayload<ExtArgs> | null
+      portalPublication: Prisma.$PortalPayslipPublicationPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -34480,6 +35495,7 @@ export namespace Prisma {
     employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     items<T extends PaySlip$itemsArgs<ExtArgs> = {}>(args?: Subset<T, PaySlip$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaySlipItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     basis<T extends PaySlip$basisArgs<ExtArgs> = {}>(args?: Subset<T, PaySlip$basisArgs<ExtArgs>>): Prisma__PaySlipBasisClient<$Result.GetResult<Prisma.$PaySlipBasisPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    portalPublication<T extends PaySlip$portalPublicationArgs<ExtArgs> = {}>(args?: Subset<T, PaySlip$portalPublicationArgs<ExtArgs>>): Prisma__PortalPayslipPublicationClient<$Result.GetResult<Prisma.$PortalPayslipPublicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -34931,6 +35947,25 @@ export namespace Prisma {
      */
     include?: PaySlipBasisInclude<ExtArgs> | null
     where?: PaySlipBasisWhereInput
+  }
+
+  /**
+   * PaySlip.portalPublication
+   */
+  export type PaySlip$portalPublicationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalPayslipPublication
+     */
+    select?: PortalPayslipPublicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalPayslipPublication
+     */
+    omit?: PortalPayslipPublicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalPayslipPublicationInclude<ExtArgs> | null
+    where?: PortalPayslipPublicationWhereInput
   }
 
   /**
@@ -62772,6 +63807,9338 @@ export namespace Prisma {
 
 
   /**
+   * Model PortalConfig
+   */
+
+  export type AggregatePortalConfig = {
+    _count: PortalConfigCountAggregateOutputType | null
+    _avg: PortalConfigAvgAggregateOutputType | null
+    _sum: PortalConfigSumAggregateOutputType | null
+    _min: PortalConfigMinAggregateOutputType | null
+    _max: PortalConfigMaxAggregateOutputType | null
+  }
+
+  export type PortalConfigAvgAggregateOutputType = {
+    postTerminationDays: number | null
+  }
+
+  export type PortalConfigSumAggregateOutputType = {
+    postTerminationDays: number | null
+  }
+
+  export type PortalConfigMinAggregateOutputType = {
+    id: string | null
+    autoInviteOnHire: boolean | null
+    autoPublishOnClose: boolean | null
+    postTerminationDays: number | null
+    legalNoticeText: string | null
+    replyToEmail: string | null
+    portalWelcomeNote: string | null
+    logoStoredPath: string | null
+    logoMimeType: string | null
+    logoHashSha256: string | null
+    updatedByUserId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PortalConfigMaxAggregateOutputType = {
+    id: string | null
+    autoInviteOnHire: boolean | null
+    autoPublishOnClose: boolean | null
+    postTerminationDays: number | null
+    legalNoticeText: string | null
+    replyToEmail: string | null
+    portalWelcomeNote: string | null
+    logoStoredPath: string | null
+    logoMimeType: string | null
+    logoHashSha256: string | null
+    updatedByUserId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PortalConfigCountAggregateOutputType = {
+    id: number
+    autoInviteOnHire: number
+    autoPublishOnClose: number
+    postTerminationDays: number
+    legalNoticeText: number
+    replyToEmail: number
+    portalWelcomeNote: number
+    brandingJson: number
+    logoStoredPath: number
+    logoMimeType: number
+    logoHashSha256: number
+    updatedByUserId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PortalConfigAvgAggregateInputType = {
+    postTerminationDays?: true
+  }
+
+  export type PortalConfigSumAggregateInputType = {
+    postTerminationDays?: true
+  }
+
+  export type PortalConfigMinAggregateInputType = {
+    id?: true
+    autoInviteOnHire?: true
+    autoPublishOnClose?: true
+    postTerminationDays?: true
+    legalNoticeText?: true
+    replyToEmail?: true
+    portalWelcomeNote?: true
+    logoStoredPath?: true
+    logoMimeType?: true
+    logoHashSha256?: true
+    updatedByUserId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PortalConfigMaxAggregateInputType = {
+    id?: true
+    autoInviteOnHire?: true
+    autoPublishOnClose?: true
+    postTerminationDays?: true
+    legalNoticeText?: true
+    replyToEmail?: true
+    portalWelcomeNote?: true
+    logoStoredPath?: true
+    logoMimeType?: true
+    logoHashSha256?: true
+    updatedByUserId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PortalConfigCountAggregateInputType = {
+    id?: true
+    autoInviteOnHire?: true
+    autoPublishOnClose?: true
+    postTerminationDays?: true
+    legalNoticeText?: true
+    replyToEmail?: true
+    portalWelcomeNote?: true
+    brandingJson?: true
+    logoStoredPath?: true
+    logoMimeType?: true
+    logoHashSha256?: true
+    updatedByUserId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PortalConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalConfig to aggregate.
+     */
+    where?: PortalConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalConfigs to fetch.
+     */
+    orderBy?: PortalConfigOrderByWithRelationInput | PortalConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PortalConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PortalConfigs
+    **/
+    _count?: true | PortalConfigCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PortalConfigAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PortalConfigSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PortalConfigMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PortalConfigMaxAggregateInputType
+  }
+
+  export type GetPortalConfigAggregateType<T extends PortalConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregatePortalConfig]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePortalConfig[P]>
+      : GetScalarType<T[P], AggregatePortalConfig[P]>
+  }
+
+
+
+
+  export type PortalConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalConfigWhereInput
+    orderBy?: PortalConfigOrderByWithAggregationInput | PortalConfigOrderByWithAggregationInput[]
+    by: PortalConfigScalarFieldEnum[] | PortalConfigScalarFieldEnum
+    having?: PortalConfigScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PortalConfigCountAggregateInputType | true
+    _avg?: PortalConfigAvgAggregateInputType
+    _sum?: PortalConfigSumAggregateInputType
+    _min?: PortalConfigMinAggregateInputType
+    _max?: PortalConfigMaxAggregateInputType
+  }
+
+  export type PortalConfigGroupByOutputType = {
+    id: string
+    autoInviteOnHire: boolean
+    autoPublishOnClose: boolean
+    postTerminationDays: number
+    legalNoticeText: string | null
+    replyToEmail: string | null
+    portalWelcomeNote: string | null
+    brandingJson: JsonValue | null
+    logoStoredPath: string | null
+    logoMimeType: string | null
+    logoHashSha256: string | null
+    updatedByUserId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PortalConfigCountAggregateOutputType | null
+    _avg: PortalConfigAvgAggregateOutputType | null
+    _sum: PortalConfigSumAggregateOutputType | null
+    _min: PortalConfigMinAggregateOutputType | null
+    _max: PortalConfigMaxAggregateOutputType | null
+  }
+
+  type GetPortalConfigGroupByPayload<T extends PortalConfigGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PortalConfigGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PortalConfigGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PortalConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], PortalConfigGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PortalConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    autoInviteOnHire?: boolean
+    autoPublishOnClose?: boolean
+    postTerminationDays?: boolean
+    legalNoticeText?: boolean
+    replyToEmail?: boolean
+    portalWelcomeNote?: boolean
+    brandingJson?: boolean
+    logoStoredPath?: boolean
+    logoMimeType?: boolean
+    logoHashSha256?: boolean
+    updatedByUserId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["portalConfig"]>
+
+
+
+  export type PortalConfigSelectScalar = {
+    id?: boolean
+    autoInviteOnHire?: boolean
+    autoPublishOnClose?: boolean
+    postTerminationDays?: boolean
+    legalNoticeText?: boolean
+    replyToEmail?: boolean
+    portalWelcomeNote?: boolean
+    brandingJson?: boolean
+    logoStoredPath?: boolean
+    logoMimeType?: boolean
+    logoHashSha256?: boolean
+    updatedByUserId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PortalConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "autoInviteOnHire" | "autoPublishOnClose" | "postTerminationDays" | "legalNoticeText" | "replyToEmail" | "portalWelcomeNote" | "brandingJson" | "logoStoredPath" | "logoMimeType" | "logoHashSha256" | "updatedByUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["portalConfig"]>
+
+  export type $PortalConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PortalConfig"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      autoInviteOnHire: boolean
+      autoPublishOnClose: boolean
+      postTerminationDays: number
+      legalNoticeText: string | null
+      replyToEmail: string | null
+      portalWelcomeNote: string | null
+      brandingJson: Prisma.JsonValue | null
+      logoStoredPath: string | null
+      logoMimeType: string | null
+      logoHashSha256: string | null
+      updatedByUserId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["portalConfig"]>
+    composites: {}
+  }
+
+  type PortalConfigGetPayload<S extends boolean | null | undefined | PortalConfigDefaultArgs> = $Result.GetResult<Prisma.$PortalConfigPayload, S>
+
+  type PortalConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PortalConfigFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PortalConfigCountAggregateInputType | true
+    }
+
+  export interface PortalConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PortalConfig'], meta: { name: 'PortalConfig' } }
+    /**
+     * Find zero or one PortalConfig that matches the filter.
+     * @param {PortalConfigFindUniqueArgs} args - Arguments to find a PortalConfig
+     * @example
+     * // Get one PortalConfig
+     * const portalConfig = await prisma.portalConfig.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PortalConfigFindUniqueArgs>(args: SelectSubset<T, PortalConfigFindUniqueArgs<ExtArgs>>): Prisma__PortalConfigClient<$Result.GetResult<Prisma.$PortalConfigPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PortalConfig that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PortalConfigFindUniqueOrThrowArgs} args - Arguments to find a PortalConfig
+     * @example
+     * // Get one PortalConfig
+     * const portalConfig = await prisma.portalConfig.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PortalConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, PortalConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PortalConfigClient<$Result.GetResult<Prisma.$PortalConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalConfig that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalConfigFindFirstArgs} args - Arguments to find a PortalConfig
+     * @example
+     * // Get one PortalConfig
+     * const portalConfig = await prisma.portalConfig.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PortalConfigFindFirstArgs>(args?: SelectSubset<T, PortalConfigFindFirstArgs<ExtArgs>>): Prisma__PortalConfigClient<$Result.GetResult<Prisma.$PortalConfigPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalConfig that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalConfigFindFirstOrThrowArgs} args - Arguments to find a PortalConfig
+     * @example
+     * // Get one PortalConfig
+     * const portalConfig = await prisma.portalConfig.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PortalConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, PortalConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__PortalConfigClient<$Result.GetResult<Prisma.$PortalConfigPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PortalConfigs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalConfigFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PortalConfigs
+     * const portalConfigs = await prisma.portalConfig.findMany()
+     * 
+     * // Get first 10 PortalConfigs
+     * const portalConfigs = await prisma.portalConfig.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const portalConfigWithIdOnly = await prisma.portalConfig.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PortalConfigFindManyArgs>(args?: SelectSubset<T, PortalConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PortalConfig.
+     * @param {PortalConfigCreateArgs} args - Arguments to create a PortalConfig.
+     * @example
+     * // Create one PortalConfig
+     * const PortalConfig = await prisma.portalConfig.create({
+     *   data: {
+     *     // ... data to create a PortalConfig
+     *   }
+     * })
+     * 
+     */
+    create<T extends PortalConfigCreateArgs>(args: SelectSubset<T, PortalConfigCreateArgs<ExtArgs>>): Prisma__PortalConfigClient<$Result.GetResult<Prisma.$PortalConfigPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PortalConfigs.
+     * @param {PortalConfigCreateManyArgs} args - Arguments to create many PortalConfigs.
+     * @example
+     * // Create many PortalConfigs
+     * const portalConfig = await prisma.portalConfig.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PortalConfigCreateManyArgs>(args?: SelectSubset<T, PortalConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a PortalConfig.
+     * @param {PortalConfigDeleteArgs} args - Arguments to delete one PortalConfig.
+     * @example
+     * // Delete one PortalConfig
+     * const PortalConfig = await prisma.portalConfig.delete({
+     *   where: {
+     *     // ... filter to delete one PortalConfig
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PortalConfigDeleteArgs>(args: SelectSubset<T, PortalConfigDeleteArgs<ExtArgs>>): Prisma__PortalConfigClient<$Result.GetResult<Prisma.$PortalConfigPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PortalConfig.
+     * @param {PortalConfigUpdateArgs} args - Arguments to update one PortalConfig.
+     * @example
+     * // Update one PortalConfig
+     * const portalConfig = await prisma.portalConfig.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PortalConfigUpdateArgs>(args: SelectSubset<T, PortalConfigUpdateArgs<ExtArgs>>): Prisma__PortalConfigClient<$Result.GetResult<Prisma.$PortalConfigPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PortalConfigs.
+     * @param {PortalConfigDeleteManyArgs} args - Arguments to filter PortalConfigs to delete.
+     * @example
+     * // Delete a few PortalConfigs
+     * const { count } = await prisma.portalConfig.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PortalConfigDeleteManyArgs>(args?: SelectSubset<T, PortalConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortalConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalConfigUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PortalConfigs
+     * const portalConfig = await prisma.portalConfig.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PortalConfigUpdateManyArgs>(args: SelectSubset<T, PortalConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PortalConfig.
+     * @param {PortalConfigUpsertArgs} args - Arguments to update or create a PortalConfig.
+     * @example
+     * // Update or create a PortalConfig
+     * const portalConfig = await prisma.portalConfig.upsert({
+     *   create: {
+     *     // ... data to create a PortalConfig
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PortalConfig we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PortalConfigUpsertArgs>(args: SelectSubset<T, PortalConfigUpsertArgs<ExtArgs>>): Prisma__PortalConfigClient<$Result.GetResult<Prisma.$PortalConfigPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PortalConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalConfigCountArgs} args - Arguments to filter PortalConfigs to count.
+     * @example
+     * // Count the number of PortalConfigs
+     * const count = await prisma.portalConfig.count({
+     *   where: {
+     *     // ... the filter for the PortalConfigs we want to count
+     *   }
+     * })
+    **/
+    count<T extends PortalConfigCountArgs>(
+      args?: Subset<T, PortalConfigCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PortalConfigCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PortalConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PortalConfigAggregateArgs>(args: Subset<T, PortalConfigAggregateArgs>): Prisma.PrismaPromise<GetPortalConfigAggregateType<T>>
+
+    /**
+     * Group by PortalConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalConfigGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PortalConfigGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PortalConfigGroupByArgs['orderBy'] }
+        : { orderBy?: PortalConfigGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PortalConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPortalConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PortalConfig model
+   */
+  readonly fields: PortalConfigFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PortalConfig.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PortalConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PortalConfig model
+   */
+  interface PortalConfigFieldRefs {
+    readonly id: FieldRef<"PortalConfig", 'String'>
+    readonly autoInviteOnHire: FieldRef<"PortalConfig", 'Boolean'>
+    readonly autoPublishOnClose: FieldRef<"PortalConfig", 'Boolean'>
+    readonly postTerminationDays: FieldRef<"PortalConfig", 'Int'>
+    readonly legalNoticeText: FieldRef<"PortalConfig", 'String'>
+    readonly replyToEmail: FieldRef<"PortalConfig", 'String'>
+    readonly portalWelcomeNote: FieldRef<"PortalConfig", 'String'>
+    readonly brandingJson: FieldRef<"PortalConfig", 'Json'>
+    readonly logoStoredPath: FieldRef<"PortalConfig", 'String'>
+    readonly logoMimeType: FieldRef<"PortalConfig", 'String'>
+    readonly logoHashSha256: FieldRef<"PortalConfig", 'String'>
+    readonly updatedByUserId: FieldRef<"PortalConfig", 'String'>
+    readonly createdAt: FieldRef<"PortalConfig", 'DateTime'>
+    readonly updatedAt: FieldRef<"PortalConfig", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PortalConfig findUnique
+   */
+  export type PortalConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalConfig
+     */
+    select?: PortalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalConfig
+     */
+    omit?: PortalConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which PortalConfig to fetch.
+     */
+    where: PortalConfigWhereUniqueInput
+  }
+
+  /**
+   * PortalConfig findUniqueOrThrow
+   */
+  export type PortalConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalConfig
+     */
+    select?: PortalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalConfig
+     */
+    omit?: PortalConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which PortalConfig to fetch.
+     */
+    where: PortalConfigWhereUniqueInput
+  }
+
+  /**
+   * PortalConfig findFirst
+   */
+  export type PortalConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalConfig
+     */
+    select?: PortalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalConfig
+     */
+    omit?: PortalConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which PortalConfig to fetch.
+     */
+    where?: PortalConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalConfigs to fetch.
+     */
+    orderBy?: PortalConfigOrderByWithRelationInput | PortalConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalConfigs.
+     */
+    cursor?: PortalConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalConfigs.
+     */
+    distinct?: PortalConfigScalarFieldEnum | PortalConfigScalarFieldEnum[]
+  }
+
+  /**
+   * PortalConfig findFirstOrThrow
+   */
+  export type PortalConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalConfig
+     */
+    select?: PortalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalConfig
+     */
+    omit?: PortalConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which PortalConfig to fetch.
+     */
+    where?: PortalConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalConfigs to fetch.
+     */
+    orderBy?: PortalConfigOrderByWithRelationInput | PortalConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalConfigs.
+     */
+    cursor?: PortalConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalConfigs.
+     */
+    distinct?: PortalConfigScalarFieldEnum | PortalConfigScalarFieldEnum[]
+  }
+
+  /**
+   * PortalConfig findMany
+   */
+  export type PortalConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalConfig
+     */
+    select?: PortalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalConfig
+     */
+    omit?: PortalConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which PortalConfigs to fetch.
+     */
+    where?: PortalConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalConfigs to fetch.
+     */
+    orderBy?: PortalConfigOrderByWithRelationInput | PortalConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PortalConfigs.
+     */
+    cursor?: PortalConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalConfigs.
+     */
+    skip?: number
+    distinct?: PortalConfigScalarFieldEnum | PortalConfigScalarFieldEnum[]
+  }
+
+  /**
+   * PortalConfig create
+   */
+  export type PortalConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalConfig
+     */
+    select?: PortalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalConfig
+     */
+    omit?: PortalConfigOmit<ExtArgs> | null
+    /**
+     * The data needed to create a PortalConfig.
+     */
+    data: XOR<PortalConfigCreateInput, PortalConfigUncheckedCreateInput>
+  }
+
+  /**
+   * PortalConfig createMany
+   */
+  export type PortalConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PortalConfigs.
+     */
+    data: PortalConfigCreateManyInput | PortalConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PortalConfig update
+   */
+  export type PortalConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalConfig
+     */
+    select?: PortalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalConfig
+     */
+    omit?: PortalConfigOmit<ExtArgs> | null
+    /**
+     * The data needed to update a PortalConfig.
+     */
+    data: XOR<PortalConfigUpdateInput, PortalConfigUncheckedUpdateInput>
+    /**
+     * Choose, which PortalConfig to update.
+     */
+    where: PortalConfigWhereUniqueInput
+  }
+
+  /**
+   * PortalConfig updateMany
+   */
+  export type PortalConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PortalConfigs.
+     */
+    data: XOR<PortalConfigUpdateManyMutationInput, PortalConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which PortalConfigs to update
+     */
+    where?: PortalConfigWhereInput
+    /**
+     * Limit how many PortalConfigs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalConfig upsert
+   */
+  export type PortalConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalConfig
+     */
+    select?: PortalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalConfig
+     */
+    omit?: PortalConfigOmit<ExtArgs> | null
+    /**
+     * The filter to search for the PortalConfig to update in case it exists.
+     */
+    where: PortalConfigWhereUniqueInput
+    /**
+     * In case the PortalConfig found by the `where` argument doesn't exist, create a new PortalConfig with this data.
+     */
+    create: XOR<PortalConfigCreateInput, PortalConfigUncheckedCreateInput>
+    /**
+     * In case the PortalConfig was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PortalConfigUpdateInput, PortalConfigUncheckedUpdateInput>
+  }
+
+  /**
+   * PortalConfig delete
+   */
+  export type PortalConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalConfig
+     */
+    select?: PortalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalConfig
+     */
+    omit?: PortalConfigOmit<ExtArgs> | null
+    /**
+     * Filter which PortalConfig to delete.
+     */
+    where: PortalConfigWhereUniqueInput
+  }
+
+  /**
+   * PortalConfig deleteMany
+   */
+  export type PortalConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalConfigs to delete
+     */
+    where?: PortalConfigWhereInput
+    /**
+     * Limit how many PortalConfigs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalConfig without action
+   */
+  export type PortalConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalConfig
+     */
+    select?: PortalConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalConfig
+     */
+    omit?: PortalConfigOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PortalPayslipPublication
+   */
+
+  export type AggregatePortalPayslipPublication = {
+    _count: PortalPayslipPublicationCountAggregateOutputType | null
+    _min: PortalPayslipPublicationMinAggregateOutputType | null
+    _max: PortalPayslipPublicationMaxAggregateOutputType | null
+  }
+
+  export type PortalPayslipPublicationMinAggregateOutputType = {
+    id: string | null
+    paySlipId: string | null
+    payrollPeriodId: string | null
+    employeeId: string | null
+    status: string | null
+    documentHashSha256: string | null
+    publishedAt: Date | null
+    publishedByUserId: string | null
+    firstViewedAt: Date | null
+    signedAt: Date | null
+    signatureConformity: boolean | null
+    employeeObservation: string | null
+    signatureVerificationMethod: string | null
+    signatureHashSha256: string | null
+    signerIp: string | null
+    signerUserAgent: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PortalPayslipPublicationMaxAggregateOutputType = {
+    id: string | null
+    paySlipId: string | null
+    payrollPeriodId: string | null
+    employeeId: string | null
+    status: string | null
+    documentHashSha256: string | null
+    publishedAt: Date | null
+    publishedByUserId: string | null
+    firstViewedAt: Date | null
+    signedAt: Date | null
+    signatureConformity: boolean | null
+    employeeObservation: string | null
+    signatureVerificationMethod: string | null
+    signatureHashSha256: string | null
+    signerIp: string | null
+    signerUserAgent: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PortalPayslipPublicationCountAggregateOutputType = {
+    id: number
+    paySlipId: number
+    payrollPeriodId: number
+    employeeId: number
+    status: number
+    snapshotJson: number
+    documentHashSha256: number
+    publishedAt: number
+    publishedByUserId: number
+    firstViewedAt: number
+    signedAt: number
+    signatureConformity: number
+    employeeObservation: number
+    signatureVerificationMethod: number
+    signatureHashSha256: number
+    signerIp: number
+    signerUserAgent: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PortalPayslipPublicationMinAggregateInputType = {
+    id?: true
+    paySlipId?: true
+    payrollPeriodId?: true
+    employeeId?: true
+    status?: true
+    documentHashSha256?: true
+    publishedAt?: true
+    publishedByUserId?: true
+    firstViewedAt?: true
+    signedAt?: true
+    signatureConformity?: true
+    employeeObservation?: true
+    signatureVerificationMethod?: true
+    signatureHashSha256?: true
+    signerIp?: true
+    signerUserAgent?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PortalPayslipPublicationMaxAggregateInputType = {
+    id?: true
+    paySlipId?: true
+    payrollPeriodId?: true
+    employeeId?: true
+    status?: true
+    documentHashSha256?: true
+    publishedAt?: true
+    publishedByUserId?: true
+    firstViewedAt?: true
+    signedAt?: true
+    signatureConformity?: true
+    employeeObservation?: true
+    signatureVerificationMethod?: true
+    signatureHashSha256?: true
+    signerIp?: true
+    signerUserAgent?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PortalPayslipPublicationCountAggregateInputType = {
+    id?: true
+    paySlipId?: true
+    payrollPeriodId?: true
+    employeeId?: true
+    status?: true
+    snapshotJson?: true
+    documentHashSha256?: true
+    publishedAt?: true
+    publishedByUserId?: true
+    firstViewedAt?: true
+    signedAt?: true
+    signatureConformity?: true
+    employeeObservation?: true
+    signatureVerificationMethod?: true
+    signatureHashSha256?: true
+    signerIp?: true
+    signerUserAgent?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PortalPayslipPublicationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalPayslipPublication to aggregate.
+     */
+    where?: PortalPayslipPublicationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalPayslipPublications to fetch.
+     */
+    orderBy?: PortalPayslipPublicationOrderByWithRelationInput | PortalPayslipPublicationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PortalPayslipPublicationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalPayslipPublications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalPayslipPublications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PortalPayslipPublications
+    **/
+    _count?: true | PortalPayslipPublicationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PortalPayslipPublicationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PortalPayslipPublicationMaxAggregateInputType
+  }
+
+  export type GetPortalPayslipPublicationAggregateType<T extends PortalPayslipPublicationAggregateArgs> = {
+        [P in keyof T & keyof AggregatePortalPayslipPublication]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePortalPayslipPublication[P]>
+      : GetScalarType<T[P], AggregatePortalPayslipPublication[P]>
+  }
+
+
+
+
+  export type PortalPayslipPublicationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalPayslipPublicationWhereInput
+    orderBy?: PortalPayslipPublicationOrderByWithAggregationInput | PortalPayslipPublicationOrderByWithAggregationInput[]
+    by: PortalPayslipPublicationScalarFieldEnum[] | PortalPayslipPublicationScalarFieldEnum
+    having?: PortalPayslipPublicationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PortalPayslipPublicationCountAggregateInputType | true
+    _min?: PortalPayslipPublicationMinAggregateInputType
+    _max?: PortalPayslipPublicationMaxAggregateInputType
+  }
+
+  export type PortalPayslipPublicationGroupByOutputType = {
+    id: string
+    paySlipId: string
+    payrollPeriodId: string
+    employeeId: string
+    status: string
+    snapshotJson: JsonValue
+    documentHashSha256: string
+    publishedAt: Date
+    publishedByUserId: string | null
+    firstViewedAt: Date | null
+    signedAt: Date | null
+    signatureConformity: boolean | null
+    employeeObservation: string | null
+    signatureVerificationMethod: string | null
+    signatureHashSha256: string | null
+    signerIp: string | null
+    signerUserAgent: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PortalPayslipPublicationCountAggregateOutputType | null
+    _min: PortalPayslipPublicationMinAggregateOutputType | null
+    _max: PortalPayslipPublicationMaxAggregateOutputType | null
+  }
+
+  type GetPortalPayslipPublicationGroupByPayload<T extends PortalPayslipPublicationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PortalPayslipPublicationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PortalPayslipPublicationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PortalPayslipPublicationGroupByOutputType[P]>
+            : GetScalarType<T[P], PortalPayslipPublicationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PortalPayslipPublicationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    paySlipId?: boolean
+    payrollPeriodId?: boolean
+    employeeId?: boolean
+    status?: boolean
+    snapshotJson?: boolean
+    documentHashSha256?: boolean
+    publishedAt?: boolean
+    publishedByUserId?: boolean
+    firstViewedAt?: boolean
+    signedAt?: boolean
+    signatureConformity?: boolean
+    employeeObservation?: boolean
+    signatureVerificationMethod?: boolean
+    signatureHashSha256?: boolean
+    signerIp?: boolean
+    signerUserAgent?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    paySlip?: boolean | PaySlipDefaultArgs<ExtArgs>
+    payrollPeriod?: boolean | PayrollPeriodDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["portalPayslipPublication"]>
+
+
+
+  export type PortalPayslipPublicationSelectScalar = {
+    id?: boolean
+    paySlipId?: boolean
+    payrollPeriodId?: boolean
+    employeeId?: boolean
+    status?: boolean
+    snapshotJson?: boolean
+    documentHashSha256?: boolean
+    publishedAt?: boolean
+    publishedByUserId?: boolean
+    firstViewedAt?: boolean
+    signedAt?: boolean
+    signatureConformity?: boolean
+    employeeObservation?: boolean
+    signatureVerificationMethod?: boolean
+    signatureHashSha256?: boolean
+    signerIp?: boolean
+    signerUserAgent?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PortalPayslipPublicationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "paySlipId" | "payrollPeriodId" | "employeeId" | "status" | "snapshotJson" | "documentHashSha256" | "publishedAt" | "publishedByUserId" | "firstViewedAt" | "signedAt" | "signatureConformity" | "employeeObservation" | "signatureVerificationMethod" | "signatureHashSha256" | "signerIp" | "signerUserAgent" | "createdAt" | "updatedAt", ExtArgs["result"]["portalPayslipPublication"]>
+  export type PortalPayslipPublicationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    paySlip?: boolean | PaySlipDefaultArgs<ExtArgs>
+    payrollPeriod?: boolean | PayrollPeriodDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $PortalPayslipPublicationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PortalPayslipPublication"
+    objects: {
+      paySlip: Prisma.$PaySlipPayload<ExtArgs>
+      payrollPeriod: Prisma.$PayrollPeriodPayload<ExtArgs>
+      employee: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      paySlipId: string
+      payrollPeriodId: string
+      employeeId: string
+      status: string
+      snapshotJson: Prisma.JsonValue
+      documentHashSha256: string
+      publishedAt: Date
+      publishedByUserId: string | null
+      firstViewedAt: Date | null
+      signedAt: Date | null
+      signatureConformity: boolean | null
+      employeeObservation: string | null
+      signatureVerificationMethod: string | null
+      signatureHashSha256: string | null
+      signerIp: string | null
+      signerUserAgent: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["portalPayslipPublication"]>
+    composites: {}
+  }
+
+  type PortalPayslipPublicationGetPayload<S extends boolean | null | undefined | PortalPayslipPublicationDefaultArgs> = $Result.GetResult<Prisma.$PortalPayslipPublicationPayload, S>
+
+  type PortalPayslipPublicationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PortalPayslipPublicationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PortalPayslipPublicationCountAggregateInputType | true
+    }
+
+  export interface PortalPayslipPublicationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PortalPayslipPublication'], meta: { name: 'PortalPayslipPublication' } }
+    /**
+     * Find zero or one PortalPayslipPublication that matches the filter.
+     * @param {PortalPayslipPublicationFindUniqueArgs} args - Arguments to find a PortalPayslipPublication
+     * @example
+     * // Get one PortalPayslipPublication
+     * const portalPayslipPublication = await prisma.portalPayslipPublication.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PortalPayslipPublicationFindUniqueArgs>(args: SelectSubset<T, PortalPayslipPublicationFindUniqueArgs<ExtArgs>>): Prisma__PortalPayslipPublicationClient<$Result.GetResult<Prisma.$PortalPayslipPublicationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PortalPayslipPublication that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PortalPayslipPublicationFindUniqueOrThrowArgs} args - Arguments to find a PortalPayslipPublication
+     * @example
+     * // Get one PortalPayslipPublication
+     * const portalPayslipPublication = await prisma.portalPayslipPublication.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PortalPayslipPublicationFindUniqueOrThrowArgs>(args: SelectSubset<T, PortalPayslipPublicationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PortalPayslipPublicationClient<$Result.GetResult<Prisma.$PortalPayslipPublicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalPayslipPublication that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalPayslipPublicationFindFirstArgs} args - Arguments to find a PortalPayslipPublication
+     * @example
+     * // Get one PortalPayslipPublication
+     * const portalPayslipPublication = await prisma.portalPayslipPublication.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PortalPayslipPublicationFindFirstArgs>(args?: SelectSubset<T, PortalPayslipPublicationFindFirstArgs<ExtArgs>>): Prisma__PortalPayslipPublicationClient<$Result.GetResult<Prisma.$PortalPayslipPublicationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalPayslipPublication that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalPayslipPublicationFindFirstOrThrowArgs} args - Arguments to find a PortalPayslipPublication
+     * @example
+     * // Get one PortalPayslipPublication
+     * const portalPayslipPublication = await prisma.portalPayslipPublication.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PortalPayslipPublicationFindFirstOrThrowArgs>(args?: SelectSubset<T, PortalPayslipPublicationFindFirstOrThrowArgs<ExtArgs>>): Prisma__PortalPayslipPublicationClient<$Result.GetResult<Prisma.$PortalPayslipPublicationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PortalPayslipPublications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalPayslipPublicationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PortalPayslipPublications
+     * const portalPayslipPublications = await prisma.portalPayslipPublication.findMany()
+     * 
+     * // Get first 10 PortalPayslipPublications
+     * const portalPayslipPublications = await prisma.portalPayslipPublication.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const portalPayslipPublicationWithIdOnly = await prisma.portalPayslipPublication.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PortalPayslipPublicationFindManyArgs>(args?: SelectSubset<T, PortalPayslipPublicationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalPayslipPublicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PortalPayslipPublication.
+     * @param {PortalPayslipPublicationCreateArgs} args - Arguments to create a PortalPayslipPublication.
+     * @example
+     * // Create one PortalPayslipPublication
+     * const PortalPayslipPublication = await prisma.portalPayslipPublication.create({
+     *   data: {
+     *     // ... data to create a PortalPayslipPublication
+     *   }
+     * })
+     * 
+     */
+    create<T extends PortalPayslipPublicationCreateArgs>(args: SelectSubset<T, PortalPayslipPublicationCreateArgs<ExtArgs>>): Prisma__PortalPayslipPublicationClient<$Result.GetResult<Prisma.$PortalPayslipPublicationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PortalPayslipPublications.
+     * @param {PortalPayslipPublicationCreateManyArgs} args - Arguments to create many PortalPayslipPublications.
+     * @example
+     * // Create many PortalPayslipPublications
+     * const portalPayslipPublication = await prisma.portalPayslipPublication.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PortalPayslipPublicationCreateManyArgs>(args?: SelectSubset<T, PortalPayslipPublicationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a PortalPayslipPublication.
+     * @param {PortalPayslipPublicationDeleteArgs} args - Arguments to delete one PortalPayslipPublication.
+     * @example
+     * // Delete one PortalPayslipPublication
+     * const PortalPayslipPublication = await prisma.portalPayslipPublication.delete({
+     *   where: {
+     *     // ... filter to delete one PortalPayslipPublication
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PortalPayslipPublicationDeleteArgs>(args: SelectSubset<T, PortalPayslipPublicationDeleteArgs<ExtArgs>>): Prisma__PortalPayslipPublicationClient<$Result.GetResult<Prisma.$PortalPayslipPublicationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PortalPayslipPublication.
+     * @param {PortalPayslipPublicationUpdateArgs} args - Arguments to update one PortalPayslipPublication.
+     * @example
+     * // Update one PortalPayslipPublication
+     * const portalPayslipPublication = await prisma.portalPayslipPublication.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PortalPayslipPublicationUpdateArgs>(args: SelectSubset<T, PortalPayslipPublicationUpdateArgs<ExtArgs>>): Prisma__PortalPayslipPublicationClient<$Result.GetResult<Prisma.$PortalPayslipPublicationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PortalPayslipPublications.
+     * @param {PortalPayslipPublicationDeleteManyArgs} args - Arguments to filter PortalPayslipPublications to delete.
+     * @example
+     * // Delete a few PortalPayslipPublications
+     * const { count } = await prisma.portalPayslipPublication.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PortalPayslipPublicationDeleteManyArgs>(args?: SelectSubset<T, PortalPayslipPublicationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortalPayslipPublications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalPayslipPublicationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PortalPayslipPublications
+     * const portalPayslipPublication = await prisma.portalPayslipPublication.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PortalPayslipPublicationUpdateManyArgs>(args: SelectSubset<T, PortalPayslipPublicationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PortalPayslipPublication.
+     * @param {PortalPayslipPublicationUpsertArgs} args - Arguments to update or create a PortalPayslipPublication.
+     * @example
+     * // Update or create a PortalPayslipPublication
+     * const portalPayslipPublication = await prisma.portalPayslipPublication.upsert({
+     *   create: {
+     *     // ... data to create a PortalPayslipPublication
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PortalPayslipPublication we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PortalPayslipPublicationUpsertArgs>(args: SelectSubset<T, PortalPayslipPublicationUpsertArgs<ExtArgs>>): Prisma__PortalPayslipPublicationClient<$Result.GetResult<Prisma.$PortalPayslipPublicationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PortalPayslipPublications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalPayslipPublicationCountArgs} args - Arguments to filter PortalPayslipPublications to count.
+     * @example
+     * // Count the number of PortalPayslipPublications
+     * const count = await prisma.portalPayslipPublication.count({
+     *   where: {
+     *     // ... the filter for the PortalPayslipPublications we want to count
+     *   }
+     * })
+    **/
+    count<T extends PortalPayslipPublicationCountArgs>(
+      args?: Subset<T, PortalPayslipPublicationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PortalPayslipPublicationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PortalPayslipPublication.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalPayslipPublicationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PortalPayslipPublicationAggregateArgs>(args: Subset<T, PortalPayslipPublicationAggregateArgs>): Prisma.PrismaPromise<GetPortalPayslipPublicationAggregateType<T>>
+
+    /**
+     * Group by PortalPayslipPublication.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalPayslipPublicationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PortalPayslipPublicationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PortalPayslipPublicationGroupByArgs['orderBy'] }
+        : { orderBy?: PortalPayslipPublicationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PortalPayslipPublicationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPortalPayslipPublicationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PortalPayslipPublication model
+   */
+  readonly fields: PortalPayslipPublicationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PortalPayslipPublication.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PortalPayslipPublicationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    paySlip<T extends PaySlipDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PaySlipDefaultArgs<ExtArgs>>): Prisma__PaySlipClient<$Result.GetResult<Prisma.$PaySlipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    payrollPeriod<T extends PayrollPeriodDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PayrollPeriodDefaultArgs<ExtArgs>>): Prisma__PayrollPeriodClient<$Result.GetResult<Prisma.$PayrollPeriodPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PortalPayslipPublication model
+   */
+  interface PortalPayslipPublicationFieldRefs {
+    readonly id: FieldRef<"PortalPayslipPublication", 'String'>
+    readonly paySlipId: FieldRef<"PortalPayslipPublication", 'String'>
+    readonly payrollPeriodId: FieldRef<"PortalPayslipPublication", 'String'>
+    readonly employeeId: FieldRef<"PortalPayslipPublication", 'String'>
+    readonly status: FieldRef<"PortalPayslipPublication", 'String'>
+    readonly snapshotJson: FieldRef<"PortalPayslipPublication", 'Json'>
+    readonly documentHashSha256: FieldRef<"PortalPayslipPublication", 'String'>
+    readonly publishedAt: FieldRef<"PortalPayslipPublication", 'DateTime'>
+    readonly publishedByUserId: FieldRef<"PortalPayslipPublication", 'String'>
+    readonly firstViewedAt: FieldRef<"PortalPayslipPublication", 'DateTime'>
+    readonly signedAt: FieldRef<"PortalPayslipPublication", 'DateTime'>
+    readonly signatureConformity: FieldRef<"PortalPayslipPublication", 'Boolean'>
+    readonly employeeObservation: FieldRef<"PortalPayslipPublication", 'String'>
+    readonly signatureVerificationMethod: FieldRef<"PortalPayslipPublication", 'String'>
+    readonly signatureHashSha256: FieldRef<"PortalPayslipPublication", 'String'>
+    readonly signerIp: FieldRef<"PortalPayslipPublication", 'String'>
+    readonly signerUserAgent: FieldRef<"PortalPayslipPublication", 'String'>
+    readonly createdAt: FieldRef<"PortalPayslipPublication", 'DateTime'>
+    readonly updatedAt: FieldRef<"PortalPayslipPublication", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PortalPayslipPublication findUnique
+   */
+  export type PortalPayslipPublicationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalPayslipPublication
+     */
+    select?: PortalPayslipPublicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalPayslipPublication
+     */
+    omit?: PortalPayslipPublicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalPayslipPublicationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalPayslipPublication to fetch.
+     */
+    where: PortalPayslipPublicationWhereUniqueInput
+  }
+
+  /**
+   * PortalPayslipPublication findUniqueOrThrow
+   */
+  export type PortalPayslipPublicationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalPayslipPublication
+     */
+    select?: PortalPayslipPublicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalPayslipPublication
+     */
+    omit?: PortalPayslipPublicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalPayslipPublicationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalPayslipPublication to fetch.
+     */
+    where: PortalPayslipPublicationWhereUniqueInput
+  }
+
+  /**
+   * PortalPayslipPublication findFirst
+   */
+  export type PortalPayslipPublicationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalPayslipPublication
+     */
+    select?: PortalPayslipPublicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalPayslipPublication
+     */
+    omit?: PortalPayslipPublicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalPayslipPublicationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalPayslipPublication to fetch.
+     */
+    where?: PortalPayslipPublicationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalPayslipPublications to fetch.
+     */
+    orderBy?: PortalPayslipPublicationOrderByWithRelationInput | PortalPayslipPublicationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalPayslipPublications.
+     */
+    cursor?: PortalPayslipPublicationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalPayslipPublications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalPayslipPublications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalPayslipPublications.
+     */
+    distinct?: PortalPayslipPublicationScalarFieldEnum | PortalPayslipPublicationScalarFieldEnum[]
+  }
+
+  /**
+   * PortalPayslipPublication findFirstOrThrow
+   */
+  export type PortalPayslipPublicationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalPayslipPublication
+     */
+    select?: PortalPayslipPublicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalPayslipPublication
+     */
+    omit?: PortalPayslipPublicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalPayslipPublicationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalPayslipPublication to fetch.
+     */
+    where?: PortalPayslipPublicationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalPayslipPublications to fetch.
+     */
+    orderBy?: PortalPayslipPublicationOrderByWithRelationInput | PortalPayslipPublicationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalPayslipPublications.
+     */
+    cursor?: PortalPayslipPublicationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalPayslipPublications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalPayslipPublications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalPayslipPublications.
+     */
+    distinct?: PortalPayslipPublicationScalarFieldEnum | PortalPayslipPublicationScalarFieldEnum[]
+  }
+
+  /**
+   * PortalPayslipPublication findMany
+   */
+  export type PortalPayslipPublicationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalPayslipPublication
+     */
+    select?: PortalPayslipPublicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalPayslipPublication
+     */
+    omit?: PortalPayslipPublicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalPayslipPublicationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalPayslipPublications to fetch.
+     */
+    where?: PortalPayslipPublicationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalPayslipPublications to fetch.
+     */
+    orderBy?: PortalPayslipPublicationOrderByWithRelationInput | PortalPayslipPublicationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PortalPayslipPublications.
+     */
+    cursor?: PortalPayslipPublicationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalPayslipPublications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalPayslipPublications.
+     */
+    skip?: number
+    distinct?: PortalPayslipPublicationScalarFieldEnum | PortalPayslipPublicationScalarFieldEnum[]
+  }
+
+  /**
+   * PortalPayslipPublication create
+   */
+  export type PortalPayslipPublicationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalPayslipPublication
+     */
+    select?: PortalPayslipPublicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalPayslipPublication
+     */
+    omit?: PortalPayslipPublicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalPayslipPublicationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PortalPayslipPublication.
+     */
+    data: XOR<PortalPayslipPublicationCreateInput, PortalPayslipPublicationUncheckedCreateInput>
+  }
+
+  /**
+   * PortalPayslipPublication createMany
+   */
+  export type PortalPayslipPublicationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PortalPayslipPublications.
+     */
+    data: PortalPayslipPublicationCreateManyInput | PortalPayslipPublicationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PortalPayslipPublication update
+   */
+  export type PortalPayslipPublicationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalPayslipPublication
+     */
+    select?: PortalPayslipPublicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalPayslipPublication
+     */
+    omit?: PortalPayslipPublicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalPayslipPublicationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PortalPayslipPublication.
+     */
+    data: XOR<PortalPayslipPublicationUpdateInput, PortalPayslipPublicationUncheckedUpdateInput>
+    /**
+     * Choose, which PortalPayslipPublication to update.
+     */
+    where: PortalPayslipPublicationWhereUniqueInput
+  }
+
+  /**
+   * PortalPayslipPublication updateMany
+   */
+  export type PortalPayslipPublicationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PortalPayslipPublications.
+     */
+    data: XOR<PortalPayslipPublicationUpdateManyMutationInput, PortalPayslipPublicationUncheckedUpdateManyInput>
+    /**
+     * Filter which PortalPayslipPublications to update
+     */
+    where?: PortalPayslipPublicationWhereInput
+    /**
+     * Limit how many PortalPayslipPublications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalPayslipPublication upsert
+   */
+  export type PortalPayslipPublicationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalPayslipPublication
+     */
+    select?: PortalPayslipPublicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalPayslipPublication
+     */
+    omit?: PortalPayslipPublicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalPayslipPublicationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PortalPayslipPublication to update in case it exists.
+     */
+    where: PortalPayslipPublicationWhereUniqueInput
+    /**
+     * In case the PortalPayslipPublication found by the `where` argument doesn't exist, create a new PortalPayslipPublication with this data.
+     */
+    create: XOR<PortalPayslipPublicationCreateInput, PortalPayslipPublicationUncheckedCreateInput>
+    /**
+     * In case the PortalPayslipPublication was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PortalPayslipPublicationUpdateInput, PortalPayslipPublicationUncheckedUpdateInput>
+  }
+
+  /**
+   * PortalPayslipPublication delete
+   */
+  export type PortalPayslipPublicationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalPayslipPublication
+     */
+    select?: PortalPayslipPublicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalPayslipPublication
+     */
+    omit?: PortalPayslipPublicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalPayslipPublicationInclude<ExtArgs> | null
+    /**
+     * Filter which PortalPayslipPublication to delete.
+     */
+    where: PortalPayslipPublicationWhereUniqueInput
+  }
+
+  /**
+   * PortalPayslipPublication deleteMany
+   */
+  export type PortalPayslipPublicationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalPayslipPublications to delete
+     */
+    where?: PortalPayslipPublicationWhereInput
+    /**
+     * Limit how many PortalPayslipPublications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalPayslipPublication without action
+   */
+  export type PortalPayslipPublicationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalPayslipPublication
+     */
+    select?: PortalPayslipPublicationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalPayslipPublication
+     */
+    omit?: PortalPayslipPublicationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalPayslipPublicationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PortalNotification
+   */
+
+  export type AggregatePortalNotification = {
+    _count: PortalNotificationCountAggregateOutputType | null
+    _min: PortalNotificationMinAggregateOutputType | null
+    _max: PortalNotificationMaxAggregateOutputType | null
+  }
+
+  export type PortalNotificationMinAggregateOutputType = {
+    id: string | null
+    title: string | null
+    body: string | null
+    contentMode: string | null
+    bodyHtml: string | null
+    bannerMediaId: string | null
+    bannerAltText: string | null
+    ctaLabel: string | null
+    ctaUrl: string | null
+    category: string | null
+    priority: string | null
+    targetScope: string | null
+    requiresAcknowledgement: boolean | null
+    publishedAt: Date | null
+    expiresAt: Date | null
+    createdByUserId: string | null
+    createdByName: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type PortalNotificationMaxAggregateOutputType = {
+    id: string | null
+    title: string | null
+    body: string | null
+    contentMode: string | null
+    bodyHtml: string | null
+    bannerMediaId: string | null
+    bannerAltText: string | null
+    ctaLabel: string | null
+    ctaUrl: string | null
+    category: string | null
+    priority: string | null
+    targetScope: string | null
+    requiresAcknowledgement: boolean | null
+    publishedAt: Date | null
+    expiresAt: Date | null
+    createdByUserId: string | null
+    createdByName: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type PortalNotificationCountAggregateOutputType = {
+    id: number
+    title: number
+    body: number
+    contentMode: number
+    bodyHtml: number
+    bannerMediaId: number
+    bannerAltText: number
+    ctaLabel: number
+    ctaUrl: number
+    category: number
+    priority: number
+    targetScope: number
+    targetRefIds: number
+    requiresAcknowledgement: number
+    publishedAt: number
+    expiresAt: number
+    createdByUserId: number
+    createdByName: number
+    createdAt: number
+    updatedAt: number
+    deletedAt: number
+    _all: number
+  }
+
+
+  export type PortalNotificationMinAggregateInputType = {
+    id?: true
+    title?: true
+    body?: true
+    contentMode?: true
+    bodyHtml?: true
+    bannerMediaId?: true
+    bannerAltText?: true
+    ctaLabel?: true
+    ctaUrl?: true
+    category?: true
+    priority?: true
+    targetScope?: true
+    requiresAcknowledgement?: true
+    publishedAt?: true
+    expiresAt?: true
+    createdByUserId?: true
+    createdByName?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type PortalNotificationMaxAggregateInputType = {
+    id?: true
+    title?: true
+    body?: true
+    contentMode?: true
+    bodyHtml?: true
+    bannerMediaId?: true
+    bannerAltText?: true
+    ctaLabel?: true
+    ctaUrl?: true
+    category?: true
+    priority?: true
+    targetScope?: true
+    requiresAcknowledgement?: true
+    publishedAt?: true
+    expiresAt?: true
+    createdByUserId?: true
+    createdByName?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type PortalNotificationCountAggregateInputType = {
+    id?: true
+    title?: true
+    body?: true
+    contentMode?: true
+    bodyHtml?: true
+    bannerMediaId?: true
+    bannerAltText?: true
+    ctaLabel?: true
+    ctaUrl?: true
+    category?: true
+    priority?: true
+    targetScope?: true
+    targetRefIds?: true
+    requiresAcknowledgement?: true
+    publishedAt?: true
+    expiresAt?: true
+    createdByUserId?: true
+    createdByName?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+    _all?: true
+  }
+
+  export type PortalNotificationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalNotification to aggregate.
+     */
+    where?: PortalNotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalNotifications to fetch.
+     */
+    orderBy?: PortalNotificationOrderByWithRelationInput | PortalNotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PortalNotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PortalNotifications
+    **/
+    _count?: true | PortalNotificationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PortalNotificationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PortalNotificationMaxAggregateInputType
+  }
+
+  export type GetPortalNotificationAggregateType<T extends PortalNotificationAggregateArgs> = {
+        [P in keyof T & keyof AggregatePortalNotification]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePortalNotification[P]>
+      : GetScalarType<T[P], AggregatePortalNotification[P]>
+  }
+
+
+
+
+  export type PortalNotificationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalNotificationWhereInput
+    orderBy?: PortalNotificationOrderByWithAggregationInput | PortalNotificationOrderByWithAggregationInput[]
+    by: PortalNotificationScalarFieldEnum[] | PortalNotificationScalarFieldEnum
+    having?: PortalNotificationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PortalNotificationCountAggregateInputType | true
+    _min?: PortalNotificationMinAggregateInputType
+    _max?: PortalNotificationMaxAggregateInputType
+  }
+
+  export type PortalNotificationGroupByOutputType = {
+    id: string
+    title: string
+    body: string
+    contentMode: string
+    bodyHtml: string | null
+    bannerMediaId: string | null
+    bannerAltText: string | null
+    ctaLabel: string | null
+    ctaUrl: string | null
+    category: string
+    priority: string
+    targetScope: string
+    targetRefIds: JsonValue | null
+    requiresAcknowledgement: boolean
+    publishedAt: Date
+    expiresAt: Date | null
+    createdByUserId: string | null
+    createdByName: string | null
+    createdAt: Date
+    updatedAt: Date
+    deletedAt: Date | null
+    _count: PortalNotificationCountAggregateOutputType | null
+    _min: PortalNotificationMinAggregateOutputType | null
+    _max: PortalNotificationMaxAggregateOutputType | null
+  }
+
+  type GetPortalNotificationGroupByPayload<T extends PortalNotificationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PortalNotificationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PortalNotificationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PortalNotificationGroupByOutputType[P]>
+            : GetScalarType<T[P], PortalNotificationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PortalNotificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    body?: boolean
+    contentMode?: boolean
+    bodyHtml?: boolean
+    bannerMediaId?: boolean
+    bannerAltText?: boolean
+    ctaLabel?: boolean
+    ctaUrl?: boolean
+    category?: boolean
+    priority?: boolean
+    targetScope?: boolean
+    targetRefIds?: boolean
+    requiresAcknowledgement?: boolean
+    publishedAt?: boolean
+    expiresAt?: boolean
+    createdByUserId?: boolean
+    createdByName?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    recipients?: boolean | PortalNotification$recipientsArgs<ExtArgs>
+    media?: boolean | PortalNotification$mediaArgs<ExtArgs>
+    _count?: boolean | PortalNotificationCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["portalNotification"]>
+
+
+
+  export type PortalNotificationSelectScalar = {
+    id?: boolean
+    title?: boolean
+    body?: boolean
+    contentMode?: boolean
+    bodyHtml?: boolean
+    bannerMediaId?: boolean
+    bannerAltText?: boolean
+    ctaLabel?: boolean
+    ctaUrl?: boolean
+    category?: boolean
+    priority?: boolean
+    targetScope?: boolean
+    targetRefIds?: boolean
+    requiresAcknowledgement?: boolean
+    publishedAt?: boolean
+    expiresAt?: boolean
+    createdByUserId?: boolean
+    createdByName?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+  }
+
+  export type PortalNotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "body" | "contentMode" | "bodyHtml" | "bannerMediaId" | "bannerAltText" | "ctaLabel" | "ctaUrl" | "category" | "priority" | "targetScope" | "targetRefIds" | "requiresAcknowledgement" | "publishedAt" | "expiresAt" | "createdByUserId" | "createdByName" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["portalNotification"]>
+  export type PortalNotificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    recipients?: boolean | PortalNotification$recipientsArgs<ExtArgs>
+    media?: boolean | PortalNotification$mediaArgs<ExtArgs>
+    _count?: boolean | PortalNotificationCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $PortalNotificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PortalNotification"
+    objects: {
+      recipients: Prisma.$PortalNotificationRecipientPayload<ExtArgs>[]
+      media: Prisma.$PortalNotificationMediaPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      title: string
+      body: string
+      contentMode: string
+      bodyHtml: string | null
+      bannerMediaId: string | null
+      bannerAltText: string | null
+      ctaLabel: string | null
+      ctaUrl: string | null
+      category: string
+      priority: string
+      targetScope: string
+      targetRefIds: Prisma.JsonValue | null
+      requiresAcknowledgement: boolean
+      publishedAt: Date
+      expiresAt: Date | null
+      createdByUserId: string | null
+      createdByName: string | null
+      createdAt: Date
+      updatedAt: Date
+      deletedAt: Date | null
+    }, ExtArgs["result"]["portalNotification"]>
+    composites: {}
+  }
+
+  type PortalNotificationGetPayload<S extends boolean | null | undefined | PortalNotificationDefaultArgs> = $Result.GetResult<Prisma.$PortalNotificationPayload, S>
+
+  type PortalNotificationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PortalNotificationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PortalNotificationCountAggregateInputType | true
+    }
+
+  export interface PortalNotificationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PortalNotification'], meta: { name: 'PortalNotification' } }
+    /**
+     * Find zero or one PortalNotification that matches the filter.
+     * @param {PortalNotificationFindUniqueArgs} args - Arguments to find a PortalNotification
+     * @example
+     * // Get one PortalNotification
+     * const portalNotification = await prisma.portalNotification.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PortalNotificationFindUniqueArgs>(args: SelectSubset<T, PortalNotificationFindUniqueArgs<ExtArgs>>): Prisma__PortalNotificationClient<$Result.GetResult<Prisma.$PortalNotificationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PortalNotification that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PortalNotificationFindUniqueOrThrowArgs} args - Arguments to find a PortalNotification
+     * @example
+     * // Get one PortalNotification
+     * const portalNotification = await prisma.portalNotification.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PortalNotificationFindUniqueOrThrowArgs>(args: SelectSubset<T, PortalNotificationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PortalNotificationClient<$Result.GetResult<Prisma.$PortalNotificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalNotification that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationFindFirstArgs} args - Arguments to find a PortalNotification
+     * @example
+     * // Get one PortalNotification
+     * const portalNotification = await prisma.portalNotification.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PortalNotificationFindFirstArgs>(args?: SelectSubset<T, PortalNotificationFindFirstArgs<ExtArgs>>): Prisma__PortalNotificationClient<$Result.GetResult<Prisma.$PortalNotificationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalNotification that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationFindFirstOrThrowArgs} args - Arguments to find a PortalNotification
+     * @example
+     * // Get one PortalNotification
+     * const portalNotification = await prisma.portalNotification.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PortalNotificationFindFirstOrThrowArgs>(args?: SelectSubset<T, PortalNotificationFindFirstOrThrowArgs<ExtArgs>>): Prisma__PortalNotificationClient<$Result.GetResult<Prisma.$PortalNotificationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PortalNotifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PortalNotifications
+     * const portalNotifications = await prisma.portalNotification.findMany()
+     * 
+     * // Get first 10 PortalNotifications
+     * const portalNotifications = await prisma.portalNotification.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const portalNotificationWithIdOnly = await prisma.portalNotification.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PortalNotificationFindManyArgs>(args?: SelectSubset<T, PortalNotificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalNotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PortalNotification.
+     * @param {PortalNotificationCreateArgs} args - Arguments to create a PortalNotification.
+     * @example
+     * // Create one PortalNotification
+     * const PortalNotification = await prisma.portalNotification.create({
+     *   data: {
+     *     // ... data to create a PortalNotification
+     *   }
+     * })
+     * 
+     */
+    create<T extends PortalNotificationCreateArgs>(args: SelectSubset<T, PortalNotificationCreateArgs<ExtArgs>>): Prisma__PortalNotificationClient<$Result.GetResult<Prisma.$PortalNotificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PortalNotifications.
+     * @param {PortalNotificationCreateManyArgs} args - Arguments to create many PortalNotifications.
+     * @example
+     * // Create many PortalNotifications
+     * const portalNotification = await prisma.portalNotification.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PortalNotificationCreateManyArgs>(args?: SelectSubset<T, PortalNotificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a PortalNotification.
+     * @param {PortalNotificationDeleteArgs} args - Arguments to delete one PortalNotification.
+     * @example
+     * // Delete one PortalNotification
+     * const PortalNotification = await prisma.portalNotification.delete({
+     *   where: {
+     *     // ... filter to delete one PortalNotification
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PortalNotificationDeleteArgs>(args: SelectSubset<T, PortalNotificationDeleteArgs<ExtArgs>>): Prisma__PortalNotificationClient<$Result.GetResult<Prisma.$PortalNotificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PortalNotification.
+     * @param {PortalNotificationUpdateArgs} args - Arguments to update one PortalNotification.
+     * @example
+     * // Update one PortalNotification
+     * const portalNotification = await prisma.portalNotification.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PortalNotificationUpdateArgs>(args: SelectSubset<T, PortalNotificationUpdateArgs<ExtArgs>>): Prisma__PortalNotificationClient<$Result.GetResult<Prisma.$PortalNotificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PortalNotifications.
+     * @param {PortalNotificationDeleteManyArgs} args - Arguments to filter PortalNotifications to delete.
+     * @example
+     * // Delete a few PortalNotifications
+     * const { count } = await prisma.portalNotification.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PortalNotificationDeleteManyArgs>(args?: SelectSubset<T, PortalNotificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortalNotifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PortalNotifications
+     * const portalNotification = await prisma.portalNotification.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PortalNotificationUpdateManyArgs>(args: SelectSubset<T, PortalNotificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PortalNotification.
+     * @param {PortalNotificationUpsertArgs} args - Arguments to update or create a PortalNotification.
+     * @example
+     * // Update or create a PortalNotification
+     * const portalNotification = await prisma.portalNotification.upsert({
+     *   create: {
+     *     // ... data to create a PortalNotification
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PortalNotification we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PortalNotificationUpsertArgs>(args: SelectSubset<T, PortalNotificationUpsertArgs<ExtArgs>>): Prisma__PortalNotificationClient<$Result.GetResult<Prisma.$PortalNotificationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PortalNotifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationCountArgs} args - Arguments to filter PortalNotifications to count.
+     * @example
+     * // Count the number of PortalNotifications
+     * const count = await prisma.portalNotification.count({
+     *   where: {
+     *     // ... the filter for the PortalNotifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends PortalNotificationCountArgs>(
+      args?: Subset<T, PortalNotificationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PortalNotificationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PortalNotification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PortalNotificationAggregateArgs>(args: Subset<T, PortalNotificationAggregateArgs>): Prisma.PrismaPromise<GetPortalNotificationAggregateType<T>>
+
+    /**
+     * Group by PortalNotification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PortalNotificationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PortalNotificationGroupByArgs['orderBy'] }
+        : { orderBy?: PortalNotificationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PortalNotificationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPortalNotificationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PortalNotification model
+   */
+  readonly fields: PortalNotificationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PortalNotification.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PortalNotificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    recipients<T extends PortalNotification$recipientsArgs<ExtArgs> = {}>(args?: Subset<T, PortalNotification$recipientsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalNotificationRecipientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    media<T extends PortalNotification$mediaArgs<ExtArgs> = {}>(args?: Subset<T, PortalNotification$mediaArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalNotificationMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PortalNotification model
+   */
+  interface PortalNotificationFieldRefs {
+    readonly id: FieldRef<"PortalNotification", 'String'>
+    readonly title: FieldRef<"PortalNotification", 'String'>
+    readonly body: FieldRef<"PortalNotification", 'String'>
+    readonly contentMode: FieldRef<"PortalNotification", 'String'>
+    readonly bodyHtml: FieldRef<"PortalNotification", 'String'>
+    readonly bannerMediaId: FieldRef<"PortalNotification", 'String'>
+    readonly bannerAltText: FieldRef<"PortalNotification", 'String'>
+    readonly ctaLabel: FieldRef<"PortalNotification", 'String'>
+    readonly ctaUrl: FieldRef<"PortalNotification", 'String'>
+    readonly category: FieldRef<"PortalNotification", 'String'>
+    readonly priority: FieldRef<"PortalNotification", 'String'>
+    readonly targetScope: FieldRef<"PortalNotification", 'String'>
+    readonly targetRefIds: FieldRef<"PortalNotification", 'Json'>
+    readonly requiresAcknowledgement: FieldRef<"PortalNotification", 'Boolean'>
+    readonly publishedAt: FieldRef<"PortalNotification", 'DateTime'>
+    readonly expiresAt: FieldRef<"PortalNotification", 'DateTime'>
+    readonly createdByUserId: FieldRef<"PortalNotification", 'String'>
+    readonly createdByName: FieldRef<"PortalNotification", 'String'>
+    readonly createdAt: FieldRef<"PortalNotification", 'DateTime'>
+    readonly updatedAt: FieldRef<"PortalNotification", 'DateTime'>
+    readonly deletedAt: FieldRef<"PortalNotification", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PortalNotification findUnique
+   */
+  export type PortalNotificationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotification
+     */
+    select?: PortalNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotification
+     */
+    omit?: PortalNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotification to fetch.
+     */
+    where: PortalNotificationWhereUniqueInput
+  }
+
+  /**
+   * PortalNotification findUniqueOrThrow
+   */
+  export type PortalNotificationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotification
+     */
+    select?: PortalNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotification
+     */
+    omit?: PortalNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotification to fetch.
+     */
+    where: PortalNotificationWhereUniqueInput
+  }
+
+  /**
+   * PortalNotification findFirst
+   */
+  export type PortalNotificationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotification
+     */
+    select?: PortalNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotification
+     */
+    omit?: PortalNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotification to fetch.
+     */
+    where?: PortalNotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalNotifications to fetch.
+     */
+    orderBy?: PortalNotificationOrderByWithRelationInput | PortalNotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalNotifications.
+     */
+    cursor?: PortalNotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalNotifications.
+     */
+    distinct?: PortalNotificationScalarFieldEnum | PortalNotificationScalarFieldEnum[]
+  }
+
+  /**
+   * PortalNotification findFirstOrThrow
+   */
+  export type PortalNotificationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotification
+     */
+    select?: PortalNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotification
+     */
+    omit?: PortalNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotification to fetch.
+     */
+    where?: PortalNotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalNotifications to fetch.
+     */
+    orderBy?: PortalNotificationOrderByWithRelationInput | PortalNotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalNotifications.
+     */
+    cursor?: PortalNotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalNotifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalNotifications.
+     */
+    distinct?: PortalNotificationScalarFieldEnum | PortalNotificationScalarFieldEnum[]
+  }
+
+  /**
+   * PortalNotification findMany
+   */
+  export type PortalNotificationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotification
+     */
+    select?: PortalNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotification
+     */
+    omit?: PortalNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotifications to fetch.
+     */
+    where?: PortalNotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalNotifications to fetch.
+     */
+    orderBy?: PortalNotificationOrderByWithRelationInput | PortalNotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PortalNotifications.
+     */
+    cursor?: PortalNotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalNotifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalNotifications.
+     */
+    skip?: number
+    distinct?: PortalNotificationScalarFieldEnum | PortalNotificationScalarFieldEnum[]
+  }
+
+  /**
+   * PortalNotification create
+   */
+  export type PortalNotificationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotification
+     */
+    select?: PortalNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotification
+     */
+    omit?: PortalNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PortalNotification.
+     */
+    data: XOR<PortalNotificationCreateInput, PortalNotificationUncheckedCreateInput>
+  }
+
+  /**
+   * PortalNotification createMany
+   */
+  export type PortalNotificationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PortalNotifications.
+     */
+    data: PortalNotificationCreateManyInput | PortalNotificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PortalNotification update
+   */
+  export type PortalNotificationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotification
+     */
+    select?: PortalNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotification
+     */
+    omit?: PortalNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PortalNotification.
+     */
+    data: XOR<PortalNotificationUpdateInput, PortalNotificationUncheckedUpdateInput>
+    /**
+     * Choose, which PortalNotification to update.
+     */
+    where: PortalNotificationWhereUniqueInput
+  }
+
+  /**
+   * PortalNotification updateMany
+   */
+  export type PortalNotificationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PortalNotifications.
+     */
+    data: XOR<PortalNotificationUpdateManyMutationInput, PortalNotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which PortalNotifications to update
+     */
+    where?: PortalNotificationWhereInput
+    /**
+     * Limit how many PortalNotifications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalNotification upsert
+   */
+  export type PortalNotificationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotification
+     */
+    select?: PortalNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotification
+     */
+    omit?: PortalNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PortalNotification to update in case it exists.
+     */
+    where: PortalNotificationWhereUniqueInput
+    /**
+     * In case the PortalNotification found by the `where` argument doesn't exist, create a new PortalNotification with this data.
+     */
+    create: XOR<PortalNotificationCreateInput, PortalNotificationUncheckedCreateInput>
+    /**
+     * In case the PortalNotification was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PortalNotificationUpdateInput, PortalNotificationUncheckedUpdateInput>
+  }
+
+  /**
+   * PortalNotification delete
+   */
+  export type PortalNotificationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotification
+     */
+    select?: PortalNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotification
+     */
+    omit?: PortalNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationInclude<ExtArgs> | null
+    /**
+     * Filter which PortalNotification to delete.
+     */
+    where: PortalNotificationWhereUniqueInput
+  }
+
+  /**
+   * PortalNotification deleteMany
+   */
+  export type PortalNotificationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalNotifications to delete
+     */
+    where?: PortalNotificationWhereInput
+    /**
+     * Limit how many PortalNotifications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalNotification.recipients
+   */
+  export type PortalNotification$recipientsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationRecipient
+     */
+    select?: PortalNotificationRecipientSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationRecipient
+     */
+    omit?: PortalNotificationRecipientOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationRecipientInclude<ExtArgs> | null
+    where?: PortalNotificationRecipientWhereInput
+    orderBy?: PortalNotificationRecipientOrderByWithRelationInput | PortalNotificationRecipientOrderByWithRelationInput[]
+    cursor?: PortalNotificationRecipientWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PortalNotificationRecipientScalarFieldEnum | PortalNotificationRecipientScalarFieldEnum[]
+  }
+
+  /**
+   * PortalNotification.media
+   */
+  export type PortalNotification$mediaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationMedia
+     */
+    select?: PortalNotificationMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationMedia
+     */
+    omit?: PortalNotificationMediaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationMediaInclude<ExtArgs> | null
+    where?: PortalNotificationMediaWhereInput
+    orderBy?: PortalNotificationMediaOrderByWithRelationInput | PortalNotificationMediaOrderByWithRelationInput[]
+    cursor?: PortalNotificationMediaWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PortalNotificationMediaScalarFieldEnum | PortalNotificationMediaScalarFieldEnum[]
+  }
+
+  /**
+   * PortalNotification without action
+   */
+  export type PortalNotificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotification
+     */
+    select?: PortalNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotification
+     */
+    omit?: PortalNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PortalNotificationMedia
+   */
+
+  export type AggregatePortalNotificationMedia = {
+    _count: PortalNotificationMediaCountAggregateOutputType | null
+    _avg: PortalNotificationMediaAvgAggregateOutputType | null
+    _sum: PortalNotificationMediaSumAggregateOutputType | null
+    _min: PortalNotificationMediaMinAggregateOutputType | null
+    _max: PortalNotificationMediaMaxAggregateOutputType | null
+  }
+
+  export type PortalNotificationMediaAvgAggregateOutputType = {
+    sizeBytes: number | null
+  }
+
+  export type PortalNotificationMediaSumAggregateOutputType = {
+    sizeBytes: number | null
+  }
+
+  export type PortalNotificationMediaMinAggregateOutputType = {
+    id: string | null
+    notificationId: string | null
+    originalFileName: string | null
+    storedPath: string | null
+    mimeType: string | null
+    sizeBytes: number | null
+    fileHashSha256: string | null
+    createdByUserId: string | null
+    createdAt: Date | null
+  }
+
+  export type PortalNotificationMediaMaxAggregateOutputType = {
+    id: string | null
+    notificationId: string | null
+    originalFileName: string | null
+    storedPath: string | null
+    mimeType: string | null
+    sizeBytes: number | null
+    fileHashSha256: string | null
+    createdByUserId: string | null
+    createdAt: Date | null
+  }
+
+  export type PortalNotificationMediaCountAggregateOutputType = {
+    id: number
+    notificationId: number
+    originalFileName: number
+    storedPath: number
+    mimeType: number
+    sizeBytes: number
+    fileHashSha256: number
+    createdByUserId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type PortalNotificationMediaAvgAggregateInputType = {
+    sizeBytes?: true
+  }
+
+  export type PortalNotificationMediaSumAggregateInputType = {
+    sizeBytes?: true
+  }
+
+  export type PortalNotificationMediaMinAggregateInputType = {
+    id?: true
+    notificationId?: true
+    originalFileName?: true
+    storedPath?: true
+    mimeType?: true
+    sizeBytes?: true
+    fileHashSha256?: true
+    createdByUserId?: true
+    createdAt?: true
+  }
+
+  export type PortalNotificationMediaMaxAggregateInputType = {
+    id?: true
+    notificationId?: true
+    originalFileName?: true
+    storedPath?: true
+    mimeType?: true
+    sizeBytes?: true
+    fileHashSha256?: true
+    createdByUserId?: true
+    createdAt?: true
+  }
+
+  export type PortalNotificationMediaCountAggregateInputType = {
+    id?: true
+    notificationId?: true
+    originalFileName?: true
+    storedPath?: true
+    mimeType?: true
+    sizeBytes?: true
+    fileHashSha256?: true
+    createdByUserId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type PortalNotificationMediaAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalNotificationMedia to aggregate.
+     */
+    where?: PortalNotificationMediaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalNotificationMedias to fetch.
+     */
+    orderBy?: PortalNotificationMediaOrderByWithRelationInput | PortalNotificationMediaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PortalNotificationMediaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalNotificationMedias from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalNotificationMedias.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PortalNotificationMedias
+    **/
+    _count?: true | PortalNotificationMediaCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PortalNotificationMediaAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PortalNotificationMediaSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PortalNotificationMediaMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PortalNotificationMediaMaxAggregateInputType
+  }
+
+  export type GetPortalNotificationMediaAggregateType<T extends PortalNotificationMediaAggregateArgs> = {
+        [P in keyof T & keyof AggregatePortalNotificationMedia]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePortalNotificationMedia[P]>
+      : GetScalarType<T[P], AggregatePortalNotificationMedia[P]>
+  }
+
+
+
+
+  export type PortalNotificationMediaGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalNotificationMediaWhereInput
+    orderBy?: PortalNotificationMediaOrderByWithAggregationInput | PortalNotificationMediaOrderByWithAggregationInput[]
+    by: PortalNotificationMediaScalarFieldEnum[] | PortalNotificationMediaScalarFieldEnum
+    having?: PortalNotificationMediaScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PortalNotificationMediaCountAggregateInputType | true
+    _avg?: PortalNotificationMediaAvgAggregateInputType
+    _sum?: PortalNotificationMediaSumAggregateInputType
+    _min?: PortalNotificationMediaMinAggregateInputType
+    _max?: PortalNotificationMediaMaxAggregateInputType
+  }
+
+  export type PortalNotificationMediaGroupByOutputType = {
+    id: string
+    notificationId: string | null
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    createdByUserId: string | null
+    createdAt: Date
+    _count: PortalNotificationMediaCountAggregateOutputType | null
+    _avg: PortalNotificationMediaAvgAggregateOutputType | null
+    _sum: PortalNotificationMediaSumAggregateOutputType | null
+    _min: PortalNotificationMediaMinAggregateOutputType | null
+    _max: PortalNotificationMediaMaxAggregateOutputType | null
+  }
+
+  type GetPortalNotificationMediaGroupByPayload<T extends PortalNotificationMediaGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PortalNotificationMediaGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PortalNotificationMediaGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PortalNotificationMediaGroupByOutputType[P]>
+            : GetScalarType<T[P], PortalNotificationMediaGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PortalNotificationMediaSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    notificationId?: boolean
+    originalFileName?: boolean
+    storedPath?: boolean
+    mimeType?: boolean
+    sizeBytes?: boolean
+    fileHashSha256?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+    notification?: boolean | PortalNotificationMedia$notificationArgs<ExtArgs>
+  }, ExtArgs["result"]["portalNotificationMedia"]>
+
+
+
+  export type PortalNotificationMediaSelectScalar = {
+    id?: boolean
+    notificationId?: boolean
+    originalFileName?: boolean
+    storedPath?: boolean
+    mimeType?: boolean
+    sizeBytes?: boolean
+    fileHashSha256?: boolean
+    createdByUserId?: boolean
+    createdAt?: boolean
+  }
+
+  export type PortalNotificationMediaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "notificationId" | "originalFileName" | "storedPath" | "mimeType" | "sizeBytes" | "fileHashSha256" | "createdByUserId" | "createdAt", ExtArgs["result"]["portalNotificationMedia"]>
+  export type PortalNotificationMediaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    notification?: boolean | PortalNotificationMedia$notificationArgs<ExtArgs>
+  }
+
+  export type $PortalNotificationMediaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PortalNotificationMedia"
+    objects: {
+      notification: Prisma.$PortalNotificationPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      notificationId: string | null
+      originalFileName: string
+      storedPath: string
+      mimeType: string
+      sizeBytes: number
+      fileHashSha256: string
+      createdByUserId: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["portalNotificationMedia"]>
+    composites: {}
+  }
+
+  type PortalNotificationMediaGetPayload<S extends boolean | null | undefined | PortalNotificationMediaDefaultArgs> = $Result.GetResult<Prisma.$PortalNotificationMediaPayload, S>
+
+  type PortalNotificationMediaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PortalNotificationMediaFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PortalNotificationMediaCountAggregateInputType | true
+    }
+
+  export interface PortalNotificationMediaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PortalNotificationMedia'], meta: { name: 'PortalNotificationMedia' } }
+    /**
+     * Find zero or one PortalNotificationMedia that matches the filter.
+     * @param {PortalNotificationMediaFindUniqueArgs} args - Arguments to find a PortalNotificationMedia
+     * @example
+     * // Get one PortalNotificationMedia
+     * const portalNotificationMedia = await prisma.portalNotificationMedia.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PortalNotificationMediaFindUniqueArgs>(args: SelectSubset<T, PortalNotificationMediaFindUniqueArgs<ExtArgs>>): Prisma__PortalNotificationMediaClient<$Result.GetResult<Prisma.$PortalNotificationMediaPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PortalNotificationMedia that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PortalNotificationMediaFindUniqueOrThrowArgs} args - Arguments to find a PortalNotificationMedia
+     * @example
+     * // Get one PortalNotificationMedia
+     * const portalNotificationMedia = await prisma.portalNotificationMedia.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PortalNotificationMediaFindUniqueOrThrowArgs>(args: SelectSubset<T, PortalNotificationMediaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PortalNotificationMediaClient<$Result.GetResult<Prisma.$PortalNotificationMediaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalNotificationMedia that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationMediaFindFirstArgs} args - Arguments to find a PortalNotificationMedia
+     * @example
+     * // Get one PortalNotificationMedia
+     * const portalNotificationMedia = await prisma.portalNotificationMedia.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PortalNotificationMediaFindFirstArgs>(args?: SelectSubset<T, PortalNotificationMediaFindFirstArgs<ExtArgs>>): Prisma__PortalNotificationMediaClient<$Result.GetResult<Prisma.$PortalNotificationMediaPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalNotificationMedia that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationMediaFindFirstOrThrowArgs} args - Arguments to find a PortalNotificationMedia
+     * @example
+     * // Get one PortalNotificationMedia
+     * const portalNotificationMedia = await prisma.portalNotificationMedia.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PortalNotificationMediaFindFirstOrThrowArgs>(args?: SelectSubset<T, PortalNotificationMediaFindFirstOrThrowArgs<ExtArgs>>): Prisma__PortalNotificationMediaClient<$Result.GetResult<Prisma.$PortalNotificationMediaPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PortalNotificationMedias that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationMediaFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PortalNotificationMedias
+     * const portalNotificationMedias = await prisma.portalNotificationMedia.findMany()
+     * 
+     * // Get first 10 PortalNotificationMedias
+     * const portalNotificationMedias = await prisma.portalNotificationMedia.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const portalNotificationMediaWithIdOnly = await prisma.portalNotificationMedia.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PortalNotificationMediaFindManyArgs>(args?: SelectSubset<T, PortalNotificationMediaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalNotificationMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PortalNotificationMedia.
+     * @param {PortalNotificationMediaCreateArgs} args - Arguments to create a PortalNotificationMedia.
+     * @example
+     * // Create one PortalNotificationMedia
+     * const PortalNotificationMedia = await prisma.portalNotificationMedia.create({
+     *   data: {
+     *     // ... data to create a PortalNotificationMedia
+     *   }
+     * })
+     * 
+     */
+    create<T extends PortalNotificationMediaCreateArgs>(args: SelectSubset<T, PortalNotificationMediaCreateArgs<ExtArgs>>): Prisma__PortalNotificationMediaClient<$Result.GetResult<Prisma.$PortalNotificationMediaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PortalNotificationMedias.
+     * @param {PortalNotificationMediaCreateManyArgs} args - Arguments to create many PortalNotificationMedias.
+     * @example
+     * // Create many PortalNotificationMedias
+     * const portalNotificationMedia = await prisma.portalNotificationMedia.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PortalNotificationMediaCreateManyArgs>(args?: SelectSubset<T, PortalNotificationMediaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a PortalNotificationMedia.
+     * @param {PortalNotificationMediaDeleteArgs} args - Arguments to delete one PortalNotificationMedia.
+     * @example
+     * // Delete one PortalNotificationMedia
+     * const PortalNotificationMedia = await prisma.portalNotificationMedia.delete({
+     *   where: {
+     *     // ... filter to delete one PortalNotificationMedia
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PortalNotificationMediaDeleteArgs>(args: SelectSubset<T, PortalNotificationMediaDeleteArgs<ExtArgs>>): Prisma__PortalNotificationMediaClient<$Result.GetResult<Prisma.$PortalNotificationMediaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PortalNotificationMedia.
+     * @param {PortalNotificationMediaUpdateArgs} args - Arguments to update one PortalNotificationMedia.
+     * @example
+     * // Update one PortalNotificationMedia
+     * const portalNotificationMedia = await prisma.portalNotificationMedia.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PortalNotificationMediaUpdateArgs>(args: SelectSubset<T, PortalNotificationMediaUpdateArgs<ExtArgs>>): Prisma__PortalNotificationMediaClient<$Result.GetResult<Prisma.$PortalNotificationMediaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PortalNotificationMedias.
+     * @param {PortalNotificationMediaDeleteManyArgs} args - Arguments to filter PortalNotificationMedias to delete.
+     * @example
+     * // Delete a few PortalNotificationMedias
+     * const { count } = await prisma.portalNotificationMedia.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PortalNotificationMediaDeleteManyArgs>(args?: SelectSubset<T, PortalNotificationMediaDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortalNotificationMedias.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationMediaUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PortalNotificationMedias
+     * const portalNotificationMedia = await prisma.portalNotificationMedia.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PortalNotificationMediaUpdateManyArgs>(args: SelectSubset<T, PortalNotificationMediaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PortalNotificationMedia.
+     * @param {PortalNotificationMediaUpsertArgs} args - Arguments to update or create a PortalNotificationMedia.
+     * @example
+     * // Update or create a PortalNotificationMedia
+     * const portalNotificationMedia = await prisma.portalNotificationMedia.upsert({
+     *   create: {
+     *     // ... data to create a PortalNotificationMedia
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PortalNotificationMedia we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PortalNotificationMediaUpsertArgs>(args: SelectSubset<T, PortalNotificationMediaUpsertArgs<ExtArgs>>): Prisma__PortalNotificationMediaClient<$Result.GetResult<Prisma.$PortalNotificationMediaPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PortalNotificationMedias.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationMediaCountArgs} args - Arguments to filter PortalNotificationMedias to count.
+     * @example
+     * // Count the number of PortalNotificationMedias
+     * const count = await prisma.portalNotificationMedia.count({
+     *   where: {
+     *     // ... the filter for the PortalNotificationMedias we want to count
+     *   }
+     * })
+    **/
+    count<T extends PortalNotificationMediaCountArgs>(
+      args?: Subset<T, PortalNotificationMediaCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PortalNotificationMediaCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PortalNotificationMedia.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationMediaAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PortalNotificationMediaAggregateArgs>(args: Subset<T, PortalNotificationMediaAggregateArgs>): Prisma.PrismaPromise<GetPortalNotificationMediaAggregateType<T>>
+
+    /**
+     * Group by PortalNotificationMedia.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationMediaGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PortalNotificationMediaGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PortalNotificationMediaGroupByArgs['orderBy'] }
+        : { orderBy?: PortalNotificationMediaGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PortalNotificationMediaGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPortalNotificationMediaGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PortalNotificationMedia model
+   */
+  readonly fields: PortalNotificationMediaFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PortalNotificationMedia.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PortalNotificationMediaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    notification<T extends PortalNotificationMedia$notificationArgs<ExtArgs> = {}>(args?: Subset<T, PortalNotificationMedia$notificationArgs<ExtArgs>>): Prisma__PortalNotificationClient<$Result.GetResult<Prisma.$PortalNotificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PortalNotificationMedia model
+   */
+  interface PortalNotificationMediaFieldRefs {
+    readonly id: FieldRef<"PortalNotificationMedia", 'String'>
+    readonly notificationId: FieldRef<"PortalNotificationMedia", 'String'>
+    readonly originalFileName: FieldRef<"PortalNotificationMedia", 'String'>
+    readonly storedPath: FieldRef<"PortalNotificationMedia", 'String'>
+    readonly mimeType: FieldRef<"PortalNotificationMedia", 'String'>
+    readonly sizeBytes: FieldRef<"PortalNotificationMedia", 'Int'>
+    readonly fileHashSha256: FieldRef<"PortalNotificationMedia", 'String'>
+    readonly createdByUserId: FieldRef<"PortalNotificationMedia", 'String'>
+    readonly createdAt: FieldRef<"PortalNotificationMedia", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PortalNotificationMedia findUnique
+   */
+  export type PortalNotificationMediaFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationMedia
+     */
+    select?: PortalNotificationMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationMedia
+     */
+    omit?: PortalNotificationMediaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationMediaInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotificationMedia to fetch.
+     */
+    where: PortalNotificationMediaWhereUniqueInput
+  }
+
+  /**
+   * PortalNotificationMedia findUniqueOrThrow
+   */
+  export type PortalNotificationMediaFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationMedia
+     */
+    select?: PortalNotificationMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationMedia
+     */
+    omit?: PortalNotificationMediaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationMediaInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotificationMedia to fetch.
+     */
+    where: PortalNotificationMediaWhereUniqueInput
+  }
+
+  /**
+   * PortalNotificationMedia findFirst
+   */
+  export type PortalNotificationMediaFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationMedia
+     */
+    select?: PortalNotificationMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationMedia
+     */
+    omit?: PortalNotificationMediaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationMediaInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotificationMedia to fetch.
+     */
+    where?: PortalNotificationMediaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalNotificationMedias to fetch.
+     */
+    orderBy?: PortalNotificationMediaOrderByWithRelationInput | PortalNotificationMediaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalNotificationMedias.
+     */
+    cursor?: PortalNotificationMediaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalNotificationMedias from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalNotificationMedias.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalNotificationMedias.
+     */
+    distinct?: PortalNotificationMediaScalarFieldEnum | PortalNotificationMediaScalarFieldEnum[]
+  }
+
+  /**
+   * PortalNotificationMedia findFirstOrThrow
+   */
+  export type PortalNotificationMediaFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationMedia
+     */
+    select?: PortalNotificationMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationMedia
+     */
+    omit?: PortalNotificationMediaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationMediaInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotificationMedia to fetch.
+     */
+    where?: PortalNotificationMediaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalNotificationMedias to fetch.
+     */
+    orderBy?: PortalNotificationMediaOrderByWithRelationInput | PortalNotificationMediaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalNotificationMedias.
+     */
+    cursor?: PortalNotificationMediaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalNotificationMedias from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalNotificationMedias.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalNotificationMedias.
+     */
+    distinct?: PortalNotificationMediaScalarFieldEnum | PortalNotificationMediaScalarFieldEnum[]
+  }
+
+  /**
+   * PortalNotificationMedia findMany
+   */
+  export type PortalNotificationMediaFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationMedia
+     */
+    select?: PortalNotificationMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationMedia
+     */
+    omit?: PortalNotificationMediaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationMediaInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotificationMedias to fetch.
+     */
+    where?: PortalNotificationMediaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalNotificationMedias to fetch.
+     */
+    orderBy?: PortalNotificationMediaOrderByWithRelationInput | PortalNotificationMediaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PortalNotificationMedias.
+     */
+    cursor?: PortalNotificationMediaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalNotificationMedias from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalNotificationMedias.
+     */
+    skip?: number
+    distinct?: PortalNotificationMediaScalarFieldEnum | PortalNotificationMediaScalarFieldEnum[]
+  }
+
+  /**
+   * PortalNotificationMedia create
+   */
+  export type PortalNotificationMediaCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationMedia
+     */
+    select?: PortalNotificationMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationMedia
+     */
+    omit?: PortalNotificationMediaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationMediaInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PortalNotificationMedia.
+     */
+    data: XOR<PortalNotificationMediaCreateInput, PortalNotificationMediaUncheckedCreateInput>
+  }
+
+  /**
+   * PortalNotificationMedia createMany
+   */
+  export type PortalNotificationMediaCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PortalNotificationMedias.
+     */
+    data: PortalNotificationMediaCreateManyInput | PortalNotificationMediaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PortalNotificationMedia update
+   */
+  export type PortalNotificationMediaUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationMedia
+     */
+    select?: PortalNotificationMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationMedia
+     */
+    omit?: PortalNotificationMediaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationMediaInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PortalNotificationMedia.
+     */
+    data: XOR<PortalNotificationMediaUpdateInput, PortalNotificationMediaUncheckedUpdateInput>
+    /**
+     * Choose, which PortalNotificationMedia to update.
+     */
+    where: PortalNotificationMediaWhereUniqueInput
+  }
+
+  /**
+   * PortalNotificationMedia updateMany
+   */
+  export type PortalNotificationMediaUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PortalNotificationMedias.
+     */
+    data: XOR<PortalNotificationMediaUpdateManyMutationInput, PortalNotificationMediaUncheckedUpdateManyInput>
+    /**
+     * Filter which PortalNotificationMedias to update
+     */
+    where?: PortalNotificationMediaWhereInput
+    /**
+     * Limit how many PortalNotificationMedias to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalNotificationMedia upsert
+   */
+  export type PortalNotificationMediaUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationMedia
+     */
+    select?: PortalNotificationMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationMedia
+     */
+    omit?: PortalNotificationMediaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationMediaInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PortalNotificationMedia to update in case it exists.
+     */
+    where: PortalNotificationMediaWhereUniqueInput
+    /**
+     * In case the PortalNotificationMedia found by the `where` argument doesn't exist, create a new PortalNotificationMedia with this data.
+     */
+    create: XOR<PortalNotificationMediaCreateInput, PortalNotificationMediaUncheckedCreateInput>
+    /**
+     * In case the PortalNotificationMedia was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PortalNotificationMediaUpdateInput, PortalNotificationMediaUncheckedUpdateInput>
+  }
+
+  /**
+   * PortalNotificationMedia delete
+   */
+  export type PortalNotificationMediaDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationMedia
+     */
+    select?: PortalNotificationMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationMedia
+     */
+    omit?: PortalNotificationMediaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationMediaInclude<ExtArgs> | null
+    /**
+     * Filter which PortalNotificationMedia to delete.
+     */
+    where: PortalNotificationMediaWhereUniqueInput
+  }
+
+  /**
+   * PortalNotificationMedia deleteMany
+   */
+  export type PortalNotificationMediaDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalNotificationMedias to delete
+     */
+    where?: PortalNotificationMediaWhereInput
+    /**
+     * Limit how many PortalNotificationMedias to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalNotificationMedia.notification
+   */
+  export type PortalNotificationMedia$notificationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotification
+     */
+    select?: PortalNotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotification
+     */
+    omit?: PortalNotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationInclude<ExtArgs> | null
+    where?: PortalNotificationWhereInput
+  }
+
+  /**
+   * PortalNotificationMedia without action
+   */
+  export type PortalNotificationMediaDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationMedia
+     */
+    select?: PortalNotificationMediaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationMedia
+     */
+    omit?: PortalNotificationMediaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationMediaInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PortalNotificationRecipient
+   */
+
+  export type AggregatePortalNotificationRecipient = {
+    _count: PortalNotificationRecipientCountAggregateOutputType | null
+    _min: PortalNotificationRecipientMinAggregateOutputType | null
+    _max: PortalNotificationRecipientMaxAggregateOutputType | null
+  }
+
+  export type PortalNotificationRecipientMinAggregateOutputType = {
+    id: string | null
+    notificationId: string | null
+    employeeId: string | null
+    deliveredAt: Date | null
+    readAt: Date | null
+    acknowledgedAt: Date | null
+    ackIp: string | null
+    ackUserAgent: string | null
+  }
+
+  export type PortalNotificationRecipientMaxAggregateOutputType = {
+    id: string | null
+    notificationId: string | null
+    employeeId: string | null
+    deliveredAt: Date | null
+    readAt: Date | null
+    acknowledgedAt: Date | null
+    ackIp: string | null
+    ackUserAgent: string | null
+  }
+
+  export type PortalNotificationRecipientCountAggregateOutputType = {
+    id: number
+    notificationId: number
+    employeeId: number
+    deliveredAt: number
+    readAt: number
+    acknowledgedAt: number
+    ackIp: number
+    ackUserAgent: number
+    _all: number
+  }
+
+
+  export type PortalNotificationRecipientMinAggregateInputType = {
+    id?: true
+    notificationId?: true
+    employeeId?: true
+    deliveredAt?: true
+    readAt?: true
+    acknowledgedAt?: true
+    ackIp?: true
+    ackUserAgent?: true
+  }
+
+  export type PortalNotificationRecipientMaxAggregateInputType = {
+    id?: true
+    notificationId?: true
+    employeeId?: true
+    deliveredAt?: true
+    readAt?: true
+    acknowledgedAt?: true
+    ackIp?: true
+    ackUserAgent?: true
+  }
+
+  export type PortalNotificationRecipientCountAggregateInputType = {
+    id?: true
+    notificationId?: true
+    employeeId?: true
+    deliveredAt?: true
+    readAt?: true
+    acknowledgedAt?: true
+    ackIp?: true
+    ackUserAgent?: true
+    _all?: true
+  }
+
+  export type PortalNotificationRecipientAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalNotificationRecipient to aggregate.
+     */
+    where?: PortalNotificationRecipientWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalNotificationRecipients to fetch.
+     */
+    orderBy?: PortalNotificationRecipientOrderByWithRelationInput | PortalNotificationRecipientOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PortalNotificationRecipientWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalNotificationRecipients from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalNotificationRecipients.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PortalNotificationRecipients
+    **/
+    _count?: true | PortalNotificationRecipientCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PortalNotificationRecipientMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PortalNotificationRecipientMaxAggregateInputType
+  }
+
+  export type GetPortalNotificationRecipientAggregateType<T extends PortalNotificationRecipientAggregateArgs> = {
+        [P in keyof T & keyof AggregatePortalNotificationRecipient]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePortalNotificationRecipient[P]>
+      : GetScalarType<T[P], AggregatePortalNotificationRecipient[P]>
+  }
+
+
+
+
+  export type PortalNotificationRecipientGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalNotificationRecipientWhereInput
+    orderBy?: PortalNotificationRecipientOrderByWithAggregationInput | PortalNotificationRecipientOrderByWithAggregationInput[]
+    by: PortalNotificationRecipientScalarFieldEnum[] | PortalNotificationRecipientScalarFieldEnum
+    having?: PortalNotificationRecipientScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PortalNotificationRecipientCountAggregateInputType | true
+    _min?: PortalNotificationRecipientMinAggregateInputType
+    _max?: PortalNotificationRecipientMaxAggregateInputType
+  }
+
+  export type PortalNotificationRecipientGroupByOutputType = {
+    id: string
+    notificationId: string
+    employeeId: string
+    deliveredAt: Date
+    readAt: Date | null
+    acknowledgedAt: Date | null
+    ackIp: string | null
+    ackUserAgent: string | null
+    _count: PortalNotificationRecipientCountAggregateOutputType | null
+    _min: PortalNotificationRecipientMinAggregateOutputType | null
+    _max: PortalNotificationRecipientMaxAggregateOutputType | null
+  }
+
+  type GetPortalNotificationRecipientGroupByPayload<T extends PortalNotificationRecipientGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PortalNotificationRecipientGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PortalNotificationRecipientGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PortalNotificationRecipientGroupByOutputType[P]>
+            : GetScalarType<T[P], PortalNotificationRecipientGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PortalNotificationRecipientSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    notificationId?: boolean
+    employeeId?: boolean
+    deliveredAt?: boolean
+    readAt?: boolean
+    acknowledgedAt?: boolean
+    ackIp?: boolean
+    ackUserAgent?: boolean
+    notification?: boolean | PortalNotificationDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["portalNotificationRecipient"]>
+
+
+
+  export type PortalNotificationRecipientSelectScalar = {
+    id?: boolean
+    notificationId?: boolean
+    employeeId?: boolean
+    deliveredAt?: boolean
+    readAt?: boolean
+    acknowledgedAt?: boolean
+    ackIp?: boolean
+    ackUserAgent?: boolean
+  }
+
+  export type PortalNotificationRecipientOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "notificationId" | "employeeId" | "deliveredAt" | "readAt" | "acknowledgedAt" | "ackIp" | "ackUserAgent", ExtArgs["result"]["portalNotificationRecipient"]>
+  export type PortalNotificationRecipientInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    notification?: boolean | PortalNotificationDefaultArgs<ExtArgs>
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $PortalNotificationRecipientPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PortalNotificationRecipient"
+    objects: {
+      notification: Prisma.$PortalNotificationPayload<ExtArgs>
+      employee: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      notificationId: string
+      employeeId: string
+      deliveredAt: Date
+      readAt: Date | null
+      acknowledgedAt: Date | null
+      ackIp: string | null
+      ackUserAgent: string | null
+    }, ExtArgs["result"]["portalNotificationRecipient"]>
+    composites: {}
+  }
+
+  type PortalNotificationRecipientGetPayload<S extends boolean | null | undefined | PortalNotificationRecipientDefaultArgs> = $Result.GetResult<Prisma.$PortalNotificationRecipientPayload, S>
+
+  type PortalNotificationRecipientCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PortalNotificationRecipientFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PortalNotificationRecipientCountAggregateInputType | true
+    }
+
+  export interface PortalNotificationRecipientDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PortalNotificationRecipient'], meta: { name: 'PortalNotificationRecipient' } }
+    /**
+     * Find zero or one PortalNotificationRecipient that matches the filter.
+     * @param {PortalNotificationRecipientFindUniqueArgs} args - Arguments to find a PortalNotificationRecipient
+     * @example
+     * // Get one PortalNotificationRecipient
+     * const portalNotificationRecipient = await prisma.portalNotificationRecipient.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PortalNotificationRecipientFindUniqueArgs>(args: SelectSubset<T, PortalNotificationRecipientFindUniqueArgs<ExtArgs>>): Prisma__PortalNotificationRecipientClient<$Result.GetResult<Prisma.$PortalNotificationRecipientPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PortalNotificationRecipient that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PortalNotificationRecipientFindUniqueOrThrowArgs} args - Arguments to find a PortalNotificationRecipient
+     * @example
+     * // Get one PortalNotificationRecipient
+     * const portalNotificationRecipient = await prisma.portalNotificationRecipient.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PortalNotificationRecipientFindUniqueOrThrowArgs>(args: SelectSubset<T, PortalNotificationRecipientFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PortalNotificationRecipientClient<$Result.GetResult<Prisma.$PortalNotificationRecipientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalNotificationRecipient that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationRecipientFindFirstArgs} args - Arguments to find a PortalNotificationRecipient
+     * @example
+     * // Get one PortalNotificationRecipient
+     * const portalNotificationRecipient = await prisma.portalNotificationRecipient.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PortalNotificationRecipientFindFirstArgs>(args?: SelectSubset<T, PortalNotificationRecipientFindFirstArgs<ExtArgs>>): Prisma__PortalNotificationRecipientClient<$Result.GetResult<Prisma.$PortalNotificationRecipientPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalNotificationRecipient that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationRecipientFindFirstOrThrowArgs} args - Arguments to find a PortalNotificationRecipient
+     * @example
+     * // Get one PortalNotificationRecipient
+     * const portalNotificationRecipient = await prisma.portalNotificationRecipient.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PortalNotificationRecipientFindFirstOrThrowArgs>(args?: SelectSubset<T, PortalNotificationRecipientFindFirstOrThrowArgs<ExtArgs>>): Prisma__PortalNotificationRecipientClient<$Result.GetResult<Prisma.$PortalNotificationRecipientPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PortalNotificationRecipients that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationRecipientFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PortalNotificationRecipients
+     * const portalNotificationRecipients = await prisma.portalNotificationRecipient.findMany()
+     * 
+     * // Get first 10 PortalNotificationRecipients
+     * const portalNotificationRecipients = await prisma.portalNotificationRecipient.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const portalNotificationRecipientWithIdOnly = await prisma.portalNotificationRecipient.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PortalNotificationRecipientFindManyArgs>(args?: SelectSubset<T, PortalNotificationRecipientFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalNotificationRecipientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PortalNotificationRecipient.
+     * @param {PortalNotificationRecipientCreateArgs} args - Arguments to create a PortalNotificationRecipient.
+     * @example
+     * // Create one PortalNotificationRecipient
+     * const PortalNotificationRecipient = await prisma.portalNotificationRecipient.create({
+     *   data: {
+     *     // ... data to create a PortalNotificationRecipient
+     *   }
+     * })
+     * 
+     */
+    create<T extends PortalNotificationRecipientCreateArgs>(args: SelectSubset<T, PortalNotificationRecipientCreateArgs<ExtArgs>>): Prisma__PortalNotificationRecipientClient<$Result.GetResult<Prisma.$PortalNotificationRecipientPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PortalNotificationRecipients.
+     * @param {PortalNotificationRecipientCreateManyArgs} args - Arguments to create many PortalNotificationRecipients.
+     * @example
+     * // Create many PortalNotificationRecipients
+     * const portalNotificationRecipient = await prisma.portalNotificationRecipient.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PortalNotificationRecipientCreateManyArgs>(args?: SelectSubset<T, PortalNotificationRecipientCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a PortalNotificationRecipient.
+     * @param {PortalNotificationRecipientDeleteArgs} args - Arguments to delete one PortalNotificationRecipient.
+     * @example
+     * // Delete one PortalNotificationRecipient
+     * const PortalNotificationRecipient = await prisma.portalNotificationRecipient.delete({
+     *   where: {
+     *     // ... filter to delete one PortalNotificationRecipient
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PortalNotificationRecipientDeleteArgs>(args: SelectSubset<T, PortalNotificationRecipientDeleteArgs<ExtArgs>>): Prisma__PortalNotificationRecipientClient<$Result.GetResult<Prisma.$PortalNotificationRecipientPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PortalNotificationRecipient.
+     * @param {PortalNotificationRecipientUpdateArgs} args - Arguments to update one PortalNotificationRecipient.
+     * @example
+     * // Update one PortalNotificationRecipient
+     * const portalNotificationRecipient = await prisma.portalNotificationRecipient.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PortalNotificationRecipientUpdateArgs>(args: SelectSubset<T, PortalNotificationRecipientUpdateArgs<ExtArgs>>): Prisma__PortalNotificationRecipientClient<$Result.GetResult<Prisma.$PortalNotificationRecipientPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PortalNotificationRecipients.
+     * @param {PortalNotificationRecipientDeleteManyArgs} args - Arguments to filter PortalNotificationRecipients to delete.
+     * @example
+     * // Delete a few PortalNotificationRecipients
+     * const { count } = await prisma.portalNotificationRecipient.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PortalNotificationRecipientDeleteManyArgs>(args?: SelectSubset<T, PortalNotificationRecipientDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortalNotificationRecipients.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationRecipientUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PortalNotificationRecipients
+     * const portalNotificationRecipient = await prisma.portalNotificationRecipient.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PortalNotificationRecipientUpdateManyArgs>(args: SelectSubset<T, PortalNotificationRecipientUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PortalNotificationRecipient.
+     * @param {PortalNotificationRecipientUpsertArgs} args - Arguments to update or create a PortalNotificationRecipient.
+     * @example
+     * // Update or create a PortalNotificationRecipient
+     * const portalNotificationRecipient = await prisma.portalNotificationRecipient.upsert({
+     *   create: {
+     *     // ... data to create a PortalNotificationRecipient
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PortalNotificationRecipient we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PortalNotificationRecipientUpsertArgs>(args: SelectSubset<T, PortalNotificationRecipientUpsertArgs<ExtArgs>>): Prisma__PortalNotificationRecipientClient<$Result.GetResult<Prisma.$PortalNotificationRecipientPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PortalNotificationRecipients.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationRecipientCountArgs} args - Arguments to filter PortalNotificationRecipients to count.
+     * @example
+     * // Count the number of PortalNotificationRecipients
+     * const count = await prisma.portalNotificationRecipient.count({
+     *   where: {
+     *     // ... the filter for the PortalNotificationRecipients we want to count
+     *   }
+     * })
+    **/
+    count<T extends PortalNotificationRecipientCountArgs>(
+      args?: Subset<T, PortalNotificationRecipientCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PortalNotificationRecipientCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PortalNotificationRecipient.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationRecipientAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PortalNotificationRecipientAggregateArgs>(args: Subset<T, PortalNotificationRecipientAggregateArgs>): Prisma.PrismaPromise<GetPortalNotificationRecipientAggregateType<T>>
+
+    /**
+     * Group by PortalNotificationRecipient.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalNotificationRecipientGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PortalNotificationRecipientGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PortalNotificationRecipientGroupByArgs['orderBy'] }
+        : { orderBy?: PortalNotificationRecipientGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PortalNotificationRecipientGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPortalNotificationRecipientGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PortalNotificationRecipient model
+   */
+  readonly fields: PortalNotificationRecipientFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PortalNotificationRecipient.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PortalNotificationRecipientClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    notification<T extends PortalNotificationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PortalNotificationDefaultArgs<ExtArgs>>): Prisma__PortalNotificationClient<$Result.GetResult<Prisma.$PortalNotificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PortalNotificationRecipient model
+   */
+  interface PortalNotificationRecipientFieldRefs {
+    readonly id: FieldRef<"PortalNotificationRecipient", 'String'>
+    readonly notificationId: FieldRef<"PortalNotificationRecipient", 'String'>
+    readonly employeeId: FieldRef<"PortalNotificationRecipient", 'String'>
+    readonly deliveredAt: FieldRef<"PortalNotificationRecipient", 'DateTime'>
+    readonly readAt: FieldRef<"PortalNotificationRecipient", 'DateTime'>
+    readonly acknowledgedAt: FieldRef<"PortalNotificationRecipient", 'DateTime'>
+    readonly ackIp: FieldRef<"PortalNotificationRecipient", 'String'>
+    readonly ackUserAgent: FieldRef<"PortalNotificationRecipient", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PortalNotificationRecipient findUnique
+   */
+  export type PortalNotificationRecipientFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationRecipient
+     */
+    select?: PortalNotificationRecipientSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationRecipient
+     */
+    omit?: PortalNotificationRecipientOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationRecipientInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotificationRecipient to fetch.
+     */
+    where: PortalNotificationRecipientWhereUniqueInput
+  }
+
+  /**
+   * PortalNotificationRecipient findUniqueOrThrow
+   */
+  export type PortalNotificationRecipientFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationRecipient
+     */
+    select?: PortalNotificationRecipientSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationRecipient
+     */
+    omit?: PortalNotificationRecipientOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationRecipientInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotificationRecipient to fetch.
+     */
+    where: PortalNotificationRecipientWhereUniqueInput
+  }
+
+  /**
+   * PortalNotificationRecipient findFirst
+   */
+  export type PortalNotificationRecipientFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationRecipient
+     */
+    select?: PortalNotificationRecipientSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationRecipient
+     */
+    omit?: PortalNotificationRecipientOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationRecipientInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotificationRecipient to fetch.
+     */
+    where?: PortalNotificationRecipientWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalNotificationRecipients to fetch.
+     */
+    orderBy?: PortalNotificationRecipientOrderByWithRelationInput | PortalNotificationRecipientOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalNotificationRecipients.
+     */
+    cursor?: PortalNotificationRecipientWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalNotificationRecipients from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalNotificationRecipients.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalNotificationRecipients.
+     */
+    distinct?: PortalNotificationRecipientScalarFieldEnum | PortalNotificationRecipientScalarFieldEnum[]
+  }
+
+  /**
+   * PortalNotificationRecipient findFirstOrThrow
+   */
+  export type PortalNotificationRecipientFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationRecipient
+     */
+    select?: PortalNotificationRecipientSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationRecipient
+     */
+    omit?: PortalNotificationRecipientOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationRecipientInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotificationRecipient to fetch.
+     */
+    where?: PortalNotificationRecipientWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalNotificationRecipients to fetch.
+     */
+    orderBy?: PortalNotificationRecipientOrderByWithRelationInput | PortalNotificationRecipientOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalNotificationRecipients.
+     */
+    cursor?: PortalNotificationRecipientWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalNotificationRecipients from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalNotificationRecipients.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalNotificationRecipients.
+     */
+    distinct?: PortalNotificationRecipientScalarFieldEnum | PortalNotificationRecipientScalarFieldEnum[]
+  }
+
+  /**
+   * PortalNotificationRecipient findMany
+   */
+  export type PortalNotificationRecipientFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationRecipient
+     */
+    select?: PortalNotificationRecipientSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationRecipient
+     */
+    omit?: PortalNotificationRecipientOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationRecipientInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalNotificationRecipients to fetch.
+     */
+    where?: PortalNotificationRecipientWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalNotificationRecipients to fetch.
+     */
+    orderBy?: PortalNotificationRecipientOrderByWithRelationInput | PortalNotificationRecipientOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PortalNotificationRecipients.
+     */
+    cursor?: PortalNotificationRecipientWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalNotificationRecipients from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalNotificationRecipients.
+     */
+    skip?: number
+    distinct?: PortalNotificationRecipientScalarFieldEnum | PortalNotificationRecipientScalarFieldEnum[]
+  }
+
+  /**
+   * PortalNotificationRecipient create
+   */
+  export type PortalNotificationRecipientCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationRecipient
+     */
+    select?: PortalNotificationRecipientSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationRecipient
+     */
+    omit?: PortalNotificationRecipientOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationRecipientInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PortalNotificationRecipient.
+     */
+    data: XOR<PortalNotificationRecipientCreateInput, PortalNotificationRecipientUncheckedCreateInput>
+  }
+
+  /**
+   * PortalNotificationRecipient createMany
+   */
+  export type PortalNotificationRecipientCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PortalNotificationRecipients.
+     */
+    data: PortalNotificationRecipientCreateManyInput | PortalNotificationRecipientCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PortalNotificationRecipient update
+   */
+  export type PortalNotificationRecipientUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationRecipient
+     */
+    select?: PortalNotificationRecipientSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationRecipient
+     */
+    omit?: PortalNotificationRecipientOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationRecipientInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PortalNotificationRecipient.
+     */
+    data: XOR<PortalNotificationRecipientUpdateInput, PortalNotificationRecipientUncheckedUpdateInput>
+    /**
+     * Choose, which PortalNotificationRecipient to update.
+     */
+    where: PortalNotificationRecipientWhereUniqueInput
+  }
+
+  /**
+   * PortalNotificationRecipient updateMany
+   */
+  export type PortalNotificationRecipientUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PortalNotificationRecipients.
+     */
+    data: XOR<PortalNotificationRecipientUpdateManyMutationInput, PortalNotificationRecipientUncheckedUpdateManyInput>
+    /**
+     * Filter which PortalNotificationRecipients to update
+     */
+    where?: PortalNotificationRecipientWhereInput
+    /**
+     * Limit how many PortalNotificationRecipients to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalNotificationRecipient upsert
+   */
+  export type PortalNotificationRecipientUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationRecipient
+     */
+    select?: PortalNotificationRecipientSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationRecipient
+     */
+    omit?: PortalNotificationRecipientOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationRecipientInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PortalNotificationRecipient to update in case it exists.
+     */
+    where: PortalNotificationRecipientWhereUniqueInput
+    /**
+     * In case the PortalNotificationRecipient found by the `where` argument doesn't exist, create a new PortalNotificationRecipient with this data.
+     */
+    create: XOR<PortalNotificationRecipientCreateInput, PortalNotificationRecipientUncheckedCreateInput>
+    /**
+     * In case the PortalNotificationRecipient was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PortalNotificationRecipientUpdateInput, PortalNotificationRecipientUncheckedUpdateInput>
+  }
+
+  /**
+   * PortalNotificationRecipient delete
+   */
+  export type PortalNotificationRecipientDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationRecipient
+     */
+    select?: PortalNotificationRecipientSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationRecipient
+     */
+    omit?: PortalNotificationRecipientOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationRecipientInclude<ExtArgs> | null
+    /**
+     * Filter which PortalNotificationRecipient to delete.
+     */
+    where: PortalNotificationRecipientWhereUniqueInput
+  }
+
+  /**
+   * PortalNotificationRecipient deleteMany
+   */
+  export type PortalNotificationRecipientDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalNotificationRecipients to delete
+     */
+    where?: PortalNotificationRecipientWhereInput
+    /**
+     * Limit how many PortalNotificationRecipients to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalNotificationRecipient without action
+   */
+  export type PortalNotificationRecipientDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalNotificationRecipient
+     */
+    select?: PortalNotificationRecipientSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalNotificationRecipient
+     */
+    omit?: PortalNotificationRecipientOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalNotificationRecipientInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PortalDocumentSubmission
+   */
+
+  export type AggregatePortalDocumentSubmission = {
+    _count: PortalDocumentSubmissionCountAggregateOutputType | null
+    _min: PortalDocumentSubmissionMinAggregateOutputType | null
+    _max: PortalDocumentSubmissionMaxAggregateOutputType | null
+  }
+
+  export type PortalDocumentSubmissionMinAggregateOutputType = {
+    id: string | null
+    trackingCode: string | null
+    employeeId: string | null
+    documentType: string | null
+    title: string | null
+    notes: string | null
+    status: string | null
+    submissionHashSha256: string | null
+    submittedAt: Date | null
+    submitterIp: string | null
+    submitterUserAgent: string | null
+    reviewedAt: Date | null
+    reviewedByUserId: string | null
+    reviewedByName: string | null
+    reviewNotes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PortalDocumentSubmissionMaxAggregateOutputType = {
+    id: string | null
+    trackingCode: string | null
+    employeeId: string | null
+    documentType: string | null
+    title: string | null
+    notes: string | null
+    status: string | null
+    submissionHashSha256: string | null
+    submittedAt: Date | null
+    submitterIp: string | null
+    submitterUserAgent: string | null
+    reviewedAt: Date | null
+    reviewedByUserId: string | null
+    reviewedByName: string | null
+    reviewNotes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PortalDocumentSubmissionCountAggregateOutputType = {
+    id: number
+    trackingCode: number
+    employeeId: number
+    documentType: number
+    title: number
+    notes: number
+    metadataJson: number
+    status: number
+    submissionHashSha256: number
+    submittedAt: number
+    submitterIp: number
+    submitterUserAgent: number
+    reviewedAt: number
+    reviewedByUserId: number
+    reviewedByName: number
+    reviewNotes: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PortalDocumentSubmissionMinAggregateInputType = {
+    id?: true
+    trackingCode?: true
+    employeeId?: true
+    documentType?: true
+    title?: true
+    notes?: true
+    status?: true
+    submissionHashSha256?: true
+    submittedAt?: true
+    submitterIp?: true
+    submitterUserAgent?: true
+    reviewedAt?: true
+    reviewedByUserId?: true
+    reviewedByName?: true
+    reviewNotes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PortalDocumentSubmissionMaxAggregateInputType = {
+    id?: true
+    trackingCode?: true
+    employeeId?: true
+    documentType?: true
+    title?: true
+    notes?: true
+    status?: true
+    submissionHashSha256?: true
+    submittedAt?: true
+    submitterIp?: true
+    submitterUserAgent?: true
+    reviewedAt?: true
+    reviewedByUserId?: true
+    reviewedByName?: true
+    reviewNotes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PortalDocumentSubmissionCountAggregateInputType = {
+    id?: true
+    trackingCode?: true
+    employeeId?: true
+    documentType?: true
+    title?: true
+    notes?: true
+    metadataJson?: true
+    status?: true
+    submissionHashSha256?: true
+    submittedAt?: true
+    submitterIp?: true
+    submitterUserAgent?: true
+    reviewedAt?: true
+    reviewedByUserId?: true
+    reviewedByName?: true
+    reviewNotes?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PortalDocumentSubmissionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalDocumentSubmission to aggregate.
+     */
+    where?: PortalDocumentSubmissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalDocumentSubmissions to fetch.
+     */
+    orderBy?: PortalDocumentSubmissionOrderByWithRelationInput | PortalDocumentSubmissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PortalDocumentSubmissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalDocumentSubmissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalDocumentSubmissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PortalDocumentSubmissions
+    **/
+    _count?: true | PortalDocumentSubmissionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PortalDocumentSubmissionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PortalDocumentSubmissionMaxAggregateInputType
+  }
+
+  export type GetPortalDocumentSubmissionAggregateType<T extends PortalDocumentSubmissionAggregateArgs> = {
+        [P in keyof T & keyof AggregatePortalDocumentSubmission]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePortalDocumentSubmission[P]>
+      : GetScalarType<T[P], AggregatePortalDocumentSubmission[P]>
+  }
+
+
+
+
+  export type PortalDocumentSubmissionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalDocumentSubmissionWhereInput
+    orderBy?: PortalDocumentSubmissionOrderByWithAggregationInput | PortalDocumentSubmissionOrderByWithAggregationInput[]
+    by: PortalDocumentSubmissionScalarFieldEnum[] | PortalDocumentSubmissionScalarFieldEnum
+    having?: PortalDocumentSubmissionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PortalDocumentSubmissionCountAggregateInputType | true
+    _min?: PortalDocumentSubmissionMinAggregateInputType
+    _max?: PortalDocumentSubmissionMaxAggregateInputType
+  }
+
+  export type PortalDocumentSubmissionGroupByOutputType = {
+    id: string
+    trackingCode: string
+    employeeId: string
+    documentType: string
+    title: string
+    notes: string | null
+    metadataJson: JsonValue | null
+    status: string
+    submissionHashSha256: string
+    submittedAt: Date
+    submitterIp: string | null
+    submitterUserAgent: string | null
+    reviewedAt: Date | null
+    reviewedByUserId: string | null
+    reviewedByName: string | null
+    reviewNotes: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PortalDocumentSubmissionCountAggregateOutputType | null
+    _min: PortalDocumentSubmissionMinAggregateOutputType | null
+    _max: PortalDocumentSubmissionMaxAggregateOutputType | null
+  }
+
+  type GetPortalDocumentSubmissionGroupByPayload<T extends PortalDocumentSubmissionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PortalDocumentSubmissionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PortalDocumentSubmissionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PortalDocumentSubmissionGroupByOutputType[P]>
+            : GetScalarType<T[P], PortalDocumentSubmissionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PortalDocumentSubmissionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    trackingCode?: boolean
+    employeeId?: boolean
+    documentType?: boolean
+    title?: boolean
+    notes?: boolean
+    metadataJson?: boolean
+    status?: boolean
+    submissionHashSha256?: boolean
+    submittedAt?: boolean
+    submitterIp?: boolean
+    submitterUserAgent?: boolean
+    reviewedAt?: boolean
+    reviewedByUserId?: boolean
+    reviewedByName?: boolean
+    reviewNotes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+    files?: boolean | PortalDocumentSubmission$filesArgs<ExtArgs>
+    events?: boolean | PortalDocumentSubmission$eventsArgs<ExtArgs>
+    _count?: boolean | PortalDocumentSubmissionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["portalDocumentSubmission"]>
+
+
+
+  export type PortalDocumentSubmissionSelectScalar = {
+    id?: boolean
+    trackingCode?: boolean
+    employeeId?: boolean
+    documentType?: boolean
+    title?: boolean
+    notes?: boolean
+    metadataJson?: boolean
+    status?: boolean
+    submissionHashSha256?: boolean
+    submittedAt?: boolean
+    submitterIp?: boolean
+    submitterUserAgent?: boolean
+    reviewedAt?: boolean
+    reviewedByUserId?: boolean
+    reviewedByName?: boolean
+    reviewNotes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PortalDocumentSubmissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "trackingCode" | "employeeId" | "documentType" | "title" | "notes" | "metadataJson" | "status" | "submissionHashSha256" | "submittedAt" | "submitterIp" | "submitterUserAgent" | "reviewedAt" | "reviewedByUserId" | "reviewedByName" | "reviewNotes" | "createdAt" | "updatedAt", ExtArgs["result"]["portalDocumentSubmission"]>
+  export type PortalDocumentSubmissionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+    files?: boolean | PortalDocumentSubmission$filesArgs<ExtArgs>
+    events?: boolean | PortalDocumentSubmission$eventsArgs<ExtArgs>
+    _count?: boolean | PortalDocumentSubmissionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $PortalDocumentSubmissionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PortalDocumentSubmission"
+    objects: {
+      employee: Prisma.$EmployeePayload<ExtArgs>
+      files: Prisma.$PortalDocumentFilePayload<ExtArgs>[]
+      events: Prisma.$PortalDocumentEventPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      trackingCode: string
+      employeeId: string
+      documentType: string
+      title: string
+      notes: string | null
+      metadataJson: Prisma.JsonValue | null
+      status: string
+      submissionHashSha256: string
+      submittedAt: Date
+      submitterIp: string | null
+      submitterUserAgent: string | null
+      reviewedAt: Date | null
+      reviewedByUserId: string | null
+      reviewedByName: string | null
+      reviewNotes: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["portalDocumentSubmission"]>
+    composites: {}
+  }
+
+  type PortalDocumentSubmissionGetPayload<S extends boolean | null | undefined | PortalDocumentSubmissionDefaultArgs> = $Result.GetResult<Prisma.$PortalDocumentSubmissionPayload, S>
+
+  type PortalDocumentSubmissionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PortalDocumentSubmissionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PortalDocumentSubmissionCountAggregateInputType | true
+    }
+
+  export interface PortalDocumentSubmissionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PortalDocumentSubmission'], meta: { name: 'PortalDocumentSubmission' } }
+    /**
+     * Find zero or one PortalDocumentSubmission that matches the filter.
+     * @param {PortalDocumentSubmissionFindUniqueArgs} args - Arguments to find a PortalDocumentSubmission
+     * @example
+     * // Get one PortalDocumentSubmission
+     * const portalDocumentSubmission = await prisma.portalDocumentSubmission.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PortalDocumentSubmissionFindUniqueArgs>(args: SelectSubset<T, PortalDocumentSubmissionFindUniqueArgs<ExtArgs>>): Prisma__PortalDocumentSubmissionClient<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PortalDocumentSubmission that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PortalDocumentSubmissionFindUniqueOrThrowArgs} args - Arguments to find a PortalDocumentSubmission
+     * @example
+     * // Get one PortalDocumentSubmission
+     * const portalDocumentSubmission = await prisma.portalDocumentSubmission.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PortalDocumentSubmissionFindUniqueOrThrowArgs>(args: SelectSubset<T, PortalDocumentSubmissionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PortalDocumentSubmissionClient<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalDocumentSubmission that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentSubmissionFindFirstArgs} args - Arguments to find a PortalDocumentSubmission
+     * @example
+     * // Get one PortalDocumentSubmission
+     * const portalDocumentSubmission = await prisma.portalDocumentSubmission.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PortalDocumentSubmissionFindFirstArgs>(args?: SelectSubset<T, PortalDocumentSubmissionFindFirstArgs<ExtArgs>>): Prisma__PortalDocumentSubmissionClient<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalDocumentSubmission that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentSubmissionFindFirstOrThrowArgs} args - Arguments to find a PortalDocumentSubmission
+     * @example
+     * // Get one PortalDocumentSubmission
+     * const portalDocumentSubmission = await prisma.portalDocumentSubmission.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PortalDocumentSubmissionFindFirstOrThrowArgs>(args?: SelectSubset<T, PortalDocumentSubmissionFindFirstOrThrowArgs<ExtArgs>>): Prisma__PortalDocumentSubmissionClient<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PortalDocumentSubmissions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentSubmissionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PortalDocumentSubmissions
+     * const portalDocumentSubmissions = await prisma.portalDocumentSubmission.findMany()
+     * 
+     * // Get first 10 PortalDocumentSubmissions
+     * const portalDocumentSubmissions = await prisma.portalDocumentSubmission.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const portalDocumentSubmissionWithIdOnly = await prisma.portalDocumentSubmission.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PortalDocumentSubmissionFindManyArgs>(args?: SelectSubset<T, PortalDocumentSubmissionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PortalDocumentSubmission.
+     * @param {PortalDocumentSubmissionCreateArgs} args - Arguments to create a PortalDocumentSubmission.
+     * @example
+     * // Create one PortalDocumentSubmission
+     * const PortalDocumentSubmission = await prisma.portalDocumentSubmission.create({
+     *   data: {
+     *     // ... data to create a PortalDocumentSubmission
+     *   }
+     * })
+     * 
+     */
+    create<T extends PortalDocumentSubmissionCreateArgs>(args: SelectSubset<T, PortalDocumentSubmissionCreateArgs<ExtArgs>>): Prisma__PortalDocumentSubmissionClient<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PortalDocumentSubmissions.
+     * @param {PortalDocumentSubmissionCreateManyArgs} args - Arguments to create many PortalDocumentSubmissions.
+     * @example
+     * // Create many PortalDocumentSubmissions
+     * const portalDocumentSubmission = await prisma.portalDocumentSubmission.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PortalDocumentSubmissionCreateManyArgs>(args?: SelectSubset<T, PortalDocumentSubmissionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a PortalDocumentSubmission.
+     * @param {PortalDocumentSubmissionDeleteArgs} args - Arguments to delete one PortalDocumentSubmission.
+     * @example
+     * // Delete one PortalDocumentSubmission
+     * const PortalDocumentSubmission = await prisma.portalDocumentSubmission.delete({
+     *   where: {
+     *     // ... filter to delete one PortalDocumentSubmission
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PortalDocumentSubmissionDeleteArgs>(args: SelectSubset<T, PortalDocumentSubmissionDeleteArgs<ExtArgs>>): Prisma__PortalDocumentSubmissionClient<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PortalDocumentSubmission.
+     * @param {PortalDocumentSubmissionUpdateArgs} args - Arguments to update one PortalDocumentSubmission.
+     * @example
+     * // Update one PortalDocumentSubmission
+     * const portalDocumentSubmission = await prisma.portalDocumentSubmission.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PortalDocumentSubmissionUpdateArgs>(args: SelectSubset<T, PortalDocumentSubmissionUpdateArgs<ExtArgs>>): Prisma__PortalDocumentSubmissionClient<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PortalDocumentSubmissions.
+     * @param {PortalDocumentSubmissionDeleteManyArgs} args - Arguments to filter PortalDocumentSubmissions to delete.
+     * @example
+     * // Delete a few PortalDocumentSubmissions
+     * const { count } = await prisma.portalDocumentSubmission.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PortalDocumentSubmissionDeleteManyArgs>(args?: SelectSubset<T, PortalDocumentSubmissionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortalDocumentSubmissions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentSubmissionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PortalDocumentSubmissions
+     * const portalDocumentSubmission = await prisma.portalDocumentSubmission.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PortalDocumentSubmissionUpdateManyArgs>(args: SelectSubset<T, PortalDocumentSubmissionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PortalDocumentSubmission.
+     * @param {PortalDocumentSubmissionUpsertArgs} args - Arguments to update or create a PortalDocumentSubmission.
+     * @example
+     * // Update or create a PortalDocumentSubmission
+     * const portalDocumentSubmission = await prisma.portalDocumentSubmission.upsert({
+     *   create: {
+     *     // ... data to create a PortalDocumentSubmission
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PortalDocumentSubmission we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PortalDocumentSubmissionUpsertArgs>(args: SelectSubset<T, PortalDocumentSubmissionUpsertArgs<ExtArgs>>): Prisma__PortalDocumentSubmissionClient<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PortalDocumentSubmissions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentSubmissionCountArgs} args - Arguments to filter PortalDocumentSubmissions to count.
+     * @example
+     * // Count the number of PortalDocumentSubmissions
+     * const count = await prisma.portalDocumentSubmission.count({
+     *   where: {
+     *     // ... the filter for the PortalDocumentSubmissions we want to count
+     *   }
+     * })
+    **/
+    count<T extends PortalDocumentSubmissionCountArgs>(
+      args?: Subset<T, PortalDocumentSubmissionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PortalDocumentSubmissionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PortalDocumentSubmission.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentSubmissionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PortalDocumentSubmissionAggregateArgs>(args: Subset<T, PortalDocumentSubmissionAggregateArgs>): Prisma.PrismaPromise<GetPortalDocumentSubmissionAggregateType<T>>
+
+    /**
+     * Group by PortalDocumentSubmission.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentSubmissionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PortalDocumentSubmissionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PortalDocumentSubmissionGroupByArgs['orderBy'] }
+        : { orderBy?: PortalDocumentSubmissionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PortalDocumentSubmissionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPortalDocumentSubmissionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PortalDocumentSubmission model
+   */
+  readonly fields: PortalDocumentSubmissionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PortalDocumentSubmission.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PortalDocumentSubmissionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    files<T extends PortalDocumentSubmission$filesArgs<ExtArgs> = {}>(args?: Subset<T, PortalDocumentSubmission$filesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalDocumentFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    events<T extends PortalDocumentSubmission$eventsArgs<ExtArgs> = {}>(args?: Subset<T, PortalDocumentSubmission$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalDocumentEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PortalDocumentSubmission model
+   */
+  interface PortalDocumentSubmissionFieldRefs {
+    readonly id: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly trackingCode: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly employeeId: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly documentType: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly title: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly notes: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly metadataJson: FieldRef<"PortalDocumentSubmission", 'Json'>
+    readonly status: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly submissionHashSha256: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly submittedAt: FieldRef<"PortalDocumentSubmission", 'DateTime'>
+    readonly submitterIp: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly submitterUserAgent: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly reviewedAt: FieldRef<"PortalDocumentSubmission", 'DateTime'>
+    readonly reviewedByUserId: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly reviewedByName: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly reviewNotes: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly createdAt: FieldRef<"PortalDocumentSubmission", 'DateTime'>
+    readonly updatedAt: FieldRef<"PortalDocumentSubmission", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PortalDocumentSubmission findUnique
+   */
+  export type PortalDocumentSubmissionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentSubmission
+     */
+    select?: PortalDocumentSubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentSubmission
+     */
+    omit?: PortalDocumentSubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentSubmissionInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentSubmission to fetch.
+     */
+    where: PortalDocumentSubmissionWhereUniqueInput
+  }
+
+  /**
+   * PortalDocumentSubmission findUniqueOrThrow
+   */
+  export type PortalDocumentSubmissionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentSubmission
+     */
+    select?: PortalDocumentSubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentSubmission
+     */
+    omit?: PortalDocumentSubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentSubmissionInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentSubmission to fetch.
+     */
+    where: PortalDocumentSubmissionWhereUniqueInput
+  }
+
+  /**
+   * PortalDocumentSubmission findFirst
+   */
+  export type PortalDocumentSubmissionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentSubmission
+     */
+    select?: PortalDocumentSubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentSubmission
+     */
+    omit?: PortalDocumentSubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentSubmissionInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentSubmission to fetch.
+     */
+    where?: PortalDocumentSubmissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalDocumentSubmissions to fetch.
+     */
+    orderBy?: PortalDocumentSubmissionOrderByWithRelationInput | PortalDocumentSubmissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalDocumentSubmissions.
+     */
+    cursor?: PortalDocumentSubmissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalDocumentSubmissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalDocumentSubmissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalDocumentSubmissions.
+     */
+    distinct?: PortalDocumentSubmissionScalarFieldEnum | PortalDocumentSubmissionScalarFieldEnum[]
+  }
+
+  /**
+   * PortalDocumentSubmission findFirstOrThrow
+   */
+  export type PortalDocumentSubmissionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentSubmission
+     */
+    select?: PortalDocumentSubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentSubmission
+     */
+    omit?: PortalDocumentSubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentSubmissionInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentSubmission to fetch.
+     */
+    where?: PortalDocumentSubmissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalDocumentSubmissions to fetch.
+     */
+    orderBy?: PortalDocumentSubmissionOrderByWithRelationInput | PortalDocumentSubmissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalDocumentSubmissions.
+     */
+    cursor?: PortalDocumentSubmissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalDocumentSubmissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalDocumentSubmissions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalDocumentSubmissions.
+     */
+    distinct?: PortalDocumentSubmissionScalarFieldEnum | PortalDocumentSubmissionScalarFieldEnum[]
+  }
+
+  /**
+   * PortalDocumentSubmission findMany
+   */
+  export type PortalDocumentSubmissionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentSubmission
+     */
+    select?: PortalDocumentSubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentSubmission
+     */
+    omit?: PortalDocumentSubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentSubmissionInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentSubmissions to fetch.
+     */
+    where?: PortalDocumentSubmissionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalDocumentSubmissions to fetch.
+     */
+    orderBy?: PortalDocumentSubmissionOrderByWithRelationInput | PortalDocumentSubmissionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PortalDocumentSubmissions.
+     */
+    cursor?: PortalDocumentSubmissionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalDocumentSubmissions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalDocumentSubmissions.
+     */
+    skip?: number
+    distinct?: PortalDocumentSubmissionScalarFieldEnum | PortalDocumentSubmissionScalarFieldEnum[]
+  }
+
+  /**
+   * PortalDocumentSubmission create
+   */
+  export type PortalDocumentSubmissionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentSubmission
+     */
+    select?: PortalDocumentSubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentSubmission
+     */
+    omit?: PortalDocumentSubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentSubmissionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PortalDocumentSubmission.
+     */
+    data: XOR<PortalDocumentSubmissionCreateInput, PortalDocumentSubmissionUncheckedCreateInput>
+  }
+
+  /**
+   * PortalDocumentSubmission createMany
+   */
+  export type PortalDocumentSubmissionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PortalDocumentSubmissions.
+     */
+    data: PortalDocumentSubmissionCreateManyInput | PortalDocumentSubmissionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PortalDocumentSubmission update
+   */
+  export type PortalDocumentSubmissionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentSubmission
+     */
+    select?: PortalDocumentSubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentSubmission
+     */
+    omit?: PortalDocumentSubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentSubmissionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PortalDocumentSubmission.
+     */
+    data: XOR<PortalDocumentSubmissionUpdateInput, PortalDocumentSubmissionUncheckedUpdateInput>
+    /**
+     * Choose, which PortalDocumentSubmission to update.
+     */
+    where: PortalDocumentSubmissionWhereUniqueInput
+  }
+
+  /**
+   * PortalDocumentSubmission updateMany
+   */
+  export type PortalDocumentSubmissionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PortalDocumentSubmissions.
+     */
+    data: XOR<PortalDocumentSubmissionUpdateManyMutationInput, PortalDocumentSubmissionUncheckedUpdateManyInput>
+    /**
+     * Filter which PortalDocumentSubmissions to update
+     */
+    where?: PortalDocumentSubmissionWhereInput
+    /**
+     * Limit how many PortalDocumentSubmissions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalDocumentSubmission upsert
+   */
+  export type PortalDocumentSubmissionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentSubmission
+     */
+    select?: PortalDocumentSubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentSubmission
+     */
+    omit?: PortalDocumentSubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentSubmissionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PortalDocumentSubmission to update in case it exists.
+     */
+    where: PortalDocumentSubmissionWhereUniqueInput
+    /**
+     * In case the PortalDocumentSubmission found by the `where` argument doesn't exist, create a new PortalDocumentSubmission with this data.
+     */
+    create: XOR<PortalDocumentSubmissionCreateInput, PortalDocumentSubmissionUncheckedCreateInput>
+    /**
+     * In case the PortalDocumentSubmission was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PortalDocumentSubmissionUpdateInput, PortalDocumentSubmissionUncheckedUpdateInput>
+  }
+
+  /**
+   * PortalDocumentSubmission delete
+   */
+  export type PortalDocumentSubmissionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentSubmission
+     */
+    select?: PortalDocumentSubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentSubmission
+     */
+    omit?: PortalDocumentSubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentSubmissionInclude<ExtArgs> | null
+    /**
+     * Filter which PortalDocumentSubmission to delete.
+     */
+    where: PortalDocumentSubmissionWhereUniqueInput
+  }
+
+  /**
+   * PortalDocumentSubmission deleteMany
+   */
+  export type PortalDocumentSubmissionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalDocumentSubmissions to delete
+     */
+    where?: PortalDocumentSubmissionWhereInput
+    /**
+     * Limit how many PortalDocumentSubmissions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalDocumentSubmission.files
+   */
+  export type PortalDocumentSubmission$filesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentFile
+     */
+    select?: PortalDocumentFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentFile
+     */
+    omit?: PortalDocumentFileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentFileInclude<ExtArgs> | null
+    where?: PortalDocumentFileWhereInput
+    orderBy?: PortalDocumentFileOrderByWithRelationInput | PortalDocumentFileOrderByWithRelationInput[]
+    cursor?: PortalDocumentFileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PortalDocumentFileScalarFieldEnum | PortalDocumentFileScalarFieldEnum[]
+  }
+
+  /**
+   * PortalDocumentSubmission.events
+   */
+  export type PortalDocumentSubmission$eventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentEvent
+     */
+    select?: PortalDocumentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentEvent
+     */
+    omit?: PortalDocumentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentEventInclude<ExtArgs> | null
+    where?: PortalDocumentEventWhereInput
+    orderBy?: PortalDocumentEventOrderByWithRelationInput | PortalDocumentEventOrderByWithRelationInput[]
+    cursor?: PortalDocumentEventWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PortalDocumentEventScalarFieldEnum | PortalDocumentEventScalarFieldEnum[]
+  }
+
+  /**
+   * PortalDocumentSubmission without action
+   */
+  export type PortalDocumentSubmissionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentSubmission
+     */
+    select?: PortalDocumentSubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentSubmission
+     */
+    omit?: PortalDocumentSubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentSubmissionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PortalDocumentFile
+   */
+
+  export type AggregatePortalDocumentFile = {
+    _count: PortalDocumentFileCountAggregateOutputType | null
+    _avg: PortalDocumentFileAvgAggregateOutputType | null
+    _sum: PortalDocumentFileSumAggregateOutputType | null
+    _min: PortalDocumentFileMinAggregateOutputType | null
+    _max: PortalDocumentFileMaxAggregateOutputType | null
+  }
+
+  export type PortalDocumentFileAvgAggregateOutputType = {
+    sizeBytes: number | null
+  }
+
+  export type PortalDocumentFileSumAggregateOutputType = {
+    sizeBytes: number | null
+  }
+
+  export type PortalDocumentFileMinAggregateOutputType = {
+    id: string | null
+    submissionId: string | null
+    originalFileName: string | null
+    storedPath: string | null
+    mimeType: string | null
+    sizeBytes: number | null
+    fileHashSha256: string | null
+    uploadedAt: Date | null
+  }
+
+  export type PortalDocumentFileMaxAggregateOutputType = {
+    id: string | null
+    submissionId: string | null
+    originalFileName: string | null
+    storedPath: string | null
+    mimeType: string | null
+    sizeBytes: number | null
+    fileHashSha256: string | null
+    uploadedAt: Date | null
+  }
+
+  export type PortalDocumentFileCountAggregateOutputType = {
+    id: number
+    submissionId: number
+    originalFileName: number
+    storedPath: number
+    mimeType: number
+    sizeBytes: number
+    fileHashSha256: number
+    uploadedAt: number
+    _all: number
+  }
+
+
+  export type PortalDocumentFileAvgAggregateInputType = {
+    sizeBytes?: true
+  }
+
+  export type PortalDocumentFileSumAggregateInputType = {
+    sizeBytes?: true
+  }
+
+  export type PortalDocumentFileMinAggregateInputType = {
+    id?: true
+    submissionId?: true
+    originalFileName?: true
+    storedPath?: true
+    mimeType?: true
+    sizeBytes?: true
+    fileHashSha256?: true
+    uploadedAt?: true
+  }
+
+  export type PortalDocumentFileMaxAggregateInputType = {
+    id?: true
+    submissionId?: true
+    originalFileName?: true
+    storedPath?: true
+    mimeType?: true
+    sizeBytes?: true
+    fileHashSha256?: true
+    uploadedAt?: true
+  }
+
+  export type PortalDocumentFileCountAggregateInputType = {
+    id?: true
+    submissionId?: true
+    originalFileName?: true
+    storedPath?: true
+    mimeType?: true
+    sizeBytes?: true
+    fileHashSha256?: true
+    uploadedAt?: true
+    _all?: true
+  }
+
+  export type PortalDocumentFileAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalDocumentFile to aggregate.
+     */
+    where?: PortalDocumentFileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalDocumentFiles to fetch.
+     */
+    orderBy?: PortalDocumentFileOrderByWithRelationInput | PortalDocumentFileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PortalDocumentFileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalDocumentFiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalDocumentFiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PortalDocumentFiles
+    **/
+    _count?: true | PortalDocumentFileCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PortalDocumentFileAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PortalDocumentFileSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PortalDocumentFileMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PortalDocumentFileMaxAggregateInputType
+  }
+
+  export type GetPortalDocumentFileAggregateType<T extends PortalDocumentFileAggregateArgs> = {
+        [P in keyof T & keyof AggregatePortalDocumentFile]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePortalDocumentFile[P]>
+      : GetScalarType<T[P], AggregatePortalDocumentFile[P]>
+  }
+
+
+
+
+  export type PortalDocumentFileGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalDocumentFileWhereInput
+    orderBy?: PortalDocumentFileOrderByWithAggregationInput | PortalDocumentFileOrderByWithAggregationInput[]
+    by: PortalDocumentFileScalarFieldEnum[] | PortalDocumentFileScalarFieldEnum
+    having?: PortalDocumentFileScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PortalDocumentFileCountAggregateInputType | true
+    _avg?: PortalDocumentFileAvgAggregateInputType
+    _sum?: PortalDocumentFileSumAggregateInputType
+    _min?: PortalDocumentFileMinAggregateInputType
+    _max?: PortalDocumentFileMaxAggregateInputType
+  }
+
+  export type PortalDocumentFileGroupByOutputType = {
+    id: string
+    submissionId: string
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    uploadedAt: Date
+    _count: PortalDocumentFileCountAggregateOutputType | null
+    _avg: PortalDocumentFileAvgAggregateOutputType | null
+    _sum: PortalDocumentFileSumAggregateOutputType | null
+    _min: PortalDocumentFileMinAggregateOutputType | null
+    _max: PortalDocumentFileMaxAggregateOutputType | null
+  }
+
+  type GetPortalDocumentFileGroupByPayload<T extends PortalDocumentFileGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PortalDocumentFileGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PortalDocumentFileGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PortalDocumentFileGroupByOutputType[P]>
+            : GetScalarType<T[P], PortalDocumentFileGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PortalDocumentFileSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    submissionId?: boolean
+    originalFileName?: boolean
+    storedPath?: boolean
+    mimeType?: boolean
+    sizeBytes?: boolean
+    fileHashSha256?: boolean
+    uploadedAt?: boolean
+    submission?: boolean | PortalDocumentSubmissionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["portalDocumentFile"]>
+
+
+
+  export type PortalDocumentFileSelectScalar = {
+    id?: boolean
+    submissionId?: boolean
+    originalFileName?: boolean
+    storedPath?: boolean
+    mimeType?: boolean
+    sizeBytes?: boolean
+    fileHashSha256?: boolean
+    uploadedAt?: boolean
+  }
+
+  export type PortalDocumentFileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "submissionId" | "originalFileName" | "storedPath" | "mimeType" | "sizeBytes" | "fileHashSha256" | "uploadedAt", ExtArgs["result"]["portalDocumentFile"]>
+  export type PortalDocumentFileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    submission?: boolean | PortalDocumentSubmissionDefaultArgs<ExtArgs>
+  }
+
+  export type $PortalDocumentFilePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PortalDocumentFile"
+    objects: {
+      submission: Prisma.$PortalDocumentSubmissionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      submissionId: string
+      originalFileName: string
+      storedPath: string
+      mimeType: string
+      sizeBytes: number
+      fileHashSha256: string
+      uploadedAt: Date
+    }, ExtArgs["result"]["portalDocumentFile"]>
+    composites: {}
+  }
+
+  type PortalDocumentFileGetPayload<S extends boolean | null | undefined | PortalDocumentFileDefaultArgs> = $Result.GetResult<Prisma.$PortalDocumentFilePayload, S>
+
+  type PortalDocumentFileCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PortalDocumentFileFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PortalDocumentFileCountAggregateInputType | true
+    }
+
+  export interface PortalDocumentFileDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PortalDocumentFile'], meta: { name: 'PortalDocumentFile' } }
+    /**
+     * Find zero or one PortalDocumentFile that matches the filter.
+     * @param {PortalDocumentFileFindUniqueArgs} args - Arguments to find a PortalDocumentFile
+     * @example
+     * // Get one PortalDocumentFile
+     * const portalDocumentFile = await prisma.portalDocumentFile.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PortalDocumentFileFindUniqueArgs>(args: SelectSubset<T, PortalDocumentFileFindUniqueArgs<ExtArgs>>): Prisma__PortalDocumentFileClient<$Result.GetResult<Prisma.$PortalDocumentFilePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PortalDocumentFile that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PortalDocumentFileFindUniqueOrThrowArgs} args - Arguments to find a PortalDocumentFile
+     * @example
+     * // Get one PortalDocumentFile
+     * const portalDocumentFile = await prisma.portalDocumentFile.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PortalDocumentFileFindUniqueOrThrowArgs>(args: SelectSubset<T, PortalDocumentFileFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PortalDocumentFileClient<$Result.GetResult<Prisma.$PortalDocumentFilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalDocumentFile that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentFileFindFirstArgs} args - Arguments to find a PortalDocumentFile
+     * @example
+     * // Get one PortalDocumentFile
+     * const portalDocumentFile = await prisma.portalDocumentFile.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PortalDocumentFileFindFirstArgs>(args?: SelectSubset<T, PortalDocumentFileFindFirstArgs<ExtArgs>>): Prisma__PortalDocumentFileClient<$Result.GetResult<Prisma.$PortalDocumentFilePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalDocumentFile that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentFileFindFirstOrThrowArgs} args - Arguments to find a PortalDocumentFile
+     * @example
+     * // Get one PortalDocumentFile
+     * const portalDocumentFile = await prisma.portalDocumentFile.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PortalDocumentFileFindFirstOrThrowArgs>(args?: SelectSubset<T, PortalDocumentFileFindFirstOrThrowArgs<ExtArgs>>): Prisma__PortalDocumentFileClient<$Result.GetResult<Prisma.$PortalDocumentFilePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PortalDocumentFiles that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentFileFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PortalDocumentFiles
+     * const portalDocumentFiles = await prisma.portalDocumentFile.findMany()
+     * 
+     * // Get first 10 PortalDocumentFiles
+     * const portalDocumentFiles = await prisma.portalDocumentFile.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const portalDocumentFileWithIdOnly = await prisma.portalDocumentFile.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PortalDocumentFileFindManyArgs>(args?: SelectSubset<T, PortalDocumentFileFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalDocumentFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PortalDocumentFile.
+     * @param {PortalDocumentFileCreateArgs} args - Arguments to create a PortalDocumentFile.
+     * @example
+     * // Create one PortalDocumentFile
+     * const PortalDocumentFile = await prisma.portalDocumentFile.create({
+     *   data: {
+     *     // ... data to create a PortalDocumentFile
+     *   }
+     * })
+     * 
+     */
+    create<T extends PortalDocumentFileCreateArgs>(args: SelectSubset<T, PortalDocumentFileCreateArgs<ExtArgs>>): Prisma__PortalDocumentFileClient<$Result.GetResult<Prisma.$PortalDocumentFilePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PortalDocumentFiles.
+     * @param {PortalDocumentFileCreateManyArgs} args - Arguments to create many PortalDocumentFiles.
+     * @example
+     * // Create many PortalDocumentFiles
+     * const portalDocumentFile = await prisma.portalDocumentFile.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PortalDocumentFileCreateManyArgs>(args?: SelectSubset<T, PortalDocumentFileCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a PortalDocumentFile.
+     * @param {PortalDocumentFileDeleteArgs} args - Arguments to delete one PortalDocumentFile.
+     * @example
+     * // Delete one PortalDocumentFile
+     * const PortalDocumentFile = await prisma.portalDocumentFile.delete({
+     *   where: {
+     *     // ... filter to delete one PortalDocumentFile
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PortalDocumentFileDeleteArgs>(args: SelectSubset<T, PortalDocumentFileDeleteArgs<ExtArgs>>): Prisma__PortalDocumentFileClient<$Result.GetResult<Prisma.$PortalDocumentFilePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PortalDocumentFile.
+     * @param {PortalDocumentFileUpdateArgs} args - Arguments to update one PortalDocumentFile.
+     * @example
+     * // Update one PortalDocumentFile
+     * const portalDocumentFile = await prisma.portalDocumentFile.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PortalDocumentFileUpdateArgs>(args: SelectSubset<T, PortalDocumentFileUpdateArgs<ExtArgs>>): Prisma__PortalDocumentFileClient<$Result.GetResult<Prisma.$PortalDocumentFilePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PortalDocumentFiles.
+     * @param {PortalDocumentFileDeleteManyArgs} args - Arguments to filter PortalDocumentFiles to delete.
+     * @example
+     * // Delete a few PortalDocumentFiles
+     * const { count } = await prisma.portalDocumentFile.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PortalDocumentFileDeleteManyArgs>(args?: SelectSubset<T, PortalDocumentFileDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortalDocumentFiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentFileUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PortalDocumentFiles
+     * const portalDocumentFile = await prisma.portalDocumentFile.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PortalDocumentFileUpdateManyArgs>(args: SelectSubset<T, PortalDocumentFileUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PortalDocumentFile.
+     * @param {PortalDocumentFileUpsertArgs} args - Arguments to update or create a PortalDocumentFile.
+     * @example
+     * // Update or create a PortalDocumentFile
+     * const portalDocumentFile = await prisma.portalDocumentFile.upsert({
+     *   create: {
+     *     // ... data to create a PortalDocumentFile
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PortalDocumentFile we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PortalDocumentFileUpsertArgs>(args: SelectSubset<T, PortalDocumentFileUpsertArgs<ExtArgs>>): Prisma__PortalDocumentFileClient<$Result.GetResult<Prisma.$PortalDocumentFilePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PortalDocumentFiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentFileCountArgs} args - Arguments to filter PortalDocumentFiles to count.
+     * @example
+     * // Count the number of PortalDocumentFiles
+     * const count = await prisma.portalDocumentFile.count({
+     *   where: {
+     *     // ... the filter for the PortalDocumentFiles we want to count
+     *   }
+     * })
+    **/
+    count<T extends PortalDocumentFileCountArgs>(
+      args?: Subset<T, PortalDocumentFileCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PortalDocumentFileCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PortalDocumentFile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentFileAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PortalDocumentFileAggregateArgs>(args: Subset<T, PortalDocumentFileAggregateArgs>): Prisma.PrismaPromise<GetPortalDocumentFileAggregateType<T>>
+
+    /**
+     * Group by PortalDocumentFile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentFileGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PortalDocumentFileGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PortalDocumentFileGroupByArgs['orderBy'] }
+        : { orderBy?: PortalDocumentFileGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PortalDocumentFileGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPortalDocumentFileGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PortalDocumentFile model
+   */
+  readonly fields: PortalDocumentFileFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PortalDocumentFile.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PortalDocumentFileClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    submission<T extends PortalDocumentSubmissionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PortalDocumentSubmissionDefaultArgs<ExtArgs>>): Prisma__PortalDocumentSubmissionClient<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PortalDocumentFile model
+   */
+  interface PortalDocumentFileFieldRefs {
+    readonly id: FieldRef<"PortalDocumentFile", 'String'>
+    readonly submissionId: FieldRef<"PortalDocumentFile", 'String'>
+    readonly originalFileName: FieldRef<"PortalDocumentFile", 'String'>
+    readonly storedPath: FieldRef<"PortalDocumentFile", 'String'>
+    readonly mimeType: FieldRef<"PortalDocumentFile", 'String'>
+    readonly sizeBytes: FieldRef<"PortalDocumentFile", 'Int'>
+    readonly fileHashSha256: FieldRef<"PortalDocumentFile", 'String'>
+    readonly uploadedAt: FieldRef<"PortalDocumentFile", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PortalDocumentFile findUnique
+   */
+  export type PortalDocumentFileFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentFile
+     */
+    select?: PortalDocumentFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentFile
+     */
+    omit?: PortalDocumentFileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentFileInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentFile to fetch.
+     */
+    where: PortalDocumentFileWhereUniqueInput
+  }
+
+  /**
+   * PortalDocumentFile findUniqueOrThrow
+   */
+  export type PortalDocumentFileFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentFile
+     */
+    select?: PortalDocumentFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentFile
+     */
+    omit?: PortalDocumentFileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentFileInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentFile to fetch.
+     */
+    where: PortalDocumentFileWhereUniqueInput
+  }
+
+  /**
+   * PortalDocumentFile findFirst
+   */
+  export type PortalDocumentFileFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentFile
+     */
+    select?: PortalDocumentFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentFile
+     */
+    omit?: PortalDocumentFileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentFileInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentFile to fetch.
+     */
+    where?: PortalDocumentFileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalDocumentFiles to fetch.
+     */
+    orderBy?: PortalDocumentFileOrderByWithRelationInput | PortalDocumentFileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalDocumentFiles.
+     */
+    cursor?: PortalDocumentFileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalDocumentFiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalDocumentFiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalDocumentFiles.
+     */
+    distinct?: PortalDocumentFileScalarFieldEnum | PortalDocumentFileScalarFieldEnum[]
+  }
+
+  /**
+   * PortalDocumentFile findFirstOrThrow
+   */
+  export type PortalDocumentFileFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentFile
+     */
+    select?: PortalDocumentFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentFile
+     */
+    omit?: PortalDocumentFileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentFileInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentFile to fetch.
+     */
+    where?: PortalDocumentFileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalDocumentFiles to fetch.
+     */
+    orderBy?: PortalDocumentFileOrderByWithRelationInput | PortalDocumentFileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalDocumentFiles.
+     */
+    cursor?: PortalDocumentFileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalDocumentFiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalDocumentFiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalDocumentFiles.
+     */
+    distinct?: PortalDocumentFileScalarFieldEnum | PortalDocumentFileScalarFieldEnum[]
+  }
+
+  /**
+   * PortalDocumentFile findMany
+   */
+  export type PortalDocumentFileFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentFile
+     */
+    select?: PortalDocumentFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentFile
+     */
+    omit?: PortalDocumentFileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentFileInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentFiles to fetch.
+     */
+    where?: PortalDocumentFileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalDocumentFiles to fetch.
+     */
+    orderBy?: PortalDocumentFileOrderByWithRelationInput | PortalDocumentFileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PortalDocumentFiles.
+     */
+    cursor?: PortalDocumentFileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalDocumentFiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalDocumentFiles.
+     */
+    skip?: number
+    distinct?: PortalDocumentFileScalarFieldEnum | PortalDocumentFileScalarFieldEnum[]
+  }
+
+  /**
+   * PortalDocumentFile create
+   */
+  export type PortalDocumentFileCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentFile
+     */
+    select?: PortalDocumentFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentFile
+     */
+    omit?: PortalDocumentFileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentFileInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PortalDocumentFile.
+     */
+    data: XOR<PortalDocumentFileCreateInput, PortalDocumentFileUncheckedCreateInput>
+  }
+
+  /**
+   * PortalDocumentFile createMany
+   */
+  export type PortalDocumentFileCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PortalDocumentFiles.
+     */
+    data: PortalDocumentFileCreateManyInput | PortalDocumentFileCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PortalDocumentFile update
+   */
+  export type PortalDocumentFileUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentFile
+     */
+    select?: PortalDocumentFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentFile
+     */
+    omit?: PortalDocumentFileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentFileInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PortalDocumentFile.
+     */
+    data: XOR<PortalDocumentFileUpdateInput, PortalDocumentFileUncheckedUpdateInput>
+    /**
+     * Choose, which PortalDocumentFile to update.
+     */
+    where: PortalDocumentFileWhereUniqueInput
+  }
+
+  /**
+   * PortalDocumentFile updateMany
+   */
+  export type PortalDocumentFileUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PortalDocumentFiles.
+     */
+    data: XOR<PortalDocumentFileUpdateManyMutationInput, PortalDocumentFileUncheckedUpdateManyInput>
+    /**
+     * Filter which PortalDocumentFiles to update
+     */
+    where?: PortalDocumentFileWhereInput
+    /**
+     * Limit how many PortalDocumentFiles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalDocumentFile upsert
+   */
+  export type PortalDocumentFileUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentFile
+     */
+    select?: PortalDocumentFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentFile
+     */
+    omit?: PortalDocumentFileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentFileInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PortalDocumentFile to update in case it exists.
+     */
+    where: PortalDocumentFileWhereUniqueInput
+    /**
+     * In case the PortalDocumentFile found by the `where` argument doesn't exist, create a new PortalDocumentFile with this data.
+     */
+    create: XOR<PortalDocumentFileCreateInput, PortalDocumentFileUncheckedCreateInput>
+    /**
+     * In case the PortalDocumentFile was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PortalDocumentFileUpdateInput, PortalDocumentFileUncheckedUpdateInput>
+  }
+
+  /**
+   * PortalDocumentFile delete
+   */
+  export type PortalDocumentFileDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentFile
+     */
+    select?: PortalDocumentFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentFile
+     */
+    omit?: PortalDocumentFileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentFileInclude<ExtArgs> | null
+    /**
+     * Filter which PortalDocumentFile to delete.
+     */
+    where: PortalDocumentFileWhereUniqueInput
+  }
+
+  /**
+   * PortalDocumentFile deleteMany
+   */
+  export type PortalDocumentFileDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalDocumentFiles to delete
+     */
+    where?: PortalDocumentFileWhereInput
+    /**
+     * Limit how many PortalDocumentFiles to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalDocumentFile without action
+   */
+  export type PortalDocumentFileDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentFile
+     */
+    select?: PortalDocumentFileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentFile
+     */
+    omit?: PortalDocumentFileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentFileInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PortalDocumentEvent
+   */
+
+  export type AggregatePortalDocumentEvent = {
+    _count: PortalDocumentEventCountAggregateOutputType | null
+    _min: PortalDocumentEventMinAggregateOutputType | null
+    _max: PortalDocumentEventMaxAggregateOutputType | null
+  }
+
+  export type PortalDocumentEventMinAggregateOutputType = {
+    id: string | null
+    submissionId: string | null
+    eventType: string | null
+    fromStatus: string | null
+    toStatus: string | null
+    actorType: string | null
+    actorId: string | null
+    actorName: string | null
+    notes: string | null
+    createdAt: Date | null
+  }
+
+  export type PortalDocumentEventMaxAggregateOutputType = {
+    id: string | null
+    submissionId: string | null
+    eventType: string | null
+    fromStatus: string | null
+    toStatus: string | null
+    actorType: string | null
+    actorId: string | null
+    actorName: string | null
+    notes: string | null
+    createdAt: Date | null
+  }
+
+  export type PortalDocumentEventCountAggregateOutputType = {
+    id: number
+    submissionId: number
+    eventType: number
+    fromStatus: number
+    toStatus: number
+    actorType: number
+    actorId: number
+    actorName: number
+    notes: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type PortalDocumentEventMinAggregateInputType = {
+    id?: true
+    submissionId?: true
+    eventType?: true
+    fromStatus?: true
+    toStatus?: true
+    actorType?: true
+    actorId?: true
+    actorName?: true
+    notes?: true
+    createdAt?: true
+  }
+
+  export type PortalDocumentEventMaxAggregateInputType = {
+    id?: true
+    submissionId?: true
+    eventType?: true
+    fromStatus?: true
+    toStatus?: true
+    actorType?: true
+    actorId?: true
+    actorName?: true
+    notes?: true
+    createdAt?: true
+  }
+
+  export type PortalDocumentEventCountAggregateInputType = {
+    id?: true
+    submissionId?: true
+    eventType?: true
+    fromStatus?: true
+    toStatus?: true
+    actorType?: true
+    actorId?: true
+    actorName?: true
+    notes?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type PortalDocumentEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalDocumentEvent to aggregate.
+     */
+    where?: PortalDocumentEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalDocumentEvents to fetch.
+     */
+    orderBy?: PortalDocumentEventOrderByWithRelationInput | PortalDocumentEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PortalDocumentEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalDocumentEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalDocumentEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PortalDocumentEvents
+    **/
+    _count?: true | PortalDocumentEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PortalDocumentEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PortalDocumentEventMaxAggregateInputType
+  }
+
+  export type GetPortalDocumentEventAggregateType<T extends PortalDocumentEventAggregateArgs> = {
+        [P in keyof T & keyof AggregatePortalDocumentEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePortalDocumentEvent[P]>
+      : GetScalarType<T[P], AggregatePortalDocumentEvent[P]>
+  }
+
+
+
+
+  export type PortalDocumentEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalDocumentEventWhereInput
+    orderBy?: PortalDocumentEventOrderByWithAggregationInput | PortalDocumentEventOrderByWithAggregationInput[]
+    by: PortalDocumentEventScalarFieldEnum[] | PortalDocumentEventScalarFieldEnum
+    having?: PortalDocumentEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PortalDocumentEventCountAggregateInputType | true
+    _min?: PortalDocumentEventMinAggregateInputType
+    _max?: PortalDocumentEventMaxAggregateInputType
+  }
+
+  export type PortalDocumentEventGroupByOutputType = {
+    id: string
+    submissionId: string
+    eventType: string
+    fromStatus: string | null
+    toStatus: string | null
+    actorType: string
+    actorId: string | null
+    actorName: string | null
+    notes: string | null
+    createdAt: Date
+    _count: PortalDocumentEventCountAggregateOutputType | null
+    _min: PortalDocumentEventMinAggregateOutputType | null
+    _max: PortalDocumentEventMaxAggregateOutputType | null
+  }
+
+  type GetPortalDocumentEventGroupByPayload<T extends PortalDocumentEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PortalDocumentEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PortalDocumentEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PortalDocumentEventGroupByOutputType[P]>
+            : GetScalarType<T[P], PortalDocumentEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PortalDocumentEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    submissionId?: boolean
+    eventType?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    actorType?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    submission?: boolean | PortalDocumentSubmissionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["portalDocumentEvent"]>
+
+
+
+  export type PortalDocumentEventSelectScalar = {
+    id?: boolean
+    submissionId?: boolean
+    eventType?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    actorType?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    notes?: boolean
+    createdAt?: boolean
+  }
+
+  export type PortalDocumentEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "submissionId" | "eventType" | "fromStatus" | "toStatus" | "actorType" | "actorId" | "actorName" | "notes" | "createdAt", ExtArgs["result"]["portalDocumentEvent"]>
+  export type PortalDocumentEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    submission?: boolean | PortalDocumentSubmissionDefaultArgs<ExtArgs>
+  }
+
+  export type $PortalDocumentEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PortalDocumentEvent"
+    objects: {
+      submission: Prisma.$PortalDocumentSubmissionPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      submissionId: string
+      eventType: string
+      fromStatus: string | null
+      toStatus: string | null
+      actorType: string
+      actorId: string | null
+      actorName: string | null
+      notes: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["portalDocumentEvent"]>
+    composites: {}
+  }
+
+  type PortalDocumentEventGetPayload<S extends boolean | null | undefined | PortalDocumentEventDefaultArgs> = $Result.GetResult<Prisma.$PortalDocumentEventPayload, S>
+
+  type PortalDocumentEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PortalDocumentEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PortalDocumentEventCountAggregateInputType | true
+    }
+
+  export interface PortalDocumentEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PortalDocumentEvent'], meta: { name: 'PortalDocumentEvent' } }
+    /**
+     * Find zero or one PortalDocumentEvent that matches the filter.
+     * @param {PortalDocumentEventFindUniqueArgs} args - Arguments to find a PortalDocumentEvent
+     * @example
+     * // Get one PortalDocumentEvent
+     * const portalDocumentEvent = await prisma.portalDocumentEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PortalDocumentEventFindUniqueArgs>(args: SelectSubset<T, PortalDocumentEventFindUniqueArgs<ExtArgs>>): Prisma__PortalDocumentEventClient<$Result.GetResult<Prisma.$PortalDocumentEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PortalDocumentEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PortalDocumentEventFindUniqueOrThrowArgs} args - Arguments to find a PortalDocumentEvent
+     * @example
+     * // Get one PortalDocumentEvent
+     * const portalDocumentEvent = await prisma.portalDocumentEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PortalDocumentEventFindUniqueOrThrowArgs>(args: SelectSubset<T, PortalDocumentEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PortalDocumentEventClient<$Result.GetResult<Prisma.$PortalDocumentEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalDocumentEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentEventFindFirstArgs} args - Arguments to find a PortalDocumentEvent
+     * @example
+     * // Get one PortalDocumentEvent
+     * const portalDocumentEvent = await prisma.portalDocumentEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PortalDocumentEventFindFirstArgs>(args?: SelectSubset<T, PortalDocumentEventFindFirstArgs<ExtArgs>>): Prisma__PortalDocumentEventClient<$Result.GetResult<Prisma.$PortalDocumentEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalDocumentEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentEventFindFirstOrThrowArgs} args - Arguments to find a PortalDocumentEvent
+     * @example
+     * // Get one PortalDocumentEvent
+     * const portalDocumentEvent = await prisma.portalDocumentEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PortalDocumentEventFindFirstOrThrowArgs>(args?: SelectSubset<T, PortalDocumentEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__PortalDocumentEventClient<$Result.GetResult<Prisma.$PortalDocumentEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PortalDocumentEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PortalDocumentEvents
+     * const portalDocumentEvents = await prisma.portalDocumentEvent.findMany()
+     * 
+     * // Get first 10 PortalDocumentEvents
+     * const portalDocumentEvents = await prisma.portalDocumentEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const portalDocumentEventWithIdOnly = await prisma.portalDocumentEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PortalDocumentEventFindManyArgs>(args?: SelectSubset<T, PortalDocumentEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalDocumentEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PortalDocumentEvent.
+     * @param {PortalDocumentEventCreateArgs} args - Arguments to create a PortalDocumentEvent.
+     * @example
+     * // Create one PortalDocumentEvent
+     * const PortalDocumentEvent = await prisma.portalDocumentEvent.create({
+     *   data: {
+     *     // ... data to create a PortalDocumentEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends PortalDocumentEventCreateArgs>(args: SelectSubset<T, PortalDocumentEventCreateArgs<ExtArgs>>): Prisma__PortalDocumentEventClient<$Result.GetResult<Prisma.$PortalDocumentEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PortalDocumentEvents.
+     * @param {PortalDocumentEventCreateManyArgs} args - Arguments to create many PortalDocumentEvents.
+     * @example
+     * // Create many PortalDocumentEvents
+     * const portalDocumentEvent = await prisma.portalDocumentEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PortalDocumentEventCreateManyArgs>(args?: SelectSubset<T, PortalDocumentEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a PortalDocumentEvent.
+     * @param {PortalDocumentEventDeleteArgs} args - Arguments to delete one PortalDocumentEvent.
+     * @example
+     * // Delete one PortalDocumentEvent
+     * const PortalDocumentEvent = await prisma.portalDocumentEvent.delete({
+     *   where: {
+     *     // ... filter to delete one PortalDocumentEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PortalDocumentEventDeleteArgs>(args: SelectSubset<T, PortalDocumentEventDeleteArgs<ExtArgs>>): Prisma__PortalDocumentEventClient<$Result.GetResult<Prisma.$PortalDocumentEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PortalDocumentEvent.
+     * @param {PortalDocumentEventUpdateArgs} args - Arguments to update one PortalDocumentEvent.
+     * @example
+     * // Update one PortalDocumentEvent
+     * const portalDocumentEvent = await prisma.portalDocumentEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PortalDocumentEventUpdateArgs>(args: SelectSubset<T, PortalDocumentEventUpdateArgs<ExtArgs>>): Prisma__PortalDocumentEventClient<$Result.GetResult<Prisma.$PortalDocumentEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PortalDocumentEvents.
+     * @param {PortalDocumentEventDeleteManyArgs} args - Arguments to filter PortalDocumentEvents to delete.
+     * @example
+     * // Delete a few PortalDocumentEvents
+     * const { count } = await prisma.portalDocumentEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PortalDocumentEventDeleteManyArgs>(args?: SelectSubset<T, PortalDocumentEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortalDocumentEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PortalDocumentEvents
+     * const portalDocumentEvent = await prisma.portalDocumentEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PortalDocumentEventUpdateManyArgs>(args: SelectSubset<T, PortalDocumentEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PortalDocumentEvent.
+     * @param {PortalDocumentEventUpsertArgs} args - Arguments to update or create a PortalDocumentEvent.
+     * @example
+     * // Update or create a PortalDocumentEvent
+     * const portalDocumentEvent = await prisma.portalDocumentEvent.upsert({
+     *   create: {
+     *     // ... data to create a PortalDocumentEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PortalDocumentEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PortalDocumentEventUpsertArgs>(args: SelectSubset<T, PortalDocumentEventUpsertArgs<ExtArgs>>): Prisma__PortalDocumentEventClient<$Result.GetResult<Prisma.$PortalDocumentEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PortalDocumentEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentEventCountArgs} args - Arguments to filter PortalDocumentEvents to count.
+     * @example
+     * // Count the number of PortalDocumentEvents
+     * const count = await prisma.portalDocumentEvent.count({
+     *   where: {
+     *     // ... the filter for the PortalDocumentEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends PortalDocumentEventCountArgs>(
+      args?: Subset<T, PortalDocumentEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PortalDocumentEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PortalDocumentEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PortalDocumentEventAggregateArgs>(args: Subset<T, PortalDocumentEventAggregateArgs>): Prisma.PrismaPromise<GetPortalDocumentEventAggregateType<T>>
+
+    /**
+     * Group by PortalDocumentEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalDocumentEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PortalDocumentEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PortalDocumentEventGroupByArgs['orderBy'] }
+        : { orderBy?: PortalDocumentEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PortalDocumentEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPortalDocumentEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PortalDocumentEvent model
+   */
+  readonly fields: PortalDocumentEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PortalDocumentEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PortalDocumentEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    submission<T extends PortalDocumentSubmissionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PortalDocumentSubmissionDefaultArgs<ExtArgs>>): Prisma__PortalDocumentSubmissionClient<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PortalDocumentEvent model
+   */
+  interface PortalDocumentEventFieldRefs {
+    readonly id: FieldRef<"PortalDocumentEvent", 'String'>
+    readonly submissionId: FieldRef<"PortalDocumentEvent", 'String'>
+    readonly eventType: FieldRef<"PortalDocumentEvent", 'String'>
+    readonly fromStatus: FieldRef<"PortalDocumentEvent", 'String'>
+    readonly toStatus: FieldRef<"PortalDocumentEvent", 'String'>
+    readonly actorType: FieldRef<"PortalDocumentEvent", 'String'>
+    readonly actorId: FieldRef<"PortalDocumentEvent", 'String'>
+    readonly actorName: FieldRef<"PortalDocumentEvent", 'String'>
+    readonly notes: FieldRef<"PortalDocumentEvent", 'String'>
+    readonly createdAt: FieldRef<"PortalDocumentEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PortalDocumentEvent findUnique
+   */
+  export type PortalDocumentEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentEvent
+     */
+    select?: PortalDocumentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentEvent
+     */
+    omit?: PortalDocumentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentEventInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentEvent to fetch.
+     */
+    where: PortalDocumentEventWhereUniqueInput
+  }
+
+  /**
+   * PortalDocumentEvent findUniqueOrThrow
+   */
+  export type PortalDocumentEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentEvent
+     */
+    select?: PortalDocumentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentEvent
+     */
+    omit?: PortalDocumentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentEventInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentEvent to fetch.
+     */
+    where: PortalDocumentEventWhereUniqueInput
+  }
+
+  /**
+   * PortalDocumentEvent findFirst
+   */
+  export type PortalDocumentEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentEvent
+     */
+    select?: PortalDocumentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentEvent
+     */
+    omit?: PortalDocumentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentEventInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentEvent to fetch.
+     */
+    where?: PortalDocumentEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalDocumentEvents to fetch.
+     */
+    orderBy?: PortalDocumentEventOrderByWithRelationInput | PortalDocumentEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalDocumentEvents.
+     */
+    cursor?: PortalDocumentEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalDocumentEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalDocumentEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalDocumentEvents.
+     */
+    distinct?: PortalDocumentEventScalarFieldEnum | PortalDocumentEventScalarFieldEnum[]
+  }
+
+  /**
+   * PortalDocumentEvent findFirstOrThrow
+   */
+  export type PortalDocumentEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentEvent
+     */
+    select?: PortalDocumentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentEvent
+     */
+    omit?: PortalDocumentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentEventInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentEvent to fetch.
+     */
+    where?: PortalDocumentEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalDocumentEvents to fetch.
+     */
+    orderBy?: PortalDocumentEventOrderByWithRelationInput | PortalDocumentEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalDocumentEvents.
+     */
+    cursor?: PortalDocumentEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalDocumentEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalDocumentEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalDocumentEvents.
+     */
+    distinct?: PortalDocumentEventScalarFieldEnum | PortalDocumentEventScalarFieldEnum[]
+  }
+
+  /**
+   * PortalDocumentEvent findMany
+   */
+  export type PortalDocumentEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentEvent
+     */
+    select?: PortalDocumentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentEvent
+     */
+    omit?: PortalDocumentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentEventInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalDocumentEvents to fetch.
+     */
+    where?: PortalDocumentEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalDocumentEvents to fetch.
+     */
+    orderBy?: PortalDocumentEventOrderByWithRelationInput | PortalDocumentEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PortalDocumentEvents.
+     */
+    cursor?: PortalDocumentEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalDocumentEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalDocumentEvents.
+     */
+    skip?: number
+    distinct?: PortalDocumentEventScalarFieldEnum | PortalDocumentEventScalarFieldEnum[]
+  }
+
+  /**
+   * PortalDocumentEvent create
+   */
+  export type PortalDocumentEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentEvent
+     */
+    select?: PortalDocumentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentEvent
+     */
+    omit?: PortalDocumentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentEventInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PortalDocumentEvent.
+     */
+    data: XOR<PortalDocumentEventCreateInput, PortalDocumentEventUncheckedCreateInput>
+  }
+
+  /**
+   * PortalDocumentEvent createMany
+   */
+  export type PortalDocumentEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PortalDocumentEvents.
+     */
+    data: PortalDocumentEventCreateManyInput | PortalDocumentEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PortalDocumentEvent update
+   */
+  export type PortalDocumentEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentEvent
+     */
+    select?: PortalDocumentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentEvent
+     */
+    omit?: PortalDocumentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentEventInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PortalDocumentEvent.
+     */
+    data: XOR<PortalDocumentEventUpdateInput, PortalDocumentEventUncheckedUpdateInput>
+    /**
+     * Choose, which PortalDocumentEvent to update.
+     */
+    where: PortalDocumentEventWhereUniqueInput
+  }
+
+  /**
+   * PortalDocumentEvent updateMany
+   */
+  export type PortalDocumentEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PortalDocumentEvents.
+     */
+    data: XOR<PortalDocumentEventUpdateManyMutationInput, PortalDocumentEventUncheckedUpdateManyInput>
+    /**
+     * Filter which PortalDocumentEvents to update
+     */
+    where?: PortalDocumentEventWhereInput
+    /**
+     * Limit how many PortalDocumentEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalDocumentEvent upsert
+   */
+  export type PortalDocumentEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentEvent
+     */
+    select?: PortalDocumentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentEvent
+     */
+    omit?: PortalDocumentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentEventInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PortalDocumentEvent to update in case it exists.
+     */
+    where: PortalDocumentEventWhereUniqueInput
+    /**
+     * In case the PortalDocumentEvent found by the `where` argument doesn't exist, create a new PortalDocumentEvent with this data.
+     */
+    create: XOR<PortalDocumentEventCreateInput, PortalDocumentEventUncheckedCreateInput>
+    /**
+     * In case the PortalDocumentEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PortalDocumentEventUpdateInput, PortalDocumentEventUncheckedUpdateInput>
+  }
+
+  /**
+   * PortalDocumentEvent delete
+   */
+  export type PortalDocumentEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentEvent
+     */
+    select?: PortalDocumentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentEvent
+     */
+    omit?: PortalDocumentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentEventInclude<ExtArgs> | null
+    /**
+     * Filter which PortalDocumentEvent to delete.
+     */
+    where: PortalDocumentEventWhereUniqueInput
+  }
+
+  /**
+   * PortalDocumentEvent deleteMany
+   */
+  export type PortalDocumentEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalDocumentEvents to delete
+     */
+    where?: PortalDocumentEventWhereInput
+    /**
+     * Limit how many PortalDocumentEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalDocumentEvent without action
+   */
+  export type PortalDocumentEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentEvent
+     */
+    select?: PortalDocumentEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentEvent
+     */
+    omit?: PortalDocumentEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentEventInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PortalEmailLog
+   */
+
+  export type AggregatePortalEmailLog = {
+    _count: PortalEmailLogCountAggregateOutputType | null
+    _min: PortalEmailLogMinAggregateOutputType | null
+    _max: PortalEmailLogMaxAggregateOutputType | null
+  }
+
+  export type PortalEmailLogMinAggregateOutputType = {
+    id: string | null
+    employeeId: string | null
+    recipientEmail: string | null
+    template: string | null
+    subject: string | null
+    status: string | null
+    errorMessage: string | null
+    sentAt: Date | null
+  }
+
+  export type PortalEmailLogMaxAggregateOutputType = {
+    id: string | null
+    employeeId: string | null
+    recipientEmail: string | null
+    template: string | null
+    subject: string | null
+    status: string | null
+    errorMessage: string | null
+    sentAt: Date | null
+  }
+
+  export type PortalEmailLogCountAggregateOutputType = {
+    id: number
+    employeeId: number
+    recipientEmail: number
+    template: number
+    subject: number
+    status: number
+    errorMessage: number
+    sentAt: number
+    _all: number
+  }
+
+
+  export type PortalEmailLogMinAggregateInputType = {
+    id?: true
+    employeeId?: true
+    recipientEmail?: true
+    template?: true
+    subject?: true
+    status?: true
+    errorMessage?: true
+    sentAt?: true
+  }
+
+  export type PortalEmailLogMaxAggregateInputType = {
+    id?: true
+    employeeId?: true
+    recipientEmail?: true
+    template?: true
+    subject?: true
+    status?: true
+    errorMessage?: true
+    sentAt?: true
+  }
+
+  export type PortalEmailLogCountAggregateInputType = {
+    id?: true
+    employeeId?: true
+    recipientEmail?: true
+    template?: true
+    subject?: true
+    status?: true
+    errorMessage?: true
+    sentAt?: true
+    _all?: true
+  }
+
+  export type PortalEmailLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalEmailLog to aggregate.
+     */
+    where?: PortalEmailLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalEmailLogs to fetch.
+     */
+    orderBy?: PortalEmailLogOrderByWithRelationInput | PortalEmailLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PortalEmailLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalEmailLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalEmailLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PortalEmailLogs
+    **/
+    _count?: true | PortalEmailLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PortalEmailLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PortalEmailLogMaxAggregateInputType
+  }
+
+  export type GetPortalEmailLogAggregateType<T extends PortalEmailLogAggregateArgs> = {
+        [P in keyof T & keyof AggregatePortalEmailLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePortalEmailLog[P]>
+      : GetScalarType<T[P], AggregatePortalEmailLog[P]>
+  }
+
+
+
+
+  export type PortalEmailLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalEmailLogWhereInput
+    orderBy?: PortalEmailLogOrderByWithAggregationInput | PortalEmailLogOrderByWithAggregationInput[]
+    by: PortalEmailLogScalarFieldEnum[] | PortalEmailLogScalarFieldEnum
+    having?: PortalEmailLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PortalEmailLogCountAggregateInputType | true
+    _min?: PortalEmailLogMinAggregateInputType
+    _max?: PortalEmailLogMaxAggregateInputType
+  }
+
+  export type PortalEmailLogGroupByOutputType = {
+    id: string
+    employeeId: string | null
+    recipientEmail: string
+    template: string
+    subject: string | null
+    status: string
+    errorMessage: string | null
+    sentAt: Date
+    _count: PortalEmailLogCountAggregateOutputType | null
+    _min: PortalEmailLogMinAggregateOutputType | null
+    _max: PortalEmailLogMaxAggregateOutputType | null
+  }
+
+  type GetPortalEmailLogGroupByPayload<T extends PortalEmailLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PortalEmailLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PortalEmailLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PortalEmailLogGroupByOutputType[P]>
+            : GetScalarType<T[P], PortalEmailLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PortalEmailLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    recipientEmail?: boolean
+    template?: boolean
+    subject?: boolean
+    status?: boolean
+    errorMessage?: boolean
+    sentAt?: boolean
+    employee?: boolean | PortalEmailLog$employeeArgs<ExtArgs>
+  }, ExtArgs["result"]["portalEmailLog"]>
+
+
+
+  export type PortalEmailLogSelectScalar = {
+    id?: boolean
+    employeeId?: boolean
+    recipientEmail?: boolean
+    template?: boolean
+    subject?: boolean
+    status?: boolean
+    errorMessage?: boolean
+    sentAt?: boolean
+  }
+
+  export type PortalEmailLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "recipientEmail" | "template" | "subject" | "status" | "errorMessage" | "sentAt", ExtArgs["result"]["portalEmailLog"]>
+  export type PortalEmailLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | PortalEmailLog$employeeArgs<ExtArgs>
+  }
+
+  export type $PortalEmailLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PortalEmailLog"
+    objects: {
+      employee: Prisma.$EmployeePayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      employeeId: string | null
+      recipientEmail: string
+      template: string
+      subject: string | null
+      status: string
+      errorMessage: string | null
+      sentAt: Date
+    }, ExtArgs["result"]["portalEmailLog"]>
+    composites: {}
+  }
+
+  type PortalEmailLogGetPayload<S extends boolean | null | undefined | PortalEmailLogDefaultArgs> = $Result.GetResult<Prisma.$PortalEmailLogPayload, S>
+
+  type PortalEmailLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PortalEmailLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PortalEmailLogCountAggregateInputType | true
+    }
+
+  export interface PortalEmailLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PortalEmailLog'], meta: { name: 'PortalEmailLog' } }
+    /**
+     * Find zero or one PortalEmailLog that matches the filter.
+     * @param {PortalEmailLogFindUniqueArgs} args - Arguments to find a PortalEmailLog
+     * @example
+     * // Get one PortalEmailLog
+     * const portalEmailLog = await prisma.portalEmailLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PortalEmailLogFindUniqueArgs>(args: SelectSubset<T, PortalEmailLogFindUniqueArgs<ExtArgs>>): Prisma__PortalEmailLogClient<$Result.GetResult<Prisma.$PortalEmailLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PortalEmailLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PortalEmailLogFindUniqueOrThrowArgs} args - Arguments to find a PortalEmailLog
+     * @example
+     * // Get one PortalEmailLog
+     * const portalEmailLog = await prisma.portalEmailLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PortalEmailLogFindUniqueOrThrowArgs>(args: SelectSubset<T, PortalEmailLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PortalEmailLogClient<$Result.GetResult<Prisma.$PortalEmailLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalEmailLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalEmailLogFindFirstArgs} args - Arguments to find a PortalEmailLog
+     * @example
+     * // Get one PortalEmailLog
+     * const portalEmailLog = await prisma.portalEmailLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PortalEmailLogFindFirstArgs>(args?: SelectSubset<T, PortalEmailLogFindFirstArgs<ExtArgs>>): Prisma__PortalEmailLogClient<$Result.GetResult<Prisma.$PortalEmailLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PortalEmailLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalEmailLogFindFirstOrThrowArgs} args - Arguments to find a PortalEmailLog
+     * @example
+     * // Get one PortalEmailLog
+     * const portalEmailLog = await prisma.portalEmailLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PortalEmailLogFindFirstOrThrowArgs>(args?: SelectSubset<T, PortalEmailLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__PortalEmailLogClient<$Result.GetResult<Prisma.$PortalEmailLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PortalEmailLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalEmailLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PortalEmailLogs
+     * const portalEmailLogs = await prisma.portalEmailLog.findMany()
+     * 
+     * // Get first 10 PortalEmailLogs
+     * const portalEmailLogs = await prisma.portalEmailLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const portalEmailLogWithIdOnly = await prisma.portalEmailLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PortalEmailLogFindManyArgs>(args?: SelectSubset<T, PortalEmailLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalEmailLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PortalEmailLog.
+     * @param {PortalEmailLogCreateArgs} args - Arguments to create a PortalEmailLog.
+     * @example
+     * // Create one PortalEmailLog
+     * const PortalEmailLog = await prisma.portalEmailLog.create({
+     *   data: {
+     *     // ... data to create a PortalEmailLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends PortalEmailLogCreateArgs>(args: SelectSubset<T, PortalEmailLogCreateArgs<ExtArgs>>): Prisma__PortalEmailLogClient<$Result.GetResult<Prisma.$PortalEmailLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PortalEmailLogs.
+     * @param {PortalEmailLogCreateManyArgs} args - Arguments to create many PortalEmailLogs.
+     * @example
+     * // Create many PortalEmailLogs
+     * const portalEmailLog = await prisma.portalEmailLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PortalEmailLogCreateManyArgs>(args?: SelectSubset<T, PortalEmailLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a PortalEmailLog.
+     * @param {PortalEmailLogDeleteArgs} args - Arguments to delete one PortalEmailLog.
+     * @example
+     * // Delete one PortalEmailLog
+     * const PortalEmailLog = await prisma.portalEmailLog.delete({
+     *   where: {
+     *     // ... filter to delete one PortalEmailLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PortalEmailLogDeleteArgs>(args: SelectSubset<T, PortalEmailLogDeleteArgs<ExtArgs>>): Prisma__PortalEmailLogClient<$Result.GetResult<Prisma.$PortalEmailLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PortalEmailLog.
+     * @param {PortalEmailLogUpdateArgs} args - Arguments to update one PortalEmailLog.
+     * @example
+     * // Update one PortalEmailLog
+     * const portalEmailLog = await prisma.portalEmailLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PortalEmailLogUpdateArgs>(args: SelectSubset<T, PortalEmailLogUpdateArgs<ExtArgs>>): Prisma__PortalEmailLogClient<$Result.GetResult<Prisma.$PortalEmailLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PortalEmailLogs.
+     * @param {PortalEmailLogDeleteManyArgs} args - Arguments to filter PortalEmailLogs to delete.
+     * @example
+     * // Delete a few PortalEmailLogs
+     * const { count } = await prisma.portalEmailLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PortalEmailLogDeleteManyArgs>(args?: SelectSubset<T, PortalEmailLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PortalEmailLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalEmailLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PortalEmailLogs
+     * const portalEmailLog = await prisma.portalEmailLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PortalEmailLogUpdateManyArgs>(args: SelectSubset<T, PortalEmailLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PortalEmailLog.
+     * @param {PortalEmailLogUpsertArgs} args - Arguments to update or create a PortalEmailLog.
+     * @example
+     * // Update or create a PortalEmailLog
+     * const portalEmailLog = await prisma.portalEmailLog.upsert({
+     *   create: {
+     *     // ... data to create a PortalEmailLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PortalEmailLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PortalEmailLogUpsertArgs>(args: SelectSubset<T, PortalEmailLogUpsertArgs<ExtArgs>>): Prisma__PortalEmailLogClient<$Result.GetResult<Prisma.$PortalEmailLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PortalEmailLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalEmailLogCountArgs} args - Arguments to filter PortalEmailLogs to count.
+     * @example
+     * // Count the number of PortalEmailLogs
+     * const count = await prisma.portalEmailLog.count({
+     *   where: {
+     *     // ... the filter for the PortalEmailLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends PortalEmailLogCountArgs>(
+      args?: Subset<T, PortalEmailLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PortalEmailLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PortalEmailLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalEmailLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PortalEmailLogAggregateArgs>(args: Subset<T, PortalEmailLogAggregateArgs>): Prisma.PrismaPromise<GetPortalEmailLogAggregateType<T>>
+
+    /**
+     * Group by PortalEmailLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PortalEmailLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PortalEmailLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PortalEmailLogGroupByArgs['orderBy'] }
+        : { orderBy?: PortalEmailLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PortalEmailLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPortalEmailLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PortalEmailLog model
+   */
+  readonly fields: PortalEmailLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PortalEmailLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PortalEmailLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends PortalEmailLog$employeeArgs<ExtArgs> = {}>(args?: Subset<T, PortalEmailLog$employeeArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PortalEmailLog model
+   */
+  interface PortalEmailLogFieldRefs {
+    readonly id: FieldRef<"PortalEmailLog", 'String'>
+    readonly employeeId: FieldRef<"PortalEmailLog", 'String'>
+    readonly recipientEmail: FieldRef<"PortalEmailLog", 'String'>
+    readonly template: FieldRef<"PortalEmailLog", 'String'>
+    readonly subject: FieldRef<"PortalEmailLog", 'String'>
+    readonly status: FieldRef<"PortalEmailLog", 'String'>
+    readonly errorMessage: FieldRef<"PortalEmailLog", 'String'>
+    readonly sentAt: FieldRef<"PortalEmailLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PortalEmailLog findUnique
+   */
+  export type PortalEmailLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalEmailLog
+     */
+    select?: PortalEmailLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalEmailLog
+     */
+    omit?: PortalEmailLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalEmailLogInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalEmailLog to fetch.
+     */
+    where: PortalEmailLogWhereUniqueInput
+  }
+
+  /**
+   * PortalEmailLog findUniqueOrThrow
+   */
+  export type PortalEmailLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalEmailLog
+     */
+    select?: PortalEmailLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalEmailLog
+     */
+    omit?: PortalEmailLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalEmailLogInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalEmailLog to fetch.
+     */
+    where: PortalEmailLogWhereUniqueInput
+  }
+
+  /**
+   * PortalEmailLog findFirst
+   */
+  export type PortalEmailLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalEmailLog
+     */
+    select?: PortalEmailLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalEmailLog
+     */
+    omit?: PortalEmailLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalEmailLogInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalEmailLog to fetch.
+     */
+    where?: PortalEmailLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalEmailLogs to fetch.
+     */
+    orderBy?: PortalEmailLogOrderByWithRelationInput | PortalEmailLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalEmailLogs.
+     */
+    cursor?: PortalEmailLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalEmailLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalEmailLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalEmailLogs.
+     */
+    distinct?: PortalEmailLogScalarFieldEnum | PortalEmailLogScalarFieldEnum[]
+  }
+
+  /**
+   * PortalEmailLog findFirstOrThrow
+   */
+  export type PortalEmailLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalEmailLog
+     */
+    select?: PortalEmailLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalEmailLog
+     */
+    omit?: PortalEmailLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalEmailLogInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalEmailLog to fetch.
+     */
+    where?: PortalEmailLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalEmailLogs to fetch.
+     */
+    orderBy?: PortalEmailLogOrderByWithRelationInput | PortalEmailLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PortalEmailLogs.
+     */
+    cursor?: PortalEmailLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalEmailLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalEmailLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PortalEmailLogs.
+     */
+    distinct?: PortalEmailLogScalarFieldEnum | PortalEmailLogScalarFieldEnum[]
+  }
+
+  /**
+   * PortalEmailLog findMany
+   */
+  export type PortalEmailLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalEmailLog
+     */
+    select?: PortalEmailLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalEmailLog
+     */
+    omit?: PortalEmailLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalEmailLogInclude<ExtArgs> | null
+    /**
+     * Filter, which PortalEmailLogs to fetch.
+     */
+    where?: PortalEmailLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PortalEmailLogs to fetch.
+     */
+    orderBy?: PortalEmailLogOrderByWithRelationInput | PortalEmailLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PortalEmailLogs.
+     */
+    cursor?: PortalEmailLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PortalEmailLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PortalEmailLogs.
+     */
+    skip?: number
+    distinct?: PortalEmailLogScalarFieldEnum | PortalEmailLogScalarFieldEnum[]
+  }
+
+  /**
+   * PortalEmailLog create
+   */
+  export type PortalEmailLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalEmailLog
+     */
+    select?: PortalEmailLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalEmailLog
+     */
+    omit?: PortalEmailLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalEmailLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PortalEmailLog.
+     */
+    data: XOR<PortalEmailLogCreateInput, PortalEmailLogUncheckedCreateInput>
+  }
+
+  /**
+   * PortalEmailLog createMany
+   */
+  export type PortalEmailLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PortalEmailLogs.
+     */
+    data: PortalEmailLogCreateManyInput | PortalEmailLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PortalEmailLog update
+   */
+  export type PortalEmailLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalEmailLog
+     */
+    select?: PortalEmailLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalEmailLog
+     */
+    omit?: PortalEmailLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalEmailLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PortalEmailLog.
+     */
+    data: XOR<PortalEmailLogUpdateInput, PortalEmailLogUncheckedUpdateInput>
+    /**
+     * Choose, which PortalEmailLog to update.
+     */
+    where: PortalEmailLogWhereUniqueInput
+  }
+
+  /**
+   * PortalEmailLog updateMany
+   */
+  export type PortalEmailLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PortalEmailLogs.
+     */
+    data: XOR<PortalEmailLogUpdateManyMutationInput, PortalEmailLogUncheckedUpdateManyInput>
+    /**
+     * Filter which PortalEmailLogs to update
+     */
+    where?: PortalEmailLogWhereInput
+    /**
+     * Limit how many PortalEmailLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalEmailLog upsert
+   */
+  export type PortalEmailLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalEmailLog
+     */
+    select?: PortalEmailLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalEmailLog
+     */
+    omit?: PortalEmailLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalEmailLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PortalEmailLog to update in case it exists.
+     */
+    where: PortalEmailLogWhereUniqueInput
+    /**
+     * In case the PortalEmailLog found by the `where` argument doesn't exist, create a new PortalEmailLog with this data.
+     */
+    create: XOR<PortalEmailLogCreateInput, PortalEmailLogUncheckedCreateInput>
+    /**
+     * In case the PortalEmailLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PortalEmailLogUpdateInput, PortalEmailLogUncheckedUpdateInput>
+  }
+
+  /**
+   * PortalEmailLog delete
+   */
+  export type PortalEmailLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalEmailLog
+     */
+    select?: PortalEmailLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalEmailLog
+     */
+    omit?: PortalEmailLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalEmailLogInclude<ExtArgs> | null
+    /**
+     * Filter which PortalEmailLog to delete.
+     */
+    where: PortalEmailLogWhereUniqueInput
+  }
+
+  /**
+   * PortalEmailLog deleteMany
+   */
+  export type PortalEmailLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PortalEmailLogs to delete
+     */
+    where?: PortalEmailLogWhereInput
+    /**
+     * Limit how many PortalEmailLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PortalEmailLog.employee
+   */
+  export type PortalEmailLog$employeeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    where?: EmployeeWhereInput
+  }
+
+  /**
+   * PortalEmailLog without action
+   */
+  export type PortalEmailLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalEmailLog
+     */
+    select?: PortalEmailLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalEmailLog
+     */
+    omit?: PortalEmailLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalEmailLogInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -63862,6 +74229,175 @@ export namespace Prisma {
   export type BankAccreditationBatchScalarFieldEnum = (typeof BankAccreditationBatchScalarFieldEnum)[keyof typeof BankAccreditationBatchScalarFieldEnum]
 
 
+  export const PortalConfigScalarFieldEnum: {
+    id: 'id',
+    autoInviteOnHire: 'autoInviteOnHire',
+    autoPublishOnClose: 'autoPublishOnClose',
+    postTerminationDays: 'postTerminationDays',
+    legalNoticeText: 'legalNoticeText',
+    replyToEmail: 'replyToEmail',
+    portalWelcomeNote: 'portalWelcomeNote',
+    brandingJson: 'brandingJson',
+    logoStoredPath: 'logoStoredPath',
+    logoMimeType: 'logoMimeType',
+    logoHashSha256: 'logoHashSha256',
+    updatedByUserId: 'updatedByUserId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PortalConfigScalarFieldEnum = (typeof PortalConfigScalarFieldEnum)[keyof typeof PortalConfigScalarFieldEnum]
+
+
+  export const PortalPayslipPublicationScalarFieldEnum: {
+    id: 'id',
+    paySlipId: 'paySlipId',
+    payrollPeriodId: 'payrollPeriodId',
+    employeeId: 'employeeId',
+    status: 'status',
+    snapshotJson: 'snapshotJson',
+    documentHashSha256: 'documentHashSha256',
+    publishedAt: 'publishedAt',
+    publishedByUserId: 'publishedByUserId',
+    firstViewedAt: 'firstViewedAt',
+    signedAt: 'signedAt',
+    signatureConformity: 'signatureConformity',
+    employeeObservation: 'employeeObservation',
+    signatureVerificationMethod: 'signatureVerificationMethod',
+    signatureHashSha256: 'signatureHashSha256',
+    signerIp: 'signerIp',
+    signerUserAgent: 'signerUserAgent',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PortalPayslipPublicationScalarFieldEnum = (typeof PortalPayslipPublicationScalarFieldEnum)[keyof typeof PortalPayslipPublicationScalarFieldEnum]
+
+
+  export const PortalNotificationScalarFieldEnum: {
+    id: 'id',
+    title: 'title',
+    body: 'body',
+    contentMode: 'contentMode',
+    bodyHtml: 'bodyHtml',
+    bannerMediaId: 'bannerMediaId',
+    bannerAltText: 'bannerAltText',
+    ctaLabel: 'ctaLabel',
+    ctaUrl: 'ctaUrl',
+    category: 'category',
+    priority: 'priority',
+    targetScope: 'targetScope',
+    targetRefIds: 'targetRefIds',
+    requiresAcknowledgement: 'requiresAcknowledgement',
+    publishedAt: 'publishedAt',
+    expiresAt: 'expiresAt',
+    createdByUserId: 'createdByUserId',
+    createdByName: 'createdByName',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+  };
+
+  export type PortalNotificationScalarFieldEnum = (typeof PortalNotificationScalarFieldEnum)[keyof typeof PortalNotificationScalarFieldEnum]
+
+
+  export const PortalNotificationMediaScalarFieldEnum: {
+    id: 'id',
+    notificationId: 'notificationId',
+    originalFileName: 'originalFileName',
+    storedPath: 'storedPath',
+    mimeType: 'mimeType',
+    sizeBytes: 'sizeBytes',
+    fileHashSha256: 'fileHashSha256',
+    createdByUserId: 'createdByUserId',
+    createdAt: 'createdAt'
+  };
+
+  export type PortalNotificationMediaScalarFieldEnum = (typeof PortalNotificationMediaScalarFieldEnum)[keyof typeof PortalNotificationMediaScalarFieldEnum]
+
+
+  export const PortalNotificationRecipientScalarFieldEnum: {
+    id: 'id',
+    notificationId: 'notificationId',
+    employeeId: 'employeeId',
+    deliveredAt: 'deliveredAt',
+    readAt: 'readAt',
+    acknowledgedAt: 'acknowledgedAt',
+    ackIp: 'ackIp',
+    ackUserAgent: 'ackUserAgent'
+  };
+
+  export type PortalNotificationRecipientScalarFieldEnum = (typeof PortalNotificationRecipientScalarFieldEnum)[keyof typeof PortalNotificationRecipientScalarFieldEnum]
+
+
+  export const PortalDocumentSubmissionScalarFieldEnum: {
+    id: 'id',
+    trackingCode: 'trackingCode',
+    employeeId: 'employeeId',
+    documentType: 'documentType',
+    title: 'title',
+    notes: 'notes',
+    metadataJson: 'metadataJson',
+    status: 'status',
+    submissionHashSha256: 'submissionHashSha256',
+    submittedAt: 'submittedAt',
+    submitterIp: 'submitterIp',
+    submitterUserAgent: 'submitterUserAgent',
+    reviewedAt: 'reviewedAt',
+    reviewedByUserId: 'reviewedByUserId',
+    reviewedByName: 'reviewedByName',
+    reviewNotes: 'reviewNotes',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PortalDocumentSubmissionScalarFieldEnum = (typeof PortalDocumentSubmissionScalarFieldEnum)[keyof typeof PortalDocumentSubmissionScalarFieldEnum]
+
+
+  export const PortalDocumentFileScalarFieldEnum: {
+    id: 'id',
+    submissionId: 'submissionId',
+    originalFileName: 'originalFileName',
+    storedPath: 'storedPath',
+    mimeType: 'mimeType',
+    sizeBytes: 'sizeBytes',
+    fileHashSha256: 'fileHashSha256',
+    uploadedAt: 'uploadedAt'
+  };
+
+  export type PortalDocumentFileScalarFieldEnum = (typeof PortalDocumentFileScalarFieldEnum)[keyof typeof PortalDocumentFileScalarFieldEnum]
+
+
+  export const PortalDocumentEventScalarFieldEnum: {
+    id: 'id',
+    submissionId: 'submissionId',
+    eventType: 'eventType',
+    fromStatus: 'fromStatus',
+    toStatus: 'toStatus',
+    actorType: 'actorType',
+    actorId: 'actorId',
+    actorName: 'actorName',
+    notes: 'notes',
+    createdAt: 'createdAt'
+  };
+
+  export type PortalDocumentEventScalarFieldEnum = (typeof PortalDocumentEventScalarFieldEnum)[keyof typeof PortalDocumentEventScalarFieldEnum]
+
+
+  export const PortalEmailLogScalarFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    recipientEmail: 'recipientEmail',
+    template: 'template',
+    subject: 'subject',
+    status: 'status',
+    errorMessage: 'errorMessage',
+    sentAt: 'sentAt'
+  };
+
+  export type PortalEmailLogScalarFieldEnum = (typeof PortalEmailLogScalarFieldEnum)[keyof typeof PortalEmailLogScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -64569,6 +75105,141 @@ export namespace Prisma {
   };
 
   export type BankAccreditationBatchOrderByRelevanceFieldEnum = (typeof BankAccreditationBatchOrderByRelevanceFieldEnum)[keyof typeof BankAccreditationBatchOrderByRelevanceFieldEnum]
+
+
+  export const PortalConfigOrderByRelevanceFieldEnum: {
+    id: 'id',
+    legalNoticeText: 'legalNoticeText',
+    replyToEmail: 'replyToEmail',
+    portalWelcomeNote: 'portalWelcomeNote',
+    logoStoredPath: 'logoStoredPath',
+    logoMimeType: 'logoMimeType',
+    logoHashSha256: 'logoHashSha256',
+    updatedByUserId: 'updatedByUserId'
+  };
+
+  export type PortalConfigOrderByRelevanceFieldEnum = (typeof PortalConfigOrderByRelevanceFieldEnum)[keyof typeof PortalConfigOrderByRelevanceFieldEnum]
+
+
+  export const PortalPayslipPublicationOrderByRelevanceFieldEnum: {
+    id: 'id',
+    paySlipId: 'paySlipId',
+    payrollPeriodId: 'payrollPeriodId',
+    employeeId: 'employeeId',
+    status: 'status',
+    documentHashSha256: 'documentHashSha256',
+    publishedByUserId: 'publishedByUserId',
+    employeeObservation: 'employeeObservation',
+    signatureVerificationMethod: 'signatureVerificationMethod',
+    signatureHashSha256: 'signatureHashSha256',
+    signerIp: 'signerIp',
+    signerUserAgent: 'signerUserAgent'
+  };
+
+  export type PortalPayslipPublicationOrderByRelevanceFieldEnum = (typeof PortalPayslipPublicationOrderByRelevanceFieldEnum)[keyof typeof PortalPayslipPublicationOrderByRelevanceFieldEnum]
+
+
+  export const PortalNotificationOrderByRelevanceFieldEnum: {
+    id: 'id',
+    title: 'title',
+    body: 'body',
+    contentMode: 'contentMode',
+    bodyHtml: 'bodyHtml',
+    bannerMediaId: 'bannerMediaId',
+    bannerAltText: 'bannerAltText',
+    ctaLabel: 'ctaLabel',
+    ctaUrl: 'ctaUrl',
+    category: 'category',
+    priority: 'priority',
+    targetScope: 'targetScope',
+    createdByUserId: 'createdByUserId',
+    createdByName: 'createdByName'
+  };
+
+  export type PortalNotificationOrderByRelevanceFieldEnum = (typeof PortalNotificationOrderByRelevanceFieldEnum)[keyof typeof PortalNotificationOrderByRelevanceFieldEnum]
+
+
+  export const PortalNotificationMediaOrderByRelevanceFieldEnum: {
+    id: 'id',
+    notificationId: 'notificationId',
+    originalFileName: 'originalFileName',
+    storedPath: 'storedPath',
+    mimeType: 'mimeType',
+    fileHashSha256: 'fileHashSha256',
+    createdByUserId: 'createdByUserId'
+  };
+
+  export type PortalNotificationMediaOrderByRelevanceFieldEnum = (typeof PortalNotificationMediaOrderByRelevanceFieldEnum)[keyof typeof PortalNotificationMediaOrderByRelevanceFieldEnum]
+
+
+  export const PortalNotificationRecipientOrderByRelevanceFieldEnum: {
+    id: 'id',
+    notificationId: 'notificationId',
+    employeeId: 'employeeId',
+    ackIp: 'ackIp',
+    ackUserAgent: 'ackUserAgent'
+  };
+
+  export type PortalNotificationRecipientOrderByRelevanceFieldEnum = (typeof PortalNotificationRecipientOrderByRelevanceFieldEnum)[keyof typeof PortalNotificationRecipientOrderByRelevanceFieldEnum]
+
+
+  export const PortalDocumentSubmissionOrderByRelevanceFieldEnum: {
+    id: 'id',
+    trackingCode: 'trackingCode',
+    employeeId: 'employeeId',
+    documentType: 'documentType',
+    title: 'title',
+    notes: 'notes',
+    status: 'status',
+    submissionHashSha256: 'submissionHashSha256',
+    submitterIp: 'submitterIp',
+    submitterUserAgent: 'submitterUserAgent',
+    reviewedByUserId: 'reviewedByUserId',
+    reviewedByName: 'reviewedByName',
+    reviewNotes: 'reviewNotes'
+  };
+
+  export type PortalDocumentSubmissionOrderByRelevanceFieldEnum = (typeof PortalDocumentSubmissionOrderByRelevanceFieldEnum)[keyof typeof PortalDocumentSubmissionOrderByRelevanceFieldEnum]
+
+
+  export const PortalDocumentFileOrderByRelevanceFieldEnum: {
+    id: 'id',
+    submissionId: 'submissionId',
+    originalFileName: 'originalFileName',
+    storedPath: 'storedPath',
+    mimeType: 'mimeType',
+    fileHashSha256: 'fileHashSha256'
+  };
+
+  export type PortalDocumentFileOrderByRelevanceFieldEnum = (typeof PortalDocumentFileOrderByRelevanceFieldEnum)[keyof typeof PortalDocumentFileOrderByRelevanceFieldEnum]
+
+
+  export const PortalDocumentEventOrderByRelevanceFieldEnum: {
+    id: 'id',
+    submissionId: 'submissionId',
+    eventType: 'eventType',
+    fromStatus: 'fromStatus',
+    toStatus: 'toStatus',
+    actorType: 'actorType',
+    actorId: 'actorId',
+    actorName: 'actorName',
+    notes: 'notes'
+  };
+
+  export type PortalDocumentEventOrderByRelevanceFieldEnum = (typeof PortalDocumentEventOrderByRelevanceFieldEnum)[keyof typeof PortalDocumentEventOrderByRelevanceFieldEnum]
+
+
+  export const PortalEmailLogOrderByRelevanceFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    recipientEmail: 'recipientEmail',
+    template: 'template',
+    subject: 'subject',
+    status: 'status',
+    errorMessage: 'errorMessage'
+  };
+
+  export type PortalEmailLogOrderByRelevanceFieldEnum = (typeof PortalEmailLogOrderByRelevanceFieldEnum)[keyof typeof PortalEmailLogOrderByRelevanceFieldEnum]
 
 
   /**
@@ -65637,6 +76308,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionListRelationFilter
     finalSettlementWorksheets?: FinalSettlementWorksheetListRelationFilter
     careerHistory?: EmployeeCareerHistoryListRelationFilter
+    portalPayslipPublications?: PortalPayslipPublicationListRelationFilter
+    portalNotificationRecipients?: PortalNotificationRecipientListRelationFilter
+    portalDocumentSubmissions?: PortalDocumentSubmissionListRelationFilter
+    portalEmailLogs?: PortalEmailLogListRelationFilter
   }
 
   export type EmployeeOrderByWithRelationInput = {
@@ -65706,6 +76381,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionOrderByRelationAggregateInput
     finalSettlementWorksheets?: FinalSettlementWorksheetOrderByRelationAggregateInput
     careerHistory?: EmployeeCareerHistoryOrderByRelationAggregateInput
+    portalPayslipPublications?: PortalPayslipPublicationOrderByRelationAggregateInput
+    portalNotificationRecipients?: PortalNotificationRecipientOrderByRelationAggregateInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionOrderByRelationAggregateInput
+    portalEmailLogs?: PortalEmailLogOrderByRelationAggregateInput
     _relevance?: EmployeeOrderByRelevanceInput
   }
 
@@ -65779,6 +76458,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionListRelationFilter
     finalSettlementWorksheets?: FinalSettlementWorksheetListRelationFilter
     careerHistory?: EmployeeCareerHistoryListRelationFilter
+    portalPayslipPublications?: PortalPayslipPublicationListRelationFilter
+    portalNotificationRecipients?: PortalNotificationRecipientListRelationFilter
+    portalDocumentSubmissions?: PortalDocumentSubmissionListRelationFilter
+    portalEmailLogs?: PortalEmailLogListRelationFilter
   }, "id" | "fileNumber" | "cuil">
 
   export type EmployeeOrderByWithAggregationInput = {
@@ -67147,6 +77830,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyListRelationFilter
     finalSettlementWorksheets?: FinalSettlementWorksheetListRelationFilter
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunListRelationFilter
+    portalPayslipPublications?: PortalPayslipPublicationListRelationFilter
   }
 
   export type PayrollPeriodOrderByWithRelationInput = {
@@ -67177,6 +77861,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyOrderByRelationAggregateInput
     finalSettlementWorksheets?: FinalSettlementWorksheetOrderByRelationAggregateInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunOrderByRelationAggregateInput
+    portalPayslipPublications?: PortalPayslipPublicationOrderByRelationAggregateInput
     _relevance?: PayrollPeriodOrderByRelevanceInput
   }
 
@@ -67212,6 +77897,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyListRelationFilter
     finalSettlementWorksheets?: FinalSettlementWorksheetListRelationFilter
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunListRelationFilter
+    portalPayslipPublications?: PortalPayslipPublicationListRelationFilter
   }, "id" | "year_month_periodType_settlementNumber">
 
   export type PayrollPeriodOrderByWithAggregationInput = {
@@ -67319,6 +78005,7 @@ export namespace Prisma {
     employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
     items?: PaySlipItemListRelationFilter
     basis?: XOR<PaySlipBasisNullableScalarRelationFilter, PaySlipBasisWhereInput> | null
+    portalPublication?: XOR<PortalPayslipPublicationNullableScalarRelationFilter, PortalPayslipPublicationWhereInput> | null
   }
 
   export type PaySlipOrderByWithRelationInput = {
@@ -67365,6 +78052,7 @@ export namespace Prisma {
     employee?: EmployeeOrderByWithRelationInput
     items?: PaySlipItemOrderByRelationAggregateInput
     basis?: PaySlipBasisOrderByWithRelationInput
+    portalPublication?: PortalPayslipPublicationOrderByWithRelationInput
     _relevance?: PaySlipOrderByRelevanceInput
   }
 
@@ -67416,6 +78104,7 @@ export namespace Prisma {
     employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
     items?: PaySlipItemListRelationFilter
     basis?: XOR<PaySlipBasisNullableScalarRelationFilter, PaySlipBasisWhereInput> | null
+    portalPublication?: XOR<PortalPayslipPublicationNullableScalarRelationFilter, PortalPayslipPublicationWhereInput> | null
   }, "id" | "payrollPeriodId_employeeId">
 
   export type PaySlipOrderByWithAggregationInput = {
@@ -70302,6 +80991,882 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"BankAccreditationBatch"> | Date | string
   }
 
+  export type PortalConfigWhereInput = {
+    AND?: PortalConfigWhereInput | PortalConfigWhereInput[]
+    OR?: PortalConfigWhereInput[]
+    NOT?: PortalConfigWhereInput | PortalConfigWhereInput[]
+    id?: StringFilter<"PortalConfig"> | string
+    autoInviteOnHire?: BoolFilter<"PortalConfig"> | boolean
+    autoPublishOnClose?: BoolFilter<"PortalConfig"> | boolean
+    postTerminationDays?: IntFilter<"PortalConfig"> | number
+    legalNoticeText?: StringNullableFilter<"PortalConfig"> | string | null
+    replyToEmail?: StringNullableFilter<"PortalConfig"> | string | null
+    portalWelcomeNote?: StringNullableFilter<"PortalConfig"> | string | null
+    brandingJson?: JsonNullableFilter<"PortalConfig">
+    logoStoredPath?: StringNullableFilter<"PortalConfig"> | string | null
+    logoMimeType?: StringNullableFilter<"PortalConfig"> | string | null
+    logoHashSha256?: StringNullableFilter<"PortalConfig"> | string | null
+    updatedByUserId?: StringNullableFilter<"PortalConfig"> | string | null
+    createdAt?: DateTimeFilter<"PortalConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"PortalConfig"> | Date | string
+  }
+
+  export type PortalConfigOrderByWithRelationInput = {
+    id?: SortOrder
+    autoInviteOnHire?: SortOrder
+    autoPublishOnClose?: SortOrder
+    postTerminationDays?: SortOrder
+    legalNoticeText?: SortOrderInput | SortOrder
+    replyToEmail?: SortOrderInput | SortOrder
+    portalWelcomeNote?: SortOrderInput | SortOrder
+    brandingJson?: SortOrderInput | SortOrder
+    logoStoredPath?: SortOrderInput | SortOrder
+    logoMimeType?: SortOrderInput | SortOrder
+    logoHashSha256?: SortOrderInput | SortOrder
+    updatedByUserId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _relevance?: PortalConfigOrderByRelevanceInput
+  }
+
+  export type PortalConfigWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PortalConfigWhereInput | PortalConfigWhereInput[]
+    OR?: PortalConfigWhereInput[]
+    NOT?: PortalConfigWhereInput | PortalConfigWhereInput[]
+    autoInviteOnHire?: BoolFilter<"PortalConfig"> | boolean
+    autoPublishOnClose?: BoolFilter<"PortalConfig"> | boolean
+    postTerminationDays?: IntFilter<"PortalConfig"> | number
+    legalNoticeText?: StringNullableFilter<"PortalConfig"> | string | null
+    replyToEmail?: StringNullableFilter<"PortalConfig"> | string | null
+    portalWelcomeNote?: StringNullableFilter<"PortalConfig"> | string | null
+    brandingJson?: JsonNullableFilter<"PortalConfig">
+    logoStoredPath?: StringNullableFilter<"PortalConfig"> | string | null
+    logoMimeType?: StringNullableFilter<"PortalConfig"> | string | null
+    logoHashSha256?: StringNullableFilter<"PortalConfig"> | string | null
+    updatedByUserId?: StringNullableFilter<"PortalConfig"> | string | null
+    createdAt?: DateTimeFilter<"PortalConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"PortalConfig"> | Date | string
+  }, "id">
+
+  export type PortalConfigOrderByWithAggregationInput = {
+    id?: SortOrder
+    autoInviteOnHire?: SortOrder
+    autoPublishOnClose?: SortOrder
+    postTerminationDays?: SortOrder
+    legalNoticeText?: SortOrderInput | SortOrder
+    replyToEmail?: SortOrderInput | SortOrder
+    portalWelcomeNote?: SortOrderInput | SortOrder
+    brandingJson?: SortOrderInput | SortOrder
+    logoStoredPath?: SortOrderInput | SortOrder
+    logoMimeType?: SortOrderInput | SortOrder
+    logoHashSha256?: SortOrderInput | SortOrder
+    updatedByUserId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PortalConfigCountOrderByAggregateInput
+    _avg?: PortalConfigAvgOrderByAggregateInput
+    _max?: PortalConfigMaxOrderByAggregateInput
+    _min?: PortalConfigMinOrderByAggregateInput
+    _sum?: PortalConfigSumOrderByAggregateInput
+  }
+
+  export type PortalConfigScalarWhereWithAggregatesInput = {
+    AND?: PortalConfigScalarWhereWithAggregatesInput | PortalConfigScalarWhereWithAggregatesInput[]
+    OR?: PortalConfigScalarWhereWithAggregatesInput[]
+    NOT?: PortalConfigScalarWhereWithAggregatesInput | PortalConfigScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PortalConfig"> | string
+    autoInviteOnHire?: BoolWithAggregatesFilter<"PortalConfig"> | boolean
+    autoPublishOnClose?: BoolWithAggregatesFilter<"PortalConfig"> | boolean
+    postTerminationDays?: IntWithAggregatesFilter<"PortalConfig"> | number
+    legalNoticeText?: StringNullableWithAggregatesFilter<"PortalConfig"> | string | null
+    replyToEmail?: StringNullableWithAggregatesFilter<"PortalConfig"> | string | null
+    portalWelcomeNote?: StringNullableWithAggregatesFilter<"PortalConfig"> | string | null
+    brandingJson?: JsonNullableWithAggregatesFilter<"PortalConfig">
+    logoStoredPath?: StringNullableWithAggregatesFilter<"PortalConfig"> | string | null
+    logoMimeType?: StringNullableWithAggregatesFilter<"PortalConfig"> | string | null
+    logoHashSha256?: StringNullableWithAggregatesFilter<"PortalConfig"> | string | null
+    updatedByUserId?: StringNullableWithAggregatesFilter<"PortalConfig"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PortalConfig"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PortalConfig"> | Date | string
+  }
+
+  export type PortalPayslipPublicationWhereInput = {
+    AND?: PortalPayslipPublicationWhereInput | PortalPayslipPublicationWhereInput[]
+    OR?: PortalPayslipPublicationWhereInput[]
+    NOT?: PortalPayslipPublicationWhereInput | PortalPayslipPublicationWhereInput[]
+    id?: StringFilter<"PortalPayslipPublication"> | string
+    paySlipId?: StringFilter<"PortalPayslipPublication"> | string
+    payrollPeriodId?: StringFilter<"PortalPayslipPublication"> | string
+    employeeId?: StringFilter<"PortalPayslipPublication"> | string
+    status?: StringFilter<"PortalPayslipPublication"> | string
+    snapshotJson?: JsonFilter<"PortalPayslipPublication">
+    documentHashSha256?: StringFilter<"PortalPayslipPublication"> | string
+    publishedAt?: DateTimeFilter<"PortalPayslipPublication"> | Date | string
+    publishedByUserId?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    firstViewedAt?: DateTimeNullableFilter<"PortalPayslipPublication"> | Date | string | null
+    signedAt?: DateTimeNullableFilter<"PortalPayslipPublication"> | Date | string | null
+    signatureConformity?: BoolNullableFilter<"PortalPayslipPublication"> | boolean | null
+    employeeObservation?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    signatureVerificationMethod?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    signatureHashSha256?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    signerIp?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    signerUserAgent?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    createdAt?: DateTimeFilter<"PortalPayslipPublication"> | Date | string
+    updatedAt?: DateTimeFilter<"PortalPayslipPublication"> | Date | string
+    paySlip?: XOR<PaySlipScalarRelationFilter, PaySlipWhereInput>
+    payrollPeriod?: XOR<PayrollPeriodScalarRelationFilter, PayrollPeriodWhereInput>
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type PortalPayslipPublicationOrderByWithRelationInput = {
+    id?: SortOrder
+    paySlipId?: SortOrder
+    payrollPeriodId?: SortOrder
+    employeeId?: SortOrder
+    status?: SortOrder
+    snapshotJson?: SortOrder
+    documentHashSha256?: SortOrder
+    publishedAt?: SortOrder
+    publishedByUserId?: SortOrderInput | SortOrder
+    firstViewedAt?: SortOrderInput | SortOrder
+    signedAt?: SortOrderInput | SortOrder
+    signatureConformity?: SortOrderInput | SortOrder
+    employeeObservation?: SortOrderInput | SortOrder
+    signatureVerificationMethod?: SortOrderInput | SortOrder
+    signatureHashSha256?: SortOrderInput | SortOrder
+    signerIp?: SortOrderInput | SortOrder
+    signerUserAgent?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    paySlip?: PaySlipOrderByWithRelationInput
+    payrollPeriod?: PayrollPeriodOrderByWithRelationInput
+    employee?: EmployeeOrderByWithRelationInput
+    _relevance?: PortalPayslipPublicationOrderByRelevanceInput
+  }
+
+  export type PortalPayslipPublicationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    paySlipId?: string
+    AND?: PortalPayslipPublicationWhereInput | PortalPayslipPublicationWhereInput[]
+    OR?: PortalPayslipPublicationWhereInput[]
+    NOT?: PortalPayslipPublicationWhereInput | PortalPayslipPublicationWhereInput[]
+    payrollPeriodId?: StringFilter<"PortalPayslipPublication"> | string
+    employeeId?: StringFilter<"PortalPayslipPublication"> | string
+    status?: StringFilter<"PortalPayslipPublication"> | string
+    snapshotJson?: JsonFilter<"PortalPayslipPublication">
+    documentHashSha256?: StringFilter<"PortalPayslipPublication"> | string
+    publishedAt?: DateTimeFilter<"PortalPayslipPublication"> | Date | string
+    publishedByUserId?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    firstViewedAt?: DateTimeNullableFilter<"PortalPayslipPublication"> | Date | string | null
+    signedAt?: DateTimeNullableFilter<"PortalPayslipPublication"> | Date | string | null
+    signatureConformity?: BoolNullableFilter<"PortalPayslipPublication"> | boolean | null
+    employeeObservation?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    signatureVerificationMethod?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    signatureHashSha256?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    signerIp?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    signerUserAgent?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    createdAt?: DateTimeFilter<"PortalPayslipPublication"> | Date | string
+    updatedAt?: DateTimeFilter<"PortalPayslipPublication"> | Date | string
+    paySlip?: XOR<PaySlipScalarRelationFilter, PaySlipWhereInput>
+    payrollPeriod?: XOR<PayrollPeriodScalarRelationFilter, PayrollPeriodWhereInput>
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id" | "paySlipId">
+
+  export type PortalPayslipPublicationOrderByWithAggregationInput = {
+    id?: SortOrder
+    paySlipId?: SortOrder
+    payrollPeriodId?: SortOrder
+    employeeId?: SortOrder
+    status?: SortOrder
+    snapshotJson?: SortOrder
+    documentHashSha256?: SortOrder
+    publishedAt?: SortOrder
+    publishedByUserId?: SortOrderInput | SortOrder
+    firstViewedAt?: SortOrderInput | SortOrder
+    signedAt?: SortOrderInput | SortOrder
+    signatureConformity?: SortOrderInput | SortOrder
+    employeeObservation?: SortOrderInput | SortOrder
+    signatureVerificationMethod?: SortOrderInput | SortOrder
+    signatureHashSha256?: SortOrderInput | SortOrder
+    signerIp?: SortOrderInput | SortOrder
+    signerUserAgent?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PortalPayslipPublicationCountOrderByAggregateInput
+    _max?: PortalPayslipPublicationMaxOrderByAggregateInput
+    _min?: PortalPayslipPublicationMinOrderByAggregateInput
+  }
+
+  export type PortalPayslipPublicationScalarWhereWithAggregatesInput = {
+    AND?: PortalPayslipPublicationScalarWhereWithAggregatesInput | PortalPayslipPublicationScalarWhereWithAggregatesInput[]
+    OR?: PortalPayslipPublicationScalarWhereWithAggregatesInput[]
+    NOT?: PortalPayslipPublicationScalarWhereWithAggregatesInput | PortalPayslipPublicationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PortalPayslipPublication"> | string
+    paySlipId?: StringWithAggregatesFilter<"PortalPayslipPublication"> | string
+    payrollPeriodId?: StringWithAggregatesFilter<"PortalPayslipPublication"> | string
+    employeeId?: StringWithAggregatesFilter<"PortalPayslipPublication"> | string
+    status?: StringWithAggregatesFilter<"PortalPayslipPublication"> | string
+    snapshotJson?: JsonWithAggregatesFilter<"PortalPayslipPublication">
+    documentHashSha256?: StringWithAggregatesFilter<"PortalPayslipPublication"> | string
+    publishedAt?: DateTimeWithAggregatesFilter<"PortalPayslipPublication"> | Date | string
+    publishedByUserId?: StringNullableWithAggregatesFilter<"PortalPayslipPublication"> | string | null
+    firstViewedAt?: DateTimeNullableWithAggregatesFilter<"PortalPayslipPublication"> | Date | string | null
+    signedAt?: DateTimeNullableWithAggregatesFilter<"PortalPayslipPublication"> | Date | string | null
+    signatureConformity?: BoolNullableWithAggregatesFilter<"PortalPayslipPublication"> | boolean | null
+    employeeObservation?: StringNullableWithAggregatesFilter<"PortalPayslipPublication"> | string | null
+    signatureVerificationMethod?: StringNullableWithAggregatesFilter<"PortalPayslipPublication"> | string | null
+    signatureHashSha256?: StringNullableWithAggregatesFilter<"PortalPayslipPublication"> | string | null
+    signerIp?: StringNullableWithAggregatesFilter<"PortalPayslipPublication"> | string | null
+    signerUserAgent?: StringNullableWithAggregatesFilter<"PortalPayslipPublication"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PortalPayslipPublication"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PortalPayslipPublication"> | Date | string
+  }
+
+  export type PortalNotificationWhereInput = {
+    AND?: PortalNotificationWhereInput | PortalNotificationWhereInput[]
+    OR?: PortalNotificationWhereInput[]
+    NOT?: PortalNotificationWhereInput | PortalNotificationWhereInput[]
+    id?: StringFilter<"PortalNotification"> | string
+    title?: StringFilter<"PortalNotification"> | string
+    body?: StringFilter<"PortalNotification"> | string
+    contentMode?: StringFilter<"PortalNotification"> | string
+    bodyHtml?: StringNullableFilter<"PortalNotification"> | string | null
+    bannerMediaId?: StringNullableFilter<"PortalNotification"> | string | null
+    bannerAltText?: StringNullableFilter<"PortalNotification"> | string | null
+    ctaLabel?: StringNullableFilter<"PortalNotification"> | string | null
+    ctaUrl?: StringNullableFilter<"PortalNotification"> | string | null
+    category?: StringFilter<"PortalNotification"> | string
+    priority?: StringFilter<"PortalNotification"> | string
+    targetScope?: StringFilter<"PortalNotification"> | string
+    targetRefIds?: JsonNullableFilter<"PortalNotification">
+    requiresAcknowledgement?: BoolFilter<"PortalNotification"> | boolean
+    publishedAt?: DateTimeFilter<"PortalNotification"> | Date | string
+    expiresAt?: DateTimeNullableFilter<"PortalNotification"> | Date | string | null
+    createdByUserId?: StringNullableFilter<"PortalNotification"> | string | null
+    createdByName?: StringNullableFilter<"PortalNotification"> | string | null
+    createdAt?: DateTimeFilter<"PortalNotification"> | Date | string
+    updatedAt?: DateTimeFilter<"PortalNotification"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"PortalNotification"> | Date | string | null
+    recipients?: PortalNotificationRecipientListRelationFilter
+    media?: PortalNotificationMediaListRelationFilter
+  }
+
+  export type PortalNotificationOrderByWithRelationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    contentMode?: SortOrder
+    bodyHtml?: SortOrderInput | SortOrder
+    bannerMediaId?: SortOrderInput | SortOrder
+    bannerAltText?: SortOrderInput | SortOrder
+    ctaLabel?: SortOrderInput | SortOrder
+    ctaUrl?: SortOrderInput | SortOrder
+    category?: SortOrder
+    priority?: SortOrder
+    targetScope?: SortOrder
+    targetRefIds?: SortOrderInput | SortOrder
+    requiresAcknowledgement?: SortOrder
+    publishedAt?: SortOrder
+    expiresAt?: SortOrderInput | SortOrder
+    createdByUserId?: SortOrderInput | SortOrder
+    createdByName?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    recipients?: PortalNotificationRecipientOrderByRelationAggregateInput
+    media?: PortalNotificationMediaOrderByRelationAggregateInput
+    _relevance?: PortalNotificationOrderByRelevanceInput
+  }
+
+  export type PortalNotificationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PortalNotificationWhereInput | PortalNotificationWhereInput[]
+    OR?: PortalNotificationWhereInput[]
+    NOT?: PortalNotificationWhereInput | PortalNotificationWhereInput[]
+    title?: StringFilter<"PortalNotification"> | string
+    body?: StringFilter<"PortalNotification"> | string
+    contentMode?: StringFilter<"PortalNotification"> | string
+    bodyHtml?: StringNullableFilter<"PortalNotification"> | string | null
+    bannerMediaId?: StringNullableFilter<"PortalNotification"> | string | null
+    bannerAltText?: StringNullableFilter<"PortalNotification"> | string | null
+    ctaLabel?: StringNullableFilter<"PortalNotification"> | string | null
+    ctaUrl?: StringNullableFilter<"PortalNotification"> | string | null
+    category?: StringFilter<"PortalNotification"> | string
+    priority?: StringFilter<"PortalNotification"> | string
+    targetScope?: StringFilter<"PortalNotification"> | string
+    targetRefIds?: JsonNullableFilter<"PortalNotification">
+    requiresAcknowledgement?: BoolFilter<"PortalNotification"> | boolean
+    publishedAt?: DateTimeFilter<"PortalNotification"> | Date | string
+    expiresAt?: DateTimeNullableFilter<"PortalNotification"> | Date | string | null
+    createdByUserId?: StringNullableFilter<"PortalNotification"> | string | null
+    createdByName?: StringNullableFilter<"PortalNotification"> | string | null
+    createdAt?: DateTimeFilter<"PortalNotification"> | Date | string
+    updatedAt?: DateTimeFilter<"PortalNotification"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"PortalNotification"> | Date | string | null
+    recipients?: PortalNotificationRecipientListRelationFilter
+    media?: PortalNotificationMediaListRelationFilter
+  }, "id">
+
+  export type PortalNotificationOrderByWithAggregationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    contentMode?: SortOrder
+    bodyHtml?: SortOrderInput | SortOrder
+    bannerMediaId?: SortOrderInput | SortOrder
+    bannerAltText?: SortOrderInput | SortOrder
+    ctaLabel?: SortOrderInput | SortOrder
+    ctaUrl?: SortOrderInput | SortOrder
+    category?: SortOrder
+    priority?: SortOrder
+    targetScope?: SortOrder
+    targetRefIds?: SortOrderInput | SortOrder
+    requiresAcknowledgement?: SortOrder
+    publishedAt?: SortOrder
+    expiresAt?: SortOrderInput | SortOrder
+    createdByUserId?: SortOrderInput | SortOrder
+    createdByName?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    _count?: PortalNotificationCountOrderByAggregateInput
+    _max?: PortalNotificationMaxOrderByAggregateInput
+    _min?: PortalNotificationMinOrderByAggregateInput
+  }
+
+  export type PortalNotificationScalarWhereWithAggregatesInput = {
+    AND?: PortalNotificationScalarWhereWithAggregatesInput | PortalNotificationScalarWhereWithAggregatesInput[]
+    OR?: PortalNotificationScalarWhereWithAggregatesInput[]
+    NOT?: PortalNotificationScalarWhereWithAggregatesInput | PortalNotificationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PortalNotification"> | string
+    title?: StringWithAggregatesFilter<"PortalNotification"> | string
+    body?: StringWithAggregatesFilter<"PortalNotification"> | string
+    contentMode?: StringWithAggregatesFilter<"PortalNotification"> | string
+    bodyHtml?: StringNullableWithAggregatesFilter<"PortalNotification"> | string | null
+    bannerMediaId?: StringNullableWithAggregatesFilter<"PortalNotification"> | string | null
+    bannerAltText?: StringNullableWithAggregatesFilter<"PortalNotification"> | string | null
+    ctaLabel?: StringNullableWithAggregatesFilter<"PortalNotification"> | string | null
+    ctaUrl?: StringNullableWithAggregatesFilter<"PortalNotification"> | string | null
+    category?: StringWithAggregatesFilter<"PortalNotification"> | string
+    priority?: StringWithAggregatesFilter<"PortalNotification"> | string
+    targetScope?: StringWithAggregatesFilter<"PortalNotification"> | string
+    targetRefIds?: JsonNullableWithAggregatesFilter<"PortalNotification">
+    requiresAcknowledgement?: BoolWithAggregatesFilter<"PortalNotification"> | boolean
+    publishedAt?: DateTimeWithAggregatesFilter<"PortalNotification"> | Date | string
+    expiresAt?: DateTimeNullableWithAggregatesFilter<"PortalNotification"> | Date | string | null
+    createdByUserId?: StringNullableWithAggregatesFilter<"PortalNotification"> | string | null
+    createdByName?: StringNullableWithAggregatesFilter<"PortalNotification"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PortalNotification"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PortalNotification"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"PortalNotification"> | Date | string | null
+  }
+
+  export type PortalNotificationMediaWhereInput = {
+    AND?: PortalNotificationMediaWhereInput | PortalNotificationMediaWhereInput[]
+    OR?: PortalNotificationMediaWhereInput[]
+    NOT?: PortalNotificationMediaWhereInput | PortalNotificationMediaWhereInput[]
+    id?: StringFilter<"PortalNotificationMedia"> | string
+    notificationId?: StringNullableFilter<"PortalNotificationMedia"> | string | null
+    originalFileName?: StringFilter<"PortalNotificationMedia"> | string
+    storedPath?: StringFilter<"PortalNotificationMedia"> | string
+    mimeType?: StringFilter<"PortalNotificationMedia"> | string
+    sizeBytes?: IntFilter<"PortalNotificationMedia"> | number
+    fileHashSha256?: StringFilter<"PortalNotificationMedia"> | string
+    createdByUserId?: StringNullableFilter<"PortalNotificationMedia"> | string | null
+    createdAt?: DateTimeFilter<"PortalNotificationMedia"> | Date | string
+    notification?: XOR<PortalNotificationNullableScalarRelationFilter, PortalNotificationWhereInput> | null
+  }
+
+  export type PortalNotificationMediaOrderByWithRelationInput = {
+    id?: SortOrder
+    notificationId?: SortOrderInput | SortOrder
+    originalFileName?: SortOrder
+    storedPath?: SortOrder
+    mimeType?: SortOrder
+    sizeBytes?: SortOrder
+    fileHashSha256?: SortOrder
+    createdByUserId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    notification?: PortalNotificationOrderByWithRelationInput
+    _relevance?: PortalNotificationMediaOrderByRelevanceInput
+  }
+
+  export type PortalNotificationMediaWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PortalNotificationMediaWhereInput | PortalNotificationMediaWhereInput[]
+    OR?: PortalNotificationMediaWhereInput[]
+    NOT?: PortalNotificationMediaWhereInput | PortalNotificationMediaWhereInput[]
+    notificationId?: StringNullableFilter<"PortalNotificationMedia"> | string | null
+    originalFileName?: StringFilter<"PortalNotificationMedia"> | string
+    storedPath?: StringFilter<"PortalNotificationMedia"> | string
+    mimeType?: StringFilter<"PortalNotificationMedia"> | string
+    sizeBytes?: IntFilter<"PortalNotificationMedia"> | number
+    fileHashSha256?: StringFilter<"PortalNotificationMedia"> | string
+    createdByUserId?: StringNullableFilter<"PortalNotificationMedia"> | string | null
+    createdAt?: DateTimeFilter<"PortalNotificationMedia"> | Date | string
+    notification?: XOR<PortalNotificationNullableScalarRelationFilter, PortalNotificationWhereInput> | null
+  }, "id">
+
+  export type PortalNotificationMediaOrderByWithAggregationInput = {
+    id?: SortOrder
+    notificationId?: SortOrderInput | SortOrder
+    originalFileName?: SortOrder
+    storedPath?: SortOrder
+    mimeType?: SortOrder
+    sizeBytes?: SortOrder
+    fileHashSha256?: SortOrder
+    createdByUserId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: PortalNotificationMediaCountOrderByAggregateInput
+    _avg?: PortalNotificationMediaAvgOrderByAggregateInput
+    _max?: PortalNotificationMediaMaxOrderByAggregateInput
+    _min?: PortalNotificationMediaMinOrderByAggregateInput
+    _sum?: PortalNotificationMediaSumOrderByAggregateInput
+  }
+
+  export type PortalNotificationMediaScalarWhereWithAggregatesInput = {
+    AND?: PortalNotificationMediaScalarWhereWithAggregatesInput | PortalNotificationMediaScalarWhereWithAggregatesInput[]
+    OR?: PortalNotificationMediaScalarWhereWithAggregatesInput[]
+    NOT?: PortalNotificationMediaScalarWhereWithAggregatesInput | PortalNotificationMediaScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PortalNotificationMedia"> | string
+    notificationId?: StringNullableWithAggregatesFilter<"PortalNotificationMedia"> | string | null
+    originalFileName?: StringWithAggregatesFilter<"PortalNotificationMedia"> | string
+    storedPath?: StringWithAggregatesFilter<"PortalNotificationMedia"> | string
+    mimeType?: StringWithAggregatesFilter<"PortalNotificationMedia"> | string
+    sizeBytes?: IntWithAggregatesFilter<"PortalNotificationMedia"> | number
+    fileHashSha256?: StringWithAggregatesFilter<"PortalNotificationMedia"> | string
+    createdByUserId?: StringNullableWithAggregatesFilter<"PortalNotificationMedia"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PortalNotificationMedia"> | Date | string
+  }
+
+  export type PortalNotificationRecipientWhereInput = {
+    AND?: PortalNotificationRecipientWhereInput | PortalNotificationRecipientWhereInput[]
+    OR?: PortalNotificationRecipientWhereInput[]
+    NOT?: PortalNotificationRecipientWhereInput | PortalNotificationRecipientWhereInput[]
+    id?: StringFilter<"PortalNotificationRecipient"> | string
+    notificationId?: StringFilter<"PortalNotificationRecipient"> | string
+    employeeId?: StringFilter<"PortalNotificationRecipient"> | string
+    deliveredAt?: DateTimeFilter<"PortalNotificationRecipient"> | Date | string
+    readAt?: DateTimeNullableFilter<"PortalNotificationRecipient"> | Date | string | null
+    acknowledgedAt?: DateTimeNullableFilter<"PortalNotificationRecipient"> | Date | string | null
+    ackIp?: StringNullableFilter<"PortalNotificationRecipient"> | string | null
+    ackUserAgent?: StringNullableFilter<"PortalNotificationRecipient"> | string | null
+    notification?: XOR<PortalNotificationScalarRelationFilter, PortalNotificationWhereInput>
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type PortalNotificationRecipientOrderByWithRelationInput = {
+    id?: SortOrder
+    notificationId?: SortOrder
+    employeeId?: SortOrder
+    deliveredAt?: SortOrder
+    readAt?: SortOrderInput | SortOrder
+    acknowledgedAt?: SortOrderInput | SortOrder
+    ackIp?: SortOrderInput | SortOrder
+    ackUserAgent?: SortOrderInput | SortOrder
+    notification?: PortalNotificationOrderByWithRelationInput
+    employee?: EmployeeOrderByWithRelationInput
+    _relevance?: PortalNotificationRecipientOrderByRelevanceInput
+  }
+
+  export type PortalNotificationRecipientWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    notificationId_employeeId?: PortalNotificationRecipientNotificationIdEmployeeIdCompoundUniqueInput
+    AND?: PortalNotificationRecipientWhereInput | PortalNotificationRecipientWhereInput[]
+    OR?: PortalNotificationRecipientWhereInput[]
+    NOT?: PortalNotificationRecipientWhereInput | PortalNotificationRecipientWhereInput[]
+    notificationId?: StringFilter<"PortalNotificationRecipient"> | string
+    employeeId?: StringFilter<"PortalNotificationRecipient"> | string
+    deliveredAt?: DateTimeFilter<"PortalNotificationRecipient"> | Date | string
+    readAt?: DateTimeNullableFilter<"PortalNotificationRecipient"> | Date | string | null
+    acknowledgedAt?: DateTimeNullableFilter<"PortalNotificationRecipient"> | Date | string | null
+    ackIp?: StringNullableFilter<"PortalNotificationRecipient"> | string | null
+    ackUserAgent?: StringNullableFilter<"PortalNotificationRecipient"> | string | null
+    notification?: XOR<PortalNotificationScalarRelationFilter, PortalNotificationWhereInput>
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id" | "notificationId_employeeId">
+
+  export type PortalNotificationRecipientOrderByWithAggregationInput = {
+    id?: SortOrder
+    notificationId?: SortOrder
+    employeeId?: SortOrder
+    deliveredAt?: SortOrder
+    readAt?: SortOrderInput | SortOrder
+    acknowledgedAt?: SortOrderInput | SortOrder
+    ackIp?: SortOrderInput | SortOrder
+    ackUserAgent?: SortOrderInput | SortOrder
+    _count?: PortalNotificationRecipientCountOrderByAggregateInput
+    _max?: PortalNotificationRecipientMaxOrderByAggregateInput
+    _min?: PortalNotificationRecipientMinOrderByAggregateInput
+  }
+
+  export type PortalNotificationRecipientScalarWhereWithAggregatesInput = {
+    AND?: PortalNotificationRecipientScalarWhereWithAggregatesInput | PortalNotificationRecipientScalarWhereWithAggregatesInput[]
+    OR?: PortalNotificationRecipientScalarWhereWithAggregatesInput[]
+    NOT?: PortalNotificationRecipientScalarWhereWithAggregatesInput | PortalNotificationRecipientScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PortalNotificationRecipient"> | string
+    notificationId?: StringWithAggregatesFilter<"PortalNotificationRecipient"> | string
+    employeeId?: StringWithAggregatesFilter<"PortalNotificationRecipient"> | string
+    deliveredAt?: DateTimeWithAggregatesFilter<"PortalNotificationRecipient"> | Date | string
+    readAt?: DateTimeNullableWithAggregatesFilter<"PortalNotificationRecipient"> | Date | string | null
+    acknowledgedAt?: DateTimeNullableWithAggregatesFilter<"PortalNotificationRecipient"> | Date | string | null
+    ackIp?: StringNullableWithAggregatesFilter<"PortalNotificationRecipient"> | string | null
+    ackUserAgent?: StringNullableWithAggregatesFilter<"PortalNotificationRecipient"> | string | null
+  }
+
+  export type PortalDocumentSubmissionWhereInput = {
+    AND?: PortalDocumentSubmissionWhereInput | PortalDocumentSubmissionWhereInput[]
+    OR?: PortalDocumentSubmissionWhereInput[]
+    NOT?: PortalDocumentSubmissionWhereInput | PortalDocumentSubmissionWhereInput[]
+    id?: StringFilter<"PortalDocumentSubmission"> | string
+    trackingCode?: StringFilter<"PortalDocumentSubmission"> | string
+    employeeId?: StringFilter<"PortalDocumentSubmission"> | string
+    documentType?: StringFilter<"PortalDocumentSubmission"> | string
+    title?: StringFilter<"PortalDocumentSubmission"> | string
+    notes?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    metadataJson?: JsonNullableFilter<"PortalDocumentSubmission">
+    status?: StringFilter<"PortalDocumentSubmission"> | string
+    submissionHashSha256?: StringFilter<"PortalDocumentSubmission"> | string
+    submittedAt?: DateTimeFilter<"PortalDocumentSubmission"> | Date | string
+    submitterIp?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    submitterUserAgent?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"PortalDocumentSubmission"> | Date | string | null
+    reviewedByUserId?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    reviewedByName?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    reviewNotes?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    createdAt?: DateTimeFilter<"PortalDocumentSubmission"> | Date | string
+    updatedAt?: DateTimeFilter<"PortalDocumentSubmission"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    files?: PortalDocumentFileListRelationFilter
+    events?: PortalDocumentEventListRelationFilter
+  }
+
+  export type PortalDocumentSubmissionOrderByWithRelationInput = {
+    id?: SortOrder
+    trackingCode?: SortOrder
+    employeeId?: SortOrder
+    documentType?: SortOrder
+    title?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    metadataJson?: SortOrderInput | SortOrder
+    status?: SortOrder
+    submissionHashSha256?: SortOrder
+    submittedAt?: SortOrder
+    submitterIp?: SortOrderInput | SortOrder
+    submitterUserAgent?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    reviewedByUserId?: SortOrderInput | SortOrder
+    reviewedByName?: SortOrderInput | SortOrder
+    reviewNotes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    employee?: EmployeeOrderByWithRelationInput
+    files?: PortalDocumentFileOrderByRelationAggregateInput
+    events?: PortalDocumentEventOrderByRelationAggregateInput
+    _relevance?: PortalDocumentSubmissionOrderByRelevanceInput
+  }
+
+  export type PortalDocumentSubmissionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    trackingCode?: string
+    AND?: PortalDocumentSubmissionWhereInput | PortalDocumentSubmissionWhereInput[]
+    OR?: PortalDocumentSubmissionWhereInput[]
+    NOT?: PortalDocumentSubmissionWhereInput | PortalDocumentSubmissionWhereInput[]
+    employeeId?: StringFilter<"PortalDocumentSubmission"> | string
+    documentType?: StringFilter<"PortalDocumentSubmission"> | string
+    title?: StringFilter<"PortalDocumentSubmission"> | string
+    notes?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    metadataJson?: JsonNullableFilter<"PortalDocumentSubmission">
+    status?: StringFilter<"PortalDocumentSubmission"> | string
+    submissionHashSha256?: StringFilter<"PortalDocumentSubmission"> | string
+    submittedAt?: DateTimeFilter<"PortalDocumentSubmission"> | Date | string
+    submitterIp?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    submitterUserAgent?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"PortalDocumentSubmission"> | Date | string | null
+    reviewedByUserId?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    reviewedByName?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    reviewNotes?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    createdAt?: DateTimeFilter<"PortalDocumentSubmission"> | Date | string
+    updatedAt?: DateTimeFilter<"PortalDocumentSubmission"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    files?: PortalDocumentFileListRelationFilter
+    events?: PortalDocumentEventListRelationFilter
+  }, "id" | "trackingCode">
+
+  export type PortalDocumentSubmissionOrderByWithAggregationInput = {
+    id?: SortOrder
+    trackingCode?: SortOrder
+    employeeId?: SortOrder
+    documentType?: SortOrder
+    title?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    metadataJson?: SortOrderInput | SortOrder
+    status?: SortOrder
+    submissionHashSha256?: SortOrder
+    submittedAt?: SortOrder
+    submitterIp?: SortOrderInput | SortOrder
+    submitterUserAgent?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    reviewedByUserId?: SortOrderInput | SortOrder
+    reviewedByName?: SortOrderInput | SortOrder
+    reviewNotes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PortalDocumentSubmissionCountOrderByAggregateInput
+    _max?: PortalDocumentSubmissionMaxOrderByAggregateInput
+    _min?: PortalDocumentSubmissionMinOrderByAggregateInput
+  }
+
+  export type PortalDocumentSubmissionScalarWhereWithAggregatesInput = {
+    AND?: PortalDocumentSubmissionScalarWhereWithAggregatesInput | PortalDocumentSubmissionScalarWhereWithAggregatesInput[]
+    OR?: PortalDocumentSubmissionScalarWhereWithAggregatesInput[]
+    NOT?: PortalDocumentSubmissionScalarWhereWithAggregatesInput | PortalDocumentSubmissionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PortalDocumentSubmission"> | string
+    trackingCode?: StringWithAggregatesFilter<"PortalDocumentSubmission"> | string
+    employeeId?: StringWithAggregatesFilter<"PortalDocumentSubmission"> | string
+    documentType?: StringWithAggregatesFilter<"PortalDocumentSubmission"> | string
+    title?: StringWithAggregatesFilter<"PortalDocumentSubmission"> | string
+    notes?: StringNullableWithAggregatesFilter<"PortalDocumentSubmission"> | string | null
+    metadataJson?: JsonNullableWithAggregatesFilter<"PortalDocumentSubmission">
+    status?: StringWithAggregatesFilter<"PortalDocumentSubmission"> | string
+    submissionHashSha256?: StringWithAggregatesFilter<"PortalDocumentSubmission"> | string
+    submittedAt?: DateTimeWithAggregatesFilter<"PortalDocumentSubmission"> | Date | string
+    submitterIp?: StringNullableWithAggregatesFilter<"PortalDocumentSubmission"> | string | null
+    submitterUserAgent?: StringNullableWithAggregatesFilter<"PortalDocumentSubmission"> | string | null
+    reviewedAt?: DateTimeNullableWithAggregatesFilter<"PortalDocumentSubmission"> | Date | string | null
+    reviewedByUserId?: StringNullableWithAggregatesFilter<"PortalDocumentSubmission"> | string | null
+    reviewedByName?: StringNullableWithAggregatesFilter<"PortalDocumentSubmission"> | string | null
+    reviewNotes?: StringNullableWithAggregatesFilter<"PortalDocumentSubmission"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PortalDocumentSubmission"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PortalDocumentSubmission"> | Date | string
+  }
+
+  export type PortalDocumentFileWhereInput = {
+    AND?: PortalDocumentFileWhereInput | PortalDocumentFileWhereInput[]
+    OR?: PortalDocumentFileWhereInput[]
+    NOT?: PortalDocumentFileWhereInput | PortalDocumentFileWhereInput[]
+    id?: StringFilter<"PortalDocumentFile"> | string
+    submissionId?: StringFilter<"PortalDocumentFile"> | string
+    originalFileName?: StringFilter<"PortalDocumentFile"> | string
+    storedPath?: StringFilter<"PortalDocumentFile"> | string
+    mimeType?: StringFilter<"PortalDocumentFile"> | string
+    sizeBytes?: IntFilter<"PortalDocumentFile"> | number
+    fileHashSha256?: StringFilter<"PortalDocumentFile"> | string
+    uploadedAt?: DateTimeFilter<"PortalDocumentFile"> | Date | string
+    submission?: XOR<PortalDocumentSubmissionScalarRelationFilter, PortalDocumentSubmissionWhereInput>
+  }
+
+  export type PortalDocumentFileOrderByWithRelationInput = {
+    id?: SortOrder
+    submissionId?: SortOrder
+    originalFileName?: SortOrder
+    storedPath?: SortOrder
+    mimeType?: SortOrder
+    sizeBytes?: SortOrder
+    fileHashSha256?: SortOrder
+    uploadedAt?: SortOrder
+    submission?: PortalDocumentSubmissionOrderByWithRelationInput
+    _relevance?: PortalDocumentFileOrderByRelevanceInput
+  }
+
+  export type PortalDocumentFileWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PortalDocumentFileWhereInput | PortalDocumentFileWhereInput[]
+    OR?: PortalDocumentFileWhereInput[]
+    NOT?: PortalDocumentFileWhereInput | PortalDocumentFileWhereInput[]
+    submissionId?: StringFilter<"PortalDocumentFile"> | string
+    originalFileName?: StringFilter<"PortalDocumentFile"> | string
+    storedPath?: StringFilter<"PortalDocumentFile"> | string
+    mimeType?: StringFilter<"PortalDocumentFile"> | string
+    sizeBytes?: IntFilter<"PortalDocumentFile"> | number
+    fileHashSha256?: StringFilter<"PortalDocumentFile"> | string
+    uploadedAt?: DateTimeFilter<"PortalDocumentFile"> | Date | string
+    submission?: XOR<PortalDocumentSubmissionScalarRelationFilter, PortalDocumentSubmissionWhereInput>
+  }, "id">
+
+  export type PortalDocumentFileOrderByWithAggregationInput = {
+    id?: SortOrder
+    submissionId?: SortOrder
+    originalFileName?: SortOrder
+    storedPath?: SortOrder
+    mimeType?: SortOrder
+    sizeBytes?: SortOrder
+    fileHashSha256?: SortOrder
+    uploadedAt?: SortOrder
+    _count?: PortalDocumentFileCountOrderByAggregateInput
+    _avg?: PortalDocumentFileAvgOrderByAggregateInput
+    _max?: PortalDocumentFileMaxOrderByAggregateInput
+    _min?: PortalDocumentFileMinOrderByAggregateInput
+    _sum?: PortalDocumentFileSumOrderByAggregateInput
+  }
+
+  export type PortalDocumentFileScalarWhereWithAggregatesInput = {
+    AND?: PortalDocumentFileScalarWhereWithAggregatesInput | PortalDocumentFileScalarWhereWithAggregatesInput[]
+    OR?: PortalDocumentFileScalarWhereWithAggregatesInput[]
+    NOT?: PortalDocumentFileScalarWhereWithAggregatesInput | PortalDocumentFileScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PortalDocumentFile"> | string
+    submissionId?: StringWithAggregatesFilter<"PortalDocumentFile"> | string
+    originalFileName?: StringWithAggregatesFilter<"PortalDocumentFile"> | string
+    storedPath?: StringWithAggregatesFilter<"PortalDocumentFile"> | string
+    mimeType?: StringWithAggregatesFilter<"PortalDocumentFile"> | string
+    sizeBytes?: IntWithAggregatesFilter<"PortalDocumentFile"> | number
+    fileHashSha256?: StringWithAggregatesFilter<"PortalDocumentFile"> | string
+    uploadedAt?: DateTimeWithAggregatesFilter<"PortalDocumentFile"> | Date | string
+  }
+
+  export type PortalDocumentEventWhereInput = {
+    AND?: PortalDocumentEventWhereInput | PortalDocumentEventWhereInput[]
+    OR?: PortalDocumentEventWhereInput[]
+    NOT?: PortalDocumentEventWhereInput | PortalDocumentEventWhereInput[]
+    id?: StringFilter<"PortalDocumentEvent"> | string
+    submissionId?: StringFilter<"PortalDocumentEvent"> | string
+    eventType?: StringFilter<"PortalDocumentEvent"> | string
+    fromStatus?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    toStatus?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    actorType?: StringFilter<"PortalDocumentEvent"> | string
+    actorId?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    actorName?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    notes?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    createdAt?: DateTimeFilter<"PortalDocumentEvent"> | Date | string
+    submission?: XOR<PortalDocumentSubmissionScalarRelationFilter, PortalDocumentSubmissionWhereInput>
+  }
+
+  export type PortalDocumentEventOrderByWithRelationInput = {
+    id?: SortOrder
+    submissionId?: SortOrder
+    eventType?: SortOrder
+    fromStatus?: SortOrderInput | SortOrder
+    toStatus?: SortOrderInput | SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    actorName?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    submission?: PortalDocumentSubmissionOrderByWithRelationInput
+    _relevance?: PortalDocumentEventOrderByRelevanceInput
+  }
+
+  export type PortalDocumentEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PortalDocumentEventWhereInput | PortalDocumentEventWhereInput[]
+    OR?: PortalDocumentEventWhereInput[]
+    NOT?: PortalDocumentEventWhereInput | PortalDocumentEventWhereInput[]
+    submissionId?: StringFilter<"PortalDocumentEvent"> | string
+    eventType?: StringFilter<"PortalDocumentEvent"> | string
+    fromStatus?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    toStatus?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    actorType?: StringFilter<"PortalDocumentEvent"> | string
+    actorId?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    actorName?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    notes?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    createdAt?: DateTimeFilter<"PortalDocumentEvent"> | Date | string
+    submission?: XOR<PortalDocumentSubmissionScalarRelationFilter, PortalDocumentSubmissionWhereInput>
+  }, "id">
+
+  export type PortalDocumentEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    submissionId?: SortOrder
+    eventType?: SortOrder
+    fromStatus?: SortOrderInput | SortOrder
+    toStatus?: SortOrderInput | SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    actorName?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: PortalDocumentEventCountOrderByAggregateInput
+    _max?: PortalDocumentEventMaxOrderByAggregateInput
+    _min?: PortalDocumentEventMinOrderByAggregateInput
+  }
+
+  export type PortalDocumentEventScalarWhereWithAggregatesInput = {
+    AND?: PortalDocumentEventScalarWhereWithAggregatesInput | PortalDocumentEventScalarWhereWithAggregatesInput[]
+    OR?: PortalDocumentEventScalarWhereWithAggregatesInput[]
+    NOT?: PortalDocumentEventScalarWhereWithAggregatesInput | PortalDocumentEventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PortalDocumentEvent"> | string
+    submissionId?: StringWithAggregatesFilter<"PortalDocumentEvent"> | string
+    eventType?: StringWithAggregatesFilter<"PortalDocumentEvent"> | string
+    fromStatus?: StringNullableWithAggregatesFilter<"PortalDocumentEvent"> | string | null
+    toStatus?: StringNullableWithAggregatesFilter<"PortalDocumentEvent"> | string | null
+    actorType?: StringWithAggregatesFilter<"PortalDocumentEvent"> | string
+    actorId?: StringNullableWithAggregatesFilter<"PortalDocumentEvent"> | string | null
+    actorName?: StringNullableWithAggregatesFilter<"PortalDocumentEvent"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"PortalDocumentEvent"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PortalDocumentEvent"> | Date | string
+  }
+
+  export type PortalEmailLogWhereInput = {
+    AND?: PortalEmailLogWhereInput | PortalEmailLogWhereInput[]
+    OR?: PortalEmailLogWhereInput[]
+    NOT?: PortalEmailLogWhereInput | PortalEmailLogWhereInput[]
+    id?: StringFilter<"PortalEmailLog"> | string
+    employeeId?: StringNullableFilter<"PortalEmailLog"> | string | null
+    recipientEmail?: StringFilter<"PortalEmailLog"> | string
+    template?: StringFilter<"PortalEmailLog"> | string
+    subject?: StringNullableFilter<"PortalEmailLog"> | string | null
+    status?: StringFilter<"PortalEmailLog"> | string
+    errorMessage?: StringNullableFilter<"PortalEmailLog"> | string | null
+    sentAt?: DateTimeFilter<"PortalEmailLog"> | Date | string
+    employee?: XOR<EmployeeNullableScalarRelationFilter, EmployeeWhereInput> | null
+  }
+
+  export type PortalEmailLogOrderByWithRelationInput = {
+    id?: SortOrder
+    employeeId?: SortOrderInput | SortOrder
+    recipientEmail?: SortOrder
+    template?: SortOrder
+    subject?: SortOrderInput | SortOrder
+    status?: SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    sentAt?: SortOrder
+    employee?: EmployeeOrderByWithRelationInput
+    _relevance?: PortalEmailLogOrderByRelevanceInput
+  }
+
+  export type PortalEmailLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PortalEmailLogWhereInput | PortalEmailLogWhereInput[]
+    OR?: PortalEmailLogWhereInput[]
+    NOT?: PortalEmailLogWhereInput | PortalEmailLogWhereInput[]
+    employeeId?: StringNullableFilter<"PortalEmailLog"> | string | null
+    recipientEmail?: StringFilter<"PortalEmailLog"> | string
+    template?: StringFilter<"PortalEmailLog"> | string
+    subject?: StringNullableFilter<"PortalEmailLog"> | string | null
+    status?: StringFilter<"PortalEmailLog"> | string
+    errorMessage?: StringNullableFilter<"PortalEmailLog"> | string | null
+    sentAt?: DateTimeFilter<"PortalEmailLog"> | Date | string
+    employee?: XOR<EmployeeNullableScalarRelationFilter, EmployeeWhereInput> | null
+  }, "id">
+
+  export type PortalEmailLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    employeeId?: SortOrderInput | SortOrder
+    recipientEmail?: SortOrder
+    template?: SortOrder
+    subject?: SortOrderInput | SortOrder
+    status?: SortOrder
+    errorMessage?: SortOrderInput | SortOrder
+    sentAt?: SortOrder
+    _count?: PortalEmailLogCountOrderByAggregateInput
+    _max?: PortalEmailLogMaxOrderByAggregateInput
+    _min?: PortalEmailLogMinOrderByAggregateInput
+  }
+
+  export type PortalEmailLogScalarWhereWithAggregatesInput = {
+    AND?: PortalEmailLogScalarWhereWithAggregatesInput | PortalEmailLogScalarWhereWithAggregatesInput[]
+    OR?: PortalEmailLogScalarWhereWithAggregatesInput[]
+    NOT?: PortalEmailLogScalarWhereWithAggregatesInput | PortalEmailLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PortalEmailLog"> | string
+    employeeId?: StringNullableWithAggregatesFilter<"PortalEmailLog"> | string | null
+    recipientEmail?: StringWithAggregatesFilter<"PortalEmailLog"> | string
+    template?: StringWithAggregatesFilter<"PortalEmailLog"> | string
+    subject?: StringNullableWithAggregatesFilter<"PortalEmailLog"> | string | null
+    status?: StringWithAggregatesFilter<"PortalEmailLog"> | string
+    errorMessage?: StringNullableWithAggregatesFilter<"PortalEmailLog"> | string | null
+    sentAt?: DateTimeWithAggregatesFilter<"PortalEmailLog"> | Date | string
+  }
+
   export type CompanyProfileCreateInput = {
     id?: string
     legalName: string
@@ -71382,6 +82947,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateInput = {
@@ -71443,6 +83012,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUpdateInput = {
@@ -71504,6 +83077,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateInput = {
@@ -71565,6 +83142,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateManyInput = {
@@ -73186,6 +84767,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyCreateNestedManyWithoutPayrollPeriodInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutPayrollPeriodInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunCreateNestedManyWithoutTargetPeriodInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutPayrollPeriodInput
   }
 
   export type PayrollPeriodUncheckedCreateInput = {
@@ -73215,6 +84797,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyUncheckedCreateNestedManyWithoutPayrollPeriodInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutPayrollPeriodInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUncheckedCreateNestedManyWithoutTargetPeriodInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutPayrollPeriodInput
   }
 
   export type PayrollPeriodUpdateInput = {
@@ -73244,6 +84827,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyUpdateManyWithoutPayrollPeriodNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutPayrollPeriodNestedInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUpdateManyWithoutTargetPeriodNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutPayrollPeriodNestedInput
   }
 
   export type PayrollPeriodUncheckedUpdateInput = {
@@ -73273,6 +84857,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyUncheckedUpdateManyWithoutPayrollPeriodNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutPayrollPeriodNestedInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUncheckedUpdateManyWithoutTargetPeriodNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutPayrollPeriodNestedInput
   }
 
   export type PayrollPeriodCreateManyInput = {
@@ -73391,6 +84976,7 @@ export namespace Prisma {
     employee: EmployeeCreateNestedOneWithoutPaySlipsInput
     items?: PaySlipItemCreateNestedManyWithoutPaySlipInput
     basis?: PaySlipBasisCreateNestedOneWithoutPaySlipInput
+    portalPublication?: PortalPayslipPublicationCreateNestedOneWithoutPaySlipInput
   }
 
   export type PaySlipUncheckedCreateInput = {
@@ -73435,6 +85021,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     items?: PaySlipItemUncheckedCreateNestedManyWithoutPaySlipInput
     basis?: PaySlipBasisUncheckedCreateNestedOneWithoutPaySlipInput
+    portalPublication?: PortalPayslipPublicationUncheckedCreateNestedOneWithoutPaySlipInput
   }
 
   export type PaySlipUpdateInput = {
@@ -73479,6 +85066,7 @@ export namespace Prisma {
     employee?: EmployeeUpdateOneRequiredWithoutPaySlipsNestedInput
     items?: PaySlipItemUpdateManyWithoutPaySlipNestedInput
     basis?: PaySlipBasisUpdateOneWithoutPaySlipNestedInput
+    portalPublication?: PortalPayslipPublicationUpdateOneWithoutPaySlipNestedInput
   }
 
   export type PaySlipUncheckedUpdateInput = {
@@ -73523,6 +85111,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     items?: PaySlipItemUncheckedUpdateManyWithoutPaySlipNestedInput
     basis?: PaySlipBasisUncheckedUpdateOneWithoutPaySlipNestedInput
+    portalPublication?: PortalPayslipPublicationUncheckedUpdateOneWithoutPaySlipNestedInput
   }
 
   export type PaySlipCreateManyInput = {
@@ -76899,6 +88488,1006 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PortalConfigCreateInput = {
+    id?: string
+    autoInviteOnHire?: boolean
+    autoPublishOnClose?: boolean
+    postTerminationDays?: number
+    legalNoticeText?: string | null
+    replyToEmail?: string | null
+    portalWelcomeNote?: string | null
+    brandingJson?: NullableJsonNullValueInput | InputJsonValue
+    logoStoredPath?: string | null
+    logoMimeType?: string | null
+    logoHashSha256?: string | null
+    updatedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PortalConfigUncheckedCreateInput = {
+    id?: string
+    autoInviteOnHire?: boolean
+    autoPublishOnClose?: boolean
+    postTerminationDays?: number
+    legalNoticeText?: string | null
+    replyToEmail?: string | null
+    portalWelcomeNote?: string | null
+    brandingJson?: NullableJsonNullValueInput | InputJsonValue
+    logoStoredPath?: string | null
+    logoMimeType?: string | null
+    logoHashSha256?: string | null
+    updatedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PortalConfigUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    autoInviteOnHire?: BoolFieldUpdateOperationsInput | boolean
+    autoPublishOnClose?: BoolFieldUpdateOperationsInput | boolean
+    postTerminationDays?: IntFieldUpdateOperationsInput | number
+    legalNoticeText?: NullableStringFieldUpdateOperationsInput | string | null
+    replyToEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    portalWelcomeNote?: NullableStringFieldUpdateOperationsInput | string | null
+    brandingJson?: NullableJsonNullValueInput | InputJsonValue
+    logoStoredPath?: NullableStringFieldUpdateOperationsInput | string | null
+    logoMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    logoHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalConfigUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    autoInviteOnHire?: BoolFieldUpdateOperationsInput | boolean
+    autoPublishOnClose?: BoolFieldUpdateOperationsInput | boolean
+    postTerminationDays?: IntFieldUpdateOperationsInput | number
+    legalNoticeText?: NullableStringFieldUpdateOperationsInput | string | null
+    replyToEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    portalWelcomeNote?: NullableStringFieldUpdateOperationsInput | string | null
+    brandingJson?: NullableJsonNullValueInput | InputJsonValue
+    logoStoredPath?: NullableStringFieldUpdateOperationsInput | string | null
+    logoMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    logoHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalConfigCreateManyInput = {
+    id?: string
+    autoInviteOnHire?: boolean
+    autoPublishOnClose?: boolean
+    postTerminationDays?: number
+    legalNoticeText?: string | null
+    replyToEmail?: string | null
+    portalWelcomeNote?: string | null
+    brandingJson?: NullableJsonNullValueInput | InputJsonValue
+    logoStoredPath?: string | null
+    logoMimeType?: string | null
+    logoHashSha256?: string | null
+    updatedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PortalConfigUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    autoInviteOnHire?: BoolFieldUpdateOperationsInput | boolean
+    autoPublishOnClose?: BoolFieldUpdateOperationsInput | boolean
+    postTerminationDays?: IntFieldUpdateOperationsInput | number
+    legalNoticeText?: NullableStringFieldUpdateOperationsInput | string | null
+    replyToEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    portalWelcomeNote?: NullableStringFieldUpdateOperationsInput | string | null
+    brandingJson?: NullableJsonNullValueInput | InputJsonValue
+    logoStoredPath?: NullableStringFieldUpdateOperationsInput | string | null
+    logoMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    logoHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalConfigUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    autoInviteOnHire?: BoolFieldUpdateOperationsInput | boolean
+    autoPublishOnClose?: BoolFieldUpdateOperationsInput | boolean
+    postTerminationDays?: IntFieldUpdateOperationsInput | number
+    legalNoticeText?: NullableStringFieldUpdateOperationsInput | string | null
+    replyToEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    portalWelcomeNote?: NullableStringFieldUpdateOperationsInput | string | null
+    brandingJson?: NullableJsonNullValueInput | InputJsonValue
+    logoStoredPath?: NullableStringFieldUpdateOperationsInput | string | null
+    logoMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    logoHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalPayslipPublicationCreateInput = {
+    id?: string
+    status?: string
+    snapshotJson: JsonNullValueInput | InputJsonValue
+    documentHashSha256: string
+    publishedAt?: Date | string
+    publishedByUserId?: string | null
+    firstViewedAt?: Date | string | null
+    signedAt?: Date | string | null
+    signatureConformity?: boolean | null
+    employeeObservation?: string | null
+    signatureVerificationMethod?: string | null
+    signatureHashSha256?: string | null
+    signerIp?: string | null
+    signerUserAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    paySlip: PaySlipCreateNestedOneWithoutPortalPublicationInput
+    payrollPeriod: PayrollPeriodCreateNestedOneWithoutPortalPayslipPublicationsInput
+    employee: EmployeeCreateNestedOneWithoutPortalPayslipPublicationsInput
+  }
+
+  export type PortalPayslipPublicationUncheckedCreateInput = {
+    id?: string
+    paySlipId: string
+    payrollPeriodId: string
+    employeeId: string
+    status?: string
+    snapshotJson: JsonNullValueInput | InputJsonValue
+    documentHashSha256: string
+    publishedAt?: Date | string
+    publishedByUserId?: string | null
+    firstViewedAt?: Date | string | null
+    signedAt?: Date | string | null
+    signatureConformity?: boolean | null
+    employeeObservation?: string | null
+    signatureVerificationMethod?: string | null
+    signatureHashSha256?: string | null
+    signerIp?: string | null
+    signerUserAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PortalPayslipPublicationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapshotJson?: JsonNullValueInput | InputJsonValue
+    documentHashSha256?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signatureConformity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    employeeObservation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureVerificationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    signerIp?: NullableStringFieldUpdateOperationsInput | string | null
+    signerUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    paySlip?: PaySlipUpdateOneRequiredWithoutPortalPublicationNestedInput
+    payrollPeriod?: PayrollPeriodUpdateOneRequiredWithoutPortalPayslipPublicationsNestedInput
+    employee?: EmployeeUpdateOneRequiredWithoutPortalPayslipPublicationsNestedInput
+  }
+
+  export type PortalPayslipPublicationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    paySlipId?: StringFieldUpdateOperationsInput | string
+    payrollPeriodId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapshotJson?: JsonNullValueInput | InputJsonValue
+    documentHashSha256?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signatureConformity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    employeeObservation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureVerificationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    signerIp?: NullableStringFieldUpdateOperationsInput | string | null
+    signerUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalPayslipPublicationCreateManyInput = {
+    id?: string
+    paySlipId: string
+    payrollPeriodId: string
+    employeeId: string
+    status?: string
+    snapshotJson: JsonNullValueInput | InputJsonValue
+    documentHashSha256: string
+    publishedAt?: Date | string
+    publishedByUserId?: string | null
+    firstViewedAt?: Date | string | null
+    signedAt?: Date | string | null
+    signatureConformity?: boolean | null
+    employeeObservation?: string | null
+    signatureVerificationMethod?: string | null
+    signatureHashSha256?: string | null
+    signerIp?: string | null
+    signerUserAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PortalPayslipPublicationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapshotJson?: JsonNullValueInput | InputJsonValue
+    documentHashSha256?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signatureConformity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    employeeObservation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureVerificationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    signerIp?: NullableStringFieldUpdateOperationsInput | string | null
+    signerUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalPayslipPublicationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    paySlipId?: StringFieldUpdateOperationsInput | string
+    payrollPeriodId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapshotJson?: JsonNullValueInput | InputJsonValue
+    documentHashSha256?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signatureConformity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    employeeObservation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureVerificationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    signerIp?: NullableStringFieldUpdateOperationsInput | string | null
+    signerUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalNotificationCreateInput = {
+    id?: string
+    title: string
+    body: string
+    contentMode?: string
+    bodyHtml?: string | null
+    bannerMediaId?: string | null
+    bannerAltText?: string | null
+    ctaLabel?: string | null
+    ctaUrl?: string | null
+    category?: string
+    priority?: string
+    targetScope?: string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: boolean
+    publishedAt?: Date | string
+    expiresAt?: Date | string | null
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    recipients?: PortalNotificationRecipientCreateNestedManyWithoutNotificationInput
+    media?: PortalNotificationMediaCreateNestedManyWithoutNotificationInput
+  }
+
+  export type PortalNotificationUncheckedCreateInput = {
+    id?: string
+    title: string
+    body: string
+    contentMode?: string
+    bodyHtml?: string | null
+    bannerMediaId?: string | null
+    bannerAltText?: string | null
+    ctaLabel?: string | null
+    ctaUrl?: string | null
+    category?: string
+    priority?: string
+    targetScope?: string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: boolean
+    publishedAt?: Date | string
+    expiresAt?: Date | string | null
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    recipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutNotificationInput
+    media?: PortalNotificationMediaUncheckedCreateNestedManyWithoutNotificationInput
+  }
+
+  export type PortalNotificationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    contentMode?: StringFieldUpdateOperationsInput | string
+    bodyHtml?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerMediaId?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    targetScope?: StringFieldUpdateOperationsInput | string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: BoolFieldUpdateOperationsInput | boolean
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    recipients?: PortalNotificationRecipientUpdateManyWithoutNotificationNestedInput
+    media?: PortalNotificationMediaUpdateManyWithoutNotificationNestedInput
+  }
+
+  export type PortalNotificationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    contentMode?: StringFieldUpdateOperationsInput | string
+    bodyHtml?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerMediaId?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    targetScope?: StringFieldUpdateOperationsInput | string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: BoolFieldUpdateOperationsInput | boolean
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    recipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutNotificationNestedInput
+    media?: PortalNotificationMediaUncheckedUpdateManyWithoutNotificationNestedInput
+  }
+
+  export type PortalNotificationCreateManyInput = {
+    id?: string
+    title: string
+    body: string
+    contentMode?: string
+    bodyHtml?: string | null
+    bannerMediaId?: string | null
+    bannerAltText?: string | null
+    ctaLabel?: string | null
+    ctaUrl?: string | null
+    category?: string
+    priority?: string
+    targetScope?: string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: boolean
+    publishedAt?: Date | string
+    expiresAt?: Date | string | null
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type PortalNotificationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    contentMode?: StringFieldUpdateOperationsInput | string
+    bodyHtml?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerMediaId?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    targetScope?: StringFieldUpdateOperationsInput | string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: BoolFieldUpdateOperationsInput | boolean
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PortalNotificationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    contentMode?: StringFieldUpdateOperationsInput | string
+    bodyHtml?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerMediaId?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    targetScope?: StringFieldUpdateOperationsInput | string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: BoolFieldUpdateOperationsInput | boolean
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PortalNotificationMediaCreateInput = {
+    id?: string
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    createdByUserId?: string | null
+    createdAt?: Date | string
+    notification?: PortalNotificationCreateNestedOneWithoutMediaInput
+  }
+
+  export type PortalNotificationMediaUncheckedCreateInput = {
+    id?: string
+    notificationId?: string | null
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    createdByUserId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PortalNotificationMediaUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    notification?: PortalNotificationUpdateOneWithoutMediaNestedInput
+  }
+
+  export type PortalNotificationMediaUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    notificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalNotificationMediaCreateManyInput = {
+    id?: string
+    notificationId?: string | null
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    createdByUserId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PortalNotificationMediaUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalNotificationMediaUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    notificationId?: NullableStringFieldUpdateOperationsInput | string | null
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalNotificationRecipientCreateInput = {
+    id?: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+    acknowledgedAt?: Date | string | null
+    ackIp?: string | null
+    ackUserAgent?: string | null
+    notification: PortalNotificationCreateNestedOneWithoutRecipientsInput
+    employee: EmployeeCreateNestedOneWithoutPortalNotificationRecipientsInput
+  }
+
+  export type PortalNotificationRecipientUncheckedCreateInput = {
+    id?: string
+    notificationId: string
+    employeeId: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+    acknowledgedAt?: Date | string | null
+    ackIp?: string | null
+    ackUserAgent?: string | null
+  }
+
+  export type PortalNotificationRecipientUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackIp?: NullableStringFieldUpdateOperationsInput | string | null
+    ackUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    notification?: PortalNotificationUpdateOneRequiredWithoutRecipientsNestedInput
+    employee?: EmployeeUpdateOneRequiredWithoutPortalNotificationRecipientsNestedInput
+  }
+
+  export type PortalNotificationRecipientUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    notificationId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackIp?: NullableStringFieldUpdateOperationsInput | string | null
+    ackUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PortalNotificationRecipientCreateManyInput = {
+    id?: string
+    notificationId: string
+    employeeId: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+    acknowledgedAt?: Date | string | null
+    ackIp?: string | null
+    ackUserAgent?: string | null
+  }
+
+  export type PortalNotificationRecipientUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackIp?: NullableStringFieldUpdateOperationsInput | string | null
+    ackUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PortalNotificationRecipientUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    notificationId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackIp?: NullableStringFieldUpdateOperationsInput | string | null
+    ackUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PortalDocumentSubmissionCreateInput = {
+    id?: string
+    trackingCode: string
+    documentType: string
+    title: string
+    notes?: string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    submissionHashSha256: string
+    submittedAt?: Date | string
+    submitterIp?: string | null
+    submitterUserAgent?: string | null
+    reviewedAt?: Date | string | null
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutPortalDocumentSubmissionsInput
+    files?: PortalDocumentFileCreateNestedManyWithoutSubmissionInput
+    events?: PortalDocumentEventCreateNestedManyWithoutSubmissionInput
+  }
+
+  export type PortalDocumentSubmissionUncheckedCreateInput = {
+    id?: string
+    trackingCode: string
+    employeeId: string
+    documentType: string
+    title: string
+    notes?: string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    submissionHashSha256: string
+    submittedAt?: Date | string
+    submitterIp?: string | null
+    submitterUserAgent?: string | null
+    reviewedAt?: Date | string | null
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    files?: PortalDocumentFileUncheckedCreateNestedManyWithoutSubmissionInput
+    events?: PortalDocumentEventUncheckedCreateNestedManyWithoutSubmissionInput
+  }
+
+  export type PortalDocumentSubmissionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutPortalDocumentSubmissionsNestedInput
+    files?: PortalDocumentFileUpdateManyWithoutSubmissionNestedInput
+    events?: PortalDocumentEventUpdateManyWithoutSubmissionNestedInput
+  }
+
+  export type PortalDocumentSubmissionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    files?: PortalDocumentFileUncheckedUpdateManyWithoutSubmissionNestedInput
+    events?: PortalDocumentEventUncheckedUpdateManyWithoutSubmissionNestedInput
+  }
+
+  export type PortalDocumentSubmissionCreateManyInput = {
+    id?: string
+    trackingCode: string
+    employeeId: string
+    documentType: string
+    title: string
+    notes?: string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    submissionHashSha256: string
+    submittedAt?: Date | string
+    submitterIp?: string | null
+    submitterUserAgent?: string | null
+    reviewedAt?: Date | string | null
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PortalDocumentSubmissionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalDocumentSubmissionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalDocumentFileCreateInput = {
+    id?: string
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    uploadedAt?: Date | string
+    submission: PortalDocumentSubmissionCreateNestedOneWithoutFilesInput
+  }
+
+  export type PortalDocumentFileUncheckedCreateInput = {
+    id?: string
+    submissionId: string
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    uploadedAt?: Date | string
+  }
+
+  export type PortalDocumentFileUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submission?: PortalDocumentSubmissionUpdateOneRequiredWithoutFilesNestedInput
+  }
+
+  export type PortalDocumentFileUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    submissionId?: StringFieldUpdateOperationsInput | string
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalDocumentFileCreateManyInput = {
+    id?: string
+    submissionId: string
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    uploadedAt?: Date | string
+  }
+
+  export type PortalDocumentFileUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalDocumentFileUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    submissionId?: StringFieldUpdateOperationsInput | string
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalDocumentEventCreateInput = {
+    id?: string
+    eventType: string
+    fromStatus?: string | null
+    toStatus?: string | null
+    actorType: string
+    actorId?: string | null
+    actorName?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    submission: PortalDocumentSubmissionCreateNestedOneWithoutEventsInput
+  }
+
+  export type PortalDocumentEventUncheckedCreateInput = {
+    id?: string
+    submissionId: string
+    eventType: string
+    fromStatus?: string | null
+    toStatus?: string | null
+    actorType: string
+    actorId?: string | null
+    actorName?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PortalDocumentEventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submission?: PortalDocumentSubmissionUpdateOneRequiredWithoutEventsNestedInput
+  }
+
+  export type PortalDocumentEventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    submissionId?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalDocumentEventCreateManyInput = {
+    id?: string
+    submissionId: string
+    eventType: string
+    fromStatus?: string | null
+    toStatus?: string | null
+    actorType: string
+    actorId?: string | null
+    actorName?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PortalDocumentEventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalDocumentEventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    submissionId?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalEmailLogCreateInput = {
+    id?: string
+    recipientEmail: string
+    template: string
+    subject?: string | null
+    status: string
+    errorMessage?: string | null
+    sentAt?: Date | string
+    employee?: EmployeeCreateNestedOneWithoutPortalEmailLogsInput
+  }
+
+  export type PortalEmailLogUncheckedCreateInput = {
+    id?: string
+    employeeId?: string | null
+    recipientEmail: string
+    template: string
+    subject?: string | null
+    status: string
+    errorMessage?: string | null
+    sentAt?: Date | string
+  }
+
+  export type PortalEmailLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    template?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneWithoutPortalEmailLogsNestedInput
+  }
+
+  export type PortalEmailLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    template?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalEmailLogCreateManyInput = {
+    id?: string
+    employeeId?: string | null
+    recipientEmail: string
+    template: string
+    subject?: string | null
+    status: string
+    errorMessage?: string | null
+    sentAt?: Date | string
+  }
+
+  export type PortalEmailLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    template?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalEmailLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    template?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -77872,6 +90461,30 @@ export namespace Prisma {
     none?: EmployeeCareerHistoryWhereInput
   }
 
+  export type PortalPayslipPublicationListRelationFilter = {
+    every?: PortalPayslipPublicationWhereInput
+    some?: PortalPayslipPublicationWhereInput
+    none?: PortalPayslipPublicationWhereInput
+  }
+
+  export type PortalNotificationRecipientListRelationFilter = {
+    every?: PortalNotificationRecipientWhereInput
+    some?: PortalNotificationRecipientWhereInput
+    none?: PortalNotificationRecipientWhereInput
+  }
+
+  export type PortalDocumentSubmissionListRelationFilter = {
+    every?: PortalDocumentSubmissionWhereInput
+    some?: PortalDocumentSubmissionWhereInput
+    none?: PortalDocumentSubmissionWhereInput
+  }
+
+  export type PortalEmailLogListRelationFilter = {
+    every?: PortalEmailLogWhereInput
+    some?: PortalEmailLogWhereInput
+    none?: PortalEmailLogWhereInput
+  }
+
   export type PaySlipOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -77921,6 +90534,22 @@ export namespace Prisma {
   }
 
   export type EmployeeCareerHistoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PortalPayslipPublicationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PortalNotificationRecipientOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PortalDocumentSubmissionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PortalEmailLogOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -79096,6 +91725,11 @@ export namespace Prisma {
   export type PaySlipBasisNullableScalarRelationFilter = {
     is?: PaySlipBasisWhereInput | null
     isNot?: PaySlipBasisWhereInput | null
+  }
+
+  export type PortalPayslipPublicationNullableScalarRelationFilter = {
+    is?: PortalPayslipPublicationWhereInput | null
+    isNot?: PortalPayslipPublicationWhereInput | null
   }
 
   export type PaySlipItemOrderByRelationAggregateInput = {
@@ -81392,6 +94026,570 @@ export namespace Prisma {
     excludedNetAmount?: SortOrder
   }
 
+  export type PortalConfigOrderByRelevanceInput = {
+    fields: PortalConfigOrderByRelevanceFieldEnum | PortalConfigOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type PortalConfigCountOrderByAggregateInput = {
+    id?: SortOrder
+    autoInviteOnHire?: SortOrder
+    autoPublishOnClose?: SortOrder
+    postTerminationDays?: SortOrder
+    legalNoticeText?: SortOrder
+    replyToEmail?: SortOrder
+    portalWelcomeNote?: SortOrder
+    brandingJson?: SortOrder
+    logoStoredPath?: SortOrder
+    logoMimeType?: SortOrder
+    logoHashSha256?: SortOrder
+    updatedByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PortalConfigAvgOrderByAggregateInput = {
+    postTerminationDays?: SortOrder
+  }
+
+  export type PortalConfigMaxOrderByAggregateInput = {
+    id?: SortOrder
+    autoInviteOnHire?: SortOrder
+    autoPublishOnClose?: SortOrder
+    postTerminationDays?: SortOrder
+    legalNoticeText?: SortOrder
+    replyToEmail?: SortOrder
+    portalWelcomeNote?: SortOrder
+    logoStoredPath?: SortOrder
+    logoMimeType?: SortOrder
+    logoHashSha256?: SortOrder
+    updatedByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PortalConfigMinOrderByAggregateInput = {
+    id?: SortOrder
+    autoInviteOnHire?: SortOrder
+    autoPublishOnClose?: SortOrder
+    postTerminationDays?: SortOrder
+    legalNoticeText?: SortOrder
+    replyToEmail?: SortOrder
+    portalWelcomeNote?: SortOrder
+    logoStoredPath?: SortOrder
+    logoMimeType?: SortOrder
+    logoHashSha256?: SortOrder
+    updatedByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PortalConfigSumOrderByAggregateInput = {
+    postTerminationDays?: SortOrder
+  }
+
+  export type BoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
+  export type PortalPayslipPublicationOrderByRelevanceInput = {
+    fields: PortalPayslipPublicationOrderByRelevanceFieldEnum | PortalPayslipPublicationOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type PortalPayslipPublicationCountOrderByAggregateInput = {
+    id?: SortOrder
+    paySlipId?: SortOrder
+    payrollPeriodId?: SortOrder
+    employeeId?: SortOrder
+    status?: SortOrder
+    snapshotJson?: SortOrder
+    documentHashSha256?: SortOrder
+    publishedAt?: SortOrder
+    publishedByUserId?: SortOrder
+    firstViewedAt?: SortOrder
+    signedAt?: SortOrder
+    signatureConformity?: SortOrder
+    employeeObservation?: SortOrder
+    signatureVerificationMethod?: SortOrder
+    signatureHashSha256?: SortOrder
+    signerIp?: SortOrder
+    signerUserAgent?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PortalPayslipPublicationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    paySlipId?: SortOrder
+    payrollPeriodId?: SortOrder
+    employeeId?: SortOrder
+    status?: SortOrder
+    documentHashSha256?: SortOrder
+    publishedAt?: SortOrder
+    publishedByUserId?: SortOrder
+    firstViewedAt?: SortOrder
+    signedAt?: SortOrder
+    signatureConformity?: SortOrder
+    employeeObservation?: SortOrder
+    signatureVerificationMethod?: SortOrder
+    signatureHashSha256?: SortOrder
+    signerIp?: SortOrder
+    signerUserAgent?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PortalPayslipPublicationMinOrderByAggregateInput = {
+    id?: SortOrder
+    paySlipId?: SortOrder
+    payrollPeriodId?: SortOrder
+    employeeId?: SortOrder
+    status?: SortOrder
+    documentHashSha256?: SortOrder
+    publishedAt?: SortOrder
+    publishedByUserId?: SortOrder
+    firstViewedAt?: SortOrder
+    signedAt?: SortOrder
+    signatureConformity?: SortOrder
+    employeeObservation?: SortOrder
+    signatureVerificationMethod?: SortOrder
+    signatureHashSha256?: SortOrder
+    signerIp?: SortOrder
+    signerUserAgent?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
+  }
+
+  export type PortalNotificationMediaListRelationFilter = {
+    every?: PortalNotificationMediaWhereInput
+    some?: PortalNotificationMediaWhereInput
+    none?: PortalNotificationMediaWhereInput
+  }
+
+  export type PortalNotificationMediaOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PortalNotificationOrderByRelevanceInput = {
+    fields: PortalNotificationOrderByRelevanceFieldEnum | PortalNotificationOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type PortalNotificationCountOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    contentMode?: SortOrder
+    bodyHtml?: SortOrder
+    bannerMediaId?: SortOrder
+    bannerAltText?: SortOrder
+    ctaLabel?: SortOrder
+    ctaUrl?: SortOrder
+    category?: SortOrder
+    priority?: SortOrder
+    targetScope?: SortOrder
+    targetRefIds?: SortOrder
+    requiresAcknowledgement?: SortOrder
+    publishedAt?: SortOrder
+    expiresAt?: SortOrder
+    createdByUserId?: SortOrder
+    createdByName?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type PortalNotificationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    contentMode?: SortOrder
+    bodyHtml?: SortOrder
+    bannerMediaId?: SortOrder
+    bannerAltText?: SortOrder
+    ctaLabel?: SortOrder
+    ctaUrl?: SortOrder
+    category?: SortOrder
+    priority?: SortOrder
+    targetScope?: SortOrder
+    requiresAcknowledgement?: SortOrder
+    publishedAt?: SortOrder
+    expiresAt?: SortOrder
+    createdByUserId?: SortOrder
+    createdByName?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type PortalNotificationMinOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    body?: SortOrder
+    contentMode?: SortOrder
+    bodyHtml?: SortOrder
+    bannerMediaId?: SortOrder
+    bannerAltText?: SortOrder
+    ctaLabel?: SortOrder
+    ctaUrl?: SortOrder
+    category?: SortOrder
+    priority?: SortOrder
+    targetScope?: SortOrder
+    requiresAcknowledgement?: SortOrder
+    publishedAt?: SortOrder
+    expiresAt?: SortOrder
+    createdByUserId?: SortOrder
+    createdByName?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type PortalNotificationNullableScalarRelationFilter = {
+    is?: PortalNotificationWhereInput | null
+    isNot?: PortalNotificationWhereInput | null
+  }
+
+  export type PortalNotificationMediaOrderByRelevanceInput = {
+    fields: PortalNotificationMediaOrderByRelevanceFieldEnum | PortalNotificationMediaOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type PortalNotificationMediaCountOrderByAggregateInput = {
+    id?: SortOrder
+    notificationId?: SortOrder
+    originalFileName?: SortOrder
+    storedPath?: SortOrder
+    mimeType?: SortOrder
+    sizeBytes?: SortOrder
+    fileHashSha256?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PortalNotificationMediaAvgOrderByAggregateInput = {
+    sizeBytes?: SortOrder
+  }
+
+  export type PortalNotificationMediaMaxOrderByAggregateInput = {
+    id?: SortOrder
+    notificationId?: SortOrder
+    originalFileName?: SortOrder
+    storedPath?: SortOrder
+    mimeType?: SortOrder
+    sizeBytes?: SortOrder
+    fileHashSha256?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PortalNotificationMediaMinOrderByAggregateInput = {
+    id?: SortOrder
+    notificationId?: SortOrder
+    originalFileName?: SortOrder
+    storedPath?: SortOrder
+    mimeType?: SortOrder
+    sizeBytes?: SortOrder
+    fileHashSha256?: SortOrder
+    createdByUserId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PortalNotificationMediaSumOrderByAggregateInput = {
+    sizeBytes?: SortOrder
+  }
+
+  export type PortalNotificationScalarRelationFilter = {
+    is?: PortalNotificationWhereInput
+    isNot?: PortalNotificationWhereInput
+  }
+
+  export type PortalNotificationRecipientOrderByRelevanceInput = {
+    fields: PortalNotificationRecipientOrderByRelevanceFieldEnum | PortalNotificationRecipientOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type PortalNotificationRecipientNotificationIdEmployeeIdCompoundUniqueInput = {
+    notificationId: string
+    employeeId: string
+  }
+
+  export type PortalNotificationRecipientCountOrderByAggregateInput = {
+    id?: SortOrder
+    notificationId?: SortOrder
+    employeeId?: SortOrder
+    deliveredAt?: SortOrder
+    readAt?: SortOrder
+    acknowledgedAt?: SortOrder
+    ackIp?: SortOrder
+    ackUserAgent?: SortOrder
+  }
+
+  export type PortalNotificationRecipientMaxOrderByAggregateInput = {
+    id?: SortOrder
+    notificationId?: SortOrder
+    employeeId?: SortOrder
+    deliveredAt?: SortOrder
+    readAt?: SortOrder
+    acknowledgedAt?: SortOrder
+    ackIp?: SortOrder
+    ackUserAgent?: SortOrder
+  }
+
+  export type PortalNotificationRecipientMinOrderByAggregateInput = {
+    id?: SortOrder
+    notificationId?: SortOrder
+    employeeId?: SortOrder
+    deliveredAt?: SortOrder
+    readAt?: SortOrder
+    acknowledgedAt?: SortOrder
+    ackIp?: SortOrder
+    ackUserAgent?: SortOrder
+  }
+
+  export type PortalDocumentFileListRelationFilter = {
+    every?: PortalDocumentFileWhereInput
+    some?: PortalDocumentFileWhereInput
+    none?: PortalDocumentFileWhereInput
+  }
+
+  export type PortalDocumentEventListRelationFilter = {
+    every?: PortalDocumentEventWhereInput
+    some?: PortalDocumentEventWhereInput
+    none?: PortalDocumentEventWhereInput
+  }
+
+  export type PortalDocumentFileOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PortalDocumentEventOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PortalDocumentSubmissionOrderByRelevanceInput = {
+    fields: PortalDocumentSubmissionOrderByRelevanceFieldEnum | PortalDocumentSubmissionOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type PortalDocumentSubmissionCountOrderByAggregateInput = {
+    id?: SortOrder
+    trackingCode?: SortOrder
+    employeeId?: SortOrder
+    documentType?: SortOrder
+    title?: SortOrder
+    notes?: SortOrder
+    metadataJson?: SortOrder
+    status?: SortOrder
+    submissionHashSha256?: SortOrder
+    submittedAt?: SortOrder
+    submitterIp?: SortOrder
+    submitterUserAgent?: SortOrder
+    reviewedAt?: SortOrder
+    reviewedByUserId?: SortOrder
+    reviewedByName?: SortOrder
+    reviewNotes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PortalDocumentSubmissionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    trackingCode?: SortOrder
+    employeeId?: SortOrder
+    documentType?: SortOrder
+    title?: SortOrder
+    notes?: SortOrder
+    status?: SortOrder
+    submissionHashSha256?: SortOrder
+    submittedAt?: SortOrder
+    submitterIp?: SortOrder
+    submitterUserAgent?: SortOrder
+    reviewedAt?: SortOrder
+    reviewedByUserId?: SortOrder
+    reviewedByName?: SortOrder
+    reviewNotes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PortalDocumentSubmissionMinOrderByAggregateInput = {
+    id?: SortOrder
+    trackingCode?: SortOrder
+    employeeId?: SortOrder
+    documentType?: SortOrder
+    title?: SortOrder
+    notes?: SortOrder
+    status?: SortOrder
+    submissionHashSha256?: SortOrder
+    submittedAt?: SortOrder
+    submitterIp?: SortOrder
+    submitterUserAgent?: SortOrder
+    reviewedAt?: SortOrder
+    reviewedByUserId?: SortOrder
+    reviewedByName?: SortOrder
+    reviewNotes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PortalDocumentSubmissionScalarRelationFilter = {
+    is?: PortalDocumentSubmissionWhereInput
+    isNot?: PortalDocumentSubmissionWhereInput
+  }
+
+  export type PortalDocumentFileOrderByRelevanceInput = {
+    fields: PortalDocumentFileOrderByRelevanceFieldEnum | PortalDocumentFileOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type PortalDocumentFileCountOrderByAggregateInput = {
+    id?: SortOrder
+    submissionId?: SortOrder
+    originalFileName?: SortOrder
+    storedPath?: SortOrder
+    mimeType?: SortOrder
+    sizeBytes?: SortOrder
+    fileHashSha256?: SortOrder
+    uploadedAt?: SortOrder
+  }
+
+  export type PortalDocumentFileAvgOrderByAggregateInput = {
+    sizeBytes?: SortOrder
+  }
+
+  export type PortalDocumentFileMaxOrderByAggregateInput = {
+    id?: SortOrder
+    submissionId?: SortOrder
+    originalFileName?: SortOrder
+    storedPath?: SortOrder
+    mimeType?: SortOrder
+    sizeBytes?: SortOrder
+    fileHashSha256?: SortOrder
+    uploadedAt?: SortOrder
+  }
+
+  export type PortalDocumentFileMinOrderByAggregateInput = {
+    id?: SortOrder
+    submissionId?: SortOrder
+    originalFileName?: SortOrder
+    storedPath?: SortOrder
+    mimeType?: SortOrder
+    sizeBytes?: SortOrder
+    fileHashSha256?: SortOrder
+    uploadedAt?: SortOrder
+  }
+
+  export type PortalDocumentFileSumOrderByAggregateInput = {
+    sizeBytes?: SortOrder
+  }
+
+  export type PortalDocumentEventOrderByRelevanceInput = {
+    fields: PortalDocumentEventOrderByRelevanceFieldEnum | PortalDocumentEventOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type PortalDocumentEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    submissionId?: SortOrder
+    eventType?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PortalDocumentEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    submissionId?: SortOrder
+    eventType?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type PortalDocumentEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    submissionId?: SortOrder
+    eventType?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    actorType?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EmployeeNullableScalarRelationFilter = {
+    is?: EmployeeWhereInput | null
+    isNot?: EmployeeWhereInput | null
+  }
+
+  export type PortalEmailLogOrderByRelevanceInput = {
+    fields: PortalEmailLogOrderByRelevanceFieldEnum | PortalEmailLogOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type PortalEmailLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    recipientEmail?: SortOrder
+    template?: SortOrder
+    subject?: SortOrder
+    status?: SortOrder
+    errorMessage?: SortOrder
+    sentAt?: SortOrder
+  }
+
+  export type PortalEmailLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    recipientEmail?: SortOrder
+    template?: SortOrder
+    subject?: SortOrder
+    status?: SortOrder
+    errorMessage?: SortOrder
+    sentAt?: SortOrder
+  }
+
+  export type PortalEmailLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    recipientEmail?: SortOrder
+    template?: SortOrder
+    subject?: SortOrder
+    status?: SortOrder
+    errorMessage?: SortOrder
+    sentAt?: SortOrder
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -82181,6 +95379,34 @@ export namespace Prisma {
     connect?: EmployeeCareerHistoryWhereUniqueInput | EmployeeCareerHistoryWhereUniqueInput[]
   }
 
+  export type PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<PortalPayslipPublicationCreateWithoutEmployeeInput, PortalPayslipPublicationUncheckedCreateWithoutEmployeeInput> | PortalPayslipPublicationCreateWithoutEmployeeInput[] | PortalPayslipPublicationUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalPayslipPublicationCreateOrConnectWithoutEmployeeInput | PortalPayslipPublicationCreateOrConnectWithoutEmployeeInput[]
+    createMany?: PortalPayslipPublicationCreateManyEmployeeInputEnvelope
+    connect?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+  }
+
+  export type PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<PortalNotificationRecipientCreateWithoutEmployeeInput, PortalNotificationRecipientUncheckedCreateWithoutEmployeeInput> | PortalNotificationRecipientCreateWithoutEmployeeInput[] | PortalNotificationRecipientUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalNotificationRecipientCreateOrConnectWithoutEmployeeInput | PortalNotificationRecipientCreateOrConnectWithoutEmployeeInput[]
+    createMany?: PortalNotificationRecipientCreateManyEmployeeInputEnvelope
+    connect?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+  }
+
+  export type PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<PortalDocumentSubmissionCreateWithoutEmployeeInput, PortalDocumentSubmissionUncheckedCreateWithoutEmployeeInput> | PortalDocumentSubmissionCreateWithoutEmployeeInput[] | PortalDocumentSubmissionUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalDocumentSubmissionCreateOrConnectWithoutEmployeeInput | PortalDocumentSubmissionCreateOrConnectWithoutEmployeeInput[]
+    createMany?: PortalDocumentSubmissionCreateManyEmployeeInputEnvelope
+    connect?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+  }
+
+  export type PortalEmailLogCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<PortalEmailLogCreateWithoutEmployeeInput, PortalEmailLogUncheckedCreateWithoutEmployeeInput> | PortalEmailLogCreateWithoutEmployeeInput[] | PortalEmailLogUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalEmailLogCreateOrConnectWithoutEmployeeInput | PortalEmailLogCreateOrConnectWithoutEmployeeInput[]
+    createMany?: PortalEmailLogCreateManyEmployeeInputEnvelope
+    connect?: PortalEmailLogWhereUniqueInput | PortalEmailLogWhereUniqueInput[]
+  }
+
   export type PaySlipUncheckedCreateNestedManyWithoutEmployeeInput = {
     create?: XOR<PaySlipCreateWithoutEmployeeInput, PaySlipUncheckedCreateWithoutEmployeeInput> | PaySlipCreateWithoutEmployeeInput[] | PaySlipUncheckedCreateWithoutEmployeeInput[]
     connectOrCreate?: PaySlipCreateOrConnectWithoutEmployeeInput | PaySlipCreateOrConnectWithoutEmployeeInput[]
@@ -82270,6 +95496,34 @@ export namespace Prisma {
     connectOrCreate?: EmployeeCareerHistoryCreateOrConnectWithoutEmployeeInput | EmployeeCareerHistoryCreateOrConnectWithoutEmployeeInput[]
     createMany?: EmployeeCareerHistoryCreateManyEmployeeInputEnvelope
     connect?: EmployeeCareerHistoryWhereUniqueInput | EmployeeCareerHistoryWhereUniqueInput[]
+  }
+
+  export type PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<PortalPayslipPublicationCreateWithoutEmployeeInput, PortalPayslipPublicationUncheckedCreateWithoutEmployeeInput> | PortalPayslipPublicationCreateWithoutEmployeeInput[] | PortalPayslipPublicationUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalPayslipPublicationCreateOrConnectWithoutEmployeeInput | PortalPayslipPublicationCreateOrConnectWithoutEmployeeInput[]
+    createMany?: PortalPayslipPublicationCreateManyEmployeeInputEnvelope
+    connect?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+  }
+
+  export type PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<PortalNotificationRecipientCreateWithoutEmployeeInput, PortalNotificationRecipientUncheckedCreateWithoutEmployeeInput> | PortalNotificationRecipientCreateWithoutEmployeeInput[] | PortalNotificationRecipientUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalNotificationRecipientCreateOrConnectWithoutEmployeeInput | PortalNotificationRecipientCreateOrConnectWithoutEmployeeInput[]
+    createMany?: PortalNotificationRecipientCreateManyEmployeeInputEnvelope
+    connect?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+  }
+
+  export type PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<PortalDocumentSubmissionCreateWithoutEmployeeInput, PortalDocumentSubmissionUncheckedCreateWithoutEmployeeInput> | PortalDocumentSubmissionCreateWithoutEmployeeInput[] | PortalDocumentSubmissionUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalDocumentSubmissionCreateOrConnectWithoutEmployeeInput | PortalDocumentSubmissionCreateOrConnectWithoutEmployeeInput[]
+    createMany?: PortalDocumentSubmissionCreateManyEmployeeInputEnvelope
+    connect?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+  }
+
+  export type PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<PortalEmailLogCreateWithoutEmployeeInput, PortalEmailLogUncheckedCreateWithoutEmployeeInput> | PortalEmailLogCreateWithoutEmployeeInput[] | PortalEmailLogUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalEmailLogCreateOrConnectWithoutEmployeeInput | PortalEmailLogCreateOrConnectWithoutEmployeeInput[]
+    createMany?: PortalEmailLogCreateManyEmployeeInputEnvelope
+    connect?: PortalEmailLogWhereUniqueInput | PortalEmailLogWhereUniqueInput[]
   }
 
   export type DepartmentUpdateOneWithoutEmployeesNestedInput = {
@@ -82534,6 +95788,62 @@ export namespace Prisma {
     deleteMany?: EmployeeCareerHistoryScalarWhereInput | EmployeeCareerHistoryScalarWhereInput[]
   }
 
+  export type PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<PortalPayslipPublicationCreateWithoutEmployeeInput, PortalPayslipPublicationUncheckedCreateWithoutEmployeeInput> | PortalPayslipPublicationCreateWithoutEmployeeInput[] | PortalPayslipPublicationUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalPayslipPublicationCreateOrConnectWithoutEmployeeInput | PortalPayslipPublicationCreateOrConnectWithoutEmployeeInput[]
+    upsert?: PortalPayslipPublicationUpsertWithWhereUniqueWithoutEmployeeInput | PortalPayslipPublicationUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: PortalPayslipPublicationCreateManyEmployeeInputEnvelope
+    set?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    disconnect?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    delete?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    connect?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    update?: PortalPayslipPublicationUpdateWithWhereUniqueWithoutEmployeeInput | PortalPayslipPublicationUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: PortalPayslipPublicationUpdateManyWithWhereWithoutEmployeeInput | PortalPayslipPublicationUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: PortalPayslipPublicationScalarWhereInput | PortalPayslipPublicationScalarWhereInput[]
+  }
+
+  export type PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<PortalNotificationRecipientCreateWithoutEmployeeInput, PortalNotificationRecipientUncheckedCreateWithoutEmployeeInput> | PortalNotificationRecipientCreateWithoutEmployeeInput[] | PortalNotificationRecipientUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalNotificationRecipientCreateOrConnectWithoutEmployeeInput | PortalNotificationRecipientCreateOrConnectWithoutEmployeeInput[]
+    upsert?: PortalNotificationRecipientUpsertWithWhereUniqueWithoutEmployeeInput | PortalNotificationRecipientUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: PortalNotificationRecipientCreateManyEmployeeInputEnvelope
+    set?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    disconnect?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    delete?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    connect?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    update?: PortalNotificationRecipientUpdateWithWhereUniqueWithoutEmployeeInput | PortalNotificationRecipientUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: PortalNotificationRecipientUpdateManyWithWhereWithoutEmployeeInput | PortalNotificationRecipientUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: PortalNotificationRecipientScalarWhereInput | PortalNotificationRecipientScalarWhereInput[]
+  }
+
+  export type PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<PortalDocumentSubmissionCreateWithoutEmployeeInput, PortalDocumentSubmissionUncheckedCreateWithoutEmployeeInput> | PortalDocumentSubmissionCreateWithoutEmployeeInput[] | PortalDocumentSubmissionUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalDocumentSubmissionCreateOrConnectWithoutEmployeeInput | PortalDocumentSubmissionCreateOrConnectWithoutEmployeeInput[]
+    upsert?: PortalDocumentSubmissionUpsertWithWhereUniqueWithoutEmployeeInput | PortalDocumentSubmissionUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: PortalDocumentSubmissionCreateManyEmployeeInputEnvelope
+    set?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    disconnect?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    delete?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    connect?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    update?: PortalDocumentSubmissionUpdateWithWhereUniqueWithoutEmployeeInput | PortalDocumentSubmissionUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: PortalDocumentSubmissionUpdateManyWithWhereWithoutEmployeeInput | PortalDocumentSubmissionUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: PortalDocumentSubmissionScalarWhereInput | PortalDocumentSubmissionScalarWhereInput[]
+  }
+
+  export type PortalEmailLogUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<PortalEmailLogCreateWithoutEmployeeInput, PortalEmailLogUncheckedCreateWithoutEmployeeInput> | PortalEmailLogCreateWithoutEmployeeInput[] | PortalEmailLogUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalEmailLogCreateOrConnectWithoutEmployeeInput | PortalEmailLogCreateOrConnectWithoutEmployeeInput[]
+    upsert?: PortalEmailLogUpsertWithWhereUniqueWithoutEmployeeInput | PortalEmailLogUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: PortalEmailLogCreateManyEmployeeInputEnvelope
+    set?: PortalEmailLogWhereUniqueInput | PortalEmailLogWhereUniqueInput[]
+    disconnect?: PortalEmailLogWhereUniqueInput | PortalEmailLogWhereUniqueInput[]
+    delete?: PortalEmailLogWhereUniqueInput | PortalEmailLogWhereUniqueInput[]
+    connect?: PortalEmailLogWhereUniqueInput | PortalEmailLogWhereUniqueInput[]
+    update?: PortalEmailLogUpdateWithWhereUniqueWithoutEmployeeInput | PortalEmailLogUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: PortalEmailLogUpdateManyWithWhereWithoutEmployeeInput | PortalEmailLogUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: PortalEmailLogScalarWhereInput | PortalEmailLogScalarWhereInput[]
+  }
+
   export type PaySlipUncheckedUpdateManyWithoutEmployeeNestedInput = {
     create?: XOR<PaySlipCreateWithoutEmployeeInput, PaySlipUncheckedCreateWithoutEmployeeInput> | PaySlipCreateWithoutEmployeeInput[] | PaySlipUncheckedCreateWithoutEmployeeInput[]
     connectOrCreate?: PaySlipCreateOrConnectWithoutEmployeeInput | PaySlipCreateOrConnectWithoutEmployeeInput[]
@@ -82714,6 +96024,62 @@ export namespace Prisma {
     update?: EmployeeCareerHistoryUpdateWithWhereUniqueWithoutEmployeeInput | EmployeeCareerHistoryUpdateWithWhereUniqueWithoutEmployeeInput[]
     updateMany?: EmployeeCareerHistoryUpdateManyWithWhereWithoutEmployeeInput | EmployeeCareerHistoryUpdateManyWithWhereWithoutEmployeeInput[]
     deleteMany?: EmployeeCareerHistoryScalarWhereInput | EmployeeCareerHistoryScalarWhereInput[]
+  }
+
+  export type PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<PortalPayslipPublicationCreateWithoutEmployeeInput, PortalPayslipPublicationUncheckedCreateWithoutEmployeeInput> | PortalPayslipPublicationCreateWithoutEmployeeInput[] | PortalPayslipPublicationUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalPayslipPublicationCreateOrConnectWithoutEmployeeInput | PortalPayslipPublicationCreateOrConnectWithoutEmployeeInput[]
+    upsert?: PortalPayslipPublicationUpsertWithWhereUniqueWithoutEmployeeInput | PortalPayslipPublicationUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: PortalPayslipPublicationCreateManyEmployeeInputEnvelope
+    set?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    disconnect?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    delete?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    connect?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    update?: PortalPayslipPublicationUpdateWithWhereUniqueWithoutEmployeeInput | PortalPayslipPublicationUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: PortalPayslipPublicationUpdateManyWithWhereWithoutEmployeeInput | PortalPayslipPublicationUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: PortalPayslipPublicationScalarWhereInput | PortalPayslipPublicationScalarWhereInput[]
+  }
+
+  export type PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<PortalNotificationRecipientCreateWithoutEmployeeInput, PortalNotificationRecipientUncheckedCreateWithoutEmployeeInput> | PortalNotificationRecipientCreateWithoutEmployeeInput[] | PortalNotificationRecipientUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalNotificationRecipientCreateOrConnectWithoutEmployeeInput | PortalNotificationRecipientCreateOrConnectWithoutEmployeeInput[]
+    upsert?: PortalNotificationRecipientUpsertWithWhereUniqueWithoutEmployeeInput | PortalNotificationRecipientUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: PortalNotificationRecipientCreateManyEmployeeInputEnvelope
+    set?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    disconnect?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    delete?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    connect?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    update?: PortalNotificationRecipientUpdateWithWhereUniqueWithoutEmployeeInput | PortalNotificationRecipientUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: PortalNotificationRecipientUpdateManyWithWhereWithoutEmployeeInput | PortalNotificationRecipientUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: PortalNotificationRecipientScalarWhereInput | PortalNotificationRecipientScalarWhereInput[]
+  }
+
+  export type PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<PortalDocumentSubmissionCreateWithoutEmployeeInput, PortalDocumentSubmissionUncheckedCreateWithoutEmployeeInput> | PortalDocumentSubmissionCreateWithoutEmployeeInput[] | PortalDocumentSubmissionUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalDocumentSubmissionCreateOrConnectWithoutEmployeeInput | PortalDocumentSubmissionCreateOrConnectWithoutEmployeeInput[]
+    upsert?: PortalDocumentSubmissionUpsertWithWhereUniqueWithoutEmployeeInput | PortalDocumentSubmissionUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: PortalDocumentSubmissionCreateManyEmployeeInputEnvelope
+    set?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    disconnect?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    delete?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    connect?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    update?: PortalDocumentSubmissionUpdateWithWhereUniqueWithoutEmployeeInput | PortalDocumentSubmissionUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: PortalDocumentSubmissionUpdateManyWithWhereWithoutEmployeeInput | PortalDocumentSubmissionUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: PortalDocumentSubmissionScalarWhereInput | PortalDocumentSubmissionScalarWhereInput[]
+  }
+
+  export type PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<PortalEmailLogCreateWithoutEmployeeInput, PortalEmailLogUncheckedCreateWithoutEmployeeInput> | PortalEmailLogCreateWithoutEmployeeInput[] | PortalEmailLogUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: PortalEmailLogCreateOrConnectWithoutEmployeeInput | PortalEmailLogCreateOrConnectWithoutEmployeeInput[]
+    upsert?: PortalEmailLogUpsertWithWhereUniqueWithoutEmployeeInput | PortalEmailLogUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: PortalEmailLogCreateManyEmployeeInputEnvelope
+    set?: PortalEmailLogWhereUniqueInput | PortalEmailLogWhereUniqueInput[]
+    disconnect?: PortalEmailLogWhereUniqueInput | PortalEmailLogWhereUniqueInput[]
+    delete?: PortalEmailLogWhereUniqueInput | PortalEmailLogWhereUniqueInput[]
+    connect?: PortalEmailLogWhereUniqueInput | PortalEmailLogWhereUniqueInput[]
+    update?: PortalEmailLogUpdateWithWhereUniqueWithoutEmployeeInput | PortalEmailLogUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: PortalEmailLogUpdateManyWithWhereWithoutEmployeeInput | PortalEmailLogUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: PortalEmailLogScalarWhereInput | PortalEmailLogScalarWhereInput[]
   }
 
   export type EmployeeCreateNestedManyWithoutPaymentMethodInput = {
@@ -83446,6 +96812,13 @@ export namespace Prisma {
     connect?: RetroactiveAdjustmentRunWhereUniqueInput | RetroactiveAdjustmentRunWhereUniqueInput[]
   }
 
+  export type PortalPayslipPublicationCreateNestedManyWithoutPayrollPeriodInput = {
+    create?: XOR<PortalPayslipPublicationCreateWithoutPayrollPeriodInput, PortalPayslipPublicationUncheckedCreateWithoutPayrollPeriodInput> | PortalPayslipPublicationCreateWithoutPayrollPeriodInput[] | PortalPayslipPublicationUncheckedCreateWithoutPayrollPeriodInput[]
+    connectOrCreate?: PortalPayslipPublicationCreateOrConnectWithoutPayrollPeriodInput | PortalPayslipPublicationCreateOrConnectWithoutPayrollPeriodInput[]
+    createMany?: PortalPayslipPublicationCreateManyPayrollPeriodInputEnvelope
+    connect?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+  }
+
   export type PaySlipUncheckedCreateNestedManyWithoutPayrollPeriodInput = {
     create?: XOR<PaySlipCreateWithoutPayrollPeriodInput, PaySlipUncheckedCreateWithoutPayrollPeriodInput> | PaySlipCreateWithoutPayrollPeriodInput[] | PaySlipUncheckedCreateWithoutPayrollPeriodInput[]
     connectOrCreate?: PaySlipCreateOrConnectWithoutPayrollPeriodInput | PaySlipCreateOrConnectWithoutPayrollPeriodInput[]
@@ -83472,6 +96845,13 @@ export namespace Prisma {
     connectOrCreate?: RetroactiveAdjustmentRunCreateOrConnectWithoutTargetPeriodInput | RetroactiveAdjustmentRunCreateOrConnectWithoutTargetPeriodInput[]
     createMany?: RetroactiveAdjustmentRunCreateManyTargetPeriodInputEnvelope
     connect?: RetroactiveAdjustmentRunWhereUniqueInput | RetroactiveAdjustmentRunWhereUniqueInput[]
+  }
+
+  export type PortalPayslipPublicationUncheckedCreateNestedManyWithoutPayrollPeriodInput = {
+    create?: XOR<PortalPayslipPublicationCreateWithoutPayrollPeriodInput, PortalPayslipPublicationUncheckedCreateWithoutPayrollPeriodInput> | PortalPayslipPublicationCreateWithoutPayrollPeriodInput[] | PortalPayslipPublicationUncheckedCreateWithoutPayrollPeriodInput[]
+    connectOrCreate?: PortalPayslipPublicationCreateOrConnectWithoutPayrollPeriodInput | PortalPayslipPublicationCreateOrConnectWithoutPayrollPeriodInput[]
+    createMany?: PortalPayslipPublicationCreateManyPayrollPeriodInputEnvelope
+    connect?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
   }
 
   export type PayrollFiscalPeriodUpdateOneWithoutSettlementsNestedInput = {
@@ -83540,6 +96920,20 @@ export namespace Prisma {
     deleteMany?: RetroactiveAdjustmentRunScalarWhereInput | RetroactiveAdjustmentRunScalarWhereInput[]
   }
 
+  export type PortalPayslipPublicationUpdateManyWithoutPayrollPeriodNestedInput = {
+    create?: XOR<PortalPayslipPublicationCreateWithoutPayrollPeriodInput, PortalPayslipPublicationUncheckedCreateWithoutPayrollPeriodInput> | PortalPayslipPublicationCreateWithoutPayrollPeriodInput[] | PortalPayslipPublicationUncheckedCreateWithoutPayrollPeriodInput[]
+    connectOrCreate?: PortalPayslipPublicationCreateOrConnectWithoutPayrollPeriodInput | PortalPayslipPublicationCreateOrConnectWithoutPayrollPeriodInput[]
+    upsert?: PortalPayslipPublicationUpsertWithWhereUniqueWithoutPayrollPeriodInput | PortalPayslipPublicationUpsertWithWhereUniqueWithoutPayrollPeriodInput[]
+    createMany?: PortalPayslipPublicationCreateManyPayrollPeriodInputEnvelope
+    set?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    disconnect?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    delete?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    connect?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    update?: PortalPayslipPublicationUpdateWithWhereUniqueWithoutPayrollPeriodInput | PortalPayslipPublicationUpdateWithWhereUniqueWithoutPayrollPeriodInput[]
+    updateMany?: PortalPayslipPublicationUpdateManyWithWhereWithoutPayrollPeriodInput | PortalPayslipPublicationUpdateManyWithWhereWithoutPayrollPeriodInput[]
+    deleteMany?: PortalPayslipPublicationScalarWhereInput | PortalPayslipPublicationScalarWhereInput[]
+  }
+
   export type PaySlipUncheckedUpdateManyWithoutPayrollPeriodNestedInput = {
     create?: XOR<PaySlipCreateWithoutPayrollPeriodInput, PaySlipUncheckedCreateWithoutPayrollPeriodInput> | PaySlipCreateWithoutPayrollPeriodInput[] | PaySlipUncheckedCreateWithoutPayrollPeriodInput[]
     connectOrCreate?: PaySlipCreateOrConnectWithoutPayrollPeriodInput | PaySlipCreateOrConnectWithoutPayrollPeriodInput[]
@@ -83596,6 +96990,20 @@ export namespace Prisma {
     deleteMany?: RetroactiveAdjustmentRunScalarWhereInput | RetroactiveAdjustmentRunScalarWhereInput[]
   }
 
+  export type PortalPayslipPublicationUncheckedUpdateManyWithoutPayrollPeriodNestedInput = {
+    create?: XOR<PortalPayslipPublicationCreateWithoutPayrollPeriodInput, PortalPayslipPublicationUncheckedCreateWithoutPayrollPeriodInput> | PortalPayslipPublicationCreateWithoutPayrollPeriodInput[] | PortalPayslipPublicationUncheckedCreateWithoutPayrollPeriodInput[]
+    connectOrCreate?: PortalPayslipPublicationCreateOrConnectWithoutPayrollPeriodInput | PortalPayslipPublicationCreateOrConnectWithoutPayrollPeriodInput[]
+    upsert?: PortalPayslipPublicationUpsertWithWhereUniqueWithoutPayrollPeriodInput | PortalPayslipPublicationUpsertWithWhereUniqueWithoutPayrollPeriodInput[]
+    createMany?: PortalPayslipPublicationCreateManyPayrollPeriodInputEnvelope
+    set?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    disconnect?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    delete?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    connect?: PortalPayslipPublicationWhereUniqueInput | PortalPayslipPublicationWhereUniqueInput[]
+    update?: PortalPayslipPublicationUpdateWithWhereUniqueWithoutPayrollPeriodInput | PortalPayslipPublicationUpdateWithWhereUniqueWithoutPayrollPeriodInput[]
+    updateMany?: PortalPayslipPublicationUpdateManyWithWhereWithoutPayrollPeriodInput | PortalPayslipPublicationUpdateManyWithWhereWithoutPayrollPeriodInput[]
+    deleteMany?: PortalPayslipPublicationScalarWhereInput | PortalPayslipPublicationScalarWhereInput[]
+  }
+
   export type PayrollPeriodCreateNestedOneWithoutPaySlipsInput = {
     create?: XOR<PayrollPeriodCreateWithoutPaySlipsInput, PayrollPeriodUncheckedCreateWithoutPaySlipsInput>
     connectOrCreate?: PayrollPeriodCreateOrConnectWithoutPaySlipsInput
@@ -83621,6 +97029,12 @@ export namespace Prisma {
     connect?: PaySlipBasisWhereUniqueInput
   }
 
+  export type PortalPayslipPublicationCreateNestedOneWithoutPaySlipInput = {
+    create?: XOR<PortalPayslipPublicationCreateWithoutPaySlipInput, PortalPayslipPublicationUncheckedCreateWithoutPaySlipInput>
+    connectOrCreate?: PortalPayslipPublicationCreateOrConnectWithoutPaySlipInput
+    connect?: PortalPayslipPublicationWhereUniqueInput
+  }
+
   export type PaySlipItemUncheckedCreateNestedManyWithoutPaySlipInput = {
     create?: XOR<PaySlipItemCreateWithoutPaySlipInput, PaySlipItemUncheckedCreateWithoutPaySlipInput> | PaySlipItemCreateWithoutPaySlipInput[] | PaySlipItemUncheckedCreateWithoutPaySlipInput[]
     connectOrCreate?: PaySlipItemCreateOrConnectWithoutPaySlipInput | PaySlipItemCreateOrConnectWithoutPaySlipInput[]
@@ -83632,6 +97046,12 @@ export namespace Prisma {
     create?: XOR<PaySlipBasisCreateWithoutPaySlipInput, PaySlipBasisUncheckedCreateWithoutPaySlipInput>
     connectOrCreate?: PaySlipBasisCreateOrConnectWithoutPaySlipInput
     connect?: PaySlipBasisWhereUniqueInput
+  }
+
+  export type PortalPayslipPublicationUncheckedCreateNestedOneWithoutPaySlipInput = {
+    create?: XOR<PortalPayslipPublicationCreateWithoutPaySlipInput, PortalPayslipPublicationUncheckedCreateWithoutPaySlipInput>
+    connectOrCreate?: PortalPayslipPublicationCreateOrConnectWithoutPaySlipInput
+    connect?: PortalPayslipPublicationWhereUniqueInput
   }
 
   export type PayrollPeriodUpdateOneRequiredWithoutPaySlipsNestedInput = {
@@ -83674,6 +97094,16 @@ export namespace Prisma {
     update?: XOR<XOR<PaySlipBasisUpdateToOneWithWhereWithoutPaySlipInput, PaySlipBasisUpdateWithoutPaySlipInput>, PaySlipBasisUncheckedUpdateWithoutPaySlipInput>
   }
 
+  export type PortalPayslipPublicationUpdateOneWithoutPaySlipNestedInput = {
+    create?: XOR<PortalPayslipPublicationCreateWithoutPaySlipInput, PortalPayslipPublicationUncheckedCreateWithoutPaySlipInput>
+    connectOrCreate?: PortalPayslipPublicationCreateOrConnectWithoutPaySlipInput
+    upsert?: PortalPayslipPublicationUpsertWithoutPaySlipInput
+    disconnect?: PortalPayslipPublicationWhereInput | boolean
+    delete?: PortalPayslipPublicationWhereInput | boolean
+    connect?: PortalPayslipPublicationWhereUniqueInput
+    update?: XOR<XOR<PortalPayslipPublicationUpdateToOneWithWhereWithoutPaySlipInput, PortalPayslipPublicationUpdateWithoutPaySlipInput>, PortalPayslipPublicationUncheckedUpdateWithoutPaySlipInput>
+  }
+
   export type PaySlipItemUncheckedUpdateManyWithoutPaySlipNestedInput = {
     create?: XOR<PaySlipItemCreateWithoutPaySlipInput, PaySlipItemUncheckedCreateWithoutPaySlipInput> | PaySlipItemCreateWithoutPaySlipInput[] | PaySlipItemUncheckedCreateWithoutPaySlipInput[]
     connectOrCreate?: PaySlipItemCreateOrConnectWithoutPaySlipInput | PaySlipItemCreateOrConnectWithoutPaySlipInput[]
@@ -83696,6 +97126,16 @@ export namespace Prisma {
     delete?: PaySlipBasisWhereInput | boolean
     connect?: PaySlipBasisWhereUniqueInput
     update?: XOR<XOR<PaySlipBasisUpdateToOneWithWhereWithoutPaySlipInput, PaySlipBasisUpdateWithoutPaySlipInput>, PaySlipBasisUncheckedUpdateWithoutPaySlipInput>
+  }
+
+  export type PortalPayslipPublicationUncheckedUpdateOneWithoutPaySlipNestedInput = {
+    create?: XOR<PortalPayslipPublicationCreateWithoutPaySlipInput, PortalPayslipPublicationUncheckedCreateWithoutPaySlipInput>
+    connectOrCreate?: PortalPayslipPublicationCreateOrConnectWithoutPaySlipInput
+    upsert?: PortalPayslipPublicationUpsertWithoutPaySlipInput
+    disconnect?: PortalPayslipPublicationWhereInput | boolean
+    delete?: PortalPayslipPublicationWhereInput | boolean
+    connect?: PortalPayslipPublicationWhereUniqueInput
+    update?: XOR<XOR<PortalPayslipPublicationUpdateToOneWithWhereWithoutPaySlipInput, PortalPayslipPublicationUpdateWithoutPaySlipInput>, PortalPayslipPublicationUncheckedUpdateWithoutPaySlipInput>
   }
 
   export type PaySlipCreateNestedOneWithoutItemsInput = {
@@ -84258,6 +97698,322 @@ export namespace Prisma {
     update?: XOR<XOR<PayrollPeriodUpdateToOneWithWhereWithoutRetroactiveAdjustmentRunsInput, PayrollPeriodUpdateWithoutRetroactiveAdjustmentRunsInput>, PayrollPeriodUncheckedUpdateWithoutRetroactiveAdjustmentRunsInput>
   }
 
+  export type PaySlipCreateNestedOneWithoutPortalPublicationInput = {
+    create?: XOR<PaySlipCreateWithoutPortalPublicationInput, PaySlipUncheckedCreateWithoutPortalPublicationInput>
+    connectOrCreate?: PaySlipCreateOrConnectWithoutPortalPublicationInput
+    connect?: PaySlipWhereUniqueInput
+  }
+
+  export type PayrollPeriodCreateNestedOneWithoutPortalPayslipPublicationsInput = {
+    create?: XOR<PayrollPeriodCreateWithoutPortalPayslipPublicationsInput, PayrollPeriodUncheckedCreateWithoutPortalPayslipPublicationsInput>
+    connectOrCreate?: PayrollPeriodCreateOrConnectWithoutPortalPayslipPublicationsInput
+    connect?: PayrollPeriodWhereUniqueInput
+  }
+
+  export type EmployeeCreateNestedOneWithoutPortalPayslipPublicationsInput = {
+    create?: XOR<EmployeeCreateWithoutPortalPayslipPublicationsInput, EmployeeUncheckedCreateWithoutPortalPayslipPublicationsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutPortalPayslipPublicationsInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type NullableBoolFieldUpdateOperationsInput = {
+    set?: boolean | null
+  }
+
+  export type PaySlipUpdateOneRequiredWithoutPortalPublicationNestedInput = {
+    create?: XOR<PaySlipCreateWithoutPortalPublicationInput, PaySlipUncheckedCreateWithoutPortalPublicationInput>
+    connectOrCreate?: PaySlipCreateOrConnectWithoutPortalPublicationInput
+    upsert?: PaySlipUpsertWithoutPortalPublicationInput
+    connect?: PaySlipWhereUniqueInput
+    update?: XOR<XOR<PaySlipUpdateToOneWithWhereWithoutPortalPublicationInput, PaySlipUpdateWithoutPortalPublicationInput>, PaySlipUncheckedUpdateWithoutPortalPublicationInput>
+  }
+
+  export type PayrollPeriodUpdateOneRequiredWithoutPortalPayslipPublicationsNestedInput = {
+    create?: XOR<PayrollPeriodCreateWithoutPortalPayslipPublicationsInput, PayrollPeriodUncheckedCreateWithoutPortalPayslipPublicationsInput>
+    connectOrCreate?: PayrollPeriodCreateOrConnectWithoutPortalPayslipPublicationsInput
+    upsert?: PayrollPeriodUpsertWithoutPortalPayslipPublicationsInput
+    connect?: PayrollPeriodWhereUniqueInput
+    update?: XOR<XOR<PayrollPeriodUpdateToOneWithWhereWithoutPortalPayslipPublicationsInput, PayrollPeriodUpdateWithoutPortalPayslipPublicationsInput>, PayrollPeriodUncheckedUpdateWithoutPortalPayslipPublicationsInput>
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutPortalPayslipPublicationsNestedInput = {
+    create?: XOR<EmployeeCreateWithoutPortalPayslipPublicationsInput, EmployeeUncheckedCreateWithoutPortalPayslipPublicationsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutPortalPayslipPublicationsInput
+    upsert?: EmployeeUpsertWithoutPortalPayslipPublicationsInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutPortalPayslipPublicationsInput, EmployeeUpdateWithoutPortalPayslipPublicationsInput>, EmployeeUncheckedUpdateWithoutPortalPayslipPublicationsInput>
+  }
+
+  export type PortalNotificationRecipientCreateNestedManyWithoutNotificationInput = {
+    create?: XOR<PortalNotificationRecipientCreateWithoutNotificationInput, PortalNotificationRecipientUncheckedCreateWithoutNotificationInput> | PortalNotificationRecipientCreateWithoutNotificationInput[] | PortalNotificationRecipientUncheckedCreateWithoutNotificationInput[]
+    connectOrCreate?: PortalNotificationRecipientCreateOrConnectWithoutNotificationInput | PortalNotificationRecipientCreateOrConnectWithoutNotificationInput[]
+    createMany?: PortalNotificationRecipientCreateManyNotificationInputEnvelope
+    connect?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+  }
+
+  export type PortalNotificationMediaCreateNestedManyWithoutNotificationInput = {
+    create?: XOR<PortalNotificationMediaCreateWithoutNotificationInput, PortalNotificationMediaUncheckedCreateWithoutNotificationInput> | PortalNotificationMediaCreateWithoutNotificationInput[] | PortalNotificationMediaUncheckedCreateWithoutNotificationInput[]
+    connectOrCreate?: PortalNotificationMediaCreateOrConnectWithoutNotificationInput | PortalNotificationMediaCreateOrConnectWithoutNotificationInput[]
+    createMany?: PortalNotificationMediaCreateManyNotificationInputEnvelope
+    connect?: PortalNotificationMediaWhereUniqueInput | PortalNotificationMediaWhereUniqueInput[]
+  }
+
+  export type PortalNotificationRecipientUncheckedCreateNestedManyWithoutNotificationInput = {
+    create?: XOR<PortalNotificationRecipientCreateWithoutNotificationInput, PortalNotificationRecipientUncheckedCreateWithoutNotificationInput> | PortalNotificationRecipientCreateWithoutNotificationInput[] | PortalNotificationRecipientUncheckedCreateWithoutNotificationInput[]
+    connectOrCreate?: PortalNotificationRecipientCreateOrConnectWithoutNotificationInput | PortalNotificationRecipientCreateOrConnectWithoutNotificationInput[]
+    createMany?: PortalNotificationRecipientCreateManyNotificationInputEnvelope
+    connect?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+  }
+
+  export type PortalNotificationMediaUncheckedCreateNestedManyWithoutNotificationInput = {
+    create?: XOR<PortalNotificationMediaCreateWithoutNotificationInput, PortalNotificationMediaUncheckedCreateWithoutNotificationInput> | PortalNotificationMediaCreateWithoutNotificationInput[] | PortalNotificationMediaUncheckedCreateWithoutNotificationInput[]
+    connectOrCreate?: PortalNotificationMediaCreateOrConnectWithoutNotificationInput | PortalNotificationMediaCreateOrConnectWithoutNotificationInput[]
+    createMany?: PortalNotificationMediaCreateManyNotificationInputEnvelope
+    connect?: PortalNotificationMediaWhereUniqueInput | PortalNotificationMediaWhereUniqueInput[]
+  }
+
+  export type PortalNotificationRecipientUpdateManyWithoutNotificationNestedInput = {
+    create?: XOR<PortalNotificationRecipientCreateWithoutNotificationInput, PortalNotificationRecipientUncheckedCreateWithoutNotificationInput> | PortalNotificationRecipientCreateWithoutNotificationInput[] | PortalNotificationRecipientUncheckedCreateWithoutNotificationInput[]
+    connectOrCreate?: PortalNotificationRecipientCreateOrConnectWithoutNotificationInput | PortalNotificationRecipientCreateOrConnectWithoutNotificationInput[]
+    upsert?: PortalNotificationRecipientUpsertWithWhereUniqueWithoutNotificationInput | PortalNotificationRecipientUpsertWithWhereUniqueWithoutNotificationInput[]
+    createMany?: PortalNotificationRecipientCreateManyNotificationInputEnvelope
+    set?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    disconnect?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    delete?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    connect?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    update?: PortalNotificationRecipientUpdateWithWhereUniqueWithoutNotificationInput | PortalNotificationRecipientUpdateWithWhereUniqueWithoutNotificationInput[]
+    updateMany?: PortalNotificationRecipientUpdateManyWithWhereWithoutNotificationInput | PortalNotificationRecipientUpdateManyWithWhereWithoutNotificationInput[]
+    deleteMany?: PortalNotificationRecipientScalarWhereInput | PortalNotificationRecipientScalarWhereInput[]
+  }
+
+  export type PortalNotificationMediaUpdateManyWithoutNotificationNestedInput = {
+    create?: XOR<PortalNotificationMediaCreateWithoutNotificationInput, PortalNotificationMediaUncheckedCreateWithoutNotificationInput> | PortalNotificationMediaCreateWithoutNotificationInput[] | PortalNotificationMediaUncheckedCreateWithoutNotificationInput[]
+    connectOrCreate?: PortalNotificationMediaCreateOrConnectWithoutNotificationInput | PortalNotificationMediaCreateOrConnectWithoutNotificationInput[]
+    upsert?: PortalNotificationMediaUpsertWithWhereUniqueWithoutNotificationInput | PortalNotificationMediaUpsertWithWhereUniqueWithoutNotificationInput[]
+    createMany?: PortalNotificationMediaCreateManyNotificationInputEnvelope
+    set?: PortalNotificationMediaWhereUniqueInput | PortalNotificationMediaWhereUniqueInput[]
+    disconnect?: PortalNotificationMediaWhereUniqueInput | PortalNotificationMediaWhereUniqueInput[]
+    delete?: PortalNotificationMediaWhereUniqueInput | PortalNotificationMediaWhereUniqueInput[]
+    connect?: PortalNotificationMediaWhereUniqueInput | PortalNotificationMediaWhereUniqueInput[]
+    update?: PortalNotificationMediaUpdateWithWhereUniqueWithoutNotificationInput | PortalNotificationMediaUpdateWithWhereUniqueWithoutNotificationInput[]
+    updateMany?: PortalNotificationMediaUpdateManyWithWhereWithoutNotificationInput | PortalNotificationMediaUpdateManyWithWhereWithoutNotificationInput[]
+    deleteMany?: PortalNotificationMediaScalarWhereInput | PortalNotificationMediaScalarWhereInput[]
+  }
+
+  export type PortalNotificationRecipientUncheckedUpdateManyWithoutNotificationNestedInput = {
+    create?: XOR<PortalNotificationRecipientCreateWithoutNotificationInput, PortalNotificationRecipientUncheckedCreateWithoutNotificationInput> | PortalNotificationRecipientCreateWithoutNotificationInput[] | PortalNotificationRecipientUncheckedCreateWithoutNotificationInput[]
+    connectOrCreate?: PortalNotificationRecipientCreateOrConnectWithoutNotificationInput | PortalNotificationRecipientCreateOrConnectWithoutNotificationInput[]
+    upsert?: PortalNotificationRecipientUpsertWithWhereUniqueWithoutNotificationInput | PortalNotificationRecipientUpsertWithWhereUniqueWithoutNotificationInput[]
+    createMany?: PortalNotificationRecipientCreateManyNotificationInputEnvelope
+    set?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    disconnect?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    delete?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    connect?: PortalNotificationRecipientWhereUniqueInput | PortalNotificationRecipientWhereUniqueInput[]
+    update?: PortalNotificationRecipientUpdateWithWhereUniqueWithoutNotificationInput | PortalNotificationRecipientUpdateWithWhereUniqueWithoutNotificationInput[]
+    updateMany?: PortalNotificationRecipientUpdateManyWithWhereWithoutNotificationInput | PortalNotificationRecipientUpdateManyWithWhereWithoutNotificationInput[]
+    deleteMany?: PortalNotificationRecipientScalarWhereInput | PortalNotificationRecipientScalarWhereInput[]
+  }
+
+  export type PortalNotificationMediaUncheckedUpdateManyWithoutNotificationNestedInput = {
+    create?: XOR<PortalNotificationMediaCreateWithoutNotificationInput, PortalNotificationMediaUncheckedCreateWithoutNotificationInput> | PortalNotificationMediaCreateWithoutNotificationInput[] | PortalNotificationMediaUncheckedCreateWithoutNotificationInput[]
+    connectOrCreate?: PortalNotificationMediaCreateOrConnectWithoutNotificationInput | PortalNotificationMediaCreateOrConnectWithoutNotificationInput[]
+    upsert?: PortalNotificationMediaUpsertWithWhereUniqueWithoutNotificationInput | PortalNotificationMediaUpsertWithWhereUniqueWithoutNotificationInput[]
+    createMany?: PortalNotificationMediaCreateManyNotificationInputEnvelope
+    set?: PortalNotificationMediaWhereUniqueInput | PortalNotificationMediaWhereUniqueInput[]
+    disconnect?: PortalNotificationMediaWhereUniqueInput | PortalNotificationMediaWhereUniqueInput[]
+    delete?: PortalNotificationMediaWhereUniqueInput | PortalNotificationMediaWhereUniqueInput[]
+    connect?: PortalNotificationMediaWhereUniqueInput | PortalNotificationMediaWhereUniqueInput[]
+    update?: PortalNotificationMediaUpdateWithWhereUniqueWithoutNotificationInput | PortalNotificationMediaUpdateWithWhereUniqueWithoutNotificationInput[]
+    updateMany?: PortalNotificationMediaUpdateManyWithWhereWithoutNotificationInput | PortalNotificationMediaUpdateManyWithWhereWithoutNotificationInput[]
+    deleteMany?: PortalNotificationMediaScalarWhereInput | PortalNotificationMediaScalarWhereInput[]
+  }
+
+  export type PortalNotificationCreateNestedOneWithoutMediaInput = {
+    create?: XOR<PortalNotificationCreateWithoutMediaInput, PortalNotificationUncheckedCreateWithoutMediaInput>
+    connectOrCreate?: PortalNotificationCreateOrConnectWithoutMediaInput
+    connect?: PortalNotificationWhereUniqueInput
+  }
+
+  export type PortalNotificationUpdateOneWithoutMediaNestedInput = {
+    create?: XOR<PortalNotificationCreateWithoutMediaInput, PortalNotificationUncheckedCreateWithoutMediaInput>
+    connectOrCreate?: PortalNotificationCreateOrConnectWithoutMediaInput
+    upsert?: PortalNotificationUpsertWithoutMediaInput
+    disconnect?: PortalNotificationWhereInput | boolean
+    delete?: PortalNotificationWhereInput | boolean
+    connect?: PortalNotificationWhereUniqueInput
+    update?: XOR<XOR<PortalNotificationUpdateToOneWithWhereWithoutMediaInput, PortalNotificationUpdateWithoutMediaInput>, PortalNotificationUncheckedUpdateWithoutMediaInput>
+  }
+
+  export type PortalNotificationCreateNestedOneWithoutRecipientsInput = {
+    create?: XOR<PortalNotificationCreateWithoutRecipientsInput, PortalNotificationUncheckedCreateWithoutRecipientsInput>
+    connectOrCreate?: PortalNotificationCreateOrConnectWithoutRecipientsInput
+    connect?: PortalNotificationWhereUniqueInput
+  }
+
+  export type EmployeeCreateNestedOneWithoutPortalNotificationRecipientsInput = {
+    create?: XOR<EmployeeCreateWithoutPortalNotificationRecipientsInput, EmployeeUncheckedCreateWithoutPortalNotificationRecipientsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutPortalNotificationRecipientsInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type PortalNotificationUpdateOneRequiredWithoutRecipientsNestedInput = {
+    create?: XOR<PortalNotificationCreateWithoutRecipientsInput, PortalNotificationUncheckedCreateWithoutRecipientsInput>
+    connectOrCreate?: PortalNotificationCreateOrConnectWithoutRecipientsInput
+    upsert?: PortalNotificationUpsertWithoutRecipientsInput
+    connect?: PortalNotificationWhereUniqueInput
+    update?: XOR<XOR<PortalNotificationUpdateToOneWithWhereWithoutRecipientsInput, PortalNotificationUpdateWithoutRecipientsInput>, PortalNotificationUncheckedUpdateWithoutRecipientsInput>
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutPortalNotificationRecipientsNestedInput = {
+    create?: XOR<EmployeeCreateWithoutPortalNotificationRecipientsInput, EmployeeUncheckedCreateWithoutPortalNotificationRecipientsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutPortalNotificationRecipientsInput
+    upsert?: EmployeeUpsertWithoutPortalNotificationRecipientsInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutPortalNotificationRecipientsInput, EmployeeUpdateWithoutPortalNotificationRecipientsInput>, EmployeeUncheckedUpdateWithoutPortalNotificationRecipientsInput>
+  }
+
+  export type EmployeeCreateNestedOneWithoutPortalDocumentSubmissionsInput = {
+    create?: XOR<EmployeeCreateWithoutPortalDocumentSubmissionsInput, EmployeeUncheckedCreateWithoutPortalDocumentSubmissionsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutPortalDocumentSubmissionsInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type PortalDocumentFileCreateNestedManyWithoutSubmissionInput = {
+    create?: XOR<PortalDocumentFileCreateWithoutSubmissionInput, PortalDocumentFileUncheckedCreateWithoutSubmissionInput> | PortalDocumentFileCreateWithoutSubmissionInput[] | PortalDocumentFileUncheckedCreateWithoutSubmissionInput[]
+    connectOrCreate?: PortalDocumentFileCreateOrConnectWithoutSubmissionInput | PortalDocumentFileCreateOrConnectWithoutSubmissionInput[]
+    createMany?: PortalDocumentFileCreateManySubmissionInputEnvelope
+    connect?: PortalDocumentFileWhereUniqueInput | PortalDocumentFileWhereUniqueInput[]
+  }
+
+  export type PortalDocumentEventCreateNestedManyWithoutSubmissionInput = {
+    create?: XOR<PortalDocumentEventCreateWithoutSubmissionInput, PortalDocumentEventUncheckedCreateWithoutSubmissionInput> | PortalDocumentEventCreateWithoutSubmissionInput[] | PortalDocumentEventUncheckedCreateWithoutSubmissionInput[]
+    connectOrCreate?: PortalDocumentEventCreateOrConnectWithoutSubmissionInput | PortalDocumentEventCreateOrConnectWithoutSubmissionInput[]
+    createMany?: PortalDocumentEventCreateManySubmissionInputEnvelope
+    connect?: PortalDocumentEventWhereUniqueInput | PortalDocumentEventWhereUniqueInput[]
+  }
+
+  export type PortalDocumentFileUncheckedCreateNestedManyWithoutSubmissionInput = {
+    create?: XOR<PortalDocumentFileCreateWithoutSubmissionInput, PortalDocumentFileUncheckedCreateWithoutSubmissionInput> | PortalDocumentFileCreateWithoutSubmissionInput[] | PortalDocumentFileUncheckedCreateWithoutSubmissionInput[]
+    connectOrCreate?: PortalDocumentFileCreateOrConnectWithoutSubmissionInput | PortalDocumentFileCreateOrConnectWithoutSubmissionInput[]
+    createMany?: PortalDocumentFileCreateManySubmissionInputEnvelope
+    connect?: PortalDocumentFileWhereUniqueInput | PortalDocumentFileWhereUniqueInput[]
+  }
+
+  export type PortalDocumentEventUncheckedCreateNestedManyWithoutSubmissionInput = {
+    create?: XOR<PortalDocumentEventCreateWithoutSubmissionInput, PortalDocumentEventUncheckedCreateWithoutSubmissionInput> | PortalDocumentEventCreateWithoutSubmissionInput[] | PortalDocumentEventUncheckedCreateWithoutSubmissionInput[]
+    connectOrCreate?: PortalDocumentEventCreateOrConnectWithoutSubmissionInput | PortalDocumentEventCreateOrConnectWithoutSubmissionInput[]
+    createMany?: PortalDocumentEventCreateManySubmissionInputEnvelope
+    connect?: PortalDocumentEventWhereUniqueInput | PortalDocumentEventWhereUniqueInput[]
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutPortalDocumentSubmissionsNestedInput = {
+    create?: XOR<EmployeeCreateWithoutPortalDocumentSubmissionsInput, EmployeeUncheckedCreateWithoutPortalDocumentSubmissionsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutPortalDocumentSubmissionsInput
+    upsert?: EmployeeUpsertWithoutPortalDocumentSubmissionsInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutPortalDocumentSubmissionsInput, EmployeeUpdateWithoutPortalDocumentSubmissionsInput>, EmployeeUncheckedUpdateWithoutPortalDocumentSubmissionsInput>
+  }
+
+  export type PortalDocumentFileUpdateManyWithoutSubmissionNestedInput = {
+    create?: XOR<PortalDocumentFileCreateWithoutSubmissionInput, PortalDocumentFileUncheckedCreateWithoutSubmissionInput> | PortalDocumentFileCreateWithoutSubmissionInput[] | PortalDocumentFileUncheckedCreateWithoutSubmissionInput[]
+    connectOrCreate?: PortalDocumentFileCreateOrConnectWithoutSubmissionInput | PortalDocumentFileCreateOrConnectWithoutSubmissionInput[]
+    upsert?: PortalDocumentFileUpsertWithWhereUniqueWithoutSubmissionInput | PortalDocumentFileUpsertWithWhereUniqueWithoutSubmissionInput[]
+    createMany?: PortalDocumentFileCreateManySubmissionInputEnvelope
+    set?: PortalDocumentFileWhereUniqueInput | PortalDocumentFileWhereUniqueInput[]
+    disconnect?: PortalDocumentFileWhereUniqueInput | PortalDocumentFileWhereUniqueInput[]
+    delete?: PortalDocumentFileWhereUniqueInput | PortalDocumentFileWhereUniqueInput[]
+    connect?: PortalDocumentFileWhereUniqueInput | PortalDocumentFileWhereUniqueInput[]
+    update?: PortalDocumentFileUpdateWithWhereUniqueWithoutSubmissionInput | PortalDocumentFileUpdateWithWhereUniqueWithoutSubmissionInput[]
+    updateMany?: PortalDocumentFileUpdateManyWithWhereWithoutSubmissionInput | PortalDocumentFileUpdateManyWithWhereWithoutSubmissionInput[]
+    deleteMany?: PortalDocumentFileScalarWhereInput | PortalDocumentFileScalarWhereInput[]
+  }
+
+  export type PortalDocumentEventUpdateManyWithoutSubmissionNestedInput = {
+    create?: XOR<PortalDocumentEventCreateWithoutSubmissionInput, PortalDocumentEventUncheckedCreateWithoutSubmissionInput> | PortalDocumentEventCreateWithoutSubmissionInput[] | PortalDocumentEventUncheckedCreateWithoutSubmissionInput[]
+    connectOrCreate?: PortalDocumentEventCreateOrConnectWithoutSubmissionInput | PortalDocumentEventCreateOrConnectWithoutSubmissionInput[]
+    upsert?: PortalDocumentEventUpsertWithWhereUniqueWithoutSubmissionInput | PortalDocumentEventUpsertWithWhereUniqueWithoutSubmissionInput[]
+    createMany?: PortalDocumentEventCreateManySubmissionInputEnvelope
+    set?: PortalDocumentEventWhereUniqueInput | PortalDocumentEventWhereUniqueInput[]
+    disconnect?: PortalDocumentEventWhereUniqueInput | PortalDocumentEventWhereUniqueInput[]
+    delete?: PortalDocumentEventWhereUniqueInput | PortalDocumentEventWhereUniqueInput[]
+    connect?: PortalDocumentEventWhereUniqueInput | PortalDocumentEventWhereUniqueInput[]
+    update?: PortalDocumentEventUpdateWithWhereUniqueWithoutSubmissionInput | PortalDocumentEventUpdateWithWhereUniqueWithoutSubmissionInput[]
+    updateMany?: PortalDocumentEventUpdateManyWithWhereWithoutSubmissionInput | PortalDocumentEventUpdateManyWithWhereWithoutSubmissionInput[]
+    deleteMany?: PortalDocumentEventScalarWhereInput | PortalDocumentEventScalarWhereInput[]
+  }
+
+  export type PortalDocumentFileUncheckedUpdateManyWithoutSubmissionNestedInput = {
+    create?: XOR<PortalDocumentFileCreateWithoutSubmissionInput, PortalDocumentFileUncheckedCreateWithoutSubmissionInput> | PortalDocumentFileCreateWithoutSubmissionInput[] | PortalDocumentFileUncheckedCreateWithoutSubmissionInput[]
+    connectOrCreate?: PortalDocumentFileCreateOrConnectWithoutSubmissionInput | PortalDocumentFileCreateOrConnectWithoutSubmissionInput[]
+    upsert?: PortalDocumentFileUpsertWithWhereUniqueWithoutSubmissionInput | PortalDocumentFileUpsertWithWhereUniqueWithoutSubmissionInput[]
+    createMany?: PortalDocumentFileCreateManySubmissionInputEnvelope
+    set?: PortalDocumentFileWhereUniqueInput | PortalDocumentFileWhereUniqueInput[]
+    disconnect?: PortalDocumentFileWhereUniqueInput | PortalDocumentFileWhereUniqueInput[]
+    delete?: PortalDocumentFileWhereUniqueInput | PortalDocumentFileWhereUniqueInput[]
+    connect?: PortalDocumentFileWhereUniqueInput | PortalDocumentFileWhereUniqueInput[]
+    update?: PortalDocumentFileUpdateWithWhereUniqueWithoutSubmissionInput | PortalDocumentFileUpdateWithWhereUniqueWithoutSubmissionInput[]
+    updateMany?: PortalDocumentFileUpdateManyWithWhereWithoutSubmissionInput | PortalDocumentFileUpdateManyWithWhereWithoutSubmissionInput[]
+    deleteMany?: PortalDocumentFileScalarWhereInput | PortalDocumentFileScalarWhereInput[]
+  }
+
+  export type PortalDocumentEventUncheckedUpdateManyWithoutSubmissionNestedInput = {
+    create?: XOR<PortalDocumentEventCreateWithoutSubmissionInput, PortalDocumentEventUncheckedCreateWithoutSubmissionInput> | PortalDocumentEventCreateWithoutSubmissionInput[] | PortalDocumentEventUncheckedCreateWithoutSubmissionInput[]
+    connectOrCreate?: PortalDocumentEventCreateOrConnectWithoutSubmissionInput | PortalDocumentEventCreateOrConnectWithoutSubmissionInput[]
+    upsert?: PortalDocumentEventUpsertWithWhereUniqueWithoutSubmissionInput | PortalDocumentEventUpsertWithWhereUniqueWithoutSubmissionInput[]
+    createMany?: PortalDocumentEventCreateManySubmissionInputEnvelope
+    set?: PortalDocumentEventWhereUniqueInput | PortalDocumentEventWhereUniqueInput[]
+    disconnect?: PortalDocumentEventWhereUniqueInput | PortalDocumentEventWhereUniqueInput[]
+    delete?: PortalDocumentEventWhereUniqueInput | PortalDocumentEventWhereUniqueInput[]
+    connect?: PortalDocumentEventWhereUniqueInput | PortalDocumentEventWhereUniqueInput[]
+    update?: PortalDocumentEventUpdateWithWhereUniqueWithoutSubmissionInput | PortalDocumentEventUpdateWithWhereUniqueWithoutSubmissionInput[]
+    updateMany?: PortalDocumentEventUpdateManyWithWhereWithoutSubmissionInput | PortalDocumentEventUpdateManyWithWhereWithoutSubmissionInput[]
+    deleteMany?: PortalDocumentEventScalarWhereInput | PortalDocumentEventScalarWhereInput[]
+  }
+
+  export type PortalDocumentSubmissionCreateNestedOneWithoutFilesInput = {
+    create?: XOR<PortalDocumentSubmissionCreateWithoutFilesInput, PortalDocumentSubmissionUncheckedCreateWithoutFilesInput>
+    connectOrCreate?: PortalDocumentSubmissionCreateOrConnectWithoutFilesInput
+    connect?: PortalDocumentSubmissionWhereUniqueInput
+  }
+
+  export type PortalDocumentSubmissionUpdateOneRequiredWithoutFilesNestedInput = {
+    create?: XOR<PortalDocumentSubmissionCreateWithoutFilesInput, PortalDocumentSubmissionUncheckedCreateWithoutFilesInput>
+    connectOrCreate?: PortalDocumentSubmissionCreateOrConnectWithoutFilesInput
+    upsert?: PortalDocumentSubmissionUpsertWithoutFilesInput
+    connect?: PortalDocumentSubmissionWhereUniqueInput
+    update?: XOR<XOR<PortalDocumentSubmissionUpdateToOneWithWhereWithoutFilesInput, PortalDocumentSubmissionUpdateWithoutFilesInput>, PortalDocumentSubmissionUncheckedUpdateWithoutFilesInput>
+  }
+
+  export type PortalDocumentSubmissionCreateNestedOneWithoutEventsInput = {
+    create?: XOR<PortalDocumentSubmissionCreateWithoutEventsInput, PortalDocumentSubmissionUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: PortalDocumentSubmissionCreateOrConnectWithoutEventsInput
+    connect?: PortalDocumentSubmissionWhereUniqueInput
+  }
+
+  export type PortalDocumentSubmissionUpdateOneRequiredWithoutEventsNestedInput = {
+    create?: XOR<PortalDocumentSubmissionCreateWithoutEventsInput, PortalDocumentSubmissionUncheckedCreateWithoutEventsInput>
+    connectOrCreate?: PortalDocumentSubmissionCreateOrConnectWithoutEventsInput
+    upsert?: PortalDocumentSubmissionUpsertWithoutEventsInput
+    connect?: PortalDocumentSubmissionWhereUniqueInput
+    update?: XOR<XOR<PortalDocumentSubmissionUpdateToOneWithWhereWithoutEventsInput, PortalDocumentSubmissionUpdateWithoutEventsInput>, PortalDocumentSubmissionUncheckedUpdateWithoutEventsInput>
+  }
+
+  export type EmployeeCreateNestedOneWithoutPortalEmailLogsInput = {
+    create?: XOR<EmployeeCreateWithoutPortalEmailLogsInput, EmployeeUncheckedCreateWithoutPortalEmailLogsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutPortalEmailLogsInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeUpdateOneWithoutPortalEmailLogsNestedInput = {
+    create?: XOR<EmployeeCreateWithoutPortalEmailLogsInput, EmployeeUncheckedCreateWithoutPortalEmailLogsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutPortalEmailLogsInput
+    upsert?: EmployeeUpsertWithoutPortalEmailLogsInput
+    disconnect?: EmployeeWhereInput | boolean
+    delete?: EmployeeWhereInput | boolean
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutPortalEmailLogsInput, EmployeeUpdateWithoutPortalEmailLogsInput>, EmployeeUncheckedUpdateWithoutPortalEmailLogsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[]
@@ -84563,6 +98319,19 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type NestedBoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
+  export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
+  }
+
   export type EmployeeCreateWithoutDepartmentInput = {
     id?: string
     fileNumber: string
@@ -84621,6 +98390,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutDepartmentInput = {
@@ -84681,6 +98454,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutDepartmentInput = {
@@ -84818,6 +98595,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutJobPositionInput = {
@@ -84878,6 +98659,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutJobPositionInput = {
@@ -85342,6 +99127,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutWorkShiftInput = {
@@ -85402,6 +99191,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutWorkShiftInput = {
@@ -85612,6 +99405,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutHealthInsuranceInput = {
@@ -85672,6 +99469,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutHealthInsuranceInput = {
@@ -85881,6 +99682,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutUnionInput = {
@@ -85941,6 +99746,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutUnionInput = {
@@ -86551,6 +100360,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutMutualInput = {
@@ -86611,6 +100424,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutMutualInput = {
@@ -87319,6 +101136,7 @@ export namespace Prisma {
     payrollPeriod: PayrollPeriodCreateNestedOneWithoutPaySlipsInput
     items?: PaySlipItemCreateNestedManyWithoutPaySlipInput
     basis?: PaySlipBasisCreateNestedOneWithoutPaySlipInput
+    portalPublication?: PortalPayslipPublicationCreateNestedOneWithoutPaySlipInput
   }
 
   export type PaySlipUncheckedCreateWithoutEmployeeInput = {
@@ -87362,6 +101180,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     items?: PaySlipItemUncheckedCreateNestedManyWithoutPaySlipInput
     basis?: PaySlipBasisUncheckedCreateNestedOneWithoutPaySlipInput
+    portalPublication?: PortalPayslipPublicationUncheckedCreateNestedOneWithoutPaySlipInput
   }
 
   export type PaySlipCreateOrConnectWithoutEmployeeInput = {
@@ -87961,6 +101780,172 @@ export namespace Prisma {
 
   export type EmployeeCareerHistoryCreateManyEmployeeInputEnvelope = {
     data: EmployeeCareerHistoryCreateManyEmployeeInput | EmployeeCareerHistoryCreateManyEmployeeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PortalPayslipPublicationCreateWithoutEmployeeInput = {
+    id?: string
+    status?: string
+    snapshotJson: JsonNullValueInput | InputJsonValue
+    documentHashSha256: string
+    publishedAt?: Date | string
+    publishedByUserId?: string | null
+    firstViewedAt?: Date | string | null
+    signedAt?: Date | string | null
+    signatureConformity?: boolean | null
+    employeeObservation?: string | null
+    signatureVerificationMethod?: string | null
+    signatureHashSha256?: string | null
+    signerIp?: string | null
+    signerUserAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    paySlip: PaySlipCreateNestedOneWithoutPortalPublicationInput
+    payrollPeriod: PayrollPeriodCreateNestedOneWithoutPortalPayslipPublicationsInput
+  }
+
+  export type PortalPayslipPublicationUncheckedCreateWithoutEmployeeInput = {
+    id?: string
+    paySlipId: string
+    payrollPeriodId: string
+    status?: string
+    snapshotJson: JsonNullValueInput | InputJsonValue
+    documentHashSha256: string
+    publishedAt?: Date | string
+    publishedByUserId?: string | null
+    firstViewedAt?: Date | string | null
+    signedAt?: Date | string | null
+    signatureConformity?: boolean | null
+    employeeObservation?: string | null
+    signatureVerificationMethod?: string | null
+    signatureHashSha256?: string | null
+    signerIp?: string | null
+    signerUserAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PortalPayslipPublicationCreateOrConnectWithoutEmployeeInput = {
+    where: PortalPayslipPublicationWhereUniqueInput
+    create: XOR<PortalPayslipPublicationCreateWithoutEmployeeInput, PortalPayslipPublicationUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type PortalPayslipPublicationCreateManyEmployeeInputEnvelope = {
+    data: PortalPayslipPublicationCreateManyEmployeeInput | PortalPayslipPublicationCreateManyEmployeeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PortalNotificationRecipientCreateWithoutEmployeeInput = {
+    id?: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+    acknowledgedAt?: Date | string | null
+    ackIp?: string | null
+    ackUserAgent?: string | null
+    notification: PortalNotificationCreateNestedOneWithoutRecipientsInput
+  }
+
+  export type PortalNotificationRecipientUncheckedCreateWithoutEmployeeInput = {
+    id?: string
+    notificationId: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+    acknowledgedAt?: Date | string | null
+    ackIp?: string | null
+    ackUserAgent?: string | null
+  }
+
+  export type PortalNotificationRecipientCreateOrConnectWithoutEmployeeInput = {
+    where: PortalNotificationRecipientWhereUniqueInput
+    create: XOR<PortalNotificationRecipientCreateWithoutEmployeeInput, PortalNotificationRecipientUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type PortalNotificationRecipientCreateManyEmployeeInputEnvelope = {
+    data: PortalNotificationRecipientCreateManyEmployeeInput | PortalNotificationRecipientCreateManyEmployeeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PortalDocumentSubmissionCreateWithoutEmployeeInput = {
+    id?: string
+    trackingCode: string
+    documentType: string
+    title: string
+    notes?: string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    submissionHashSha256: string
+    submittedAt?: Date | string
+    submitterIp?: string | null
+    submitterUserAgent?: string | null
+    reviewedAt?: Date | string | null
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    files?: PortalDocumentFileCreateNestedManyWithoutSubmissionInput
+    events?: PortalDocumentEventCreateNestedManyWithoutSubmissionInput
+  }
+
+  export type PortalDocumentSubmissionUncheckedCreateWithoutEmployeeInput = {
+    id?: string
+    trackingCode: string
+    documentType: string
+    title: string
+    notes?: string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    submissionHashSha256: string
+    submittedAt?: Date | string
+    submitterIp?: string | null
+    submitterUserAgent?: string | null
+    reviewedAt?: Date | string | null
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    files?: PortalDocumentFileUncheckedCreateNestedManyWithoutSubmissionInput
+    events?: PortalDocumentEventUncheckedCreateNestedManyWithoutSubmissionInput
+  }
+
+  export type PortalDocumentSubmissionCreateOrConnectWithoutEmployeeInput = {
+    where: PortalDocumentSubmissionWhereUniqueInput
+    create: XOR<PortalDocumentSubmissionCreateWithoutEmployeeInput, PortalDocumentSubmissionUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type PortalDocumentSubmissionCreateManyEmployeeInputEnvelope = {
+    data: PortalDocumentSubmissionCreateManyEmployeeInput | PortalDocumentSubmissionCreateManyEmployeeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PortalEmailLogCreateWithoutEmployeeInput = {
+    id?: string
+    recipientEmail: string
+    template: string
+    subject?: string | null
+    status: string
+    errorMessage?: string | null
+    sentAt?: Date | string
+  }
+
+  export type PortalEmailLogUncheckedCreateWithoutEmployeeInput = {
+    id?: string
+    recipientEmail: string
+    template: string
+    subject?: string | null
+    status: string
+    errorMessage?: string | null
+    sentAt?: Date | string
+  }
+
+  export type PortalEmailLogCreateOrConnectWithoutEmployeeInput = {
+    where: PortalEmailLogWhereUniqueInput
+    create: XOR<PortalEmailLogCreateWithoutEmployeeInput, PortalEmailLogUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type PortalEmailLogCreateManyEmployeeInputEnvelope = {
+    data: PortalEmailLogCreateManyEmployeeInput | PortalEmailLogCreateManyEmployeeInput[]
     skipDuplicates?: boolean
   }
 
@@ -88783,6 +102768,147 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"EmployeeCareerHistory"> | Date | string
   }
 
+  export type PortalPayslipPublicationUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: PortalPayslipPublicationWhereUniqueInput
+    update: XOR<PortalPayslipPublicationUpdateWithoutEmployeeInput, PortalPayslipPublicationUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<PortalPayslipPublicationCreateWithoutEmployeeInput, PortalPayslipPublicationUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type PortalPayslipPublicationUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: PortalPayslipPublicationWhereUniqueInput
+    data: XOR<PortalPayslipPublicationUpdateWithoutEmployeeInput, PortalPayslipPublicationUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type PortalPayslipPublicationUpdateManyWithWhereWithoutEmployeeInput = {
+    where: PortalPayslipPublicationScalarWhereInput
+    data: XOR<PortalPayslipPublicationUpdateManyMutationInput, PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type PortalPayslipPublicationScalarWhereInput = {
+    AND?: PortalPayslipPublicationScalarWhereInput | PortalPayslipPublicationScalarWhereInput[]
+    OR?: PortalPayslipPublicationScalarWhereInput[]
+    NOT?: PortalPayslipPublicationScalarWhereInput | PortalPayslipPublicationScalarWhereInput[]
+    id?: StringFilter<"PortalPayslipPublication"> | string
+    paySlipId?: StringFilter<"PortalPayslipPublication"> | string
+    payrollPeriodId?: StringFilter<"PortalPayslipPublication"> | string
+    employeeId?: StringFilter<"PortalPayslipPublication"> | string
+    status?: StringFilter<"PortalPayslipPublication"> | string
+    snapshotJson?: JsonFilter<"PortalPayslipPublication">
+    documentHashSha256?: StringFilter<"PortalPayslipPublication"> | string
+    publishedAt?: DateTimeFilter<"PortalPayslipPublication"> | Date | string
+    publishedByUserId?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    firstViewedAt?: DateTimeNullableFilter<"PortalPayslipPublication"> | Date | string | null
+    signedAt?: DateTimeNullableFilter<"PortalPayslipPublication"> | Date | string | null
+    signatureConformity?: BoolNullableFilter<"PortalPayslipPublication"> | boolean | null
+    employeeObservation?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    signatureVerificationMethod?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    signatureHashSha256?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    signerIp?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    signerUserAgent?: StringNullableFilter<"PortalPayslipPublication"> | string | null
+    createdAt?: DateTimeFilter<"PortalPayslipPublication"> | Date | string
+    updatedAt?: DateTimeFilter<"PortalPayslipPublication"> | Date | string
+  }
+
+  export type PortalNotificationRecipientUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: PortalNotificationRecipientWhereUniqueInput
+    update: XOR<PortalNotificationRecipientUpdateWithoutEmployeeInput, PortalNotificationRecipientUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<PortalNotificationRecipientCreateWithoutEmployeeInput, PortalNotificationRecipientUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type PortalNotificationRecipientUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: PortalNotificationRecipientWhereUniqueInput
+    data: XOR<PortalNotificationRecipientUpdateWithoutEmployeeInput, PortalNotificationRecipientUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type PortalNotificationRecipientUpdateManyWithWhereWithoutEmployeeInput = {
+    where: PortalNotificationRecipientScalarWhereInput
+    data: XOR<PortalNotificationRecipientUpdateManyMutationInput, PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type PortalNotificationRecipientScalarWhereInput = {
+    AND?: PortalNotificationRecipientScalarWhereInput | PortalNotificationRecipientScalarWhereInput[]
+    OR?: PortalNotificationRecipientScalarWhereInput[]
+    NOT?: PortalNotificationRecipientScalarWhereInput | PortalNotificationRecipientScalarWhereInput[]
+    id?: StringFilter<"PortalNotificationRecipient"> | string
+    notificationId?: StringFilter<"PortalNotificationRecipient"> | string
+    employeeId?: StringFilter<"PortalNotificationRecipient"> | string
+    deliveredAt?: DateTimeFilter<"PortalNotificationRecipient"> | Date | string
+    readAt?: DateTimeNullableFilter<"PortalNotificationRecipient"> | Date | string | null
+    acknowledgedAt?: DateTimeNullableFilter<"PortalNotificationRecipient"> | Date | string | null
+    ackIp?: StringNullableFilter<"PortalNotificationRecipient"> | string | null
+    ackUserAgent?: StringNullableFilter<"PortalNotificationRecipient"> | string | null
+  }
+
+  export type PortalDocumentSubmissionUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: PortalDocumentSubmissionWhereUniqueInput
+    update: XOR<PortalDocumentSubmissionUpdateWithoutEmployeeInput, PortalDocumentSubmissionUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<PortalDocumentSubmissionCreateWithoutEmployeeInput, PortalDocumentSubmissionUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type PortalDocumentSubmissionUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: PortalDocumentSubmissionWhereUniqueInput
+    data: XOR<PortalDocumentSubmissionUpdateWithoutEmployeeInput, PortalDocumentSubmissionUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type PortalDocumentSubmissionUpdateManyWithWhereWithoutEmployeeInput = {
+    where: PortalDocumentSubmissionScalarWhereInput
+    data: XOR<PortalDocumentSubmissionUpdateManyMutationInput, PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type PortalDocumentSubmissionScalarWhereInput = {
+    AND?: PortalDocumentSubmissionScalarWhereInput | PortalDocumentSubmissionScalarWhereInput[]
+    OR?: PortalDocumentSubmissionScalarWhereInput[]
+    NOT?: PortalDocumentSubmissionScalarWhereInput | PortalDocumentSubmissionScalarWhereInput[]
+    id?: StringFilter<"PortalDocumentSubmission"> | string
+    trackingCode?: StringFilter<"PortalDocumentSubmission"> | string
+    employeeId?: StringFilter<"PortalDocumentSubmission"> | string
+    documentType?: StringFilter<"PortalDocumentSubmission"> | string
+    title?: StringFilter<"PortalDocumentSubmission"> | string
+    notes?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    metadataJson?: JsonNullableFilter<"PortalDocumentSubmission">
+    status?: StringFilter<"PortalDocumentSubmission"> | string
+    submissionHashSha256?: StringFilter<"PortalDocumentSubmission"> | string
+    submittedAt?: DateTimeFilter<"PortalDocumentSubmission"> | Date | string
+    submitterIp?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    submitterUserAgent?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    reviewedAt?: DateTimeNullableFilter<"PortalDocumentSubmission"> | Date | string | null
+    reviewedByUserId?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    reviewedByName?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    reviewNotes?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
+    createdAt?: DateTimeFilter<"PortalDocumentSubmission"> | Date | string
+    updatedAt?: DateTimeFilter<"PortalDocumentSubmission"> | Date | string
+  }
+
+  export type PortalEmailLogUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: PortalEmailLogWhereUniqueInput
+    update: XOR<PortalEmailLogUpdateWithoutEmployeeInput, PortalEmailLogUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<PortalEmailLogCreateWithoutEmployeeInput, PortalEmailLogUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type PortalEmailLogUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: PortalEmailLogWhereUniqueInput
+    data: XOR<PortalEmailLogUpdateWithoutEmployeeInput, PortalEmailLogUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type PortalEmailLogUpdateManyWithWhereWithoutEmployeeInput = {
+    where: PortalEmailLogScalarWhereInput
+    data: XOR<PortalEmailLogUpdateManyMutationInput, PortalEmailLogUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type PortalEmailLogScalarWhereInput = {
+    AND?: PortalEmailLogScalarWhereInput | PortalEmailLogScalarWhereInput[]
+    OR?: PortalEmailLogScalarWhereInput[]
+    NOT?: PortalEmailLogScalarWhereInput | PortalEmailLogScalarWhereInput[]
+    id?: StringFilter<"PortalEmailLog"> | string
+    employeeId?: StringNullableFilter<"PortalEmailLog"> | string | null
+    recipientEmail?: StringFilter<"PortalEmailLog"> | string
+    template?: StringFilter<"PortalEmailLog"> | string
+    subject?: StringNullableFilter<"PortalEmailLog"> | string | null
+    status?: StringFilter<"PortalEmailLog"> | string
+    errorMessage?: StringNullableFilter<"PortalEmailLog"> | string | null
+    sentAt?: DateTimeFilter<"PortalEmailLog"> | Date | string
+  }
+
   export type EmployeeCreateWithoutPaymentMethodInput = {
     id?: string
     fileNumber: string
@@ -88841,6 +102967,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPaymentMethodInput = {
@@ -88901,6 +103031,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPaymentMethodInput = {
@@ -88987,6 +103121,10 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutCareerHistoryInput = {
@@ -89047,6 +103185,10 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutCareerHistoryInput = {
@@ -89123,6 +103265,10 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutCareerHistoryInput = {
@@ -89183,6 +103329,10 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutSalaryScaleInput = {
@@ -89243,6 +103393,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryScaleInput = {
@@ -89303,6 +103457,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryScaleInput = {
@@ -89646,6 +103804,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutRelativesInput = {
@@ -89706,6 +103868,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutRelativesInput = {
@@ -89805,6 +103971,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutRelativesInput = {
@@ -89865,6 +104035,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type KinshipUpsertWithoutRelativesInput = {
@@ -90378,6 +104552,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutAssignedConceptsInput = {
@@ -90438,6 +104616,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutAssignedConceptsInput = {
@@ -90615,6 +104797,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAssignedConceptsInput = {
@@ -90675,6 +104861,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ConceptUpsertWithoutAssignedEmployeesInput = {
@@ -90977,6 +105167,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyCreateNestedManyWithoutPayrollPeriodInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutPayrollPeriodInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunCreateNestedManyWithoutTargetPeriodInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutPayrollPeriodInput
   }
 
   export type PayrollPeriodUncheckedCreateWithoutFiscalPeriodInput = {
@@ -91005,6 +105196,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyUncheckedCreateNestedManyWithoutPayrollPeriodInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutPayrollPeriodInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUncheckedCreateNestedManyWithoutTargetPeriodInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutPayrollPeriodInput
   }
 
   export type PayrollPeriodCreateOrConnectWithoutFiscalPeriodInput = {
@@ -91131,6 +105323,7 @@ export namespace Prisma {
     employee: EmployeeCreateNestedOneWithoutPaySlipsInput
     items?: PaySlipItemCreateNestedManyWithoutPaySlipInput
     basis?: PaySlipBasisCreateNestedOneWithoutPaySlipInput
+    portalPublication?: PortalPayslipPublicationCreateNestedOneWithoutPaySlipInput
   }
 
   export type PaySlipUncheckedCreateWithoutPayrollPeriodInput = {
@@ -91174,6 +105367,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     items?: PaySlipItemUncheckedCreateNestedManyWithoutPaySlipInput
     basis?: PaySlipBasisUncheckedCreateNestedOneWithoutPaySlipInput
+    portalPublication?: PortalPayslipPublicationUncheckedCreateNestedOneWithoutPaySlipInput
   }
 
   export type PaySlipCreateOrConnectWithoutPayrollPeriodInput = {
@@ -91352,6 +105546,58 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PortalPayslipPublicationCreateWithoutPayrollPeriodInput = {
+    id?: string
+    status?: string
+    snapshotJson: JsonNullValueInput | InputJsonValue
+    documentHashSha256: string
+    publishedAt?: Date | string
+    publishedByUserId?: string | null
+    firstViewedAt?: Date | string | null
+    signedAt?: Date | string | null
+    signatureConformity?: boolean | null
+    employeeObservation?: string | null
+    signatureVerificationMethod?: string | null
+    signatureHashSha256?: string | null
+    signerIp?: string | null
+    signerUserAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    paySlip: PaySlipCreateNestedOneWithoutPortalPublicationInput
+    employee: EmployeeCreateNestedOneWithoutPortalPayslipPublicationsInput
+  }
+
+  export type PortalPayslipPublicationUncheckedCreateWithoutPayrollPeriodInput = {
+    id?: string
+    paySlipId: string
+    employeeId: string
+    status?: string
+    snapshotJson: JsonNullValueInput | InputJsonValue
+    documentHashSha256: string
+    publishedAt?: Date | string
+    publishedByUserId?: string | null
+    firstViewedAt?: Date | string | null
+    signedAt?: Date | string | null
+    signatureConformity?: boolean | null
+    employeeObservation?: string | null
+    signatureVerificationMethod?: string | null
+    signatureHashSha256?: string | null
+    signerIp?: string | null
+    signerUserAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PortalPayslipPublicationCreateOrConnectWithoutPayrollPeriodInput = {
+    where: PortalPayslipPublicationWhereUniqueInput
+    create: XOR<PortalPayslipPublicationCreateWithoutPayrollPeriodInput, PortalPayslipPublicationUncheckedCreateWithoutPayrollPeriodInput>
+  }
+
+  export type PortalPayslipPublicationCreateManyPayrollPeriodInputEnvelope = {
+    data: PortalPayslipPublicationCreateManyPayrollPeriodInput | PortalPayslipPublicationCreateManyPayrollPeriodInput[]
+    skipDuplicates?: boolean
+  }
+
   export type PayrollFiscalPeriodUpsertWithoutSettlementsInput = {
     update: XOR<PayrollFiscalPeriodUpdateWithoutSettlementsInput, PayrollFiscalPeriodUncheckedUpdateWithoutSettlementsInput>
     create: XOR<PayrollFiscalPeriodCreateWithoutSettlementsInput, PayrollFiscalPeriodUncheckedCreateWithoutSettlementsInput>
@@ -91482,6 +105728,22 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"RetroactiveAdjustmentRun"> | Date | string
   }
 
+  export type PortalPayslipPublicationUpsertWithWhereUniqueWithoutPayrollPeriodInput = {
+    where: PortalPayslipPublicationWhereUniqueInput
+    update: XOR<PortalPayslipPublicationUpdateWithoutPayrollPeriodInput, PortalPayslipPublicationUncheckedUpdateWithoutPayrollPeriodInput>
+    create: XOR<PortalPayslipPublicationCreateWithoutPayrollPeriodInput, PortalPayslipPublicationUncheckedCreateWithoutPayrollPeriodInput>
+  }
+
+  export type PortalPayslipPublicationUpdateWithWhereUniqueWithoutPayrollPeriodInput = {
+    where: PortalPayslipPublicationWhereUniqueInput
+    data: XOR<PortalPayslipPublicationUpdateWithoutPayrollPeriodInput, PortalPayslipPublicationUncheckedUpdateWithoutPayrollPeriodInput>
+  }
+
+  export type PortalPayslipPublicationUpdateManyWithWhereWithoutPayrollPeriodInput = {
+    where: PortalPayslipPublicationScalarWhereInput
+    data: XOR<PortalPayslipPublicationUpdateManyMutationInput, PortalPayslipPublicationUncheckedUpdateManyWithoutPayrollPeriodInput>
+  }
+
   export type PayrollPeriodCreateWithoutPaySlipsInput = {
     id?: string
     year: number
@@ -91508,6 +105770,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyCreateNestedManyWithoutPayrollPeriodInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutPayrollPeriodInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunCreateNestedManyWithoutTargetPeriodInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutPayrollPeriodInput
   }
 
   export type PayrollPeriodUncheckedCreateWithoutPaySlipsInput = {
@@ -91536,6 +105799,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyUncheckedCreateNestedManyWithoutPayrollPeriodInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutPayrollPeriodInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUncheckedCreateNestedManyWithoutTargetPeriodInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutPayrollPeriodInput
   }
 
   export type PayrollPeriodCreateOrConnectWithoutPaySlipsInput = {
@@ -91601,6 +105865,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPaySlipsInput = {
@@ -91661,6 +105929,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPaySlipsInput = {
@@ -91779,6 +106051,53 @@ export namespace Prisma {
     create: XOR<PaySlipBasisCreateWithoutPaySlipInput, PaySlipBasisUncheckedCreateWithoutPaySlipInput>
   }
 
+  export type PortalPayslipPublicationCreateWithoutPaySlipInput = {
+    id?: string
+    status?: string
+    snapshotJson: JsonNullValueInput | InputJsonValue
+    documentHashSha256: string
+    publishedAt?: Date | string
+    publishedByUserId?: string | null
+    firstViewedAt?: Date | string | null
+    signedAt?: Date | string | null
+    signatureConformity?: boolean | null
+    employeeObservation?: string | null
+    signatureVerificationMethod?: string | null
+    signatureHashSha256?: string | null
+    signerIp?: string | null
+    signerUserAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    payrollPeriod: PayrollPeriodCreateNestedOneWithoutPortalPayslipPublicationsInput
+    employee: EmployeeCreateNestedOneWithoutPortalPayslipPublicationsInput
+  }
+
+  export type PortalPayslipPublicationUncheckedCreateWithoutPaySlipInput = {
+    id?: string
+    payrollPeriodId: string
+    employeeId: string
+    status?: string
+    snapshotJson: JsonNullValueInput | InputJsonValue
+    documentHashSha256: string
+    publishedAt?: Date | string
+    publishedByUserId?: string | null
+    firstViewedAt?: Date | string | null
+    signedAt?: Date | string | null
+    signatureConformity?: boolean | null
+    employeeObservation?: string | null
+    signatureVerificationMethod?: string | null
+    signatureHashSha256?: string | null
+    signerIp?: string | null
+    signerUserAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PortalPayslipPublicationCreateOrConnectWithoutPaySlipInput = {
+    where: PortalPayslipPublicationWhereUniqueInput
+    create: XOR<PortalPayslipPublicationCreateWithoutPaySlipInput, PortalPayslipPublicationUncheckedCreateWithoutPaySlipInput>
+  }
+
   export type PayrollPeriodUpsertWithoutPaySlipsInput = {
     update: XOR<PayrollPeriodUpdateWithoutPaySlipsInput, PayrollPeriodUncheckedUpdateWithoutPaySlipsInput>
     create: XOR<PayrollPeriodCreateWithoutPaySlipsInput, PayrollPeriodUncheckedCreateWithoutPaySlipsInput>
@@ -91816,6 +106135,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyUpdateManyWithoutPayrollPeriodNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutPayrollPeriodNestedInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUpdateManyWithoutTargetPeriodNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutPayrollPeriodNestedInput
   }
 
   export type PayrollPeriodUncheckedUpdateWithoutPaySlipsInput = {
@@ -91844,6 +106164,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyUncheckedUpdateManyWithoutPayrollPeriodNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutPayrollPeriodNestedInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUncheckedUpdateManyWithoutTargetPeriodNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutPayrollPeriodNestedInput
   }
 
   export type EmployeeUpsertWithoutPaySlipsInput = {
@@ -91915,6 +106236,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPaySlipsInput = {
@@ -91975,6 +106300,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PaySlipItemUpsertWithWhereUniqueWithoutPaySlipInput = {
@@ -92085,6 +106414,59 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PortalPayslipPublicationUpsertWithoutPaySlipInput = {
+    update: XOR<PortalPayslipPublicationUpdateWithoutPaySlipInput, PortalPayslipPublicationUncheckedUpdateWithoutPaySlipInput>
+    create: XOR<PortalPayslipPublicationCreateWithoutPaySlipInput, PortalPayslipPublicationUncheckedCreateWithoutPaySlipInput>
+    where?: PortalPayslipPublicationWhereInput
+  }
+
+  export type PortalPayslipPublicationUpdateToOneWithWhereWithoutPaySlipInput = {
+    where?: PortalPayslipPublicationWhereInput
+    data: XOR<PortalPayslipPublicationUpdateWithoutPaySlipInput, PortalPayslipPublicationUncheckedUpdateWithoutPaySlipInput>
+  }
+
+  export type PortalPayslipPublicationUpdateWithoutPaySlipInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapshotJson?: JsonNullValueInput | InputJsonValue
+    documentHashSha256?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signatureConformity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    employeeObservation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureVerificationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    signerIp?: NullableStringFieldUpdateOperationsInput | string | null
+    signerUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payrollPeriod?: PayrollPeriodUpdateOneRequiredWithoutPortalPayslipPublicationsNestedInput
+    employee?: EmployeeUpdateOneRequiredWithoutPortalPayslipPublicationsNestedInput
+  }
+
+  export type PortalPayslipPublicationUncheckedUpdateWithoutPaySlipInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    payrollPeriodId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapshotJson?: JsonNullValueInput | InputJsonValue
+    documentHashSha256?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signatureConformity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    employeeObservation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureVerificationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    signerIp?: NullableStringFieldUpdateOperationsInput | string | null
+    signerUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PaySlipCreateWithoutItemsInput = {
     id?: string
     grossSalary: Decimal | DecimalJsLike | number | string
@@ -92126,6 +106508,7 @@ export namespace Prisma {
     payrollPeriod: PayrollPeriodCreateNestedOneWithoutPaySlipsInput
     employee: EmployeeCreateNestedOneWithoutPaySlipsInput
     basis?: PaySlipBasisCreateNestedOneWithoutPaySlipInput
+    portalPublication?: PortalPayslipPublicationCreateNestedOneWithoutPaySlipInput
   }
 
   export type PaySlipUncheckedCreateWithoutItemsInput = {
@@ -92169,6 +106552,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     basis?: PaySlipBasisUncheckedCreateNestedOneWithoutPaySlipInput
+    portalPublication?: PortalPayslipPublicationUncheckedCreateNestedOneWithoutPaySlipInput
   }
 
   export type PaySlipCreateOrConnectWithoutItemsInput = {
@@ -92228,6 +106612,7 @@ export namespace Prisma {
     payrollPeriod?: PayrollPeriodUpdateOneRequiredWithoutPaySlipsNestedInput
     employee?: EmployeeUpdateOneRequiredWithoutPaySlipsNestedInput
     basis?: PaySlipBasisUpdateOneWithoutPaySlipNestedInput
+    portalPublication?: PortalPayslipPublicationUpdateOneWithoutPaySlipNestedInput
   }
 
   export type PaySlipUncheckedUpdateWithoutItemsInput = {
@@ -92271,6 +106656,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     basis?: PaySlipBasisUncheckedUpdateOneWithoutPaySlipNestedInput
+    portalPublication?: PortalPayslipPublicationUncheckedUpdateOneWithoutPaySlipNestedInput
   }
 
   export type PaySlipCreateWithoutBasisInput = {
@@ -92314,6 +106700,7 @@ export namespace Prisma {
     payrollPeriod: PayrollPeriodCreateNestedOneWithoutPaySlipsInput
     employee: EmployeeCreateNestedOneWithoutPaySlipsInput
     items?: PaySlipItemCreateNestedManyWithoutPaySlipInput
+    portalPublication?: PortalPayslipPublicationCreateNestedOneWithoutPaySlipInput
   }
 
   export type PaySlipUncheckedCreateWithoutBasisInput = {
@@ -92357,6 +106744,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     deletedAt?: Date | string | null
     items?: PaySlipItemUncheckedCreateNestedManyWithoutPaySlipInput
+    portalPublication?: PortalPayslipPublicationUncheckedCreateNestedOneWithoutPaySlipInput
   }
 
   export type PaySlipCreateOrConnectWithoutBasisInput = {
@@ -92416,6 +106804,7 @@ export namespace Prisma {
     payrollPeriod?: PayrollPeriodUpdateOneRequiredWithoutPaySlipsNestedInput
     employee?: EmployeeUpdateOneRequiredWithoutPaySlipsNestedInput
     items?: PaySlipItemUpdateManyWithoutPaySlipNestedInput
+    portalPublication?: PortalPayslipPublicationUpdateOneWithoutPaySlipNestedInput
   }
 
   export type PaySlipUncheckedUpdateWithoutBasisInput = {
@@ -92459,6 +106848,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     items?: PaySlipItemUncheckedUpdateManyWithoutPaySlipNestedInput
+    portalPublication?: PortalPayslipPublicationUncheckedUpdateOneWithoutPaySlipNestedInput
   }
 
   export type PayrollPeriodCreateWithoutPeriodNoveltiesInput = {
@@ -92487,6 +106877,7 @@ export namespace Prisma {
     paySlips?: PaySlipCreateNestedManyWithoutPayrollPeriodInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutPayrollPeriodInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunCreateNestedManyWithoutTargetPeriodInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutPayrollPeriodInput
   }
 
   export type PayrollPeriodUncheckedCreateWithoutPeriodNoveltiesInput = {
@@ -92515,6 +106906,7 @@ export namespace Prisma {
     paySlips?: PaySlipUncheckedCreateNestedManyWithoutPayrollPeriodInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutPayrollPeriodInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUncheckedCreateNestedManyWithoutTargetPeriodInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutPayrollPeriodInput
   }
 
   export type PayrollPeriodCreateOrConnectWithoutPeriodNoveltiesInput = {
@@ -92580,6 +106972,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPeriodNoveltiesInput = {
@@ -92640,6 +107036,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPeriodNoveltiesInput = {
@@ -92785,6 +107185,7 @@ export namespace Prisma {
     paySlips?: PaySlipUpdateManyWithoutPayrollPeriodNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutPayrollPeriodNestedInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUpdateManyWithoutTargetPeriodNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutPayrollPeriodNestedInput
   }
 
   export type PayrollPeriodUncheckedUpdateWithoutPeriodNoveltiesInput = {
@@ -92813,6 +107214,7 @@ export namespace Prisma {
     paySlips?: PaySlipUncheckedUpdateManyWithoutPayrollPeriodNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutPayrollPeriodNestedInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUncheckedUpdateManyWithoutTargetPeriodNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutPayrollPeriodNestedInput
   }
 
   export type EmployeeUpsertWithoutPeriodNoveltiesInput = {
@@ -92884,6 +107286,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPeriodNoveltiesInput = {
@@ -92944,6 +107350,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ConceptUpsertWithoutPeriodNoveltiesInput = {
@@ -93111,6 +107521,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutEmbargoesInput = {
@@ -93171,6 +107585,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutEmbargoesInput = {
@@ -93269,6 +107687,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutEmbargoesInput = {
@@ -93329,6 +107751,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeEmbargoConceptUpsertWithWhereUniqueWithoutEmbargoInput = {
@@ -93709,6 +108135,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutIncomeTaxDeductionsInput = {
@@ -93769,6 +108199,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutIncomeTaxDeductionsInput = {
@@ -93845,6 +108279,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutIncomeTaxDeductionsInput = {
@@ -93905,6 +108343,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutOtherIncomesInput = {
@@ -93965,6 +108407,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutOtherIncomesInput = {
@@ -94025,6 +108471,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutOtherIncomesInput = {
@@ -94101,6 +108551,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutOtherIncomesInput = {
@@ -94161,6 +108615,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutIncomeTaxPaymentsOnAccountInput = {
@@ -94221,6 +108679,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutIncomeTaxPaymentsOnAccountInput = {
@@ -94281,6 +108743,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutIncomeTaxPaymentsOnAccountInput = {
@@ -94357,6 +108823,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutIncomeTaxPaymentsOnAccountInput = {
@@ -94417,6 +108887,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type IncomeTaxSettlementDetailCreateWithoutSettlementInput = {
@@ -94606,6 +109080,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutIncomeTaxSettlementDetailsInput = {
@@ -94666,6 +109144,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutIncomeTaxSettlementDetailsInput = {
@@ -94791,6 +109273,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutIncomeTaxSettlementDetailsInput = {
@@ -94851,6 +109337,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeIncidentCreateWithoutIncidentTypeInput = {
@@ -95013,6 +109503,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutIncidentsInput = {
@@ -95073,6 +109567,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutIncidentsInput = {
@@ -95200,6 +109698,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutIncidentsInput = {
@@ -95260,6 +109762,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type IncidentTypeUpsertWithoutIncidentsInput = {
@@ -95381,6 +109887,10 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutSanctionsInput = {
@@ -95441,6 +109951,10 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutSanctionsInput = {
@@ -95568,6 +110082,10 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSanctionsInput = {
@@ -95628,6 +110146,10 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type SanctionTypeUpsertWithoutSanctionsInput = {
@@ -95839,6 +110361,7 @@ export namespace Prisma {
     paySlips?: PaySlipCreateNestedManyWithoutPayrollPeriodInput
     periodNovelties?: PeriodNoveltyCreateNestedManyWithoutPayrollPeriodInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunCreateNestedManyWithoutTargetPeriodInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutPayrollPeriodInput
   }
 
   export type PayrollPeriodUncheckedCreateWithoutFinalSettlementWorksheetsInput = {
@@ -95867,6 +110390,7 @@ export namespace Prisma {
     paySlips?: PaySlipUncheckedCreateNestedManyWithoutPayrollPeriodInput
     periodNovelties?: PeriodNoveltyUncheckedCreateNestedManyWithoutPayrollPeriodInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUncheckedCreateNestedManyWithoutTargetPeriodInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutPayrollPeriodInput
   }
 
   export type PayrollPeriodCreateOrConnectWithoutFinalSettlementWorksheetsInput = {
@@ -95932,6 +110456,10 @@ export namespace Prisma {
     incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutFinalSettlementWorksheetsInput = {
@@ -95992,6 +110520,10 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
     sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
     careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutFinalSettlementWorksheetsInput = {
@@ -96036,6 +110568,7 @@ export namespace Prisma {
     paySlips?: PaySlipUpdateManyWithoutPayrollPeriodNestedInput
     periodNovelties?: PeriodNoveltyUpdateManyWithoutPayrollPeriodNestedInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUpdateManyWithoutTargetPeriodNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutPayrollPeriodNestedInput
   }
 
   export type PayrollPeriodUncheckedUpdateWithoutFinalSettlementWorksheetsInput = {
@@ -96064,6 +110597,7 @@ export namespace Prisma {
     paySlips?: PaySlipUncheckedUpdateManyWithoutPayrollPeriodNestedInput
     periodNovelties?: PeriodNoveltyUncheckedUpdateManyWithoutPayrollPeriodNestedInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUncheckedUpdateManyWithoutTargetPeriodNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutPayrollPeriodNestedInput
   }
 
   export type EmployeeUpsertWithoutFinalSettlementWorksheetsInput = {
@@ -96135,6 +110669,10 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutFinalSettlementWorksheetsInput = {
@@ -96195,6 +110733,10 @@ export namespace Prisma {
     incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PayrollPeriodCreateWithoutRetroactiveAdjustmentRunsInput = {
@@ -96223,6 +110765,7 @@ export namespace Prisma {
     paySlips?: PaySlipCreateNestedManyWithoutPayrollPeriodInput
     periodNovelties?: PeriodNoveltyCreateNestedManyWithoutPayrollPeriodInput
     finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutPayrollPeriodInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutPayrollPeriodInput
   }
 
   export type PayrollPeriodUncheckedCreateWithoutRetroactiveAdjustmentRunsInput = {
@@ -96251,6 +110794,7 @@ export namespace Prisma {
     paySlips?: PaySlipUncheckedCreateNestedManyWithoutPayrollPeriodInput
     periodNovelties?: PeriodNoveltyUncheckedCreateNestedManyWithoutPayrollPeriodInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutPayrollPeriodInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutPayrollPeriodInput
   }
 
   export type PayrollPeriodCreateOrConnectWithoutRetroactiveAdjustmentRunsInput = {
@@ -96295,6 +110839,7 @@ export namespace Prisma {
     paySlips?: PaySlipUpdateManyWithoutPayrollPeriodNestedInput
     periodNovelties?: PeriodNoveltyUpdateManyWithoutPayrollPeriodNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutPayrollPeriodNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutPayrollPeriodNestedInput
   }
 
   export type PayrollPeriodUncheckedUpdateWithoutRetroactiveAdjustmentRunsInput = {
@@ -96323,6 +110868,2094 @@ export namespace Prisma {
     paySlips?: PaySlipUncheckedUpdateManyWithoutPayrollPeriodNestedInput
     periodNovelties?: PeriodNoveltyUncheckedUpdateManyWithoutPayrollPeriodNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutPayrollPeriodNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutPayrollPeriodNestedInput
+  }
+
+  export type PaySlipCreateWithoutPortalPublicationInput = {
+    id?: string
+    grossSalary: Decimal | DecimalJsLike | number | string
+    remunerativeSalary?: Decimal | DecimalJsLike | number | string
+    nonRemunerative?: Decimal | DecimalJsLike | number | string
+    totalDeductions: Decimal | DecimalJsLike | number | string
+    netSalary: Decimal | DecimalJsLike | number | string
+    netSalaryWords?: string | null
+    paymentDate?: Date | string | null
+    paymentMethod?: string | null
+    bankName?: string | null
+    cbu?: string | null
+    workedDays?: number
+    workedHours?: Decimal | DecimalJsLike | number | string | null
+    sipaContrib?: Decimal | DecimalJsLike | number | string
+    inssjypContrib?: Decimal | DecimalJsLike | number | string
+    osContrib?: Decimal | DecimalJsLike | number | string
+    fneContrib?: Decimal | DecimalJsLike | number | string
+    aaffContrib?: Decimal | DecimalJsLike | number | string
+    artContrib?: Decimal | DecimalJsLike | number | string
+    scvoContrib?: Decimal | DecimalJsLike | number | string
+    unionContrib?: Decimal | DecimalJsLike | number | string
+    totalEmployerContrib?: Decimal | DecimalJsLike | number | string
+    totalLaborCost?: Decimal | DecimalJsLike | number | string
+    pctNetSalary?: Decimal | DecimalJsLike | number | string
+    pctEmployeeDeductions?: Decimal | DecimalJsLike | number | string
+    pctSocialSecurityContrib?: Decimal | DecimalJsLike | number | string
+    pctHealthContrib?: Decimal | DecimalJsLike | number | string
+    pctArtAndInsurance?: Decimal | DecimalJsLike | number | string
+    pctUnionAndChambers?: Decimal | DecimalJsLike | number | string
+    signatureHash?: string | null
+    signedAt?: Date | string | null
+    status?: string
+    closedAt?: Date | string | null
+    closedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    payrollPeriod: PayrollPeriodCreateNestedOneWithoutPaySlipsInput
+    employee: EmployeeCreateNestedOneWithoutPaySlipsInput
+    items?: PaySlipItemCreateNestedManyWithoutPaySlipInput
+    basis?: PaySlipBasisCreateNestedOneWithoutPaySlipInput
+  }
+
+  export type PaySlipUncheckedCreateWithoutPortalPublicationInput = {
+    id?: string
+    payrollPeriodId: string
+    employeeId: string
+    grossSalary: Decimal | DecimalJsLike | number | string
+    remunerativeSalary?: Decimal | DecimalJsLike | number | string
+    nonRemunerative?: Decimal | DecimalJsLike | number | string
+    totalDeductions: Decimal | DecimalJsLike | number | string
+    netSalary: Decimal | DecimalJsLike | number | string
+    netSalaryWords?: string | null
+    paymentDate?: Date | string | null
+    paymentMethod?: string | null
+    bankName?: string | null
+    cbu?: string | null
+    workedDays?: number
+    workedHours?: Decimal | DecimalJsLike | number | string | null
+    sipaContrib?: Decimal | DecimalJsLike | number | string
+    inssjypContrib?: Decimal | DecimalJsLike | number | string
+    osContrib?: Decimal | DecimalJsLike | number | string
+    fneContrib?: Decimal | DecimalJsLike | number | string
+    aaffContrib?: Decimal | DecimalJsLike | number | string
+    artContrib?: Decimal | DecimalJsLike | number | string
+    scvoContrib?: Decimal | DecimalJsLike | number | string
+    unionContrib?: Decimal | DecimalJsLike | number | string
+    totalEmployerContrib?: Decimal | DecimalJsLike | number | string
+    totalLaborCost?: Decimal | DecimalJsLike | number | string
+    pctNetSalary?: Decimal | DecimalJsLike | number | string
+    pctEmployeeDeductions?: Decimal | DecimalJsLike | number | string
+    pctSocialSecurityContrib?: Decimal | DecimalJsLike | number | string
+    pctHealthContrib?: Decimal | DecimalJsLike | number | string
+    pctArtAndInsurance?: Decimal | DecimalJsLike | number | string
+    pctUnionAndChambers?: Decimal | DecimalJsLike | number | string
+    signatureHash?: string | null
+    signedAt?: Date | string | null
+    status?: string
+    closedAt?: Date | string | null
+    closedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    items?: PaySlipItemUncheckedCreateNestedManyWithoutPaySlipInput
+    basis?: PaySlipBasisUncheckedCreateNestedOneWithoutPaySlipInput
+  }
+
+  export type PaySlipCreateOrConnectWithoutPortalPublicationInput = {
+    where: PaySlipWhereUniqueInput
+    create: XOR<PaySlipCreateWithoutPortalPublicationInput, PaySlipUncheckedCreateWithoutPortalPublicationInput>
+  }
+
+  export type PayrollPeriodCreateWithoutPortalPayslipPublicationsInput = {
+    id?: string
+    year: number
+    month: number
+    periodType?: string
+    settlementNumber?: number
+    settlementName?: string | null
+    settlementType?: string
+    liquidationDate?: Date | string | null
+    paymentDate?: Date | string | null
+    paymentPlace?: string | null
+    depositDate?: Date | string | null
+    depositBank?: string | null
+    rubricDate?: Date | string | null
+    status?: string
+    totalGross?: Decimal | DecimalJsLike | number | string
+    totalNet?: Decimal | DecimalJsLike | number | string
+    totalEmployerCost?: Decimal | DecimalJsLike | number | string
+    closedAt?: Date | string | null
+    closedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    fiscalPeriod?: PayrollFiscalPeriodCreateNestedOneWithoutSettlementsInput
+    paySlips?: PaySlipCreateNestedManyWithoutPayrollPeriodInput
+    periodNovelties?: PeriodNoveltyCreateNestedManyWithoutPayrollPeriodInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutPayrollPeriodInput
+    retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunCreateNestedManyWithoutTargetPeriodInput
+  }
+
+  export type PayrollPeriodUncheckedCreateWithoutPortalPayslipPublicationsInput = {
+    id?: string
+    fiscalPeriodId?: string | null
+    year: number
+    month: number
+    periodType?: string
+    settlementNumber?: number
+    settlementName?: string | null
+    settlementType?: string
+    liquidationDate?: Date | string | null
+    paymentDate?: Date | string | null
+    paymentPlace?: string | null
+    depositDate?: Date | string | null
+    depositBank?: string | null
+    rubricDate?: Date | string | null
+    status?: string
+    totalGross?: Decimal | DecimalJsLike | number | string
+    totalNet?: Decimal | DecimalJsLike | number | string
+    totalEmployerCost?: Decimal | DecimalJsLike | number | string
+    closedAt?: Date | string | null
+    closedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    paySlips?: PaySlipUncheckedCreateNestedManyWithoutPayrollPeriodInput
+    periodNovelties?: PeriodNoveltyUncheckedCreateNestedManyWithoutPayrollPeriodInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutPayrollPeriodInput
+    retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUncheckedCreateNestedManyWithoutTargetPeriodInput
+  }
+
+  export type PayrollPeriodCreateOrConnectWithoutPortalPayslipPublicationsInput = {
+    where: PayrollPeriodWhereUniqueInput
+    create: XOR<PayrollPeriodCreateWithoutPortalPayslipPublicationsInput, PayrollPeriodUncheckedCreateWithoutPortalPayslipPublicationsInput>
+  }
+
+  export type EmployeeCreateWithoutPortalPayslipPublicationsInput = {
+    id?: string
+    fileNumber: string
+    lastName: string
+    firstName: string
+    photo?: string | null
+    hireDate: Date | string
+    birthDate: Date | string
+    documentType?: string
+    documentNumber: string
+    cuil: string
+    gender?: string
+    street?: string | null
+    streetNumber?: string | null
+    floor?: string | null
+    apartment?: string | null
+    city?: string | null
+    postalCode?: string | null
+    province?: string | null
+    email?: string | null
+    phone?: string | null
+    status?: string
+    terminationDate?: Date | string | null
+    terminationReason?: string | null
+    categoryCode?: string | null
+    contractModalityCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    payrollGroup?: string
+    isPartTime?: boolean
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string
+    partTimePercentage?: Decimal | DecimalJsLike | number | string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    hourlyRate?: Decimal | DecimalJsLike | number | string
+    cbu?: string | null
+    bankAccountType?: string | null
+    department?: DepartmentCreateNestedOneWithoutEmployeesInput
+    jobPosition?: JobPositionCreateNestedOneWithoutEmployeesInput
+    healthInsurance?: HealthInsuranceCreateNestedOneWithoutEmployeesInput
+    union?: UnionCreateNestedOneWithoutEmployeesInput
+    mutual?: MutualCreateNestedOneWithoutEmployeesInput
+    salaryScale?: SalaryScaleCreateNestedOneWithoutEmployeesInput
+    workShift?: WorkShiftCreateNestedOneWithoutEmployeesInput
+    paymentMethod?: PaymentMethodCreateNestedOneWithoutEmployeesInput
+    paySlips?: PaySlipCreateNestedManyWithoutEmployeeInput
+    relatives?: EmployeeRelativeCreateNestedManyWithoutEmployeeInput
+    assignedConcepts?: EmployeeConceptCreateNestedManyWithoutEmployeeInput
+    periodNovelties?: PeriodNoveltyCreateNestedManyWithoutEmployeeInput
+    embargoes?: EmployeeEmbargoCreateNestedManyWithoutEmployeeInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionCreateNestedManyWithoutEmployeeInput
+    otherIncomes?: EmployeeOtherIncomeCreateNestedManyWithoutEmployeeInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountCreateNestedManyWithoutEmployeeInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailCreateNestedManyWithoutEmployeeInput
+    incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
+    sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutPortalPayslipPublicationsInput = {
+    id?: string
+    fileNumber: string
+    lastName: string
+    firstName: string
+    photo?: string | null
+    hireDate: Date | string
+    birthDate: Date | string
+    documentType?: string
+    documentNumber: string
+    cuil: string
+    gender?: string
+    street?: string | null
+    streetNumber?: string | null
+    floor?: string | null
+    apartment?: string | null
+    city?: string | null
+    postalCode?: string | null
+    province?: string | null
+    email?: string | null
+    phone?: string | null
+    status?: string
+    terminationDate?: Date | string | null
+    terminationReason?: string | null
+    departmentId?: string | null
+    jobPositionId?: string | null
+    categoryCode?: string | null
+    healthInsuranceId?: string | null
+    unionId?: string | null
+    mutualId?: string | null
+    contractModalityCode?: string | null
+    salaryScaleId?: string | null
+    workShiftId?: string | null
+    paymentMethodId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    payrollGroup?: string
+    isPartTime?: boolean
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string
+    partTimePercentage?: Decimal | DecimalJsLike | number | string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    hourlyRate?: Decimal | DecimalJsLike | number | string
+    cbu?: string | null
+    bankAccountType?: string | null
+    paySlips?: PaySlipUncheckedCreateNestedManyWithoutEmployeeInput
+    relatives?: EmployeeRelativeUncheckedCreateNestedManyWithoutEmployeeInput
+    assignedConcepts?: EmployeeConceptUncheckedCreateNestedManyWithoutEmployeeInput
+    periodNovelties?: PeriodNoveltyUncheckedCreateNestedManyWithoutEmployeeInput
+    embargoes?: EmployeeEmbargoUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUncheckedCreateNestedManyWithoutEmployeeInput
+    otherIncomes?: EmployeeOtherIncomeUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedCreateNestedManyWithoutEmployeeInput
+    incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
+    sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutPortalPayslipPublicationsInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutPortalPayslipPublicationsInput, EmployeeUncheckedCreateWithoutPortalPayslipPublicationsInput>
+  }
+
+  export type PaySlipUpsertWithoutPortalPublicationInput = {
+    update: XOR<PaySlipUpdateWithoutPortalPublicationInput, PaySlipUncheckedUpdateWithoutPortalPublicationInput>
+    create: XOR<PaySlipCreateWithoutPortalPublicationInput, PaySlipUncheckedCreateWithoutPortalPublicationInput>
+    where?: PaySlipWhereInput
+  }
+
+  export type PaySlipUpdateToOneWithWhereWithoutPortalPublicationInput = {
+    where?: PaySlipWhereInput
+    data: XOR<PaySlipUpdateWithoutPortalPublicationInput, PaySlipUncheckedUpdateWithoutPortalPublicationInput>
+  }
+
+  export type PaySlipUpdateWithoutPortalPublicationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    grossSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remunerativeSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonRemunerative?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalDeductions?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    netSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    netSalaryWords?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    workedDays?: IntFieldUpdateOperationsInput | number
+    workedHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    sipaContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    inssjypContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    osContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    fneContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    aaffContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    artContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    scvoContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unionContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEmployerContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalLaborCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pctNetSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pctEmployeeDeductions?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pctSocialSecurityContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pctHealthContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pctArtAndInsurance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pctUnionAndChambers?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payrollPeriod?: PayrollPeriodUpdateOneRequiredWithoutPaySlipsNestedInput
+    employee?: EmployeeUpdateOneRequiredWithoutPaySlipsNestedInput
+    items?: PaySlipItemUpdateManyWithoutPaySlipNestedInput
+    basis?: PaySlipBasisUpdateOneWithoutPaySlipNestedInput
+  }
+
+  export type PaySlipUncheckedUpdateWithoutPortalPublicationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    payrollPeriodId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    grossSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remunerativeSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nonRemunerative?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalDeductions?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    netSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    netSalaryWords?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    workedDays?: IntFieldUpdateOperationsInput | number
+    workedHours?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    sipaContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    inssjypContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    osContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    fneContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    aaffContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    artContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    scvoContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    unionContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEmployerContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalLaborCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pctNetSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pctEmployeeDeductions?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pctSocialSecurityContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pctHealthContrib?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pctArtAndInsurance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pctUnionAndChambers?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    signatureHash?: NullableStringFieldUpdateOperationsInput | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    items?: PaySlipItemUncheckedUpdateManyWithoutPaySlipNestedInput
+    basis?: PaySlipBasisUncheckedUpdateOneWithoutPaySlipNestedInput
+  }
+
+  export type PayrollPeriodUpsertWithoutPortalPayslipPublicationsInput = {
+    update: XOR<PayrollPeriodUpdateWithoutPortalPayslipPublicationsInput, PayrollPeriodUncheckedUpdateWithoutPortalPayslipPublicationsInput>
+    create: XOR<PayrollPeriodCreateWithoutPortalPayslipPublicationsInput, PayrollPeriodUncheckedCreateWithoutPortalPayslipPublicationsInput>
+    where?: PayrollPeriodWhereInput
+  }
+
+  export type PayrollPeriodUpdateToOneWithWhereWithoutPortalPayslipPublicationsInput = {
+    where?: PayrollPeriodWhereInput
+    data: XOR<PayrollPeriodUpdateWithoutPortalPayslipPublicationsInput, PayrollPeriodUncheckedUpdateWithoutPortalPayslipPublicationsInput>
+  }
+
+  export type PayrollPeriodUpdateWithoutPortalPayslipPublicationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    year?: IntFieldUpdateOperationsInput | number
+    month?: IntFieldUpdateOperationsInput | number
+    periodType?: StringFieldUpdateOperationsInput | string
+    settlementNumber?: IntFieldUpdateOperationsInput | number
+    settlementName?: NullableStringFieldUpdateOperationsInput | string | null
+    settlementType?: StringFieldUpdateOperationsInput | string
+    liquidationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    depositDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    depositBank?: NullableStringFieldUpdateOperationsInput | string | null
+    rubricDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    totalGross?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalNet?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEmployerCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    fiscalPeriod?: PayrollFiscalPeriodUpdateOneWithoutSettlementsNestedInput
+    paySlips?: PaySlipUpdateManyWithoutPayrollPeriodNestedInput
+    periodNovelties?: PeriodNoveltyUpdateManyWithoutPayrollPeriodNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutPayrollPeriodNestedInput
+    retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUpdateManyWithoutTargetPeriodNestedInput
+  }
+
+  export type PayrollPeriodUncheckedUpdateWithoutPortalPayslipPublicationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fiscalPeriodId?: NullableStringFieldUpdateOperationsInput | string | null
+    year?: IntFieldUpdateOperationsInput | number
+    month?: IntFieldUpdateOperationsInput | number
+    periodType?: StringFieldUpdateOperationsInput | string
+    settlementNumber?: IntFieldUpdateOperationsInput | number
+    settlementName?: NullableStringFieldUpdateOperationsInput | string | null
+    settlementType?: StringFieldUpdateOperationsInput | string
+    liquidationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    paymentPlace?: NullableStringFieldUpdateOperationsInput | string | null
+    depositDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    depositBank?: NullableStringFieldUpdateOperationsInput | string | null
+    rubricDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    totalGross?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalNet?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEmployerCost?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    closedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    paySlips?: PaySlipUncheckedUpdateManyWithoutPayrollPeriodNestedInput
+    periodNovelties?: PeriodNoveltyUncheckedUpdateManyWithoutPayrollPeriodNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutPayrollPeriodNestedInput
+    retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUncheckedUpdateManyWithoutTargetPeriodNestedInput
+  }
+
+  export type EmployeeUpsertWithoutPortalPayslipPublicationsInput = {
+    update: XOR<EmployeeUpdateWithoutPortalPayslipPublicationsInput, EmployeeUncheckedUpdateWithoutPortalPayslipPublicationsInput>
+    create: XOR<EmployeeCreateWithoutPortalPayslipPublicationsInput, EmployeeUncheckedCreateWithoutPortalPayslipPublicationsInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutPortalPayslipPublicationsInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutPortalPayslipPublicationsInput, EmployeeUncheckedUpdateWithoutPortalPayslipPublicationsInput>
+  }
+
+  export type EmployeeUpdateWithoutPortalPayslipPublicationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileNumber?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    birthDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    documentNumber?: StringFieldUpdateOperationsInput | string
+    cuil?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    streetNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    floor?: NullableStringFieldUpdateOperationsInput | string | null
+    apartment?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payrollGroup?: StringFieldUpdateOperationsInput | string
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    weeklyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    partTimePercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hourlyRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: DepartmentUpdateOneWithoutEmployeesNestedInput
+    jobPosition?: JobPositionUpdateOneWithoutEmployeesNestedInput
+    healthInsurance?: HealthInsuranceUpdateOneWithoutEmployeesNestedInput
+    union?: UnionUpdateOneWithoutEmployeesNestedInput
+    mutual?: MutualUpdateOneWithoutEmployeesNestedInput
+    salaryScale?: SalaryScaleUpdateOneWithoutEmployeesNestedInput
+    workShift?: WorkShiftUpdateOneWithoutEmployeesNestedInput
+    paymentMethod?: PaymentMethodUpdateOneWithoutEmployeesNestedInput
+    paySlips?: PaySlipUpdateManyWithoutEmployeeNestedInput
+    relatives?: EmployeeRelativeUpdateManyWithoutEmployeeNestedInput
+    assignedConcepts?: EmployeeConceptUpdateManyWithoutEmployeeNestedInput
+    periodNovelties?: PeriodNoveltyUpdateManyWithoutEmployeeNestedInput
+    embargoes?: EmployeeEmbargoUpdateManyWithoutEmployeeNestedInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUpdateManyWithoutEmployeeNestedInput
+    otherIncomes?: EmployeeOtherIncomeUpdateManyWithoutEmployeeNestedInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUpdateManyWithoutEmployeeNestedInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUpdateManyWithoutEmployeeNestedInput
+    incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
+    sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutPortalPayslipPublicationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileNumber?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    birthDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    documentNumber?: StringFieldUpdateOperationsInput | string
+    cuil?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    streetNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    floor?: NullableStringFieldUpdateOperationsInput | string | null
+    apartment?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
+    unionId?: NullableStringFieldUpdateOperationsInput | string | null
+    mutualId?: NullableStringFieldUpdateOperationsInput | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleId?: NullableStringFieldUpdateOperationsInput | string | null
+    workShiftId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMethodId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payrollGroup?: StringFieldUpdateOperationsInput | string
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    weeklyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    partTimePercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hourlyRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    paySlips?: PaySlipUncheckedUpdateManyWithoutEmployeeNestedInput
+    relatives?: EmployeeRelativeUncheckedUpdateManyWithoutEmployeeNestedInput
+    assignedConcepts?: EmployeeConceptUncheckedUpdateManyWithoutEmployeeNestedInput
+    periodNovelties?: PeriodNoveltyUncheckedUpdateManyWithoutEmployeeNestedInput
+    embargoes?: EmployeeEmbargoUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUncheckedUpdateManyWithoutEmployeeNestedInput
+    otherIncomes?: EmployeeOtherIncomeUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedUpdateManyWithoutEmployeeNestedInput
+    incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
+    sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type PortalNotificationRecipientCreateWithoutNotificationInput = {
+    id?: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+    acknowledgedAt?: Date | string | null
+    ackIp?: string | null
+    ackUserAgent?: string | null
+    employee: EmployeeCreateNestedOneWithoutPortalNotificationRecipientsInput
+  }
+
+  export type PortalNotificationRecipientUncheckedCreateWithoutNotificationInput = {
+    id?: string
+    employeeId: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+    acknowledgedAt?: Date | string | null
+    ackIp?: string | null
+    ackUserAgent?: string | null
+  }
+
+  export type PortalNotificationRecipientCreateOrConnectWithoutNotificationInput = {
+    where: PortalNotificationRecipientWhereUniqueInput
+    create: XOR<PortalNotificationRecipientCreateWithoutNotificationInput, PortalNotificationRecipientUncheckedCreateWithoutNotificationInput>
+  }
+
+  export type PortalNotificationRecipientCreateManyNotificationInputEnvelope = {
+    data: PortalNotificationRecipientCreateManyNotificationInput | PortalNotificationRecipientCreateManyNotificationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PortalNotificationMediaCreateWithoutNotificationInput = {
+    id?: string
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    createdByUserId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PortalNotificationMediaUncheckedCreateWithoutNotificationInput = {
+    id?: string
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    createdByUserId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PortalNotificationMediaCreateOrConnectWithoutNotificationInput = {
+    where: PortalNotificationMediaWhereUniqueInput
+    create: XOR<PortalNotificationMediaCreateWithoutNotificationInput, PortalNotificationMediaUncheckedCreateWithoutNotificationInput>
+  }
+
+  export type PortalNotificationMediaCreateManyNotificationInputEnvelope = {
+    data: PortalNotificationMediaCreateManyNotificationInput | PortalNotificationMediaCreateManyNotificationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PortalNotificationRecipientUpsertWithWhereUniqueWithoutNotificationInput = {
+    where: PortalNotificationRecipientWhereUniqueInput
+    update: XOR<PortalNotificationRecipientUpdateWithoutNotificationInput, PortalNotificationRecipientUncheckedUpdateWithoutNotificationInput>
+    create: XOR<PortalNotificationRecipientCreateWithoutNotificationInput, PortalNotificationRecipientUncheckedCreateWithoutNotificationInput>
+  }
+
+  export type PortalNotificationRecipientUpdateWithWhereUniqueWithoutNotificationInput = {
+    where: PortalNotificationRecipientWhereUniqueInput
+    data: XOR<PortalNotificationRecipientUpdateWithoutNotificationInput, PortalNotificationRecipientUncheckedUpdateWithoutNotificationInput>
+  }
+
+  export type PortalNotificationRecipientUpdateManyWithWhereWithoutNotificationInput = {
+    where: PortalNotificationRecipientScalarWhereInput
+    data: XOR<PortalNotificationRecipientUpdateManyMutationInput, PortalNotificationRecipientUncheckedUpdateManyWithoutNotificationInput>
+  }
+
+  export type PortalNotificationMediaUpsertWithWhereUniqueWithoutNotificationInput = {
+    where: PortalNotificationMediaWhereUniqueInput
+    update: XOR<PortalNotificationMediaUpdateWithoutNotificationInput, PortalNotificationMediaUncheckedUpdateWithoutNotificationInput>
+    create: XOR<PortalNotificationMediaCreateWithoutNotificationInput, PortalNotificationMediaUncheckedCreateWithoutNotificationInput>
+  }
+
+  export type PortalNotificationMediaUpdateWithWhereUniqueWithoutNotificationInput = {
+    where: PortalNotificationMediaWhereUniqueInput
+    data: XOR<PortalNotificationMediaUpdateWithoutNotificationInput, PortalNotificationMediaUncheckedUpdateWithoutNotificationInput>
+  }
+
+  export type PortalNotificationMediaUpdateManyWithWhereWithoutNotificationInput = {
+    where: PortalNotificationMediaScalarWhereInput
+    data: XOR<PortalNotificationMediaUpdateManyMutationInput, PortalNotificationMediaUncheckedUpdateManyWithoutNotificationInput>
+  }
+
+  export type PortalNotificationMediaScalarWhereInput = {
+    AND?: PortalNotificationMediaScalarWhereInput | PortalNotificationMediaScalarWhereInput[]
+    OR?: PortalNotificationMediaScalarWhereInput[]
+    NOT?: PortalNotificationMediaScalarWhereInput | PortalNotificationMediaScalarWhereInput[]
+    id?: StringFilter<"PortalNotificationMedia"> | string
+    notificationId?: StringNullableFilter<"PortalNotificationMedia"> | string | null
+    originalFileName?: StringFilter<"PortalNotificationMedia"> | string
+    storedPath?: StringFilter<"PortalNotificationMedia"> | string
+    mimeType?: StringFilter<"PortalNotificationMedia"> | string
+    sizeBytes?: IntFilter<"PortalNotificationMedia"> | number
+    fileHashSha256?: StringFilter<"PortalNotificationMedia"> | string
+    createdByUserId?: StringNullableFilter<"PortalNotificationMedia"> | string | null
+    createdAt?: DateTimeFilter<"PortalNotificationMedia"> | Date | string
+  }
+
+  export type PortalNotificationCreateWithoutMediaInput = {
+    id?: string
+    title: string
+    body: string
+    contentMode?: string
+    bodyHtml?: string | null
+    bannerMediaId?: string | null
+    bannerAltText?: string | null
+    ctaLabel?: string | null
+    ctaUrl?: string | null
+    category?: string
+    priority?: string
+    targetScope?: string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: boolean
+    publishedAt?: Date | string
+    expiresAt?: Date | string | null
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    recipients?: PortalNotificationRecipientCreateNestedManyWithoutNotificationInput
+  }
+
+  export type PortalNotificationUncheckedCreateWithoutMediaInput = {
+    id?: string
+    title: string
+    body: string
+    contentMode?: string
+    bodyHtml?: string | null
+    bannerMediaId?: string | null
+    bannerAltText?: string | null
+    ctaLabel?: string | null
+    ctaUrl?: string | null
+    category?: string
+    priority?: string
+    targetScope?: string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: boolean
+    publishedAt?: Date | string
+    expiresAt?: Date | string | null
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    recipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutNotificationInput
+  }
+
+  export type PortalNotificationCreateOrConnectWithoutMediaInput = {
+    where: PortalNotificationWhereUniqueInput
+    create: XOR<PortalNotificationCreateWithoutMediaInput, PortalNotificationUncheckedCreateWithoutMediaInput>
+  }
+
+  export type PortalNotificationUpsertWithoutMediaInput = {
+    update: XOR<PortalNotificationUpdateWithoutMediaInput, PortalNotificationUncheckedUpdateWithoutMediaInput>
+    create: XOR<PortalNotificationCreateWithoutMediaInput, PortalNotificationUncheckedCreateWithoutMediaInput>
+    where?: PortalNotificationWhereInput
+  }
+
+  export type PortalNotificationUpdateToOneWithWhereWithoutMediaInput = {
+    where?: PortalNotificationWhereInput
+    data: XOR<PortalNotificationUpdateWithoutMediaInput, PortalNotificationUncheckedUpdateWithoutMediaInput>
+  }
+
+  export type PortalNotificationUpdateWithoutMediaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    contentMode?: StringFieldUpdateOperationsInput | string
+    bodyHtml?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerMediaId?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    targetScope?: StringFieldUpdateOperationsInput | string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: BoolFieldUpdateOperationsInput | boolean
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    recipients?: PortalNotificationRecipientUpdateManyWithoutNotificationNestedInput
+  }
+
+  export type PortalNotificationUncheckedUpdateWithoutMediaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    contentMode?: StringFieldUpdateOperationsInput | string
+    bodyHtml?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerMediaId?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    targetScope?: StringFieldUpdateOperationsInput | string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: BoolFieldUpdateOperationsInput | boolean
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    recipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutNotificationNestedInput
+  }
+
+  export type PortalNotificationCreateWithoutRecipientsInput = {
+    id?: string
+    title: string
+    body: string
+    contentMode?: string
+    bodyHtml?: string | null
+    bannerMediaId?: string | null
+    bannerAltText?: string | null
+    ctaLabel?: string | null
+    ctaUrl?: string | null
+    category?: string
+    priority?: string
+    targetScope?: string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: boolean
+    publishedAt?: Date | string
+    expiresAt?: Date | string | null
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    media?: PortalNotificationMediaCreateNestedManyWithoutNotificationInput
+  }
+
+  export type PortalNotificationUncheckedCreateWithoutRecipientsInput = {
+    id?: string
+    title: string
+    body: string
+    contentMode?: string
+    bodyHtml?: string | null
+    bannerMediaId?: string | null
+    bannerAltText?: string | null
+    ctaLabel?: string | null
+    ctaUrl?: string | null
+    category?: string
+    priority?: string
+    targetScope?: string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: boolean
+    publishedAt?: Date | string
+    expiresAt?: Date | string | null
+    createdByUserId?: string | null
+    createdByName?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    media?: PortalNotificationMediaUncheckedCreateNestedManyWithoutNotificationInput
+  }
+
+  export type PortalNotificationCreateOrConnectWithoutRecipientsInput = {
+    where: PortalNotificationWhereUniqueInput
+    create: XOR<PortalNotificationCreateWithoutRecipientsInput, PortalNotificationUncheckedCreateWithoutRecipientsInput>
+  }
+
+  export type EmployeeCreateWithoutPortalNotificationRecipientsInput = {
+    id?: string
+    fileNumber: string
+    lastName: string
+    firstName: string
+    photo?: string | null
+    hireDate: Date | string
+    birthDate: Date | string
+    documentType?: string
+    documentNumber: string
+    cuil: string
+    gender?: string
+    street?: string | null
+    streetNumber?: string | null
+    floor?: string | null
+    apartment?: string | null
+    city?: string | null
+    postalCode?: string | null
+    province?: string | null
+    email?: string | null
+    phone?: string | null
+    status?: string
+    terminationDate?: Date | string | null
+    terminationReason?: string | null
+    categoryCode?: string | null
+    contractModalityCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    payrollGroup?: string
+    isPartTime?: boolean
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string
+    partTimePercentage?: Decimal | DecimalJsLike | number | string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    hourlyRate?: Decimal | DecimalJsLike | number | string
+    cbu?: string | null
+    bankAccountType?: string | null
+    department?: DepartmentCreateNestedOneWithoutEmployeesInput
+    jobPosition?: JobPositionCreateNestedOneWithoutEmployeesInput
+    healthInsurance?: HealthInsuranceCreateNestedOneWithoutEmployeesInput
+    union?: UnionCreateNestedOneWithoutEmployeesInput
+    mutual?: MutualCreateNestedOneWithoutEmployeesInput
+    salaryScale?: SalaryScaleCreateNestedOneWithoutEmployeesInput
+    workShift?: WorkShiftCreateNestedOneWithoutEmployeesInput
+    paymentMethod?: PaymentMethodCreateNestedOneWithoutEmployeesInput
+    paySlips?: PaySlipCreateNestedManyWithoutEmployeeInput
+    relatives?: EmployeeRelativeCreateNestedManyWithoutEmployeeInput
+    assignedConcepts?: EmployeeConceptCreateNestedManyWithoutEmployeeInput
+    periodNovelties?: PeriodNoveltyCreateNestedManyWithoutEmployeeInput
+    embargoes?: EmployeeEmbargoCreateNestedManyWithoutEmployeeInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionCreateNestedManyWithoutEmployeeInput
+    otherIncomes?: EmployeeOtherIncomeCreateNestedManyWithoutEmployeeInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountCreateNestedManyWithoutEmployeeInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailCreateNestedManyWithoutEmployeeInput
+    incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
+    sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutPortalNotificationRecipientsInput = {
+    id?: string
+    fileNumber: string
+    lastName: string
+    firstName: string
+    photo?: string | null
+    hireDate: Date | string
+    birthDate: Date | string
+    documentType?: string
+    documentNumber: string
+    cuil: string
+    gender?: string
+    street?: string | null
+    streetNumber?: string | null
+    floor?: string | null
+    apartment?: string | null
+    city?: string | null
+    postalCode?: string | null
+    province?: string | null
+    email?: string | null
+    phone?: string | null
+    status?: string
+    terminationDate?: Date | string | null
+    terminationReason?: string | null
+    departmentId?: string | null
+    jobPositionId?: string | null
+    categoryCode?: string | null
+    healthInsuranceId?: string | null
+    unionId?: string | null
+    mutualId?: string | null
+    contractModalityCode?: string | null
+    salaryScaleId?: string | null
+    workShiftId?: string | null
+    paymentMethodId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    payrollGroup?: string
+    isPartTime?: boolean
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string
+    partTimePercentage?: Decimal | DecimalJsLike | number | string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    hourlyRate?: Decimal | DecimalJsLike | number | string
+    cbu?: string | null
+    bankAccountType?: string | null
+    paySlips?: PaySlipUncheckedCreateNestedManyWithoutEmployeeInput
+    relatives?: EmployeeRelativeUncheckedCreateNestedManyWithoutEmployeeInput
+    assignedConcepts?: EmployeeConceptUncheckedCreateNestedManyWithoutEmployeeInput
+    periodNovelties?: PeriodNoveltyUncheckedCreateNestedManyWithoutEmployeeInput
+    embargoes?: EmployeeEmbargoUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUncheckedCreateNestedManyWithoutEmployeeInput
+    otherIncomes?: EmployeeOtherIncomeUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedCreateNestedManyWithoutEmployeeInput
+    incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
+    sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutPortalNotificationRecipientsInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutPortalNotificationRecipientsInput, EmployeeUncheckedCreateWithoutPortalNotificationRecipientsInput>
+  }
+
+  export type PortalNotificationUpsertWithoutRecipientsInput = {
+    update: XOR<PortalNotificationUpdateWithoutRecipientsInput, PortalNotificationUncheckedUpdateWithoutRecipientsInput>
+    create: XOR<PortalNotificationCreateWithoutRecipientsInput, PortalNotificationUncheckedCreateWithoutRecipientsInput>
+    where?: PortalNotificationWhereInput
+  }
+
+  export type PortalNotificationUpdateToOneWithWhereWithoutRecipientsInput = {
+    where?: PortalNotificationWhereInput
+    data: XOR<PortalNotificationUpdateWithoutRecipientsInput, PortalNotificationUncheckedUpdateWithoutRecipientsInput>
+  }
+
+  export type PortalNotificationUpdateWithoutRecipientsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    contentMode?: StringFieldUpdateOperationsInput | string
+    bodyHtml?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerMediaId?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    targetScope?: StringFieldUpdateOperationsInput | string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: BoolFieldUpdateOperationsInput | boolean
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    media?: PortalNotificationMediaUpdateManyWithoutNotificationNestedInput
+  }
+
+  export type PortalNotificationUncheckedUpdateWithoutRecipientsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    body?: StringFieldUpdateOperationsInput | string
+    contentMode?: StringFieldUpdateOperationsInput | string
+    bodyHtml?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerMediaId?: NullableStringFieldUpdateOperationsInput | string | null
+    bannerAltText?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    ctaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: StringFieldUpdateOperationsInput | string
+    priority?: StringFieldUpdateOperationsInput | string
+    targetScope?: StringFieldUpdateOperationsInput | string
+    targetRefIds?: NullableJsonNullValueInput | InputJsonValue
+    requiresAcknowledgement?: BoolFieldUpdateOperationsInput | boolean
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByName?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    media?: PortalNotificationMediaUncheckedUpdateManyWithoutNotificationNestedInput
+  }
+
+  export type EmployeeUpsertWithoutPortalNotificationRecipientsInput = {
+    update: XOR<EmployeeUpdateWithoutPortalNotificationRecipientsInput, EmployeeUncheckedUpdateWithoutPortalNotificationRecipientsInput>
+    create: XOR<EmployeeCreateWithoutPortalNotificationRecipientsInput, EmployeeUncheckedCreateWithoutPortalNotificationRecipientsInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutPortalNotificationRecipientsInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutPortalNotificationRecipientsInput, EmployeeUncheckedUpdateWithoutPortalNotificationRecipientsInput>
+  }
+
+  export type EmployeeUpdateWithoutPortalNotificationRecipientsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileNumber?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    birthDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    documentNumber?: StringFieldUpdateOperationsInput | string
+    cuil?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    streetNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    floor?: NullableStringFieldUpdateOperationsInput | string | null
+    apartment?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payrollGroup?: StringFieldUpdateOperationsInput | string
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    weeklyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    partTimePercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hourlyRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: DepartmentUpdateOneWithoutEmployeesNestedInput
+    jobPosition?: JobPositionUpdateOneWithoutEmployeesNestedInput
+    healthInsurance?: HealthInsuranceUpdateOneWithoutEmployeesNestedInput
+    union?: UnionUpdateOneWithoutEmployeesNestedInput
+    mutual?: MutualUpdateOneWithoutEmployeesNestedInput
+    salaryScale?: SalaryScaleUpdateOneWithoutEmployeesNestedInput
+    workShift?: WorkShiftUpdateOneWithoutEmployeesNestedInput
+    paymentMethod?: PaymentMethodUpdateOneWithoutEmployeesNestedInput
+    paySlips?: PaySlipUpdateManyWithoutEmployeeNestedInput
+    relatives?: EmployeeRelativeUpdateManyWithoutEmployeeNestedInput
+    assignedConcepts?: EmployeeConceptUpdateManyWithoutEmployeeNestedInput
+    periodNovelties?: PeriodNoveltyUpdateManyWithoutEmployeeNestedInput
+    embargoes?: EmployeeEmbargoUpdateManyWithoutEmployeeNestedInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUpdateManyWithoutEmployeeNestedInput
+    otherIncomes?: EmployeeOtherIncomeUpdateManyWithoutEmployeeNestedInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUpdateManyWithoutEmployeeNestedInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUpdateManyWithoutEmployeeNestedInput
+    incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
+    sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutPortalNotificationRecipientsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileNumber?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    birthDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    documentNumber?: StringFieldUpdateOperationsInput | string
+    cuil?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    streetNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    floor?: NullableStringFieldUpdateOperationsInput | string | null
+    apartment?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
+    unionId?: NullableStringFieldUpdateOperationsInput | string | null
+    mutualId?: NullableStringFieldUpdateOperationsInput | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleId?: NullableStringFieldUpdateOperationsInput | string | null
+    workShiftId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMethodId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payrollGroup?: StringFieldUpdateOperationsInput | string
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    weeklyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    partTimePercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hourlyRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    paySlips?: PaySlipUncheckedUpdateManyWithoutEmployeeNestedInput
+    relatives?: EmployeeRelativeUncheckedUpdateManyWithoutEmployeeNestedInput
+    assignedConcepts?: EmployeeConceptUncheckedUpdateManyWithoutEmployeeNestedInput
+    periodNovelties?: PeriodNoveltyUncheckedUpdateManyWithoutEmployeeNestedInput
+    embargoes?: EmployeeEmbargoUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUncheckedUpdateManyWithoutEmployeeNestedInput
+    otherIncomes?: EmployeeOtherIncomeUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedUpdateManyWithoutEmployeeNestedInput
+    incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
+    sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeCreateWithoutPortalDocumentSubmissionsInput = {
+    id?: string
+    fileNumber: string
+    lastName: string
+    firstName: string
+    photo?: string | null
+    hireDate: Date | string
+    birthDate: Date | string
+    documentType?: string
+    documentNumber: string
+    cuil: string
+    gender?: string
+    street?: string | null
+    streetNumber?: string | null
+    floor?: string | null
+    apartment?: string | null
+    city?: string | null
+    postalCode?: string | null
+    province?: string | null
+    email?: string | null
+    phone?: string | null
+    status?: string
+    terminationDate?: Date | string | null
+    terminationReason?: string | null
+    categoryCode?: string | null
+    contractModalityCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    payrollGroup?: string
+    isPartTime?: boolean
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string
+    partTimePercentage?: Decimal | DecimalJsLike | number | string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    hourlyRate?: Decimal | DecimalJsLike | number | string
+    cbu?: string | null
+    bankAccountType?: string | null
+    department?: DepartmentCreateNestedOneWithoutEmployeesInput
+    jobPosition?: JobPositionCreateNestedOneWithoutEmployeesInput
+    healthInsurance?: HealthInsuranceCreateNestedOneWithoutEmployeesInput
+    union?: UnionCreateNestedOneWithoutEmployeesInput
+    mutual?: MutualCreateNestedOneWithoutEmployeesInput
+    salaryScale?: SalaryScaleCreateNestedOneWithoutEmployeesInput
+    workShift?: WorkShiftCreateNestedOneWithoutEmployeesInput
+    paymentMethod?: PaymentMethodCreateNestedOneWithoutEmployeesInput
+    paySlips?: PaySlipCreateNestedManyWithoutEmployeeInput
+    relatives?: EmployeeRelativeCreateNestedManyWithoutEmployeeInput
+    assignedConcepts?: EmployeeConceptCreateNestedManyWithoutEmployeeInput
+    periodNovelties?: PeriodNoveltyCreateNestedManyWithoutEmployeeInput
+    embargoes?: EmployeeEmbargoCreateNestedManyWithoutEmployeeInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionCreateNestedManyWithoutEmployeeInput
+    otherIncomes?: EmployeeOtherIncomeCreateNestedManyWithoutEmployeeInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountCreateNestedManyWithoutEmployeeInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailCreateNestedManyWithoutEmployeeInput
+    incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
+    sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutPortalDocumentSubmissionsInput = {
+    id?: string
+    fileNumber: string
+    lastName: string
+    firstName: string
+    photo?: string | null
+    hireDate: Date | string
+    birthDate: Date | string
+    documentType?: string
+    documentNumber: string
+    cuil: string
+    gender?: string
+    street?: string | null
+    streetNumber?: string | null
+    floor?: string | null
+    apartment?: string | null
+    city?: string | null
+    postalCode?: string | null
+    province?: string | null
+    email?: string | null
+    phone?: string | null
+    status?: string
+    terminationDate?: Date | string | null
+    terminationReason?: string | null
+    departmentId?: string | null
+    jobPositionId?: string | null
+    categoryCode?: string | null
+    healthInsuranceId?: string | null
+    unionId?: string | null
+    mutualId?: string | null
+    contractModalityCode?: string | null
+    salaryScaleId?: string | null
+    workShiftId?: string | null
+    paymentMethodId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    payrollGroup?: string
+    isPartTime?: boolean
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string
+    partTimePercentage?: Decimal | DecimalJsLike | number | string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    hourlyRate?: Decimal | DecimalJsLike | number | string
+    cbu?: string | null
+    bankAccountType?: string | null
+    paySlips?: PaySlipUncheckedCreateNestedManyWithoutEmployeeInput
+    relatives?: EmployeeRelativeUncheckedCreateNestedManyWithoutEmployeeInput
+    assignedConcepts?: EmployeeConceptUncheckedCreateNestedManyWithoutEmployeeInput
+    periodNovelties?: PeriodNoveltyUncheckedCreateNestedManyWithoutEmployeeInput
+    embargoes?: EmployeeEmbargoUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUncheckedCreateNestedManyWithoutEmployeeInput
+    otherIncomes?: EmployeeOtherIncomeUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedCreateNestedManyWithoutEmployeeInput
+    incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
+    sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutPortalDocumentSubmissionsInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutPortalDocumentSubmissionsInput, EmployeeUncheckedCreateWithoutPortalDocumentSubmissionsInput>
+  }
+
+  export type PortalDocumentFileCreateWithoutSubmissionInput = {
+    id?: string
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    uploadedAt?: Date | string
+  }
+
+  export type PortalDocumentFileUncheckedCreateWithoutSubmissionInput = {
+    id?: string
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    uploadedAt?: Date | string
+  }
+
+  export type PortalDocumentFileCreateOrConnectWithoutSubmissionInput = {
+    where: PortalDocumentFileWhereUniqueInput
+    create: XOR<PortalDocumentFileCreateWithoutSubmissionInput, PortalDocumentFileUncheckedCreateWithoutSubmissionInput>
+  }
+
+  export type PortalDocumentFileCreateManySubmissionInputEnvelope = {
+    data: PortalDocumentFileCreateManySubmissionInput | PortalDocumentFileCreateManySubmissionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PortalDocumentEventCreateWithoutSubmissionInput = {
+    id?: string
+    eventType: string
+    fromStatus?: string | null
+    toStatus?: string | null
+    actorType: string
+    actorId?: string | null
+    actorName?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PortalDocumentEventUncheckedCreateWithoutSubmissionInput = {
+    id?: string
+    eventType: string
+    fromStatus?: string | null
+    toStatus?: string | null
+    actorType: string
+    actorId?: string | null
+    actorName?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PortalDocumentEventCreateOrConnectWithoutSubmissionInput = {
+    where: PortalDocumentEventWhereUniqueInput
+    create: XOR<PortalDocumentEventCreateWithoutSubmissionInput, PortalDocumentEventUncheckedCreateWithoutSubmissionInput>
+  }
+
+  export type PortalDocumentEventCreateManySubmissionInputEnvelope = {
+    data: PortalDocumentEventCreateManySubmissionInput | PortalDocumentEventCreateManySubmissionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EmployeeUpsertWithoutPortalDocumentSubmissionsInput = {
+    update: XOR<EmployeeUpdateWithoutPortalDocumentSubmissionsInput, EmployeeUncheckedUpdateWithoutPortalDocumentSubmissionsInput>
+    create: XOR<EmployeeCreateWithoutPortalDocumentSubmissionsInput, EmployeeUncheckedCreateWithoutPortalDocumentSubmissionsInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutPortalDocumentSubmissionsInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutPortalDocumentSubmissionsInput, EmployeeUncheckedUpdateWithoutPortalDocumentSubmissionsInput>
+  }
+
+  export type EmployeeUpdateWithoutPortalDocumentSubmissionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileNumber?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    birthDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    documentNumber?: StringFieldUpdateOperationsInput | string
+    cuil?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    streetNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    floor?: NullableStringFieldUpdateOperationsInput | string | null
+    apartment?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payrollGroup?: StringFieldUpdateOperationsInput | string
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    weeklyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    partTimePercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hourlyRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: DepartmentUpdateOneWithoutEmployeesNestedInput
+    jobPosition?: JobPositionUpdateOneWithoutEmployeesNestedInput
+    healthInsurance?: HealthInsuranceUpdateOneWithoutEmployeesNestedInput
+    union?: UnionUpdateOneWithoutEmployeesNestedInput
+    mutual?: MutualUpdateOneWithoutEmployeesNestedInput
+    salaryScale?: SalaryScaleUpdateOneWithoutEmployeesNestedInput
+    workShift?: WorkShiftUpdateOneWithoutEmployeesNestedInput
+    paymentMethod?: PaymentMethodUpdateOneWithoutEmployeesNestedInput
+    paySlips?: PaySlipUpdateManyWithoutEmployeeNestedInput
+    relatives?: EmployeeRelativeUpdateManyWithoutEmployeeNestedInput
+    assignedConcepts?: EmployeeConceptUpdateManyWithoutEmployeeNestedInput
+    periodNovelties?: PeriodNoveltyUpdateManyWithoutEmployeeNestedInput
+    embargoes?: EmployeeEmbargoUpdateManyWithoutEmployeeNestedInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUpdateManyWithoutEmployeeNestedInput
+    otherIncomes?: EmployeeOtherIncomeUpdateManyWithoutEmployeeNestedInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUpdateManyWithoutEmployeeNestedInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUpdateManyWithoutEmployeeNestedInput
+    incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
+    sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutPortalDocumentSubmissionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileNumber?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    birthDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    documentNumber?: StringFieldUpdateOperationsInput | string
+    cuil?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    streetNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    floor?: NullableStringFieldUpdateOperationsInput | string | null
+    apartment?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
+    unionId?: NullableStringFieldUpdateOperationsInput | string | null
+    mutualId?: NullableStringFieldUpdateOperationsInput | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleId?: NullableStringFieldUpdateOperationsInput | string | null
+    workShiftId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMethodId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payrollGroup?: StringFieldUpdateOperationsInput | string
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    weeklyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    partTimePercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hourlyRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    paySlips?: PaySlipUncheckedUpdateManyWithoutEmployeeNestedInput
+    relatives?: EmployeeRelativeUncheckedUpdateManyWithoutEmployeeNestedInput
+    assignedConcepts?: EmployeeConceptUncheckedUpdateManyWithoutEmployeeNestedInput
+    periodNovelties?: PeriodNoveltyUncheckedUpdateManyWithoutEmployeeNestedInput
+    embargoes?: EmployeeEmbargoUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUncheckedUpdateManyWithoutEmployeeNestedInput
+    otherIncomes?: EmployeeOtherIncomeUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedUpdateManyWithoutEmployeeNestedInput
+    incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
+    sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type PortalDocumentFileUpsertWithWhereUniqueWithoutSubmissionInput = {
+    where: PortalDocumentFileWhereUniqueInput
+    update: XOR<PortalDocumentFileUpdateWithoutSubmissionInput, PortalDocumentFileUncheckedUpdateWithoutSubmissionInput>
+    create: XOR<PortalDocumentFileCreateWithoutSubmissionInput, PortalDocumentFileUncheckedCreateWithoutSubmissionInput>
+  }
+
+  export type PortalDocumentFileUpdateWithWhereUniqueWithoutSubmissionInput = {
+    where: PortalDocumentFileWhereUniqueInput
+    data: XOR<PortalDocumentFileUpdateWithoutSubmissionInput, PortalDocumentFileUncheckedUpdateWithoutSubmissionInput>
+  }
+
+  export type PortalDocumentFileUpdateManyWithWhereWithoutSubmissionInput = {
+    where: PortalDocumentFileScalarWhereInput
+    data: XOR<PortalDocumentFileUpdateManyMutationInput, PortalDocumentFileUncheckedUpdateManyWithoutSubmissionInput>
+  }
+
+  export type PortalDocumentFileScalarWhereInput = {
+    AND?: PortalDocumentFileScalarWhereInput | PortalDocumentFileScalarWhereInput[]
+    OR?: PortalDocumentFileScalarWhereInput[]
+    NOT?: PortalDocumentFileScalarWhereInput | PortalDocumentFileScalarWhereInput[]
+    id?: StringFilter<"PortalDocumentFile"> | string
+    submissionId?: StringFilter<"PortalDocumentFile"> | string
+    originalFileName?: StringFilter<"PortalDocumentFile"> | string
+    storedPath?: StringFilter<"PortalDocumentFile"> | string
+    mimeType?: StringFilter<"PortalDocumentFile"> | string
+    sizeBytes?: IntFilter<"PortalDocumentFile"> | number
+    fileHashSha256?: StringFilter<"PortalDocumentFile"> | string
+    uploadedAt?: DateTimeFilter<"PortalDocumentFile"> | Date | string
+  }
+
+  export type PortalDocumentEventUpsertWithWhereUniqueWithoutSubmissionInput = {
+    where: PortalDocumentEventWhereUniqueInput
+    update: XOR<PortalDocumentEventUpdateWithoutSubmissionInput, PortalDocumentEventUncheckedUpdateWithoutSubmissionInput>
+    create: XOR<PortalDocumentEventCreateWithoutSubmissionInput, PortalDocumentEventUncheckedCreateWithoutSubmissionInput>
+  }
+
+  export type PortalDocumentEventUpdateWithWhereUniqueWithoutSubmissionInput = {
+    where: PortalDocumentEventWhereUniqueInput
+    data: XOR<PortalDocumentEventUpdateWithoutSubmissionInput, PortalDocumentEventUncheckedUpdateWithoutSubmissionInput>
+  }
+
+  export type PortalDocumentEventUpdateManyWithWhereWithoutSubmissionInput = {
+    where: PortalDocumentEventScalarWhereInput
+    data: XOR<PortalDocumentEventUpdateManyMutationInput, PortalDocumentEventUncheckedUpdateManyWithoutSubmissionInput>
+  }
+
+  export type PortalDocumentEventScalarWhereInput = {
+    AND?: PortalDocumentEventScalarWhereInput | PortalDocumentEventScalarWhereInput[]
+    OR?: PortalDocumentEventScalarWhereInput[]
+    NOT?: PortalDocumentEventScalarWhereInput | PortalDocumentEventScalarWhereInput[]
+    id?: StringFilter<"PortalDocumentEvent"> | string
+    submissionId?: StringFilter<"PortalDocumentEvent"> | string
+    eventType?: StringFilter<"PortalDocumentEvent"> | string
+    fromStatus?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    toStatus?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    actorType?: StringFilter<"PortalDocumentEvent"> | string
+    actorId?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    actorName?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    notes?: StringNullableFilter<"PortalDocumentEvent"> | string | null
+    createdAt?: DateTimeFilter<"PortalDocumentEvent"> | Date | string
+  }
+
+  export type PortalDocumentSubmissionCreateWithoutFilesInput = {
+    id?: string
+    trackingCode: string
+    documentType: string
+    title: string
+    notes?: string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    submissionHashSha256: string
+    submittedAt?: Date | string
+    submitterIp?: string | null
+    submitterUserAgent?: string | null
+    reviewedAt?: Date | string | null
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutPortalDocumentSubmissionsInput
+    events?: PortalDocumentEventCreateNestedManyWithoutSubmissionInput
+  }
+
+  export type PortalDocumentSubmissionUncheckedCreateWithoutFilesInput = {
+    id?: string
+    trackingCode: string
+    employeeId: string
+    documentType: string
+    title: string
+    notes?: string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    submissionHashSha256: string
+    submittedAt?: Date | string
+    submitterIp?: string | null
+    submitterUserAgent?: string | null
+    reviewedAt?: Date | string | null
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    events?: PortalDocumentEventUncheckedCreateNestedManyWithoutSubmissionInput
+  }
+
+  export type PortalDocumentSubmissionCreateOrConnectWithoutFilesInput = {
+    where: PortalDocumentSubmissionWhereUniqueInput
+    create: XOR<PortalDocumentSubmissionCreateWithoutFilesInput, PortalDocumentSubmissionUncheckedCreateWithoutFilesInput>
+  }
+
+  export type PortalDocumentSubmissionUpsertWithoutFilesInput = {
+    update: XOR<PortalDocumentSubmissionUpdateWithoutFilesInput, PortalDocumentSubmissionUncheckedUpdateWithoutFilesInput>
+    create: XOR<PortalDocumentSubmissionCreateWithoutFilesInput, PortalDocumentSubmissionUncheckedCreateWithoutFilesInput>
+    where?: PortalDocumentSubmissionWhereInput
+  }
+
+  export type PortalDocumentSubmissionUpdateToOneWithWhereWithoutFilesInput = {
+    where?: PortalDocumentSubmissionWhereInput
+    data: XOR<PortalDocumentSubmissionUpdateWithoutFilesInput, PortalDocumentSubmissionUncheckedUpdateWithoutFilesInput>
+  }
+
+  export type PortalDocumentSubmissionUpdateWithoutFilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutPortalDocumentSubmissionsNestedInput
+    events?: PortalDocumentEventUpdateManyWithoutSubmissionNestedInput
+  }
+
+  export type PortalDocumentSubmissionUncheckedUpdateWithoutFilesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    events?: PortalDocumentEventUncheckedUpdateManyWithoutSubmissionNestedInput
+  }
+
+  export type PortalDocumentSubmissionCreateWithoutEventsInput = {
+    id?: string
+    trackingCode: string
+    documentType: string
+    title: string
+    notes?: string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    submissionHashSha256: string
+    submittedAt?: Date | string
+    submitterIp?: string | null
+    submitterUserAgent?: string | null
+    reviewedAt?: Date | string | null
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutPortalDocumentSubmissionsInput
+    files?: PortalDocumentFileCreateNestedManyWithoutSubmissionInput
+  }
+
+  export type PortalDocumentSubmissionUncheckedCreateWithoutEventsInput = {
+    id?: string
+    trackingCode: string
+    employeeId: string
+    documentType: string
+    title: string
+    notes?: string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    submissionHashSha256: string
+    submittedAt?: Date | string
+    submitterIp?: string | null
+    submitterUserAgent?: string | null
+    reviewedAt?: Date | string | null
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    files?: PortalDocumentFileUncheckedCreateNestedManyWithoutSubmissionInput
+  }
+
+  export type PortalDocumentSubmissionCreateOrConnectWithoutEventsInput = {
+    where: PortalDocumentSubmissionWhereUniqueInput
+    create: XOR<PortalDocumentSubmissionCreateWithoutEventsInput, PortalDocumentSubmissionUncheckedCreateWithoutEventsInput>
+  }
+
+  export type PortalDocumentSubmissionUpsertWithoutEventsInput = {
+    update: XOR<PortalDocumentSubmissionUpdateWithoutEventsInput, PortalDocumentSubmissionUncheckedUpdateWithoutEventsInput>
+    create: XOR<PortalDocumentSubmissionCreateWithoutEventsInput, PortalDocumentSubmissionUncheckedCreateWithoutEventsInput>
+    where?: PortalDocumentSubmissionWhereInput
+  }
+
+  export type PortalDocumentSubmissionUpdateToOneWithWhereWithoutEventsInput = {
+    where?: PortalDocumentSubmissionWhereInput
+    data: XOR<PortalDocumentSubmissionUpdateWithoutEventsInput, PortalDocumentSubmissionUncheckedUpdateWithoutEventsInput>
+  }
+
+  export type PortalDocumentSubmissionUpdateWithoutEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutPortalDocumentSubmissionsNestedInput
+    files?: PortalDocumentFileUpdateManyWithoutSubmissionNestedInput
+  }
+
+  export type PortalDocumentSubmissionUncheckedUpdateWithoutEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    files?: PortalDocumentFileUncheckedUpdateManyWithoutSubmissionNestedInput
+  }
+
+  export type EmployeeCreateWithoutPortalEmailLogsInput = {
+    id?: string
+    fileNumber: string
+    lastName: string
+    firstName: string
+    photo?: string | null
+    hireDate: Date | string
+    birthDate: Date | string
+    documentType?: string
+    documentNumber: string
+    cuil: string
+    gender?: string
+    street?: string | null
+    streetNumber?: string | null
+    floor?: string | null
+    apartment?: string | null
+    city?: string | null
+    postalCode?: string | null
+    province?: string | null
+    email?: string | null
+    phone?: string | null
+    status?: string
+    terminationDate?: Date | string | null
+    terminationReason?: string | null
+    categoryCode?: string | null
+    contractModalityCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    payrollGroup?: string
+    isPartTime?: boolean
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string
+    partTimePercentage?: Decimal | DecimalJsLike | number | string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    hourlyRate?: Decimal | DecimalJsLike | number | string
+    cbu?: string | null
+    bankAccountType?: string | null
+    department?: DepartmentCreateNestedOneWithoutEmployeesInput
+    jobPosition?: JobPositionCreateNestedOneWithoutEmployeesInput
+    healthInsurance?: HealthInsuranceCreateNestedOneWithoutEmployeesInput
+    union?: UnionCreateNestedOneWithoutEmployeesInput
+    mutual?: MutualCreateNestedOneWithoutEmployeesInput
+    salaryScale?: SalaryScaleCreateNestedOneWithoutEmployeesInput
+    workShift?: WorkShiftCreateNestedOneWithoutEmployeesInput
+    paymentMethod?: PaymentMethodCreateNestedOneWithoutEmployeesInput
+    paySlips?: PaySlipCreateNestedManyWithoutEmployeeInput
+    relatives?: EmployeeRelativeCreateNestedManyWithoutEmployeeInput
+    assignedConcepts?: EmployeeConceptCreateNestedManyWithoutEmployeeInput
+    periodNovelties?: PeriodNoveltyCreateNestedManyWithoutEmployeeInput
+    embargoes?: EmployeeEmbargoCreateNestedManyWithoutEmployeeInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionCreateNestedManyWithoutEmployeeInput
+    otherIncomes?: EmployeeOtherIncomeCreateNestedManyWithoutEmployeeInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountCreateNestedManyWithoutEmployeeInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailCreateNestedManyWithoutEmployeeInput
+    incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
+    sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutPortalEmailLogsInput = {
+    id?: string
+    fileNumber: string
+    lastName: string
+    firstName: string
+    photo?: string | null
+    hireDate: Date | string
+    birthDate: Date | string
+    documentType?: string
+    documentNumber: string
+    cuil: string
+    gender?: string
+    street?: string | null
+    streetNumber?: string | null
+    floor?: string | null
+    apartment?: string | null
+    city?: string | null
+    postalCode?: string | null
+    province?: string | null
+    email?: string | null
+    phone?: string | null
+    status?: string
+    terminationDate?: Date | string | null
+    terminationReason?: string | null
+    departmentId?: string | null
+    jobPositionId?: string | null
+    categoryCode?: string | null
+    healthInsuranceId?: string | null
+    unionId?: string | null
+    mutualId?: string | null
+    contractModalityCode?: string | null
+    salaryScaleId?: string | null
+    workShiftId?: string | null
+    paymentMethodId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    payrollGroup?: string
+    isPartTime?: boolean
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string
+    partTimePercentage?: Decimal | DecimalJsLike | number | string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    hourlyRate?: Decimal | DecimalJsLike | number | string
+    cbu?: string | null
+    bankAccountType?: string | null
+    paySlips?: PaySlipUncheckedCreateNestedManyWithoutEmployeeInput
+    relatives?: EmployeeRelativeUncheckedCreateNestedManyWithoutEmployeeInput
+    assignedConcepts?: EmployeeConceptUncheckedCreateNestedManyWithoutEmployeeInput
+    periodNovelties?: PeriodNoveltyUncheckedCreateNestedManyWithoutEmployeeInput
+    embargoes?: EmployeeEmbargoUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUncheckedCreateNestedManyWithoutEmployeeInput
+    otherIncomes?: EmployeeOtherIncomeUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedCreateNestedManyWithoutEmployeeInput
+    incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
+    sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutPortalEmailLogsInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutPortalEmailLogsInput, EmployeeUncheckedCreateWithoutPortalEmailLogsInput>
+  }
+
+  export type EmployeeUpsertWithoutPortalEmailLogsInput = {
+    update: XOR<EmployeeUpdateWithoutPortalEmailLogsInput, EmployeeUncheckedUpdateWithoutPortalEmailLogsInput>
+    create: XOR<EmployeeCreateWithoutPortalEmailLogsInput, EmployeeUncheckedCreateWithoutPortalEmailLogsInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutPortalEmailLogsInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutPortalEmailLogsInput, EmployeeUncheckedUpdateWithoutPortalEmailLogsInput>
+  }
+
+  export type EmployeeUpdateWithoutPortalEmailLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileNumber?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    birthDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    documentNumber?: StringFieldUpdateOperationsInput | string
+    cuil?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    streetNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    floor?: NullableStringFieldUpdateOperationsInput | string | null
+    apartment?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payrollGroup?: StringFieldUpdateOperationsInput | string
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    weeklyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    partTimePercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hourlyRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: DepartmentUpdateOneWithoutEmployeesNestedInput
+    jobPosition?: JobPositionUpdateOneWithoutEmployeesNestedInput
+    healthInsurance?: HealthInsuranceUpdateOneWithoutEmployeesNestedInput
+    union?: UnionUpdateOneWithoutEmployeesNestedInput
+    mutual?: MutualUpdateOneWithoutEmployeesNestedInput
+    salaryScale?: SalaryScaleUpdateOneWithoutEmployeesNestedInput
+    workShift?: WorkShiftUpdateOneWithoutEmployeesNestedInput
+    paymentMethod?: PaymentMethodUpdateOneWithoutEmployeesNestedInput
+    paySlips?: PaySlipUpdateManyWithoutEmployeeNestedInput
+    relatives?: EmployeeRelativeUpdateManyWithoutEmployeeNestedInput
+    assignedConcepts?: EmployeeConceptUpdateManyWithoutEmployeeNestedInput
+    periodNovelties?: PeriodNoveltyUpdateManyWithoutEmployeeNestedInput
+    embargoes?: EmployeeEmbargoUpdateManyWithoutEmployeeNestedInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUpdateManyWithoutEmployeeNestedInput
+    otherIncomes?: EmployeeOtherIncomeUpdateManyWithoutEmployeeNestedInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUpdateManyWithoutEmployeeNestedInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUpdateManyWithoutEmployeeNestedInput
+    incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
+    sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutPortalEmailLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileNumber?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    birthDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    documentNumber?: StringFieldUpdateOperationsInput | string
+    cuil?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    streetNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    floor?: NullableStringFieldUpdateOperationsInput | string | null
+    apartment?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
+    unionId?: NullableStringFieldUpdateOperationsInput | string | null
+    mutualId?: NullableStringFieldUpdateOperationsInput | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleId?: NullableStringFieldUpdateOperationsInput | string | null
+    workShiftId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMethodId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payrollGroup?: StringFieldUpdateOperationsInput | string
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    weeklyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    partTimePercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hourlyRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    paySlips?: PaySlipUncheckedUpdateManyWithoutEmployeeNestedInput
+    relatives?: EmployeeRelativeUncheckedUpdateManyWithoutEmployeeNestedInput
+    assignedConcepts?: EmployeeConceptUncheckedUpdateManyWithoutEmployeeNestedInput
+    periodNovelties?: PeriodNoveltyUncheckedUpdateManyWithoutEmployeeNestedInput
+    embargoes?: EmployeeEmbargoUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUncheckedUpdateManyWithoutEmployeeNestedInput
+    otherIncomes?: EmployeeOtherIncomeUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedUpdateManyWithoutEmployeeNestedInput
+    incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
+    sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateManyDepartmentInput = {
@@ -96430,6 +113063,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutDepartmentInput = {
@@ -96490,6 +113127,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutDepartmentInput = {
@@ -96656,6 +113297,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutJobPositionInput = {
@@ -96716,6 +113361,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutJobPositionInput = {
@@ -96970,6 +113619,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutWorkShiftInput = {
@@ -97030,6 +113683,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutWorkShiftInput = {
@@ -97184,6 +113841,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutHealthInsuranceInput = {
@@ -97244,6 +113905,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutHealthInsuranceInput = {
@@ -97422,6 +114087,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutUnionInput = {
@@ -97482,6 +114151,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutUnionInput = {
@@ -97660,6 +114333,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutMutualInput = {
@@ -97720,6 +114397,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutMutualInput = {
@@ -98042,6 +114723,67 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type PortalPayslipPublicationCreateManyEmployeeInput = {
+    id?: string
+    paySlipId: string
+    payrollPeriodId: string
+    status?: string
+    snapshotJson: JsonNullValueInput | InputJsonValue
+    documentHashSha256: string
+    publishedAt?: Date | string
+    publishedByUserId?: string | null
+    firstViewedAt?: Date | string | null
+    signedAt?: Date | string | null
+    signatureConformity?: boolean | null
+    employeeObservation?: string | null
+    signatureVerificationMethod?: string | null
+    signatureHashSha256?: string | null
+    signerIp?: string | null
+    signerUserAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PortalNotificationRecipientCreateManyEmployeeInput = {
+    id?: string
+    notificationId: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+    acknowledgedAt?: Date | string | null
+    ackIp?: string | null
+    ackUserAgent?: string | null
+  }
+
+  export type PortalDocumentSubmissionCreateManyEmployeeInput = {
+    id?: string
+    trackingCode: string
+    documentType: string
+    title: string
+    notes?: string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    submissionHashSha256: string
+    submittedAt?: Date | string
+    submitterIp?: string | null
+    submitterUserAgent?: string | null
+    reviewedAt?: Date | string | null
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PortalEmailLogCreateManyEmployeeInput = {
+    id?: string
+    recipientEmail: string
+    template: string
+    subject?: string | null
+    status: string
+    errorMessage?: string | null
+    sentAt?: Date | string
+  }
+
   export type PaySlipUpdateWithoutEmployeeInput = {
     id?: StringFieldUpdateOperationsInput | string
     grossSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -98083,6 +114825,7 @@ export namespace Prisma {
     payrollPeriod?: PayrollPeriodUpdateOneRequiredWithoutPaySlipsNestedInput
     items?: PaySlipItemUpdateManyWithoutPaySlipNestedInput
     basis?: PaySlipBasisUpdateOneWithoutPaySlipNestedInput
+    portalPublication?: PortalPayslipPublicationUpdateOneWithoutPaySlipNestedInput
   }
 
   export type PaySlipUncheckedUpdateWithoutEmployeeInput = {
@@ -98126,6 +114869,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     items?: PaySlipItemUncheckedUpdateManyWithoutPaySlipNestedInput
     basis?: PaySlipBasisUncheckedUpdateOneWithoutPaySlipNestedInput
+    portalPublication?: PortalPayslipPublicationUncheckedUpdateOneWithoutPaySlipNestedInput
   }
 
   export type PaySlipUncheckedUpdateManyWithoutEmployeeInput = {
@@ -98871,6 +115615,193 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PortalPayslipPublicationUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapshotJson?: JsonNullValueInput | InputJsonValue
+    documentHashSha256?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signatureConformity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    employeeObservation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureVerificationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    signerIp?: NullableStringFieldUpdateOperationsInput | string | null
+    signerUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    paySlip?: PaySlipUpdateOneRequiredWithoutPortalPublicationNestedInput
+    payrollPeriod?: PayrollPeriodUpdateOneRequiredWithoutPortalPayslipPublicationsNestedInput
+  }
+
+  export type PortalPayslipPublicationUncheckedUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    paySlipId?: StringFieldUpdateOperationsInput | string
+    payrollPeriodId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapshotJson?: JsonNullValueInput | InputJsonValue
+    documentHashSha256?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signatureConformity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    employeeObservation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureVerificationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    signerIp?: NullableStringFieldUpdateOperationsInput | string | null
+    signerUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    paySlipId?: StringFieldUpdateOperationsInput | string
+    payrollPeriodId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapshotJson?: JsonNullValueInput | InputJsonValue
+    documentHashSha256?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signatureConformity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    employeeObservation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureVerificationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    signerIp?: NullableStringFieldUpdateOperationsInput | string | null
+    signerUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalNotificationRecipientUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackIp?: NullableStringFieldUpdateOperationsInput | string | null
+    ackUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    notification?: PortalNotificationUpdateOneRequiredWithoutRecipientsNestedInput
+  }
+
+  export type PortalNotificationRecipientUncheckedUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    notificationId?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackIp?: NullableStringFieldUpdateOperationsInput | string | null
+    ackUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    notificationId?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackIp?: NullableStringFieldUpdateOperationsInput | string | null
+    ackUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PortalDocumentSubmissionUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    files?: PortalDocumentFileUpdateManyWithoutSubmissionNestedInput
+    events?: PortalDocumentEventUpdateManyWithoutSubmissionNestedInput
+  }
+
+  export type PortalDocumentSubmissionUncheckedUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    files?: PortalDocumentFileUncheckedUpdateManyWithoutSubmissionNestedInput
+    events?: PortalDocumentEventUncheckedUpdateManyWithoutSubmissionNestedInput
+  }
+
+  export type PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalEmailLogUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    template?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalEmailLogUncheckedUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    template?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalEmailLogUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    recipientEmail?: StringFieldUpdateOperationsInput | string
+    template?: StringFieldUpdateOperationsInput | string
+    subject?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type EmployeeCreateManyPaymentMethodInput = {
     id?: string
     fileNumber: string
@@ -98976,6 +115907,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPaymentMethodInput = {
@@ -99036,6 +115971,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutPaymentMethodInput = {
@@ -99209,6 +116148,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryScaleInput = {
@@ -99269,6 +116212,10 @@ export namespace Prisma {
     sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
     careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutSalaryScaleInput = {
@@ -99943,6 +116890,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyUpdateManyWithoutPayrollPeriodNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutPayrollPeriodNestedInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUpdateManyWithoutTargetPeriodNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutPayrollPeriodNestedInput
   }
 
   export type PayrollPeriodUncheckedUpdateWithoutFiscalPeriodInput = {
@@ -99971,6 +116919,7 @@ export namespace Prisma {
     periodNovelties?: PeriodNoveltyUncheckedUpdateManyWithoutPayrollPeriodNestedInput
     finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutPayrollPeriodNestedInput
     retroactiveAdjustmentRuns?: RetroactiveAdjustmentRunUncheckedUpdateManyWithoutTargetPeriodNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutPayrollPeriodNestedInput
   }
 
   export type PayrollPeriodUncheckedUpdateManyWithoutFiscalPeriodInput = {
@@ -100106,6 +117055,27 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type PortalPayslipPublicationCreateManyPayrollPeriodInput = {
+    id?: string
+    paySlipId: string
+    employeeId: string
+    status?: string
+    snapshotJson: JsonNullValueInput | InputJsonValue
+    documentHashSha256: string
+    publishedAt?: Date | string
+    publishedByUserId?: string | null
+    firstViewedAt?: Date | string | null
+    signedAt?: Date | string | null
+    signatureConformity?: boolean | null
+    employeeObservation?: string | null
+    signatureVerificationMethod?: string | null
+    signatureHashSha256?: string | null
+    signerIp?: string | null
+    signerUserAgent?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type PaySlipUpdateWithoutPayrollPeriodInput = {
     id?: StringFieldUpdateOperationsInput | string
     grossSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -100147,6 +117117,7 @@ export namespace Prisma {
     employee?: EmployeeUpdateOneRequiredWithoutPaySlipsNestedInput
     items?: PaySlipItemUpdateManyWithoutPaySlipNestedInput
     basis?: PaySlipBasisUpdateOneWithoutPaySlipNestedInput
+    portalPublication?: PortalPayslipPublicationUpdateOneWithoutPaySlipNestedInput
   }
 
   export type PaySlipUncheckedUpdateWithoutPayrollPeriodInput = {
@@ -100190,6 +117161,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     items?: PaySlipItemUncheckedUpdateManyWithoutPaySlipNestedInput
     basis?: PaySlipBasisUncheckedUpdateOneWithoutPaySlipNestedInput
+    portalPublication?: PortalPayslipPublicationUncheckedUpdateOneWithoutPaySlipNestedInput
   }
 
   export type PaySlipUncheckedUpdateManyWithoutPayrollPeriodInput = {
@@ -100435,6 +117407,69 @@ export namespace Prisma {
     createdBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdByName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalPayslipPublicationUpdateWithoutPayrollPeriodInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapshotJson?: JsonNullValueInput | InputJsonValue
+    documentHashSha256?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signatureConformity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    employeeObservation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureVerificationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    signerIp?: NullableStringFieldUpdateOperationsInput | string | null
+    signerUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    paySlip?: PaySlipUpdateOneRequiredWithoutPortalPublicationNestedInput
+    employee?: EmployeeUpdateOneRequiredWithoutPortalPayslipPublicationsNestedInput
+  }
+
+  export type PortalPayslipPublicationUncheckedUpdateWithoutPayrollPeriodInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    paySlipId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapshotJson?: JsonNullValueInput | InputJsonValue
+    documentHashSha256?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signatureConformity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    employeeObservation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureVerificationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    signerIp?: NullableStringFieldUpdateOperationsInput | string | null
+    signerUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalPayslipPublicationUncheckedUpdateManyWithoutPayrollPeriodInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    paySlipId?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    snapshotJson?: JsonNullValueInput | InputJsonValue
+    documentHashSha256?: StringFieldUpdateOperationsInput | string
+    publishedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    publishedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    firstViewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    signatureConformity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    employeeObservation?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureVerificationMethod?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    signerIp?: NullableStringFieldUpdateOperationsInput | string | null
+    signerUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PaySlipItemCreateManyPaySlipInput = {
@@ -100798,6 +117833,178 @@ export namespace Prisma {
   export type SanctionIncidentLinkUncheckedUpdateManyWithoutSanctionInput = {
     id?: StringFieldUpdateOperationsInput | string
     incidentId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalNotificationRecipientCreateManyNotificationInput = {
+    id?: string
+    employeeId: string
+    deliveredAt?: Date | string
+    readAt?: Date | string | null
+    acknowledgedAt?: Date | string | null
+    ackIp?: string | null
+    ackUserAgent?: string | null
+  }
+
+  export type PortalNotificationMediaCreateManyNotificationInput = {
+    id?: string
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    createdByUserId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PortalNotificationRecipientUpdateWithoutNotificationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackIp?: NullableStringFieldUpdateOperationsInput | string | null
+    ackUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    employee?: EmployeeUpdateOneRequiredWithoutPortalNotificationRecipientsNestedInput
+  }
+
+  export type PortalNotificationRecipientUncheckedUpdateWithoutNotificationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackIp?: NullableStringFieldUpdateOperationsInput | string | null
+    ackUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PortalNotificationRecipientUncheckedUpdateManyWithoutNotificationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    deliveredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    acknowledgedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    ackIp?: NullableStringFieldUpdateOperationsInput | string | null
+    ackUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PortalNotificationMediaUpdateWithoutNotificationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalNotificationMediaUncheckedUpdateWithoutNotificationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalNotificationMediaUncheckedUpdateManyWithoutNotificationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalDocumentFileCreateManySubmissionInput = {
+    id?: string
+    originalFileName: string
+    storedPath: string
+    mimeType: string
+    sizeBytes: number
+    fileHashSha256: string
+    uploadedAt?: Date | string
+  }
+
+  export type PortalDocumentEventCreateManySubmissionInput = {
+    id?: string
+    eventType: string
+    fromStatus?: string | null
+    toStatus?: string | null
+    actorType: string
+    actorId?: string | null
+    actorName?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PortalDocumentFileUpdateWithoutSubmissionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalDocumentFileUncheckedUpdateWithoutSubmissionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalDocumentFileUncheckedUpdateManyWithoutSubmissionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    originalFileName?: StringFieldUpdateOperationsInput | string
+    storedPath?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    sizeBytes?: IntFieldUpdateOperationsInput | number
+    fileHashSha256?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalDocumentEventUpdateWithoutSubmissionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalDocumentEventUncheckedUpdateWithoutSubmissionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PortalDocumentEventUncheckedUpdateManyWithoutSubmissionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventType?: StringFieldUpdateOperationsInput | string
+    fromStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    toStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    actorType?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

@@ -18,3 +18,7 @@ node_modules
 *.node
 scratch/
 
+# Almacenamiento seguro de adjuntos del Portal del Personal (fuera de public/)
+storage/
+
+

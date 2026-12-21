@@ -12,6 +12,9 @@ import embargoRoutes from '../modules/embargoes/embargo.routes.js';
 import incomeTaxRoutes from '../modules/income-tax/incomeTax.routes.js';
 import reportsRoutes from '../modules/reports/reports.routes.js';
 import disciplinaryRoutes from '../modules/disciplinary/disciplinary.routes.js';
+import portalAuthRoutes from '../modules/portal/portalAuth.routes.js';
+import portalMeRoutes from '../modules/portal/portalMe.routes.js';
+import portalAdminRoutes from '../modules/portal/portalAdmin.routes.js';
 
 const router = Router();
 
@@ -36,6 +39,9 @@ router.use('/embargoes', embargoRoutes);
 router.use('/income-tax', incomeTaxRoutes);
 router.use('/reports', reportsRoutes);
 router.use('/disciplinary', disciplinaryRoutes);
+router.use('/portal-admin', portalAdminRoutes);
+router.use('/portal/auth', portalAuthRoutes);
+router.use('/portal/me', portalMeRoutes);
 router.use('/', organizationRoutes);
 router.use('/', affiliationRoutes);
 router.use('/', kinshipRoutes);

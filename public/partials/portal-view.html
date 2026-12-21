@@ -1,0 +1,699 @@
+          <!-- VISTA: MÓDULO PORTAL DEL PERSONAL (COPPER SLATE / TERRACOTA EJECUTIVA) -->
+          <div id="view-portal" class="app-view d-none" data-ui-module="portal">
+            <div class="port-executive-header">
+              <div class="port-header-top-row">
+                <div class="port-header-title-wrap">
+                  <div class="port-header-icon-box">
+                    <i class="ti ti-device-mobile-message"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                      <span class="port-header-badge">
+                        <i class="ti ti-signature"></i> Autogestión del Colaborador
+                      </span>
+                      <a href="/portal.html" target="_blank" rel="noopener noreferrer" class="port-ext-link-pill"
+                        id="portal-header-open-link"
+                        title="Abrir la vista del colaborador en una nueva pestaña">
+                        <i class="ti ti-external-link"></i> Abrir Portal Empleado
+                      </a>
+                    </div>
+                    <h2 class="port-header-title">Portal del Personal</h2>
+                    <div class="port-header-subtitle">
+                      Recibos digitales y firma electrónica (Res. 346/2019), notificaciones internas y documentación fehaciente
+                    </div>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="port-tenant-pill" title="Datos aislados por empresa cliente">
+                    <span class="port-pulse-dot"></span>
+                    <span class="text-truncate" style="max-width: 280px;">Empresa Activa: <strong id="portal-header-company-name">Cargando...</strong></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row gx-3 gy-0 module-layout-row">
+              <!-- BARRA LATERAL IZQUIERDA (7 SECCIONES) -->
+              <div class="col-lg-3 col-md-4 sidebar-col-container">
+                <div class="port-sidebar-card mb-3">
+                  <div class="port-sidebar-header">
+                    <i class="ti ti-layout-sidebar" style="font-size: 16px; color: #9a3412;"></i>
+                    <span class="port-sidebar-header-title">Administración Portal</span>
+                  </div>
+                  <div class="port-nav-group" id="portal-sidebar-nav" role="tablist">
+                    <a href="#pane-portal-dashboard" class="port-nav-link active" id="side-portal-dashboard"
+                      data-bs-toggle="tab" data-bs-target="#pane-portal-dashboard" role="tab" aria-selected="true">
+                      <div class="port-nav-icon"><i class="ti ti-chart-bar"></i></div>
+                      <div class="port-nav-text-col">
+                        <span class="port-nav-text">Resumen</span>
+                        <span class="port-nav-subtext">KPIs y actividad reciente</span>
+                      </div>
+                    </a>
+
+                    <a href="#pane-portal-accounts" class="port-nav-link" id="side-portal-accounts"
+                      data-bs-toggle="tab" data-bs-target="#pane-portal-accounts" role="tab" aria-selected="false">
+                      <div class="port-nav-icon"><i class="ti ti-user-check"></i></div>
+                      <div class="port-nav-text-col">
+                        <span class="port-nav-text">Cuentas y Onboarding</span>
+                        <span class="port-nav-subtext">Invitaciones y accesos</span>
+                      </div>
+                      <span class="port-nav-badge ms-auto" id="portal-badge-pending-accounts">0</span>
+                    </a>
+
+                    <a href="#pane-portal-payslips" class="port-nav-link" id="side-portal-payslips"
+                      data-bs-toggle="tab" data-bs-target="#pane-portal-payslips" role="tab" aria-selected="false">
+                      <div class="port-nav-icon"><i class="ti ti-file-certificate"></i></div>
+                      <div class="port-nav-text-col">
+                        <span class="port-nav-text">Recibos y Firmas</span>
+                        <span class="port-nav-subtext">Publicación y trazabilidad</span>
+                      </div>
+                      <span class="port-nav-badge ms-auto" id="portal-badge-unsigned-slips">0</span>
+                    </a>
+
+                    <a href="#pane-portal-notifications" class="port-nav-link" id="side-portal-notifications"
+                      data-bs-toggle="tab" data-bs-target="#pane-portal-notifications" role="tab" aria-selected="false">
+                      <div class="port-nav-icon"><i class="ti ti-bell-ringing"></i></div>
+                      <div class="port-nav-text-col">
+                        <span class="port-nav-text">Notificaciones</span>
+                        <span class="port-nav-subtext">Avisos y acuses de lectura</span>
+                      </div>
+                    </a>
+
+                    <a href="#pane-portal-documents" class="port-nav-link" id="side-portal-documents"
+                      data-bs-toggle="tab" data-bs-target="#pane-portal-documents" role="tab" aria-selected="false">
+                      <div class="port-nav-icon"><i class="ti ti-inbox"></i></div>
+                      <div class="port-nav-text-col">
+                        <span class="port-nav-text">Documentación</span>
+                        <span class="port-nav-subtext">Bandeja fehaciente recibida</span>
+                      </div>
+                      <span class="port-nav-badge ms-auto" id="portal-badge-pending-docs">0</span>
+                    </a>
+
+                    <a href="#pane-portal-branding" class="port-nav-link" id="side-portal-branding"
+                      data-bs-toggle="tab" data-bs-target="#pane-portal-branding" role="tab" aria-selected="false">
+                      <div class="port-nav-icon"><i class="ti ti-palette"></i></div>
+                      <div class="port-nav-text-col">
+                        <span class="port-nav-text">Diseño y Marca</span>
+                        <span class="port-nav-subtext">Logo, colores y tipografía</span>
+                      </div>
+                    </a>
+
+                    <a href="#pane-portal-settings" class="port-nav-link" id="side-portal-settings"
+                      data-bs-toggle="tab" data-bs-target="#pane-portal-settings" role="tab" aria-selected="false">
+                      <div class="port-nav-icon"><i class="ti ti-settings"></i></div>
+                      <div class="port-nav-text-col">
+                        <span class="port-nav-text">Configuración</span>
+                        <span class="port-nav-subtext">Reglas, correo y logs</span>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CONTENIDO PRINCIPAL -->
+              <div class="col-lg-9 col-md-8 content-col-container">
+                <div class="tab-content" id="portal-tab-content">
+                  <!-- PANE 1: RESUMEN -->
+                  <div class="tab-pane fade show active" id="pane-portal-dashboard" role="tabpanel">
+                    <div class="row g-3 mb-3">
+                      <div class="col-sm-6 col-xl-3">
+                        <div class="port-kpi-card">
+                          <div class="port-kpi-label">Cuentas Activas</div>
+                          <div class="port-kpi-value" id="portal-kpi-active">0</div>
+                          <div class="small text-muted mt-1" id="portal-kpi-active-sub">de 0 colaboradores</div>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-xl-3">
+                        <div class="port-kpi-card is-warn">
+                          <div class="port-kpi-label">Invitaciones Pendientes</div>
+                          <div class="port-kpi-value" id="portal-kpi-pending-invites">0</div>
+                          <div class="small text-muted mt-1">Sin activar primer password</div>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-xl-3">
+                        <div class="port-kpi-card is-success">
+                          <div class="port-kpi-label">Tasa de Firma Recibos</div>
+                          <div class="port-kpi-value" id="portal-kpi-sign-rate">0%</div>
+                          <div class="small text-muted mt-1" id="portal-kpi-sign-sub">0 firmados / 0 publicados</div>
+                        </div>
+                      </div>
+                      <div class="col-sm-6 col-xl-3">
+                        <div class="port-kpi-card is-danger">
+                          <div class="port-kpi-label">Disconformidades / Docs</div>
+                          <div class="port-kpi-value" id="portal-kpi-attention">0 / 0</div>
+                          <div class="small text-muted mt-1">Observados / en bandeja</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row g-3">
+                      <div class="col-lg-6">
+                        <div class="port-section-card h-100">
+                          <div class="port-section-header">
+                            <h3 class="card-title mb-0 fs-4 fw-bold">Últimos Envíos Fehacientes</h3>
+                            <button type="button" class="btn ui-btn-toolbar btn-outline-secondary" id="btn-portal-goto-docs">
+                              Ver bandeja
+                            </button>
+                          </div>
+                          <div id="portal-dash-recent-docs" class="p-3">
+                            <div class="text-muted small">Cargando actividad...</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-6">
+                        <div class="port-section-card h-100">
+                          <div class="port-section-header">
+                            <h3 class="card-title mb-0 fs-4 fw-bold">Últimos Correos Emitidos</h3>
+                            <button type="button" class="btn ui-btn-toolbar btn-outline-secondary" id="btn-portal-goto-settings">
+                              Ver logs
+                            </button>
+                          </div>
+                          <div id="portal-dash-recent-emails" class="p-3">
+                            <div class="text-muted small">Cargando registros...</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PANE 2: CUENTAS Y ONBOARDING -->
+                  <div class="tab-pane fade" id="pane-portal-accounts" role="tabpanel">
+                    <div class="port-section-card">
+                      <div class="port-section-header">
+                        <div>
+                          <h3 class="card-title mb-0 fs-4 fw-bold">Cuentas y Onboarding de Colaboradores</h3>
+                          <div class="small text-muted">Enviá invitaciones de primer acceso, restablecimientos y controlá el estado del portal</div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                          <button type="button" class="btn ui-btn-primary" id="btn-portal-bulk-invite">
+                            <i class="ti ti-mail-forward me-1"></i> Invitar Pendientes
+                          </button>
+                        </div>
+                      </div>
+                      <div class="px-3 py-2 border-bottom bg-light d-flex flex-wrap align-items-center gap-2 port-filter-bar">
+                        <input type="text" class="form-control" style="max-width: 260px;" id="portal-acc-search"
+                          placeholder="Buscar por nombre, legajo, CUIL o email...">
+                        <select class="form-select" style="max-width: 200px;" id="portal-acc-filter-status">
+                          <option value="">Todos los estados</option>
+                          <option value="NOT_INVITED">Sin invitar</option>
+                          <option value="PENDING_INVITE">Invitación pendiente</option>
+                          <option value="ACTIVE">Activa</option>
+                          <option value="SUSPENDED">Suspendida</option>
+                          <option value="REVOKED">Revocada</option>
+                        </select>
+                        <button type="button" class="btn ui-btn-toolbar btn-outline-secondary ms-auto" id="btn-portal-acc-refresh" title="Actualizar">
+                          <i class="ti ti-refresh"></i>
+                        </button>
+                      </div>
+                      <div class="card-body p-0">
+                        <div class="table-responsive port-table-wrap">
+                          <table class="table table-hover table-vcenter mb-0">
+                            <thead>
+                              <tr>
+                                <th>Leg.</th>
+                                <th>Colaborador</th>
+                                <th>Correo</th>
+                                <th>Sector</th>
+                                <th>Estado Portal</th>
+                                <th class="text-end">Acciones</th>
+                              </tr>
+                            </thead>
+                            <tbody id="portal-accounts-tbody">
+                              <tr><td colspan="6" class="text-center text-muted py-4">Cargando cuentas...</td></tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                      <div class="p-2 px-3 border-top d-flex align-items-center justify-content-between small text-muted port-pagination-footer" id="portal-accounts-pagination"></div>
+                    </div>
+                  </div>
+
+                  <!-- PANE 3: RECIBOS Y FIRMAS -->
+                  <div class="tab-pane fade" id="pane-portal-payslips" role="tabpanel">
+                    <div class="port-section-card">
+                      <div class="port-section-header">
+                        <div>
+                          <h3 class="card-title mb-0 fs-4 fw-bold">Recibos Publicados y Firmas Electrónicas</h3>
+                          <div class="small text-muted">Publicá liquidaciones cerradas y monitoreá conformidad / disconformidad (Res. 346/2019)</div>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                          <button type="button" class="btn ui-btn-outline" id="btn-portal-remind-unsigned">
+                            <i class="ti ti-bell me-1"></i> Recordar Pendientes
+                          </button>
+                          <button type="button" class="btn ui-btn-primary" id="btn-portal-open-publish">
+                            <i class="ti ti-upload me-1"></i> Publicar Liquidación
+                          </button>
+                        </div>
+                      </div>
+                      <div class="px-3 py-2 border-bottom bg-light d-flex flex-wrap align-items-center gap-2 port-filter-bar">
+                        <div style="min-width: 240px; max-width: 320px;">
+                          <select class="form-select" id="portal-slips-filter-period">
+                            <option value="">Todas las liquidaciones</option>
+                          </select>
+                        </div>
+                        <select class="form-select" style="max-width: 200px;" id="portal-slips-filter-status">
+                          <option value="">Todos los estados</option>
+                          <option value="PUBLISHED">Sin ver</option>
+                          <option value="VIEWED">Visto sin firmar</option>
+                          <option value="SIGNED_CONFORM">Firmado Conforme</option>
+                          <option value="SIGNED_DISCONFORM">Disconformidad</option>
+                        </select>
+                        <input type="text" class="form-control" style="max-width: 220px;" id="portal-slips-search"
+                          placeholder="Buscar colaborador...">
+                      </div>
+                      <div class="card-body p-0">
+                        <div class="table-responsive port-table-wrap">
+                          <table class="table table-hover table-vcenter mb-0">
+                            <thead>
+                              <tr>
+                                <th>Leg.</th>
+                                <th>Colaborador</th>
+                                <th>Período</th>
+                                <th class="text-end">Neto</th>
+                                <th>Estado Firma</th>
+                                <th class="text-end">Acciones</th>
+                              </tr>
+                            </thead>
+                            <tbody id="portal-payslips-tbody">
+                              <tr><td colspan="6" class="text-center text-muted py-4">Seleccioná o publicá una liquidación cerrada.</td></tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                      <div class="p-2 px-3 border-top d-flex align-items-center justify-content-between small text-muted port-pagination-footer" id="portal-payslips-pagination"></div>
+                    </div>
+                  </div>
+
+                  <!-- PANE 4: NOTIFICACIONES -->
+                  <div class="tab-pane fade" id="pane-portal-notifications" role="tabpanel">
+                    <div class="port-legal-callout mb-3">
+                      <i class="ti ti-scale me-1"></i>
+                      <strong>Alcance legal:</strong> Las notificaciones del Portal acreditan lectura electrónica para comunicaciones internas y avisos SiRADIG. <strong>No sustituyen telegrama colacionado ni carta documento</strong> para despidos, renuncias (Art. 240 LCT) ni sanciones disciplinarias impugnables (Art. 67 LCT).
+                    </div>
+                    <div class="port-section-card">
+                      <div class="port-section-header">
+                        <div>
+                          <h3 class="card-title mb-0 fs-4 fw-bold">Notificaciones Generales e Individuales</h3>
+                          <div class="small text-muted">Distribuí comunicados segmentados con seguimiento de lectura y acuse</div>
+                        </div>
+                        <button type="button" class="btn ui-btn-primary" id="btn-portal-new-notification">
+                          <i class="ti ti-plus me-1"></i> Nueva Notificación
+                        </button>
+                      </div>
+                      <div class="card-body p-0">
+                        <div class="table-responsive port-table-wrap">
+                          <table class="table table-hover table-vcenter mb-0">
+                            <thead>
+                              <tr>
+                                <th>Título</th>
+                                <th>Categoría</th>
+                                <th>Alcance</th>
+                                <th>Lecturas / Acuses</th>
+                                <th>Fecha</th>
+                                <th class="text-end">Acciones</th>
+                              </tr>
+                            </thead>
+                            <tbody id="portal-notifications-tbody">
+                              <tr><td colspan="6" class="text-center text-muted py-4">Cargando notificaciones...</td></tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                      <div class="p-2 px-3 border-top d-flex align-items-center justify-content-between small text-muted port-pagination-footer" id="portal-notifications-pagination"></div>
+                    </div>
+                  </div>
+
+                  <!-- PANE 5: DOCUMENTACIÓN FEHACIENTE -->
+                  <div class="tab-pane fade" id="pane-portal-documents" role="tabpanel">
+                    <div class="port-legal-callout mb-3">
+                      <i class="ti ti-shield-lock me-1"></i>
+                      <strong>Confidencialidad (Ley 25.326):</strong> Los certificados médicos (Art. 209/210 LCT) son datos sensibles de salud. Los archivos se resguardan fuera del servidor público con verificación de integridad SHA-256.
+                    </div>
+                    <div class="port-section-card">
+                      <div class="port-section-header">
+                        <div>
+                          <h3 class="card-title mb-0 fs-4 fw-bold">Bandeja de Documentación Fehaciente</h3>
+                          <div class="small text-muted">Revisá, aprobá u observá los certificados y constancias enviadas por el personal</div>
+                        </div>
+                        <button type="button" class="btn ui-btn-toolbar btn-outline-secondary" id="btn-portal-docs-refresh" title="Actualizar">
+                          <i class="ti ti-refresh"></i>
+                        </button>
+                      </div>
+                      <div class="px-3 py-2 border-bottom bg-light d-flex flex-wrap align-items-center gap-2 port-filter-bar">
+                        <input type="text" class="form-control" style="max-width: 240px;" id="portal-docs-search"
+                          placeholder="Buscar código DOC-..., título o nombre...">
+                        <select class="form-select" style="max-width: 190px;" id="portal-docs-filter-status">
+                          <option value="">Todos los estados</option>
+                          <option value="SUBMITTED">Recibido</option>
+                          <option value="IN_REVIEW">En revisión</option>
+                          <option value="APPROVED">Aprobado</option>
+                          <option value="OBSERVED">Observado</option>
+                          <option value="REJECTED">Rechazado</option>
+                        </select>
+                        <select class="form-select" style="max-width: 210px;" id="portal-docs-filter-type">
+                          <option value="">Todos los tipos</option>
+                          <option value="MEDICAL_CERTIFICATE">Certificado Médico</option>
+                          <option value="FAMILY_CERTIFICATE">Carga de Familia</option>
+                          <option value="ADDRESS_PROOF">Domicilio</option>
+                          <option value="BANK_CBU">CBU Bancario</option>
+                          <option value="SIRADIG_SUPPORT">Respaldo SiRADIG</option>
+                          <option value="UNION_AFFILIATION">Afiliación Sindical</option>
+                          <option value="OTHER">Otros</option>
+                        </select>
+                      </div>
+                      <div class="card-body p-0">
+                        <div class="table-responsive port-table-wrap">
+                          <table class="table table-hover table-vcenter mb-0">
+                            <thead>
+                              <tr>
+                                <th>Código</th>
+                                <th>Colaborador</th>
+                                <th>Tipo / Asunto</th>
+                                <th>Estado</th>
+                                <th>Recibido</th>
+                                <th class="text-end">Acciones</th>
+                              </tr>
+                            </thead>
+                            <tbody id="portal-documents-tbody">
+                              <tr><td colspan="6" class="text-center text-muted py-4">Cargando envíos...</td></tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                      <div class="p-2 px-3 border-top d-flex align-items-center justify-content-between small text-muted port-pagination-footer" id="portal-documents-pagination"></div>
+                    </div>
+                  </div>
+
+                  <!-- PANE 6: DISEÑO Y MARCA DEL PORTAL DEL EMPLEADO -->
+                  <div class="tab-pane fade" id="pane-portal-branding" role="tabpanel">
+                    <div class="alert alert-info d-none mb-2 py-2 px-3 flex-shrink-0" id="portal-brand-readonly-alert" role="alert">
+                      <i class="ti ti-lock me-1"></i> Solo un usuario con perfil <strong>Administrador</strong> o <strong>Propietario</strong> puede modificar el diseño y la marca del Portal del Empleado.
+                    </div>
+                    <div class="port-brand-grid">
+                      <!-- Card izquierda: Controles de marca -->
+                      <div class="port-section-card">
+                        <div class="port-section-header py-2 px-3">
+                          <div class="min-w-0">
+                            <h3 class="card-title mb-0 fs-4 fw-bold">Personalización de Marca</h3>
+                            <div class="small text-muted text-truncate">Logo, colores, tipografía y portada del Portal del Empleado</div>
+                          </div>
+                        </div>
+                        <form id="form-portal-branding" class="port-brand-form">
+                          <div class="port-brand-form-body">
+                            <!-- Presets de 1 clic -->
+                            <div class="mb-2">
+                              <div class="form-label fw-semibold mb-1">Paletas predefinidas</div>
+                              <div class="port-brand-presets" id="portal-brand-presets">
+                                <button type="button" class="port-brand-preset-btn" data-preset="copper_slate">
+                                  <span class="port-brand-swatch" style="background: linear-gradient(135deg, #2c1508 50%, #b45309 50%);"></span>
+                                  <span>Copper Slate</span>
+                                </button>
+                                <button type="button" class="port-brand-preset-btn" data-preset="corporate_blue">
+                                  <span class="port-brand-swatch" style="background: linear-gradient(135deg, #0f172a 50%, #1d4ed8 50%);"></span>
+                                  <span>Azul Corporativo</span>
+                                </button>
+                                <button type="button" class="port-brand-preset-btn" data-preset="emerald_health">
+                                  <span class="port-brand-swatch" style="background: linear-gradient(135deg, #064e3b 50%, #047857 50%);"></span>
+                                  <span>Esmeralda Salud</span>
+                                </button>
+                                <button type="button" class="port-brand-preset-btn" data-preset="slate_noir">
+                                  <span class="port-brand-swatch" style="background: linear-gradient(135deg, #0f172a 50%, #334155 50%);"></span>
+                                  <span>Pizarra Nocturna</span>
+                                </button>
+                                <button type="button" class="port-brand-preset-btn" data-preset="burgundy_classic">
+                                  <span class="port-brand-swatch" style="background: linear-gradient(135deg, #4c0519 50%, #9f1239 50%);"></span>
+                                  <span>Borgoña Clásico</span>
+                                </button>
+                              </div>
+                            </div>
+
+                            <!-- Logo de la empresa -->
+                            <div class="mb-2 p-2 px-3 rounded border bg-light">
+                              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                                <label class="form-label fw-semibold mb-0" for="portal-brand-logo-input">Logo de la empresa</label>
+                                <span class="small text-muted">PNG, JPG o WebP &bull; Máx. 2 MB (sin SVG)</span>
+                              </div>
+                              <div class="d-flex align-items-center gap-2">
+                                <div class="port-brand-logo-box" id="portal-brand-logo-preview-box">
+                                  <img id="portal-brand-logo-img" class="d-none" alt="Logo institucional">
+                                  <span id="portal-brand-logo-empty" class="small text-muted text-center lh-sm">Sin logo</span>
+                                </div>
+                                <div class="flex-grow-1 min-w-0">
+                                  <input type="file" class="form-control form-control-sm mb-1" id="portal-brand-logo-input" accept=".png,.jpg,.jpeg,.webp">
+                                  <div class="d-flex flex-wrap align-items-center gap-2">
+                                    <button type="button" class="btn ui-btn-toolbar btn-outline-danger d-none" id="btn-portal-brand-logo-delete">
+                                      <i class="ti ti-trash me-1"></i> Quitar logo
+                                    </button>
+                                    <div class="form-check form-switch mb-0">
+                                      <input class="form-check-input" type="checkbox" id="portal-brand-show-name" checked>
+                                      <label class="form-check-label small" for="portal-brand-show-name">Mostrar razón social junto al logo</label>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- Colores y contraste WCAG -->
+                            <div class="port-brand-cols-3 mb-2">
+                              <div class="min-w-0">
+                                <label class="form-label fw-semibold mb-1" for="portal-brand-primary">Color principal</label>
+                                <div class="port-color-control">
+                                  <input type="color" class="form-control form-control-color port-color-picker" id="portal-brand-primary-picker" value="#b45309" title="Elegir color principal">
+                                  <input type="text" class="form-control form-control-sm font-monospace port-color-hex" id="portal-brand-primary" value="#b45309" maxlength="7" pattern="^#[0-9a-fA-F]{6}$" required>
+                                </div>
+                                <div class="mt-1 port-wcag-wrap" id="portal-brand-wcag-primary"></div>
+                              </div>
+                              <div class="min-w-0">
+                                <label class="form-label fw-semibold mb-1" for="portal-brand-header-bg">Color encabezado</label>
+                                <div class="port-color-control">
+                                  <input type="color" class="form-control form-control-color port-color-picker" id="portal-brand-header-bg-picker" value="#2c1508" title="Elegir color de encabezado">
+                                  <input type="text" class="form-control form-control-sm font-monospace port-color-hex" id="portal-brand-header-bg" value="#2c1508" maxlength="7" pattern="^#[0-9a-fA-F]{6}$" required>
+                                </div>
+                                <div class="mt-1 port-wcag-wrap" id="portal-brand-wcag-header"></div>
+                              </div>
+                              <div class="min-w-0">
+                                <label class="form-label fw-semibold mb-1" for="portal-brand-surface">Fondo general</label>
+                                <div class="port-color-control">
+                                  <input type="color" class="form-control form-control-color port-color-picker" id="portal-brand-surface-picker" value="#f8fafc" title="Elegir color de fondo">
+                                  <input type="text" class="form-control form-control-sm font-monospace port-color-hex" id="portal-brand-surface" value="#f8fafc" maxlength="7" pattern="^#[0-9a-fA-F]{6}$" required>
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- Estilo de encabezado, tipografía y bordes -->
+                            <div class="port-brand-cols-3 mb-2">
+                              <div class="min-w-0">
+                                <label class="form-label fw-semibold mb-1" for="portal-brand-header-style">Encabezado</label>
+                                <select class="form-select form-select-sm" id="portal-brand-header-style">
+                                  <option value="gradient">Degradado</option>
+                                  <option value="solid">Sólido</option>
+                                </select>
+                              </div>
+                              <div class="min-w-0">
+                                <label class="form-label fw-semibold mb-1" for="portal-brand-font">Tipografía</label>
+                                <select class="form-select form-select-sm" id="portal-brand-font">
+                                  <option value="modern_jakarta">Plus Jakarta + Inter</option>
+                                  <option value="geometric_dm">DM Sans + Inter</option>
+                                  <option value="classic_serif">Merriweather + Inter</option>
+                                  <option value="system_native">Sistema nativo</option>
+                                </select>
+                              </div>
+                              <div class="min-w-0">
+                                <label class="form-label fw-semibold mb-1" for="portal-brand-radius">Bordes</label>
+                                <select class="form-select form-select-sm" id="portal-brand-radius">
+                                  <option value="sm">Rectos (4px)</option>
+                                  <option value="md" selected>Estándar (8px)</option>
+                                  <option value="lg">Suaves (12px)</option>
+                                </select>
+                              </div>
+                            </div>
+
+                            <!-- Título y subtítulo -->
+                            <div class="port-brand-cols-2 mb-2">
+                              <div class="min-w-0">
+                                <label class="form-label fw-semibold mb-1" for="portal-brand-title">Título del Portal</label>
+                                <input type="text" class="form-control form-control-sm" id="portal-brand-title" maxlength="60" required value="Portal del Personal">
+                              </div>
+                              <div class="min-w-0">
+                                <label class="form-label fw-semibold mb-1" for="portal-brand-subtitle">Subtítulo (login)</label>
+                                <input type="text" class="form-control form-control-sm" id="portal-brand-subtitle" maxlength="120" value="Autogestión de recibos, notificaciones y documentación">
+                              </div>
+                            </div>
+
+                            <!-- Enlace directo con marca -->
+                            <div class="p-2 px-3 rounded border bg-light d-flex align-items-center justify-content-between gap-2 overflow-hidden">
+                              <div class="flex-grow-1 min-w-0" style="overflow: hidden;">
+                                <div class="small fw-semibold">Enlace personalizado con marca</div>
+                                <div class="small text-muted font-monospace text-truncate" id="portal-brand-share-url">/portal.html</div>
+                              </div>
+                              <button type="button" class="btn ui-btn-toolbar btn-outline-secondary flex-shrink-0" id="btn-portal-brand-copy-url">
+                                <i class="ti ti-copy me-1"></i> Copiar
+                              </button>
+                            </div>
+                          </div>
+
+                          <div class="port-brand-form-footer">
+                            <button type="button" class="btn ui-btn-outline" id="btn-portal-brand-reset">
+                              <i class="ti ti-restore me-1"></i> Restablecer
+                            </button>
+                            <button type="submit" class="btn ui-btn-primary" id="btn-portal-save-branding">
+                              <i class="ti ti-device-floppy me-1"></i> Guardar Diseño
+                            </button>
+                          </div>
+                        </form>
+                      </div>
+
+                      <!-- Card derecha: Vista previa en vivo -->
+                      <div class="port-section-card">
+                        <div class="port-section-header py-2 px-3">
+                          <h3 class="card-title mb-0 fs-4 fw-bold">Vista Previa en Vivo</h3>
+                          <div class="btn-group flex-shrink-0" role="group" aria-label="Tamaño vista previa de marca">
+                            <button type="button" class="btn ui-btn-toolbar btn-outline-secondary active" id="btn-portal-brand-prev-desktop">
+                              <i class="ti ti-device-desktop me-1"></i> Escritorio
+                            </button>
+                            <button type="button" class="btn ui-btn-toolbar btn-outline-secondary" id="btn-portal-brand-prev-mobile">
+                              <i class="ti ti-device-mobile me-1"></i> Móvil
+                            </button>
+                          </div>
+                        </div>
+                        <div class="port-brand-preview-body">
+                          <div class="port-brand-preview-frame" id="portal-brand-preview-frame">
+                            <div class="port-brand-prev-header" id="portal-brand-prev-header">
+                              <div class="d-flex align-items-center gap-2 min-w-0">
+                                <div class="port-brand-prev-mark" id="portal-brand-prev-monogram">PS</div>
+                                <img id="portal-brand-prev-logo" class="port-brand-prev-logo d-none" alt="Vista previa del logo">
+                                <div class="min-w-0">
+                                  <div class="fw-bold text-truncate" id="portal-brand-prev-title">Portal del Personal</div>
+                                  <div class="small text-truncate" id="portal-brand-prev-company">Empresa Demo S.A.</div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="port-brand-prev-body" id="portal-brand-prev-body">
+                              <div class="port-brand-prev-tabs mb-3" id="portal-brand-prev-tabs">
+                                <span class="port-brand-prev-tab active" id="portal-brand-prev-tab-active">Recibos</span>
+                                <span class="port-brand-prev-tab">Avisos</span>
+                                <span class="port-brand-prev-tab">Docs</span>
+                                <span class="port-brand-prev-tab">Perfil</span>
+                              </div>
+                              <div class="port-brand-prev-card" id="portal-brand-prev-card">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                  <div class="fw-bold small">12/2026 Mensual</div>
+                                  <span class="badge bg-info-lt text-info">Pendiente</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-baseline border-top border-bottom py-2 mb-2">
+                                  <span class="small text-muted">Neto a cobrar</span>
+                                  <span class="fw-bold font-monospace">$ 921.500,00</span>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2">
+                                  <span class="port-brand-prev-btn-primary" id="portal-brand-prev-cta">Firmar en Conformidad</span>
+                                  <span class="btn btn-sm btn-outline-warning" style="pointer-events: none;">Disconformidad</span>
+                                </div>
+                              </div>
+                              <div class="small text-muted mt-2" id="portal-brand-prev-subtitle-note"></div>
+                            </div>
+                          </div>
+                          <div class="small text-muted mt-2">
+                            <i class="ti ti-shield-check me-1"></i> Los colores de advertencia legal y del botón <strong>Disconformidad</strong> se mantienen protegidos para asegurar legibilidad y cumplimiento normativo (Arts. 12 y 145 LCT).
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PANE 7: CONFIGURACIÓN Y CORREO -->
+                  <div class="tab-pane fade" id="pane-portal-settings" role="tabpanel">
+                    <div class="row g-3">
+                      <div class="col-lg-7">
+                        <div class="port-section-card">
+                          <div class="port-section-header">
+                            <h3 class="card-title mb-0 fs-4 fw-bold">Parámetros del Portal de la Empresa</h3>
+                          </div>
+                          <form id="form-portal-config" class="p-3">
+                            <div class="form-check form-switch mb-3">
+                              <input class="form-check-input" type="checkbox" id="portal-cfg-auto-invite">
+                              <label class="form-check-label fw-semibold" for="portal-cfg-auto-invite">
+                                Invitar automáticamente al dar de alta un empleado con email en Personal
+                              </label>
+                            </div>
+                            <div class="form-check form-switch mb-3">
+                              <input class="form-check-input" type="checkbox" id="portal-cfg-auto-publish">
+                              <label class="form-check-label fw-semibold" for="portal-cfg-auto-publish">
+                                Publicar recibos automáticamente al cerrar una liquidación
+                              </label>
+                            </div>
+                            <div class="row g-3 mb-3">
+                              <div class="col-sm-6">
+                                <label class="form-label fw-semibold" for="portal-cfg-post-term-days">Días de acceso post-egreso (solo lectura)</label>
+                                <input type="number" class="form-control" id="portal-cfg-post-term-days" min="0" max="3650" value="90">
+                              </div>
+                              <div class="col-sm-6">
+                                <label class="form-label fw-semibold" for="portal-cfg-reply-to">Email de respuesta (Reply-To)</label>
+                                <input type="email" class="form-control" id="portal-cfg-reply-to" placeholder="rrhh@empresa.com">
+                              </div>
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label fw-semibold" for="portal-cfg-welcome-note">Mensaje de bienvenida personalizado</label>
+                              <textarea class="form-control" id="portal-cfg-welcome-note" rows="2" placeholder="Opcional: se incluirá en el correo de onboarding..."></textarea>
+                            </div>
+                            <div class="mb-3">
+                              <label class="form-label fw-semibold" for="portal-cfg-legal-notice">Leyenda legal en recibos digitales y portal</label>
+                              <textarea class="form-control" id="portal-cfg-legal-notice" rows="3"></textarea>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                              <button type="submit" class="btn ui-btn-primary" id="btn-portal-save-config">
+                                <i class="ti ti-device-floppy me-1"></i> Guardar Configuración
+                              </button>
+                            </div>
+                          </form>
+                        </div>
+                      </div>
+                      <div class="col-lg-5">
+                        <div class="port-section-card mb-3">
+                          <div class="port-section-header">
+                            <h3 class="card-title mb-0 fs-4 fw-bold">Probar Envío SMTP</h3>
+                          </div>
+                          <form id="form-portal-test-email" class="p-3">
+                            <label class="form-label fw-semibold" for="portal-test-email-to">Correo destinatario de prueba</label>
+                            <div class="input-group">
+                              <input type="email" class="form-control" id="portal-test-email-to" placeholder="tu@correo.com" required>
+                              <button type="submit" class="btn ui-btn-outline" id="btn-portal-test-email">Enviar prueba</button>
+                            </div>
+                            <div class="small text-muted mt-2">
+                              Si SMTP aún no está configurado en el servidor, en desarrollo se registrará como <strong>DEV_LOGGED</strong>.
+                            </div>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="port-section-card mt-3">
+                      <div class="port-section-header">
+                        <h3 class="card-title mb-0 fs-4 fw-bold">Registro de Correos Emitidos</h3>
+                        <button type="button" class="btn ui-btn-toolbar btn-outline-secondary" id="btn-portal-logs-refresh" title="Actualizar">
+                          <i class="ti ti-refresh"></i>
+                        </button>
+                      </div>
+                      <div class="card-body p-0">
+                        <div class="table-responsive port-table-wrap" style="max-height: 300px;">
+                          <table class="table table-hover table-vcenter mb-0">
+                            <thead>
+                              <tr>
+                                <th>Fecha</th>
+                                <th>Destinatario</th>
+                                <th>Plantilla</th>
+                                <th>Estado</th>
+                                <th>Detalle</th>
+                              </tr>
+                            </thead>
+                            <tbody id="portal-email-logs-tbody">
+                              <tr><td colspan="5" class="text-center text-muted py-3">Sin correos registrados.</td></tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>

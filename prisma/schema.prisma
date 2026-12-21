@@ -253,3 +253,89 @@ model ArcaContractModality {
 
   @@map("arca_contract_modalities")
 }
+
+// =========================================================================
+// PORTAL DEL PERSONAL (Identidad aislada en MASTER para login O(1))
+// =========================================================================
+
+enum EmployeePortalStatus {
+  PENDING_INVITE
+  ACTIVE
+  SUSPENDED
+  REVOKED
+
+  @@map("employee_portal_status")
+}
+
+enum EmployeePortalTokenPurpose {
+  ONBOARDING
+  PASSWORD_RESET
+
+  @@map("employee_portal_token_purpose")
+}
+
+model EmployeePortalAccount {
+  id                         String               @id @default(uuid())
+  accountId                  String               @map("account_id")
+  companyId                  String               @map("company_id")
+  employeeId                 String               @map("employee_id")
+  cuil                       String               @db.VarChar(11) @map("cuil")
+  email                      String               @db.VarChar(191) @map("email")
+  passwordHash               String?              @map("password_hash")
+  status                     EmployeePortalStatus @default(PENDING_INVITE) @map("status")
+  postTerminationAccessUntil DateTime?            @map("post_termination_access_until")
+  failedLoginAttempts        Int                  @default(0) @map("failed_login_attempts")
+  lockedUntil                DateTime?            @map("locked_until")
+  invitedAt                  DateTime?            @map("invited_at")
+  activatedAt                DateTime?            @map("activated_at")
+  lastLoginAt                DateTime?            @map("last_login_at")
+  createdAt                  DateTime             @default(now()) @map("created_at")
+  updatedAt                  DateTime             @updatedAt @map("updated_at")
+
+  tokens        EmployeePortalToken[]
+  refreshTokens EmployeePortalRefreshToken[]
+
+  @@unique([companyId, employeeId], map: "uniq_portal_company_employee")
+  @@index([accountId, companyId], map: "idx_portal_account_company")
+  @@index([email], map: "idx_portal_email")
+  @@index([cuil], map: "idx_portal_cuil")
+  @@index([status], map: "idx_portal_status")
+  @@map("employee_portal_accounts")
+}
+
+model EmployeePortalToken {
+  id              String                     @id @default(uuid())
+  portalAccountId String                     @map("portal_account_id")
+  purpose         EmployeePortalTokenPurpose @map("purpose")
+  tokenHash       String                     @unique @db.VarChar(128) @map("token_hash")
+  expiresAt       DateTime                   @map("expires_at")
+  usedAt          DateTime?                  @map("used_at")
+  attempts        Int                        @default(0) @map("attempts")
+  createdByUserId String?                    @map("created_by_user_id")
+  ipAddress       String?                    @db.VarChar(64) @map("ip_address")
+  createdAt       DateTime                   @default(now()) @map("created_at")
+
+  portalAccount EmployeePortalAccount @relation(fields: [portalAccountId], references: [id], onDelete: Cascade)
+
+  @@index([portalAccountId, purpose], map: "idx_portal_tok_acc_purpose")
+  @@index([expiresAt], map: "idx_portal_tok_expires")
+  @@map("employee_portal_tokens")
+}
+
+model EmployeePortalRefreshToken {
+  id              String    @id @default(uuid())
+  portalAccountId String    @map("portal_account_id")
+  tokenHash       String    @unique @db.VarChar(128) @map("token_hash")
+  expiresAt       DateTime  @map("expires_at")
+  revokedAt       DateTime? @map("revoked_at")
+  userAgent       String?   @db.VarChar(500) @map("user_agent")
+  ipAddress       String?   @db.VarChar(64) @map("ip_address")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  portalAccount EmployeePortalAccount @relation(fields: [portalAccountId], references: [id], onDelete: Cascade)
+
+  @@index([portalAccountId, revokedAt], map: "idx_portal_rt_acc_revoked")
+  @@index([expiresAt], map: "idx_portal_rt_expires")
+  @@map("employee_portal_refresh_tokens")
+}
+

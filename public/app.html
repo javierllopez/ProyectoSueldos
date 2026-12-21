@@ -9,12 +9,14 @@
   <link rel="stylesheet" href="/vendor/tabler/css/tabler.min.css">
   <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css">
   <link rel="stylesheet" href="/vendor/tabler/libs/tom-select/dist/css/tom-select.bootstrap5.min.css">
+  <link rel="stylesheet" href="/vendor/quill/quill.snow.css">
   <link rel="stylesheet" href="/css/custom.css?v=custom-2.12">
   <link rel="stylesheet" href="/css/dashboard.css?v=dashboard-1.1">
   <link rel="stylesheet" href="/css/personnel.css?v=personnel-2.6">
   <link rel="stylesheet" href="/css/admin.css?v=admin-1.2">
   <link rel="stylesheet" href="/css/payroll.css?v=payroll-2.5">
-  <link rel="stylesheet" href="/css/buttons.css?v=buttons-1.0">
+  <link rel="stylesheet" href="/css/portal.css?v=portal-1.4">
+  <link rel="stylesheet" href="/css/buttons.css?v=buttons-1.1">
 </head>
 
 <body>
@@ -124,6 +126,12 @@
                 </a>
               </li>
               <li class="nav-item">
+                <a class="nav-link" href="#" data-view-target="portal" aria-label="Ir al Portal del Personal">
+                  <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-device-mobile-message"></i></span>
+                  <span class="nav-link-title">Portal</span>
+                </a>
+              </li>
+              <li class="nav-item">
                 <a class="nav-link" href="#" data-view-target="companies" aria-label="Ir a Empresas">
                   <span class="nav-link-icon d-md-none d-lg-inline-block"><i
                       class="ti ti-building-community"></i></span>
@@ -229,12 +237,13 @@
   <script src="/vendor/tabler/libs/tom-select/dist/js/tom-select.complete.min.js"></script>
   <script src="/vendor/tabler/libs/apexcharts/dist/apexcharts.min.js"></script>
   <script src="/vendor/xlsx/xlsx.full.min.js"></script>
+  <script src="/vendor/quill/quill.js"></script>
   <script>
     if (window.tabler) {
       window.bootstrap = window.tabler.bootstrap || window.tabler;
     }
   </script>
-  <script type="module" src="/js/app.js?v=app-6.11"></script>
+  <script type="module" src="/js/app.js?v=app-6.17"></script>
 </body>
 
 </html>

@@ -15,6 +15,10 @@ import {
   recordCareerEvent,
 } from './employeeCareerHistory.service.js';
 import { batchSyncEmployeeAffiliationConcepts } from '../../affiliations/affiliationConceptSync.service.js';
+import {
+  triggerOnboardingOnEmployeeHire,
+  syncPortalAccessOnEmployeeStatusChange,
+} from '../../portal/portalAuth.service.js';
 
 /**
  * Lista empleados de la base de datos de la empresa activa con filtros y paginación.
@@ -790,10 +794,27 @@ export async function createEmployee(tenantPrisma, employeeData, actor = null) {
 
   const hydrated = await hydrateEmployee(employee);
 
+  // Hook no bloqueante de onboarding automático al Portal del Personal
+  let portalInvite = null;
+  if (employeeData.sendPortalInvite !== false && hydrated.email && actor?.companyId && actor?.accountId) {
+    portalInvite = await triggerOnboardingOnEmployeeHire({
+      tenantPrisma,
+      company: {
+        id: actor.companyId,
+        accountId: actor.accountId,
+        name: actor.companyName || 'Tu Empresa',
+      },
+      employee: hydrated,
+      actorUserId: actor.userId || null,
+      req: actor.req || null,
+    });
+  }
+
   return {
     ...hydrated,
     weeklyWorkingHoursFormatted: decimalToHours(hydrated.weeklyWorkingHours),
     monthlyWorkingHoursFormatted: decimalToHours(hydrated.monthlyWorkingHours),
+    ...(portalInvite ? { portalInvite } : {}),
   };
 }
 
@@ -1171,6 +1192,15 @@ export async function updateEmployee(tenantPrisma, employeeId, data, actor = nul
   }
 
   const hydrated = await hydrateEmployee(employee);
+
+  if (data.status !== undefined && data.status !== current.status && actor?.companyId) {
+    await syncPortalAccessOnEmployeeStatusChange({
+      tenantPrisma,
+      companyId: actor.companyId,
+      employeeId: hydrated.id,
+      newStatus: hydrated.status,
+    });
+  }
 
   return {
     ...hydrated,

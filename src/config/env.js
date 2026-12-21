@@ -17,6 +17,21 @@ const envSchema = z.object({
   JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
   CORS_ORIGIN: z.string().default('*'),
   MANUAL_BASE_URL: z.string().trim().optional().default(''),
+  // Correo electrónico SMTP y Portal del Personal
+  SMTP_HOST: z.string().trim().optional().default(''),
+  SMTP_PORT: z.coerce.number().int().positive().default(587),
+  SMTP_SECURE: z
+    .preprocess((v) => v === true || v === 'true' || v === '1', z.boolean())
+    .default(false),
+  SMTP_USER: z.string().trim().optional().default(''),
+  SMTP_PASS: z.string().optional().default(''),
+  SMTP_FROM: z
+    .string()
+    .trim()
+    .optional()
+    .default('ProyectoSueldos <no-reply@proyectosueldos.local>'),
+  APP_PUBLIC_URL: z.string().trim().optional().default(''),
+  PORTAL_STORAGE_DIR: z.string().trim().optional().default('./storage/portal'),
 });
 
 const parsed = envSchema.safeParse(process.env);

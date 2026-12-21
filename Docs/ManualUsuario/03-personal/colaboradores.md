@@ -136,3 +136,7 @@ Permite asignar un concepto fijo desde la pestaña 6 del legajo:
 ### Ventana Resumen de Importación {#modal-import-employees-summary}
 
 Al finalizar la importación, se abre esta ventana detallando filas creadas, actualizadas y rechazadas, cerrándose con ![Botón Aceptar](/img/buttons/pers-accept-summary.png) **Aceptar**.
+
+## Invitación Automática al Portal del Personal
+
+Al registrar un nuevo colaborador con correo electrónico en la pestaña **Contacto y Domicilio**, la opción **Enviar invitación al Portal del Personal al guardar** aparece marcada por defecto. Si la empresa mantiene activa la invitación automática en [Configuración del Portal](/09-portal-empleados/configuracion-y-correo), el sistema remite un correo de bienvenida con instrucciones y enlace seguro para crear la primera contraseña sin bloquear el alta en caso de contingencia SMTP.

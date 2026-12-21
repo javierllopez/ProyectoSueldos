@@ -4,6 +4,8 @@ import { validateLsd, validateMonthlyLsd } from './noveltiesAndLsd.service.js';
 import { resolveSettlementTypeLookupCode } from './conceptsAndRules.service.js';
 import { getVarianceAuditSummary } from './payrollVarianceAudit.service.js';
 import { normalizeUtcNoonDate } from '../../../utils/dateFormat.js';
+import { ensureTenantPortalSchema } from '../../../services/provisioner/portal.ensurer.js';
+import { publishPayslipsForPeriod } from '../../portal/portalAdmin.service.js';
 
 export { normalizeUtcNoonDate };
 
@@ -1104,19 +1106,44 @@ async function executeClosingTransaction(tenantPrisma, { fiscalPeriodId = null, 
 }
 
 export async function closeFiscalPeriod(tenantPrisma, fiscalPeriodId, options = {}, userContext = {}) {
-  return executeClosingTransaction(tenantPrisma, {
+  const result = await executeClosingTransaction(tenantPrisma, {
     fiscalPeriodId,
     options,
     userContext,
   });
+  await maybeAutoPublishClosedPeriods(tenantPrisma, result?.closingAudit?.closedPeriodIds || [], userContext);
+  return result;
 }
 
 export async function closePeriod(tenantPrisma, periodId, options = {}, userContext = {}) {
-  return executeClosingTransaction(tenantPrisma, {
+  const result = await executeClosingTransaction(tenantPrisma, {
     periodId,
     options,
     userContext,
   });
+  await maybeAutoPublishClosedPeriods(tenantPrisma, [periodId], userContext);
+  return result;
+}
+
+async function maybeAutoPublishClosedPeriods(tenantPrisma, periodIds, userContext = {}) {
+  try {
+    if (!Array.isArray(periodIds) || periodIds.length === 0) return;
+    await ensureTenantPortalSchema(tenantPrisma);
+    const cfg = await tenantPrisma.portalConfig.findFirst();
+    if (!cfg?.autoPublishOnClose) return;
+    const profile = await tenantPrisma.companyProfile.findFirst({ where: { deletedAt: null }, select: { legalName: true } });
+    const company = { name: profile?.legalName || 'Tu Empresa' };
+    for (const pid of periodIds) {
+      await publishPayslipsForPeriod(
+        tenantPrisma,
+        company,
+        { payrollPeriodId: pid, notifyByEmail: true },
+        { userId: userContext?.id || userContext?.userId || null }
+      );
+    }
+  } catch (err) {
+    console.warn('No se pudo auto-publicar recibos en Portal tras el cierre:', err.message);
+  }
 }
 
 export async function listClosingAudits(tenantPrisma, { year, month, page = 1, limit = 20 } = {}) {

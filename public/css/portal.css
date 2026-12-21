@@ -1,0 +1,918 @@
+/* ==========================================================================
+   PROYECTOSUELDOS — MÓDULO PORTAL DEL PERSONAL (COPPER SLATE / TERRACOTA EJECUTIVA)
+   Estándares aplicados:
+   - Grilla estricta múltiplos de 4px (4, 8, 12, 16, 20, 24, 32px)
+   - Tipografía: 'Plus Jakarta Sans' y 'Inter' (4 niveles claros de escala)
+   - Contraste WCAG AA (>= 4.5:1) con :hover y :focus-visible
+   - Resiliencia inflacionaria (12+2 dígitos, white-space: nowrap, tabular-nums)
+   - Truncado de textos extensos + tooltip y empresa activa visible
+   ========================================================================== */
+
+:root {
+  --port-copper-950: #2c1508;
+  --port-copper-900: #431d09;
+  --port-copper-800: #5b260b;
+  --port-copper-700: #7c2d12;
+  --port-copper-600: #9a3412;
+  --port-copper-500: #b45309;
+  --port-amber-400: #f59e0b;
+  --port-amber-200: #fed7aa;
+  --port-amber-100: #ffedd5;
+  --port-amber-50: #fff7ed;
+  --port-border-soft: rgba(180, 83, 9, 0.24);
+  --port-border-glow: rgba(245, 158, 11, 0.48);
+  --port-slate-900: #0f172a;
+  --port-slate-700: #334155;
+  --port-slate-600: #475569;
+  --port-slate-300: #cbd5e1;
+  --port-slate-200: #e2e8f0;
+  --port-slate-100: #f1f5f9;
+  --port-slate-50: #f8fafc;
+}
+
+.navbar-nav .nav-link.active-portal {
+  color: #fed7aa !important;
+  border-bottom: 2px solid #f59e0b;
+}
+
+/* Cabecera ejecutiva Copper Slate */
+.port-executive-header {
+  background: linear-gradient(135deg, var(--port-copper-950) 0%, var(--port-copper-800) 50%, var(--port-copper-700) 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 12px 20px;
+  margin-bottom: 8px;
+  border: 1px solid var(--port-border-glow);
+  box-shadow: 0 4px 12px rgba(44, 21, 8, 0.16);
+}
+
+.port-header-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.port-header-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.port-header-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(254, 215, 170, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--port-amber-200);
+  flex-shrink: 0;
+}
+
+.port-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(254, 215, 170, 0.16);
+  color: var(--port-amber-100);
+  border: 1px solid rgba(254, 215, 170, 0.28);
+}
+
+.port-header-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  color: #ffffff;
+}
+
+.port-header-subtitle {
+  font-size: 12px;
+  color: rgba(255, 237, 213, 0.9);
+  margin-top: 4px;
+}
+
+.port-tenant-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(254, 215, 170, 0.32);
+  font-size: 12px;
+  color: #ffffff;
+  max-width: 100%;
+}
+
+.port-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #fbbf24;
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.24);
+  flex-shrink: 0;
+}
+
+/* Sidebar Copper Slate */
+.port-sidebar-card {
+  background: #ffffff;
+  border: 1px solid var(--port-slate-200);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(44, 21, 8, 0.06);
+}
+
+.port-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--port-amber-50);
+  border-bottom: 1px solid var(--port-border-soft);
+}
+
+.port-sidebar-header-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--port-copper-700);
+}
+
+.port-nav-group {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.port-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--port-slate-700);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.port-nav-link:hover {
+  background: var(--port-amber-50);
+  color: var(--port-copper-700);
+}
+
+.port-nav-link:focus-visible {
+  outline: 2px solid var(--port-copper-500);
+  outline-offset: 2px;
+}
+
+.port-nav-link.active {
+  background: var(--port-amber-50);
+  border-color: var(--port-border-soft);
+  color: var(--port-copper-700);
+}
+
+.port-nav-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--port-slate-100);
+  color: var(--port-copper-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.port-nav-link.active .port-nav-icon {
+  background: linear-gradient(135deg, var(--port-copper-500), var(--port-copper-600));
+  color: #ffffff;
+}
+
+.port-nav-text-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.port-nav-text {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.port-nav-subtext {
+  font-size: 12px;
+  color: var(--port-slate-600);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.port-nav-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--port-amber-100);
+  color: var(--port-copper-700);
+  flex-shrink: 0;
+}
+
+/* Contenido y KPI Cards */
+.port-section-card {
+  background: #ffffff;
+  border: 1px solid var(--port-slate-200);
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04);
+}
+
+.port-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--port-slate-200);
+}
+
+.port-kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--port-slate-200);
+  border-left: 4px solid var(--port-copper-500);
+  border-radius: 8px;
+  padding: 12px 16px;
+  height: 100%;
+}
+
+.port-kpi-card.is-success {
+  border-left-color: #059669;
+}
+
+.port-kpi-card.is-warn {
+  border-left-color: #d97706;
+}
+
+.port-kpi-card.is-danger {
+  border-left-color: #dc2626;
+}
+
+.port-kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--port-slate-600);
+  margin-bottom: 4px;
+}
+
+.port-kpi-value {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--port-slate-900);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.port-money {
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.port-table-wrap {
+  max-height: 460px;
+  overflow: auto;
+}
+
+.port-table-wrap thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--port-slate-50);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--port-slate-700);
+  white-space: nowrap;
+  padding: 8px 12px;
+}
+
+.port-table-wrap tbody td {
+  padding: 8px 12px;
+  vertical-align: middle;
+  font-size: 13px;
+}
+
+.port-legal-callout {
+  background: var(--port-amber-50);
+  border: 1px solid #fdba74;
+  border-left: 4px solid var(--port-copper-500);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--port-copper-700);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.port-ext-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(254, 215, 170, 0.36);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.port-ext-link-pill:hover,
+.port-ext-link-pill:focus-visible {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   COMPOSITOR ENRIQUECIDO DE NOTIFICACIONES (QUILL 2 + MODO BANNER CANVA)
+   ========================================================================== */
+.port-mode-switch {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.port-mode-card {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--port-slate-200);
+  background: #ffffff;
+  color: var(--port-slate-700);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.port-mode-card:hover {
+  background: var(--port-amber-50);
+  border-color: #fdba74;
+}
+
+.port-mode-card.active {
+  background: var(--port-amber-50);
+  border: 2px solid var(--port-copper-500);
+  color: var(--port-copper-700);
+}
+
+.port-mode-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--port-amber-100);
+  color: var(--port-copper-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.port-quill-wrap .ql-toolbar.ql-snow {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  border-color: var(--port-slate-300);
+  background: var(--port-slate-50);
+  padding: 8px;
+}
+
+.port-quill-wrap .ql-container.ql-snow {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  border-color: var(--port-slate-300);
+  min-height: 220px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+}
+
+.port-quill-wrap .ql-editor {
+  min-height: 220px;
+}
+
+.port-quill-wrap .ql-editor img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+.port-banner-dropzone {
+  border: 2px dashed #fdba74;
+  border-radius: 12px;
+  background: var(--port-amber-50);
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.port-banner-dropzone:hover,
+.port-banner-dropzone.is-dragover {
+  border-color: var(--port-copper-500);
+  background: var(--port-amber-100);
+}
+
+.port-banner-preview-img {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 8px;
+  border: 1px solid var(--port-slate-200);
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.port-preview-frame {
+  margin: 0 auto;
+  border: 1px solid var(--port-slate-200);
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 16px;
+  transition: max-width 0.2s ease;
+}
+
+.port-preview-frame.is-mobile {
+  max-width: 360px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.port-preview-content img,
+.ep-notif-inline-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+/* ==========================================================================
+   DISEÑADOR DE MARCA DEL PORTAL DEL EMPLEADO (#pane-portal-branding)
+   ========================================================================== */
+.port-brand-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.port-brand-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.port-brand-form-body {
+  padding: 12px 16px;
+}
+
+.port-brand-form-footer {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-top: 1px solid var(--port-slate-200);
+  background: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.port-brand-preview-body {
+  padding: 12px;
+}
+
+.port-brand-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.port-brand-cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.port-color-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.port-color-picker {
+  flex: 0 0 36px;
+  width: 36px;
+  max-width: 36px;
+  height: 32px;
+  padding: 2px;
+}
+
+.port-color-hex {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-left: 6px;
+  padding-right: 6px;
+  font-size: 12px;
+}
+
+.port-wcag-wrap .badge {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.port-brand-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.port-brand-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--port-slate-200);
+  background: #ffffff;
+  color: var(--port-slate-700);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 28px;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.port-brand-preset-btn:hover,
+.port-brand-preset-btn:focus-visible {
+  background: var(--port-amber-50);
+  border-color: var(--port-copper-500);
+  outline: 2px solid rgba(180, 83, 9, 0.25);
+  outline-offset: 1px;
+}
+
+.port-brand-preset-btn.active {
+  background: var(--port-amber-50);
+  border-color: var(--port-copper-600);
+  color: var(--port-copper-700);
+}
+
+.port-brand-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  flex-shrink: 0;
+}
+
+.port-brand-logo-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  border: 1px dashed var(--port-slate-200);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 4px;
+}
+
+@media (max-width: 767.98px) {
+  .port-brand-cols-3,
+  .port-brand-cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.port-brand-logo-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.port-brand-preview-frame {
+  border: 1px solid var(--port-slate-200);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 auto;
+  transition: max-width 0.2s ease;
+  background: #f8fafc;
+}
+
+.port-brand-preview-frame.is-mobile {
+  max-width: 340px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.port-brand-prev-header {
+  padding: 12px 16px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2c1508 0%, #5b260b 100%);
+}
+
+.port-brand-prev-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.port-brand-prev-logo {
+  height: 36px;
+  max-width: 120px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.port-brand-prev-body {
+  padding: 16px;
+  background: #f8fafc;
+}
+
+.port-brand-prev-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.port-brand-prev-tab {
+  flex: 1 1 0;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.port-brand-prev-tab.active {
+  background: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+.port-brand-prev-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.port-brand-prev-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #b45309;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   LAYOUT FULL-VIEWPORT EN ESCRITORIO (>= 992px)
+   Alineado con custom.css: el browse hace scroll interno y el pie de
+   paginación queda siempre visible dentro del viewport.
+   ========================================================================== */
+@media (min-width: 992px) {
+  #view-portal .port-executive-header {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    margin-bottom: 8px;
+  }
+
+  #view-portal > .row > .col-lg-3,
+  #view-portal > .row > .col-lg-9,
+  #view-portal .content-col-container {
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  #view-portal .port-sidebar-card {
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin-bottom: 0 !important;
+    overflow: hidden;
+  }
+
+  #view-portal .port-sidebar-header {
+    flex-shrink: 0;
+  }
+
+  #portal-sidebar-nav.port-nav-group {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  #portal-tab-content {
+    flex: 1 1 0;
+    min-height: 0;
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  #portal-tab-content > .tab-pane:not(.active) {
+    display: none !important;
+  }
+
+  #portal-tab-content > .tab-pane.active {
+    flex: 1 1 0;
+    min-height: 0;
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  /* Pantallas tipo browse: tabla con scroll interno y pie fijo */
+  #pane-portal-accounts.active .port-legal-callout,
+  #pane-portal-payslips.active .port-legal-callout,
+  #pane-portal-notifications.active .port-legal-callout,
+  #pane-portal-documents.active .port-legal-callout {
+    flex-shrink: 0;
+    margin-bottom: 8px !important;
+  }
+
+  #pane-portal-accounts.active > .port-section-card,
+  #pane-portal-payslips.active > .port-section-card,
+  #pane-portal-notifications.active > .port-section-card,
+  #pane-portal-documents.active > .port-section-card {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+
+  #pane-portal-accounts.active > .port-section-card > .port-section-header,
+  #pane-portal-payslips.active > .port-section-card > .port-section-header,
+  #pane-portal-notifications.active > .port-section-card > .port-section-header,
+  #pane-portal-documents.active > .port-section-card > .port-section-header,
+  #pane-portal-accounts.active > .port-section-card > .port-filter-bar,
+  #pane-portal-payslips.active > .port-section-card > .port-filter-bar,
+  #pane-portal-documents.active > .port-section-card > .port-filter-bar,
+  #pane-portal-accounts.active > .port-section-card > .port-pagination-footer,
+  #pane-portal-payslips.active > .port-section-card > .port-pagination-footer,
+  #pane-portal-notifications.active > .port-section-card > .port-pagination-footer,
+  #pane-portal-documents.active > .port-section-card > .port-pagination-footer {
+    flex-shrink: 0;
+  }
+
+  #pane-portal-accounts.active > .port-section-card > .card-body,
+  #pane-portal-payslips.active > .port-section-card > .card-body,
+  #pane-portal-notifications.active > .port-section-card > .card-body,
+  #pane-portal-documents.active > .port-section-card > .card-body {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #pane-portal-accounts.active > .port-section-card .port-table-wrap,
+  #pane-portal-payslips.active > .port-section-card .port-table-wrap,
+  #pane-portal-notifications.active > .port-section-card .port-table-wrap,
+  #pane-portal-documents.active > .port-section-card .port-table-wrap {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+    overflow: auto;
+  }
+
+  #view-portal .port-pagination-footer {
+    background-color: #ffffff;
+    position: relative;
+    z-index: 3;
+  }
+
+  /* Pane Diseño y Marca: 2 cards lado a lado que encajan al 100% del viewport */
+  #pane-portal-branding.active {
+    overflow: hidden;
+  }
+
+  #pane-portal-branding.active > .port-brand-grid {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  #pane-portal-branding.active .port-brand-grid > .port-section-card {
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-bottom: 0;
+  }
+
+  #pane-portal-branding.active .port-brand-grid > .port-section-card > .port-section-header {
+    flex-shrink: 0;
+  }
+
+  #pane-portal-branding.active .port-brand-form {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #pane-portal-branding.active .port-brand-form-body {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  #pane-portal-branding.active .port-brand-preview-body {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  /* Pantallas de resumen y formularios: scroll vertical del pane completo */
+  #pane-portal-dashboard.active,
+  #pane-portal-settings.active {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 4px;
+    padding-bottom: 12px;
+  }
+
+  #pane-portal-dashboard.active > *,
+  #pane-portal-settings.active > * {
+    flex-shrink: 0;
+  }
+}
+

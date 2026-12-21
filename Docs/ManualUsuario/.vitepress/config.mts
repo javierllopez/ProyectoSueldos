@@ -122,6 +122,18 @@ export default withMermaid(
             { text: 'Validaciones y Solución de Problemas', link: '/08-referencia/validaciones-y-solucion-problemas' },
           ],
         },
+        {
+          text: '9. Portal del Personal',
+          collapsed: true,
+          items: [
+            { text: 'Resumen y Cuentas', link: '/09-portal-empleados/panel-y-cuentas' },
+            { text: 'Recibos y Firma Electrónica', link: '/09-portal-empleados/recibos-y-firmas' },
+            { text: 'Notificaciones y Documentación', link: '/09-portal-empleados/notificaciones-y-documentacion' },
+            { text: 'Diseño y Marca', link: '/09-portal-empleados/diseno-y-marca' },
+            { text: 'Configuración y Correo', link: '/09-portal-empleados/configuracion-y-correo' },
+            { text: 'Guía del Colaborador', link: '/09-portal-empleados/guia-del-colaborador' },
+          ],
+        },
       ],
 
       search: {

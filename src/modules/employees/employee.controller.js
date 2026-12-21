@@ -24,7 +24,14 @@ export async function getById(req, res) {
 }
 
 export async function create(req, res) {
-  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  const actor = {
+    userId: req.user?.id || null,
+    email: req.user?.email || null,
+    companyId: req.company?.id || null,
+    accountId: req.company?.accountId || req.user?.accountId || null,
+    companyName: req.company?.name || null,
+    req,
+  };
   const employee = await employeeService.createEmployee(req.tenantPrisma, req.body, actor);
   return res.status(201).json({
     data: employee,
@@ -44,7 +51,14 @@ export async function importEmployees(req, res) {
 }
 
 export async function update(req, res) {
-  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  const actor = {
+    userId: req.user?.id || null,
+    email: req.user?.email || null,
+    companyId: req.company?.id || null,
+    accountId: req.company?.accountId || req.user?.accountId || null,
+    companyName: req.company?.name || null,
+    req,
+  };
   const employee = await employeeService.updateEmployee(
     req.tenantPrisma,
     req.params.id,

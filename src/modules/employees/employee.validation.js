@@ -79,6 +79,7 @@ export const createEmployeeBaseSchema = z.object({
   cbu: z.string().trim().max(30).nullable().optional().or(z.literal('')),
   bankAccountType: z.string().trim().max(30).nullable().optional().or(z.literal('')),
   allowCvuException: z.boolean().optional().default(false),
+  sendPortalInvite: z.boolean().optional(),
 
   // Familiares opcionales
   relatives: z.array(

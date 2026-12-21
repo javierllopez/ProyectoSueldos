@@ -432,6 +432,23 @@ export async function deletePeriod(tenantPrisma, periodId) {
     throw err;
   }
 
+  if (tenantPrisma.portalPayslipPublication) {
+    try {
+      const publishedCount = await tenantPrisma.portalPayslipPublication.count({
+        where: { payrollPeriodId: periodId },
+      });
+      if (publishedCount > 0) {
+        const err = new Error(
+          `No se puede eliminar la liquidación porque posee ${publishedCount} recibo(s) publicado(s) o firmado(s) en el Portal del Personal.`
+        );
+        err.status = 409;
+        throw err;
+      }
+    } catch (pubErr) {
+      if (pubErr.status === 409) throw pubErr;
+    }
+  }
+
   return tenantPrisma.payrollPeriod.delete({
     where: { id: periodId },
   });

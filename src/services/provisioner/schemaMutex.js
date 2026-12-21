@@ -11,6 +11,8 @@ export const verifiedReportsClients = new WeakSet();
 export const pendingReportsClients = new WeakMap();
 export const verifiedDisciplinaryClients = new WeakSet();
 export const pendingDisciplinaryClients = new WeakMap();
+export const verifiedPortalClients = new WeakSet();
+export const pendingPortalClients = new WeakMap();
 
 /**
  * Serializa la verificación DDL por cliente Prisma evitando ejecuciones paralelas en cold-start
