@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PROYECTOSUELDOS — SISTEMA UNIFICADO DE BOTONES (G1–G6)
+   NÓMINA ACTIVA — SISTEMA UNIFICADO DE BOTONES (G1–G6)
    Estándar oficial (Opciones 1A + 2A + 3A):
    - G1 Encabezados de vista / pane:        36px, radio 8px
    - G2 Barras de herramientas / filtros:   32px, radio 6px
@@ -72,7 +72,7 @@
    1. SCOPES DE COLOR POR MÓDULO (Opción 3A)
    ========================================================================== */
 
-/* Administración / Empresa / Usuarios (Obsidian Glass Oscuro — Azul Real) */
+/* Administración / Empresa / Usuarios (Paleta 01 Corporativa Clara — Nómina Activa) */
 #view-companies,
 #view-users,
 #view-company-profile,
@@ -80,32 +80,32 @@
 #modal-company-form,
 #modal-user-form,
 [data-ui-module="admin"] {
-  --ui-accent-start: #2563eb;
-  --ui-accent-end: #1d4ed8;
-  --ui-accent-border: #1e40af;
-  --ui-accent-text: #93c5fd;
-  --ui-accent-soft: rgba(37, 99, 235, 0.24);
-  --ui-accent-soft-border: rgba(96, 165, 250, 0.52);
-  --ui-accent-glow: rgba(37, 99, 235, 0.34);
-  --ui-focus-ring: rgba(56, 189, 248, 0.45);
+  --ui-accent-start: #14854E;
+  --ui-accent-end: #0F6B3E;
+  --ui-accent-border: #0D5C35;
+  --ui-accent-text: #0F6B3E;
+  --ui-accent-soft: #ECFDF5;
+  --ui-accent-soft-border: #42B883;
+  --ui-accent-glow: rgba(20, 133, 78, 0.24);
+  --ui-focus-ring: rgba(66, 184, 131, 0.4);
 
-  --ui-row-bg: rgba(255, 255, 255, 0.06);
-  --ui-row-border: rgba(255, 255, 255, 0.18);
-  --ui-row-color: #cbd5e1;
-  --ui-row-hover-bg: rgba(37, 99, 235, 0.28);
-  --ui-row-hover-border: rgba(96, 165, 250, 0.55);
-  --ui-row-hover-color: #ffffff;
+  --ui-row-bg: #FFFFFF;
+  --ui-row-border: #CBD5E1;
+  --ui-row-color: #0F1E36;
+  --ui-row-hover-bg: #ECFDF5;
+  --ui-row-hover-border: #42B883;
+  --ui-row-hover-color: #0F6B3E;
 
-  --ui-outline-bg: rgba(255, 255, 255, 0.06);
-  --ui-outline-border: rgba(255, 255, 255, 0.22);
-  --ui-outline-color: #e2e8f0;
-  --ui-outline-hover-bg: rgba(255, 255, 255, 0.14);
-  --ui-outline-hover-border: rgba(255, 255, 255, 0.36);
-  --ui-outline-hover-color: #ffffff;
+  --ui-outline-bg: #FFFFFF;
+  --ui-outline-border: #CBD5E1;
+  --ui-outline-color: #0F1E36;
+  --ui-outline-hover-bg: #F4F7F6;
+  --ui-outline-hover-border: #0F1E36;
+  --ui-outline-hover-color: #0F1E36;
 
-  --ui-cancel-color: #cbd5e1;
-  --ui-cancel-hover-bg: rgba(255, 255, 255, 0.1);
-  --ui-cancel-hover-color: #ffffff;
+  --ui-cancel-color: #4A5568;
+  --ui-cancel-hover-bg: #F4F7F6;
+  --ui-cancel-hover-color: #0F1E36;
 }
 
 /* Personal y Disciplinario (Emerald Titanium Claro — Esmeralda) */

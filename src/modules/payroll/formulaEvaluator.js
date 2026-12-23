@@ -1,6 +1,6 @@
 /**
  * formulaEvaluator.js
- * Motor de evaluación matemática seguro para fórmulas de liquidación de haberes en ProyectoSueldos.
+ * Motor de evaluación matemática seguro para fórmulas de liquidación de haberes en Nómina Activa.
  * Soporta funciones de topes (TOPE_MAX, TOPE_MIN, LIMITAR), condicionales (SI, IF),
  * resolución de tokens de conceptos, totales de grupo, variables de novedad y acumulados históricos.
  */

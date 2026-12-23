@@ -31,3 +31,26 @@ Toda modificación o nueva interfaz en `ProyectoSueldos` (stack real: **Vanilla 
 - **Modularidad limpia:** mantener funciones enfocadas (**objetivo ≤ ~70 líneas lógicas por función**; extraer helpers a `public/js/utils/` o submódulos del dominio cuando crezcan). Si una función o renderizador necesita **más de 4 parámetros**, agruparlos en un objeto de opciones.
 - **Seguridad XSS y CSP:** escapar todo dato dinámico proveniente de API, XML o usuario con `escapeHtml()` / `html` / `sanitizeImageUrl()` de `public/js/utils/sanitize.js`. Prohibido usar handlers inline `onclick="..."`, `javascript:`, CDNs `@latest` sin SRI o almacenar tokens de autenticación en `localStorage`.
 - **Combos y cache-busting:** todo `<select>` de selección de entidades debe usar **TomSelect** mediante los helpers universales de `app.js`, y todo cambio en módulos ES bajo `public/js/` debe mantener sincronizados los query strings `?v=` de importación.
+
+## 5. Identidad Visual de Marca y Landing Page — Nómina Activa (Paleta 01: Corporativa Original)
+La marca comercial pública del producto es **Nómina Activa — Recursos Humanos y Nómina** (*"Confianza, estabilidad y solidez"*). Toda modificación futura sobre la landing page (`public/index.html`, `public/css/landing.css`, `public/js/landing.js`), la pantalla de ingreso (`public/login.html`, `public/css/login.css`, `public/js/login.page.js`) y piezas públicas de marca debe respetar obligatoriamente este estándar:
+
+- **Logo oficial:**
+  - Archivo máster (conservar intacto): `public/img/Logo Nomina Activa.png` (`2720×1530`, RGBA transparente).
+  - Derivados web obligatorios (recortados al bounding box útil, `< 50 KB`): `public/img/logo-nomina-activa-web.png` (header y footer) y `public/img/logo-nomina-activa-icon.png` (favicon `192×192`).
+  - Por ser de texto **Azul Marino `#0F1E36`**, el logo debe ubicarse siempre sobre **Blanco `#FFFFFF`** (o dentro de una pastilla blanca `.footer-brand-badge` si se coloca sobre bloques oscuros `#0F1E36`).
+- **Tokens oficiales de Paleta 01:**
+  - `--color-primary: #0F1E36` (`RGB 15, 30, 54`) — Azul Marino: títulos H1–H4, bloques de autoridad (Marquee, Diagrama Multi-Tenant, CTA final, Footer), texto sobre Verde Claro.
+  - `--color-secondary: #14854E` (`RGB 20, 133, 78`) — Verde Esmeralda: botón primario (`hover #0F6B3E`), enlaces, estados activos y de éxito.
+  - `--color-accent: #42B883` (`RGB 66, 184, 131`) — Verde Claro: énfasis, acentos e íconos sobre `#0F1E36`, bordes activos.
+  - `--color-background: #FFFFFF` (`RGB 255, 255, 255`) — Fondo principal, tarjetas y header claro.
+  - `--color-neutral-bg: #F4F7F6` — Fondos alternos de secciones y superficies secundarias.
+  - `--color-body: #2D3748` — Cuerpo de texto principal.
+  - `--color-text-muted: #4A5568` — Texto secundario y párrafos de apoyo.
+  - `--color-border: #E2E8F0` — Divisores, bordes de tarjetas y líneas de tabla.
+- **Jerarquía tipográfica:** `Plus Jakarta Sans` (títulos `H1`–`H4`, bold/extrabold `#0F1E36`) + `Inter` (cuerpo `#0F1E36 / #2D3748`, links/accent `#14854E`).
+- **Regla estricta de contraste WCAG AA (`>= 4.5:1`):**
+  - **Prohibido** usar texto blanco `#FFFFFF` sobre Verde Claro `#42B883` (`2.55:1`, reprueba AA). Todo botón, badge o pill con fondo `#42B883` debe usar texto **Azul Marino `#0F1E36`** (`6.48:1`).
+  - Cuando se requiera texto blanco en botones primarios o ribbons, usar **Verde Esmeralda `#14854E`** (`4.64:1`) o su hover `#0F6B3E` (`> 6.3:1`).
+- **Layout público sin scroll horizontal:** `html, body` con `overflow-x: clip`, contenedor fluido `max-width: 1200px`, menú hamburguesa responsive activado desde `<= 1140px`, sin `transform: scale()` que desborde grillas y sin handlers `onclick=`/`onchange=` ni `<script>` inline (lógica en `public/js/landing.js`).
+- **Alcance y convivencia:** la Paleta 01 rige para la **landing page, pantalla de ingreso, navbar global (`#0F1E36`) + sub-navbar (`#FFFFFF` con pestaña activa `#14854E`), Dashboard (Inicio) y módulo Administración/Empresas (`#view-companies`, `#view-company-profile`, `#view-users`, `#view-account`, `#modal-user-form`)**. Los módulos operativos internos (`personnel`, `payroll`, `portal`) mantienen sus paletas diferenciadas por ámbito y el estándar de botones `G1`–`G6` de `public/css/buttons.css`.

@@ -5,7 +5,7 @@ export default withMermaid(
   defineConfig({
     lang: 'es-AR',
     base: '/manual/',
-    title: 'Manual de Usuario — ProyectoSueldos',
+    title: 'Manual de Usuario — Nómina Activa',
     description:
       'Guía operativa exhaustiva 1-a-1 para liquidación de haberes, Libro de Sueldos Digital (ARCA), Ganancias 4ta Categoría, Acreditación Bancaria y Tesorería',
     cleanUrls: true,
@@ -17,7 +17,7 @@ export default withMermaid(
     },
 
     themeConfig: {
-      siteTitle: 'ProyectoSueldos • Manual',
+      siteTitle: 'Nómina Activa • Manual',
       nav: [
         { text: 'Inicio', link: '/' },
         { text: 'Primeros Pasos', link: '/01-primeros-pasos/panel-principal' },
@@ -159,8 +159,8 @@ export default withMermaid(
 
       footer: {
         message:
-          'Guía operativa técnica de ProyectoSueldos. La validación normativa definitiva de encuadres CCT, alícuotas y presentaciones ante ARCA/BCRA corresponde al profesional habilitado.',
-        copyright: 'ProyectoSueldos — Manual de Usuario',
+          'Guía operativa técnica de Nómina Activa. La validación normativa definitiva de encuadres CCT, alícuotas y presentaciones ante ARCA/BCRA corresponde al profesional habilitado.',
+        copyright: 'Nómina Activa — Manual de Usuario',
       },
 
       outline: {

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Manual de Usuario operativo de ProyectoSueldos (Docs-as-Code con VitePress)",
+  "description": "Manual de Usuario operativo de Nómina Activa (Docs-as-Code con VitePress)",
   "scripts": {
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",

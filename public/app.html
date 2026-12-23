@@ -4,19 +4,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel de Control — ProyectoSueldos</title>
+  <title>Panel de Control — Nómina Activa</title>
+  <link rel="icon" href="/img/logo-nomina-activa-icon.png" type="image/png">
+  <!-- Google Fonts: Inter & Plus Jakarta Sans (2 familias oficiales) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- Tabler Core CSS -->
   <link rel="stylesheet" href="/vendor/tabler/css/tabler.min.css">
   <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css">
   <link rel="stylesheet" href="/vendor/tabler/libs/tom-select/dist/css/tom-select.bootstrap5.min.css">
   <link rel="stylesheet" href="/vendor/quill/quill.snow.css">
-  <link rel="stylesheet" href="/css/custom.css?v=custom-2.12">
-  <link rel="stylesheet" href="/css/dashboard.css?v=dashboard-1.1">
+  <link rel="stylesheet" href="/css/custom.css?v=custom-2.15">
+  <link rel="stylesheet" href="/css/dashboard.css?v=dashboard-2.0">
   <link rel="stylesheet" href="/css/personnel.css?v=personnel-2.6">
-  <link rel="stylesheet" href="/css/admin.css?v=admin-1.2">
+  <link rel="stylesheet" href="/css/admin.css?v=admin-2.3">
   <link rel="stylesheet" href="/css/payroll.css?v=payroll-2.5">
   <link rel="stylesheet" href="/css/portal.css?v=portal-1.4">
-  <link rel="stylesheet" href="/css/buttons.css?v=buttons-1.1">
+  <link rel="stylesheet" href="/css/buttons.css?v=buttons-2.0">
 </head>
 
 <body>
@@ -25,9 +30,11 @@
     <header class="navbar navbar-expand-md d-print-none header-luxury-dark border-bottom shadow-xs">
       <div class="container-xl">
         <!-- Logo y Nombre -->
-        <a href="/app.html" class="navbar-brand navbar-brand-autodark me-4" aria-label="ProyectoSueldos Inicio">
-          <div class="brand-icon">PS</div>
-          <span>ProyectoSueldos</span>
+        <a href="/app.html" class="navbar-brand navbar-brand-autodark me-4" aria-label="Nómina Activa Inicio">
+          <span class="app-brand-pill">
+            <img src="/img/logo-nomina-activa-web.png" alt="Nómina Activa" class="app-brand-logo" width="40" height="24">
+          </span>
+          <span class="app-brand-name">Nómina Activa</span>
         </a>
 
         <!-- Selector de Empresa Activa (Tenant Switcher) -->
@@ -56,15 +63,15 @@
           <div class="d-none d-md-block text-end">
             <div class="fw-bold user-fullname text-white">Cargando...</div>
             <div class="d-flex align-items-center justify-content-end gap-1">
-              <span class="user-role-badge badge bg-secondary-lt">...</span>
-              <small class="account-name" style="color: var(--dash-slate-400);">...</small>
+              <span class="user-role-badge badge header-role-badge">...</span>
+              <small class="account-name header-account-name">...</small>
             </div>
           </div>
 
           <div class="nav-item dropdown">
             <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown"
               aria-label="Menú de perfil">
-              <span class="avatar avatar-sm bg-primary text-white rounded-circle">
+              <span class="avatar avatar-sm header-user-avatar rounded-circle">
                 <i class="ti ti-user"></i>
               </span>
             </a>
@@ -225,7 +232,7 @@
     </div>
     <div class="offcanvas-body p-0 d-flex flex-column" style="overflow: hidden;">
       <iframe id="manual-offcanvas-iframe" class="w-100 flex-grow-1 border-0"
-        title="Manual de Usuario de ProyectoSueldos"></iframe>
+        title="Manual de Usuario de Nómina Activa"></iframe>
     </div>
   </div>
 
@@ -243,7 +250,7 @@
       window.bootstrap = window.tabler.bootstrap || window.tabler;
     }
   </script>
-  <script type="module" src="/js/app.js?v=app-6.17"></script>
+  <script type="module" src="/js/app.js?v=app-6.19"></script>
 </body>
 
 </html>

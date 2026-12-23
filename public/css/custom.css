@@ -1,4 +1,4 @@
-/* Estilos personalizados y branding para ProyectoSueldos sobre Tabler */
+/* Estilos personalizados y branding para Nómina Activa sobre Tabler */
 
 :root {
   --tblr-primary: #0666eb;
@@ -2727,7 +2727,7 @@ body {
 }
 
 /* ========================================================================= */
-/* FULL-BLEED PARA VISTAS DE TEMA OSCURO (Sin recuadro blanco bajo navbar)    */
+/* FULL-BLEED PARA INICIO Y ADMINISTRACIÓN (Paleta 01 #F4F7F6 sin marco)     */
 /* ========================================================================= */
 body.dark-view-active,
 body.dark-view-active .page,
@@ -2737,7 +2737,7 @@ body:has(#view-dashboard:not(.d-none), #view-companies:not(.d-none), #view-users
 body:has(#view-dashboard:not(.d-none), #view-companies:not(.d-none), #view-users:not(.d-none), #view-account:not(.d-none), #view-company-profile:not(.d-none)) .page,
 body:has(#view-dashboard:not(.d-none), #view-companies:not(.d-none), #view-users:not(.d-none), #view-account:not(.d-none), #view-company-profile:not(.d-none)) .page-wrapper,
 body:has(#view-dashboard:not(.d-none), #view-companies:not(.d-none), #view-users:not(.d-none), #view-account:not(.d-none), #view-company-profile:not(.d-none)) .page-body {
-  background-color: #070b14 !important;
+  background-color: #F4F7F6 !important;
 }
 
 body.dark-view-active .page-body,
@@ -2748,5 +2748,9 @@ body:has(#view-dashboard:not(.d-none), #view-companies:not(.d-none), #view-users
   margin: 0 !important;
   max-width: 100% !important;
   width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
 }
 

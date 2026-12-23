@@ -29,9 +29,15 @@ const envSchema = z.object({
     .string()
     .trim()
     .optional()
-    .default('ProyectoSueldos <no-reply@proyectosueldos.local>'),
+    .default('Nómina Activa <no-reply@nominaactiva.local>'),
   APP_PUBLIC_URL: z.string().trim().optional().default(''),
   PORTAL_STORAGE_DIR: z.string().trim().optional().default('./storage/portal'),
+  DEMO_REQUEST_EMAIL: z
+    .string()
+    .trim()
+    .email()
+    .optional()
+    .default('demo@nominaactiva.com.ar'),
 });
 
 const parsed = envSchema.safeParse(process.env);

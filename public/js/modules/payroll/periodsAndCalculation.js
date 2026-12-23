@@ -3611,7 +3611,7 @@ class MixinMethods {
           </div>
           <div class="meta-box">
             <div><strong>Emisión:</strong> ${new Date().toLocaleDateString('es-AR')} ${new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}</div>
-            <div><strong>Usuario:</strong> Sistema ProyectoSueldos</div>
+            <div><strong>Usuario:</strong> Sistema Nómina Activa</div>
           </div>
         </div>
 

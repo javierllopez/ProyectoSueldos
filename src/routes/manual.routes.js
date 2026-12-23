@@ -54,7 +54,7 @@ router.use((req, res, next) => {
           <h2 style="color:#0f766e;">Manual de Usuario no compilado</h2>
           <p>La carpeta estática del manual aún no se generó en este entorno.</p>
           <p>Ejecutá <code>npm run docs:build</code> en la raíz del proyecto para compilar VitePress.</p>
-          <p><a href="/app.html" style="color:#2563eb;">Volver a ProyectoSueldos</a></p>
+          <p><a href="/app.html" style="color:#14854E;">Volver a Nómina Activa</a></p>
         </body></html>`);
   }
   return next();

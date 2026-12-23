@@ -49,10 +49,10 @@ export function resolvePublicBaseUrl(req = null) {
 }
 
 function wrapEmailLayout({ companyName, heading, bodyHtml, ctaLabel = null, ctaUrl = null, footerNote = '' }) {
-  const safeCompany = escapeMailHtml(companyName || 'ProyectoSueldos');
+  const safeCompany = escapeMailHtml(companyName || 'Nómina Activa');
   const safeHeading = escapeMailHtml(heading);
   const safeFooter = escapeMailHtml(
-    footerNote || 'Este correo fue enviado automáticamente por el Portal del Personal de ProyectoSueldos.'
+    footerNote || 'Este correo fue enviado automáticamente por el Portal del Personal de Nómina Activa.'
   );
   const ctaBlock =
     ctaLabel && ctaUrl

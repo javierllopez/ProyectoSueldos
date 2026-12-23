@@ -104,7 +104,7 @@ class AppController {
     if (this._partialsLoaded) return;
     if (this._partialsPromise) return this._partialsPromise;
 
-    const PARTIALS_VERSION = 'partials-5.5';
+    const PARTIALS_VERSION = 'partials-5.6';
     const viewFiles = [
       '/partials/core-views.html',
       '/partials/personnel-view.html',
@@ -233,7 +233,12 @@ class AppController {
     });
     document.querySelectorAll('.user-role-badge').forEach((el) => {
       el.textContent = this.user.role;
-      el.className = `badge ${this.user.role === 'OWNER' ? 'bg-primary-lt' : 'bg-secondary-lt'}`;
+      const isHeaderBadge = Boolean(el.closest('header'));
+      if (isHeaderBadge) {
+        el.className = 'user-role-badge badge header-role-badge';
+      } else {
+        el.className = `user-role-badge badge ${this.user.role === 'OWNER' ? 'bg-primary-lt' : 'bg-secondary-lt'}`;
+      }
     });
     document.querySelectorAll('.account-name').forEach((el) => {
       el.textContent = this.account?.name || 'Mi Cuenta';

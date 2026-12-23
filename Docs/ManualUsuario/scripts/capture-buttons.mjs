@@ -10,7 +10,7 @@ const OUT_DIR = path.resolve(ROOT_DIR, 'Docs/ManualUsuario/public/img/buttons');
 const BASE_URL = process.env.MANUAL_APP_URL || 'http://localhost:3000';
 
 /**
- * Catálogo completo de botones reales del sistema ProyectoSueldos.
+ * Catálogo completo de botones reales del sistema Nómina Activa.
  * Cada entrada renderiza el HTML + clases reales sobre los CSS servidos por localhost:3000.
  */
 export const BUTTON_CATALOG = [
@@ -43,11 +43,11 @@ export const BUTTON_CATALOG = [
   },
   {
     slug: 'btn-login-submit',
-    html: `<button type="button" class="btn btn-primary fw-bold px-3"><i class="ti ti-login me-1"></i> Iniciar Sesión</button>`,
+    html: `<button type="button" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 24px;border-radius:8px;background:#14854E;color:#FFFFFF;font-family:'Plus Jakarta Sans','Inter',sans-serif;font-weight:700;font-size:15px;border:1.5px solid #14854E;">Iniciar Sesión</button>`,
   },
   {
     slug: 'btn-login-toggle-password',
-    html: `<button type="button" class="btn btn-sm btn-outline-secondary"><i class="ti ti-eye"></i></button>`,
+    html: `<button type="button" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #E2E8F0;border-radius:4px;background:#FFFFFF;color:#4A5568;font-size:18px;"><i class="ti ti-eye"></i></button>`,
   },
   {
     slug: 'btn-register-submit',
@@ -55,17 +55,20 @@ export const BUTTON_CATALOG = [
   },
   {
     slug: 'btn-landing-start',
-    html: `<a href="#" class="btn btn-primary"><i class="ti ti-rocket me-1"></i> Comenzar Gratis</a>`,
+    html: `<button type="button" style="display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 20px;border-radius:8px;background:#14854E;color:#FFFFFF;font-family:'Plus Jakarta Sans','Inter',sans-serif;font-weight:700;font-size:14px;border:1.5px solid #14854E;">Solicitar una demo</button>`,
   },
   {
     slug: 'btn-landing-login',
-    darkBg: true,
-    html: `<a href="#" class="btn btn-secondary"><i class="ti ti-login me-1"></i> Iniciar Sesión</a>`,
+    html: `<a href="#" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:4px;background:#FFFFFF;color:#4A5568;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;text-decoration:none;">Ingresar</a>`,
   },
   {
     slug: 'btn-landing-explore',
+    html: `<a href="#" style="display:inline-flex;align-items:center;min-height:48px;padding:12px 28px;border-radius:8px;background:#FFFFFF;color:#0F1E36;font-family:'Plus Jakarta Sans','Inter',sans-serif;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid #CBD5E1;">Ver cómo funciona</a>`,
+  },
+  {
+    slug: 'btn-landing-demo-cta',
     darkBg: true,
-    html: `<a href="#" class="btn btn-secondary"><i class="ti ti-device-desktop-analytics me-1"></i> Explorar Sistema en Vivo</a>`,
+    html: `<button type="button" style="display:inline-flex;align-items:center;min-height:48px;padding:12px 28px;border-radius:8px;background:#42B883;color:#0F1E36;font-family:'Plus Jakarta Sans','Inter',sans-serif;font-weight:700;font-size:15px;border:1.5px solid #42B883;">Agendar mi demo gratuita</button>`,
   },
 
   // === DASHBOARD Y ADMINISTRACIÓN (core-views.html + admin.view.js) ===
@@ -1076,7 +1079,7 @@ async function run() {
     body { margin: 0; padding: 16px; background: #ffffff; }
     .capture-row { padding: 10px; display: inline-flex; align-items: center; margin: 6px; border-radius: 8px; }
     .light-surface { background: #ffffff; }
-    .dark-surface { background: #0f172a; }
+    .dark-surface { background: #0F1E36; }
     .capture-target { display: inline-flex; align-items: center; padding: 3px; border-radius: 6px; }
   </style>
 </head>

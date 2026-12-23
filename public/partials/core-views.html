@@ -1,4 +1,4 @@
-          <!-- VISTA 1: DASHBOARD / INICIO (ELITE LUXURY DARK) -->
+          <!-- VISTA 1: DASHBOARD / INICIO (PALETA 01 CORPORATIVA — NÓMINA ACTIVA) -->
           <div id="view-dashboard" class="app-view">
             <div class="dash-scroll-container">
               <div class="dash-content-wrap">
@@ -52,7 +52,7 @@
                     </div>
                     <div>
                       <div class="dash-metric-label">Estado Normativo</div>
-                      <div class="dash-metric-val" style="font-size: 1.125rem; color: var(--dash-emerald-400);">
+                      <div class="dash-metric-val dash-metric-status-ok">
                         <i class="ti ti-circle-check"></i> ARCA LSD &bull; F.931 OK
                       </div>
                     </div>
@@ -188,7 +188,7 @@
                           <div>
                             <div class="dash-shortcut-title">Mi Cuenta y Suscripción</div>
                             <div class="dash-shortcut-desc">Plan contable: <strong id="stat-plan-name"
-                                style="color: var(--dash-emerald-400);">TRIAL</strong></div>
+                                class="dash-plan-accent">TRIAL</strong></div>
                           </div>
                         </a>
                       </div>
@@ -203,13 +203,11 @@
                     <div class="dash-sidebar-card">
                       <div class="dash-sidebar-header">
                         <h3>Empresa Activa</h3>
-                        <span class="badge"
-                          style="background: rgba(16,185,129,0.15); color: var(--dash-emerald-400); border: 1px solid rgba(16,185,129,0.3); font-size: 0.75rem;">Base
-                          Aislada</span>
+                        <span class="badge dash-status-badge">Base Aislada</span>
                       </div>
 
                       <div class="dash-active-tenant-box">
-                        <div class="dash-company-avatar" id="dash-active-company-avatar">PS</div>
+                        <div class="dash-company-avatar" id="dash-active-company-avatar">NA</div>
                         <div>
                           <div class="dash-company-name dash-active-company-name-sync" id="dash-active-company-name">
                             Cargando...</div>
@@ -281,9 +279,8 @@
                         AES-256 y resiliencia inflacionaria.
                       </p>
 
-                      <div
-                        style="font-size: 0.8125rem; color: var(--dash-emerald-400); font-weight: 600; display: flex; align-items: center; gap: 8px;">
-                        <i class="ti ti-shield-check"></i> Cero cruce de datos &bull; Uptime 99.98%
+                      <div class="dash-security-footer">
+                        <i class="ti ti-shield-check"></i> Cero cruce de datos &bull; Aislamiento físico MySQL
                       </div>
                     </div>
 
@@ -294,7 +291,7 @@
             </div>
           </div>
 
-          <!-- VISTA 2: ABM DE EMPRESAS (OBSIDIAN LUXURY DARK) -->
+          <!-- VISTA 2: ABM DE EMPRESAS (PALETA 01 CORPORATIVA — NÓMINA ACTIVA) -->
           <div id="view-companies" class="app-view d-none">
             <div class="adm-content-wrap">
               <!-- Encabezado Ejecutivo de Empresas -->
@@ -420,14 +417,14 @@
             </div>
           </div>
 
-          <!-- VISTA 3: ABM DE USUARIOS (OBSIDIAN LUXURY DARK) -->
+          <!-- VISTA 3: ABM DE USUARIOS (PALETA 01 CORPORATIVA — NÓMINA ACTIVA) -->
           <div id="view-users" class="app-view d-none">
             <div class="adm-content-wrap">
               <!-- Encabezado Ejecutivo de Colaboradores -->
               <div class="adm-executive-header">
                 <div class="adm-header-row">
                   <div class="adm-header-title-box">
-                    <div class="adm-header-icon" style="background: linear-gradient(135deg, #a855f7 0%, #7e22ce 100%);">
+                    <div class="adm-header-icon">
                       <i class="ti ti-users-group"></i>
                     </div>
                     <div>
@@ -540,14 +537,14 @@
             </div>
           </div>
 
-          <!-- VISTA 4: MI CUENTA Y SUSCRIPCIÓN (OBSIDIAN LUXURY DARK) -->
+          <!-- VISTA 4: MI CUENTA Y SUSCRIPCIÓN (PALETA 01 CORPORATIVA — NÓMINA ACTIVA) -->
           <div id="view-account" class="app-view d-none">
             <div class="adm-content-wrap">
               <!-- Encabezado Ejecutivo de Cuenta -->
               <div class="adm-executive-header">
                 <div class="adm-header-row">
                   <div class="adm-header-title-box">
-                    <div class="adm-header-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                    <div class="adm-header-icon">
                       <i class="ti ti-shield-check"></i>
                     </div>
                     <div>
@@ -571,7 +568,7 @@
                 <!-- Columna Izquierda: Datos del Cliente y Cupo -->
                 <div class="adm-account-card">
                   <div class="d-flex align-items-center justify-content-between mb-4">
-                    <h2 class="h3 fw-bold text-white mb-0">Datos del Titular</h2>
+                    <h2 class="h3 fw-bold adm-heading-dark mb-0">Datos del Titular</h2>
                     <span class="adm-badge adm-badge-active" id="account-view-plan">TRIAL</span>
                   </div>
 
@@ -582,7 +579,7 @@
 
                   <div class="mb-4">
                     <label class="adm-form-label">Cupo de Empresas Registradas</label>
-                    <div class="fs-4 text-white fw-bold" id="account-view-limit">-</div>
+                    <div class="fs-4 adm-heading-dark fw-bold" id="account-view-limit">-</div>
                     <div class="adm-quota-bar-wrap">
                       <div class="adm-quota-bar-fill" id="account-view-quota-bar" style="width: 20%;"></div>
                     </div>
@@ -592,7 +589,7 @@
                     </div>
                   </div>
 
-                  <div class="pt-3 border-top border-secondary-subtle">
+                  <div class="pt-3 adm-divider-top">
                     <div class="d-flex align-items-center justify-content-between">
                       <span class="text-muted small">ID de Cuenta / Tenant Master</span>
                       <code class="adm-cuit-chip" id="account-view-tenant-id">MASTER</code>
@@ -607,18 +604,17 @@
                       <i class="ti ti-server-2"></i>
                     </div>
                     <div>
-                      <h2 class="h3 fw-bold text-white mb-0">Arquitectura & Seguridad</h2>
+                      <h2 class="h3 fw-bold adm-heading-dark mb-0">Arquitectura & Seguridad</h2>
                       <div class="small text-muted">Garantía de aislamiento físico normativo</div>
                     </div>
                   </div>
 
                   <div class="d-flex flex-column gap-3">
-                    <div class="p-3 rounded"
-                      style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--adm-border-subtle);">
+                    <div class="p-3 adm-account-feature-box">
                       <div class="d-flex align-items-start gap-3">
                         <i class="ti ti-database-check fs-2 text-info mt-1"></i>
                         <div>
-                          <strong class="text-white d-block">Base de Datos Física Independiente por Empresa</strong>
+                          <strong class="adm-heading-dark d-block">Base de Datos Física Independiente por Empresa</strong>
                           <div class="small text-muted mt-1">
                             A diferencia de sistemas SaaS tradicionales que usan una columna común, cada una de tus
                             empresas posee una base MySQL aislada. Imposibilidad criptográfica de fuga o mezcla de datos
@@ -628,12 +624,11 @@
                       </div>
                     </div>
 
-                    <div class="p-3 rounded"
-                      style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--adm-border-subtle);">
+                    <div class="p-3 adm-account-feature-box">
                       <div class="d-flex align-items-start gap-3">
                         <i class="ti ti-certificate fs-2 text-success mt-1"></i>
                         <div>
-                          <strong class="text-white d-block">Conformidad Legal y Previsional (ARCA / AFIP LSD)</strong>
+                          <strong class="adm-heading-dark d-block">Conformidad Legal y Previsional (ARCA / AFIP LSD)</strong>
                           <div class="small text-muted mt-1">
                             Exportaciones automáticas validadas con Libro de Sueldos Digital, matriz F.931 y topes
                             previsionales de la Ley de Contrato de Trabajo (Ley 20.744 y Ley 27.742).
@@ -642,12 +637,11 @@
                       </div>
                     </div>
 
-                    <div class="p-3 rounded"
-                      style="background: rgba(255, 255, 255, 0.04); border: 1px solid var(--adm-border-subtle);">
+                    <div class="p-3 adm-account-feature-box">
                       <div class="d-flex align-items-start gap-3">
                         <i class="ti ti-shield-lock fs-2 text-purple mt-1"></i>
                         <div>
-                          <strong class="text-white d-block">Control RBAC Granular por Empresa</strong>
+                          <strong class="adm-heading-dark d-block">Control RBAC Granular por Empresa</strong>
                           <div class="small text-muted mt-1">
                             Asignación diferenciada de privilegios (Administrador, Operador o Solo Lectura) por cada
                             razón social sin comprometer la auditoría global.
@@ -661,14 +655,14 @@
             </div>
           </div>
 
-          <!-- VISTA: DATOS DE LA EMPRESA (OBSIDIAN LUXURY DARK) -->
+          <!-- VISTA: DATOS DE LA EMPRESA (PALETA 01 CORPORATIVA — NÓMINA ACTIVA) -->
           <div id="view-company-profile" class="app-view d-none">
             <div class="adm-content-wrap">
               <!-- Encabezado Ejecutivo de Ficha de Empresa -->
               <div class="adm-executive-header">
                 <div class="adm-header-row">
                   <div class="adm-header-title-box">
-                    <div class="adm-header-icon" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);">
+                    <div class="adm-header-icon">
                       <i class="ti ti-file-text"></i>
                     </div>
                     <div>
@@ -692,8 +686,7 @@
               </div>
 
               <div id="profile-alert" class="alert alert-danger d-none mb-3"></div>
-              <div id="profile-readonly-notice" class="alert alert-info d-none mb-3"
-                style="background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.32); color: #ffffff;">
+              <div id="profile-readonly-notice" class="alert adm-info-banner d-none mb-3">
                 <i class="ti ti-lock me-2"></i>
                 <strong>Modo de solo lectura:</strong> Solo el Propietario (Owner) de la cuenta posee permisos para
                 modificar los datos de la empresa.
@@ -747,8 +740,7 @@
                             <div class="input-group">
                               <input type="text" id="profile-cuit" class="adm-form-control" placeholder="30712345678"
                                 maxlength="11" required>
-                              <span id="profile-cuit-status" class="input-group-text"
-                                style="background: var(--adm-bg-input); border-color: var(--adm-border-medium); color: var(--adm-slate-400);"><i
+                              <span id="profile-cuit-status" class="input-group-text adm-input-addon"><i
                                   class="ti ti-id"></i></span>
                             </div>
                             <div id="profile-cuit-feedback" class="adm-form-hint">11 dígitos numéricos sin guiones.
@@ -773,8 +765,7 @@
                             <label class="adm-form-label" for="profile-activity-input">Actividad Económica Principal
                               (Código CLAE - AFIP / ARCA)</label>
                             <div class="input-group">
-                              <span class="input-group-text"
-                                style="background: var(--adm-bg-input); border-color: var(--adm-border-medium); color: var(--adm-sky-400);"><i
+                              <span class="input-group-text adm-input-addon"><i
                                   class="ti ti-briefcase"></i></span>
                               <input type="text" id="profile-activity-input" class="adm-form-control"
                                 list="clae-suggestions"
@@ -795,8 +786,8 @@
                                 <div class="d-flex align-items-center gap-2">
                                   <i class="ti ti-certificate fs-3 text-info"></i>
                                   <div>
-                                    <strong class="text-white">Código <span id="badge-clae-code"></span></strong>: <span
-                                      class="text-light" id="badge-clae-desc"></span>
+                                    <strong class="adm-heading-dark">Código <span id="badge-clae-code"></span></strong>: <span
+                                      class="adm-text-body" id="badge-clae-desc"></span>
                                   </div>
                                 </div>
                                 <span class="adm-badge adm-badge-clae">CLAE F.883</span>
@@ -927,8 +918,7 @@
                   </div>
 
                   <!-- Barra de Acciones y Navegación Inferior -->
-                  <div class="p-3 border-top d-flex align-items-center justify-content-between flex-wrap gap-3"
-                    style="background: rgba(11, 18, 34, 0.95); border-color: var(--adm-border-medium) !important;">
+                  <div class="p-3 adm-profile-footer-bar d-flex align-items-center justify-content-between flex-wrap gap-3">
                     <div class="d-flex gap-2">
                       <button type="button" class="adm-btn-secondary d-none" id="btn-company-tab-prev">
                         <i class="ti ti-arrow-left"></i> Anterior

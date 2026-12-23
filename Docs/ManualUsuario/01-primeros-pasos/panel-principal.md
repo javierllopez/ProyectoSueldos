@@ -12,7 +12,7 @@ Estos controles permanecen visibles en todas las pantallas de `app.html`:
 
 | Control / Botón | Descripción funcional |
 |:--- |:--- |
-| Logo **PS ProyectoSueldos** | Regresa al inicio de la aplicación (`/app.html`). |
+| Logo **Nómina Activa** | Regresa al inicio de la aplicación (`/app.html`). |
 | ![Selector Empresa Activa](/img/buttons/active-company-btn.png) **Selector de Empresa Activa** | Despliega todas las razones sociales a las que tenés acceso. Al elegir otra empresa, cambia el contexto de base de datos MySQL aislado y recarga la vista actual. |
 | ![Botón Ayuda](/img/buttons/btn-open-contextual-manual.png) **Ayuda** | Abre el panel lateral del **Manual de Usuario** apuntando exactamente a la interfaz o modal visible. También responde a <kbd>F1</kbd> (y <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + clic para abrir en nueva pestaña). |
 | Menú de Perfil (avatar derecho) | Muestra tu nombre, rol y cuenta, con accesos rápidos a **Empresas**, **Usuarios y Permisos** (solo Admins/Owner), **Mi Cuenta**, **Manual de Usuario**, **Errores Frecuentes** y **Cerrar Sesión**. |

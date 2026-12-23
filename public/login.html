@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Acceso Corporativo Seguro — ProyectoSueldos</title>
-  <meta name="description" content="Acceso a la plataforma líder de liquidación de sueldos multiempresa con aislamiento físico de bases de datos por CUIT y homologación ARCA LSD F.931.">
+  <title>Ingresar — Nómina Activa</title>
+  <meta name="description" content="Ingresá a Nómina Activa para gestionar la liquidación de sueldos y la administración de tu personal.">
+  <link rel="icon" href="/img/logo-nomina-activa-icon.png" type="image/png">
 
-  <!-- Google Fonts: Inter & Plus Jakarta Sans (Exactamente 2 familias) -->
+  <!-- Google Fonts: Inter & Plus Jakarta Sans (2 familias) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
@@ -14,197 +15,90 @@
   <!-- Tabler Icons -->
   <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css">
 
-  <!-- Estilos Corporativos Elegantes -->
-  <link rel="stylesheet" href="/css/login.css">
+  <!-- Estilos Minimalistas — Paleta 01 Nómina Activa -->
+  <link rel="stylesheet" href="/css/login.css?v=nomina-2.0">
 </head>
 <body>
 
-  <!-- Ambient Glow -->
-  <div class="login-ambient-glow" aria-hidden="true"></div>
+  <main class="login-page">
+    <section class="login-auth-card" aria-labelledby="login-main-title">
+      <header class="login-card-header">
+        <a href="/" class="login-brand-link" aria-label="Ir al inicio de Nómina Activa">
+          <img src="/img/logo-nomina-activa-web.png" alt="Nómina Activa" class="login-brand-img" width="80" height="48">
+        </a>
+        <h1 id="login-main-title" class="login-title">Ingresá a tu cuenta</h1>
+        <p class="login-subtitle">Accedé con tus credenciales para administrar tu nómina</p>
+      </header>
 
-  <div class="login-split-layout">
-    
-    <!-- Columna Izquierda: Consola de Autenticación -->
-    <main class="login-form-column">
-      <section class="login-auth-card" aria-labelledby="login-main-title">
-        
-        <!-- Header de la Tarjeta -->
-        <header class="login-card-header">
-          <a href="/" class="login-brand-link" aria-label="Ir a la página de inicio de ProyectoSueldos">
-            <div class="login-brand-logo">PS</div>
-            <span class="login-brand-name">ProyectoSueldos</span>
+      <div id="login-alert" class="alert-danger d-none" role="alert" aria-live="assertive"></div>
+
+      <form id="login-form" autocomplete="off" novalidate>
+        <div class="form-group">
+          <label for="email" class="form-label">Correo electrónico</label>
+          <div class="input-wrapper">
+            <i class="ti ti-mail input-icon-left" aria-hidden="true"></i>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-input"
+              placeholder="vos@tuempresa.com.ar"
+              required
+              autofocus
+              autocomplete="email"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Contraseña</label>
+          <div class="input-wrapper input-wrapper-password">
+            <i class="ti ti-lock input-icon-left" aria-hidden="true"></i>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-input"
+              placeholder="Tu contraseña"
+              required
+              autocomplete="current-password"
+            >
+            <button
+              type="button"
+              id="btn-toggle-password"
+              class="btn-password-toggle"
+              aria-label="Mostrar u ocultar contraseña"
+              aria-pressed="false"
+            >
+              <i class="ti ti-eye" id="password-toggle-icon" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit-login" id="btn-submit">Iniciar Sesión</button>
+      </form>
+
+      <nav class="login-card-footer" aria-label="Accesos relacionados">
+        <div class="login-footer-row">
+          <span>¿Todavía no usás Nómina Activa?</span>
+          <a href="/#solicitar-demo" class="login-link-primary">Solicitá una demo</a>
+        </div>
+        <div class="login-footer-row">
+          <span>¿Sos empleado?</span>
+          <a href="/portal.html" class="login-link-primary">Portal del Personal</a>
+        </div>
+        <div>
+          <a href="/" class="login-link-back">
+            <i class="ti ti-arrow-left" aria-hidden="true"></i>
+            <span>Volver al inicio</span>
           </a>
-
-          <h1 id="login-main-title" class="login-title">Acceso a la Plataforma</h1>
-          <p class="login-subtitle">Ingresá tus credenciales para administrar tus empresas</p>
-
-          <div class="login-tenant-badge" title="Tus datos residen en bases de datos MySQL físicamente aisladas por empresa">
-            <i class="ti ti-shield-lock"></i>
-            <span>Aislamiento Multi-Tenant Físico &bull; Cifrado AES-256</span>
-          </div>
-        </header>
-
-        <!-- Mensaje de Alerta Accesible -->
-        <div id="login-alert" class="alert-danger d-none" role="alert" aria-live="assertive">
-          <i class="ti ti-alert-circle"></i>
-          <span class="alert-text"></span>
         </div>
+      </nav>
+    </section>
 
-        <!-- Formulario de Inicio de Sesión -->
-        <form id="login-form" autocomplete="off" novalidate>
-          <div class="form-group">
-            <label for="email" class="form-label required">Correo Electrónico</label>
-            <div class="input-wrapper">
-              <i class="ti ti-mail input-icon-left" aria-hidden="true"></i>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                class="form-input"
-                placeholder="tu@estudiocontable.com"
-                required
-                autofocus
-                autocomplete="email"
-              >
-            </div>
-          </div>
+    <p class="login-page-copy">&copy; 2026 Nómina Activa</p>
+  </main>
 
-          <div class="form-group">
-            <label for="password" class="form-label required">Contraseña</label>
-            <div class="input-wrapper input-wrapper-password">
-              <i class="ti ti-lock input-icon-left" aria-hidden="true"></i>
-              <input
-                type="password"
-                id="password"
-                name="password"
-                class="form-input"
-                placeholder="Tu contraseña de acceso"
-                required
-                autocomplete="current-password"
-              >
-              <button
-                type="button"
-                id="btn-toggle-password"
-                class="btn-password-toggle"
-                aria-label="Mostrar u ocultar contraseña"
-              >
-                <i class="ti ti-eye" id="password-toggle-icon"></i>
-              </button>
-            </div>
-          </div>
-
-          <button type="submit" class="btn-submit-login" id="btn-submit">
-            <i class="ti ti-login"></i> Iniciar Sesión
-          </button>
-        </form>
-
-        <!-- Enlaces Secundarios -->
-        <nav class="login-card-footer" aria-label="Navegación secundaria de cuenta">
-          <div>
-            ¿Aún no tenés una cuenta?
-            <a href="/register.html">Registrate aquí (14 días gratis)</a>
-          </div>
-          <div>
-            ¿Sos empleado?
-            <a href="/portal.html">Ingresá al Portal del Personal</a>
-          </div>
-          <div>
-            <a href="/manual/" target="_blank" rel="noopener noreferrer" class="link-home-back" style="margin-right: 14px;">
-              <i class="ti ti-book-2"></i> Manual de Usuario
-            </a>
-            <a href="/" class="link-home-back">
-              <i class="ti ti-arrow-left"></i> Volver a la página principal
-            </a>
-          </div>
-        </nav>
-      </section>
-    </main>
-
-    <!-- Columna Derecha: Showcase de Valor Corporativo -->
-    <aside class="login-showcase-column" aria-label="Características destacadas del sistema">
-      <div>
-        <div class="showcase-header-tag">
-          <i class="ti ti-sparkles"></i> Excelencia Tecnológica en Haberes
-        </div>
-
-        <h2 class="showcase-title">
-          Seguridad pericial y precisión matemática <span class="text-gradient-azure">para liquidar sin errores.</span>
-        </h2>
-
-        <p class="showcase-desc">
-          Diseñado específicamente para las exigencias laborales y tributarias de la República Argentina, con resiliencia a 12 dígitos y aislamiento físico total.
-        </p>
-
-        <div class="showcase-features-stack">
-          <!-- Item 1: Aislamiento Físico -->
-          <div class="showcase-feature-item">
-            <div class="showcase-icon-box icon-blue-glow">
-              <i class="ti ti-database"></i>
-            </div>
-            <div>
-              <h3>Bases de Datos MySQL Dedicadas</h3>
-              <p>Cada empresa opera en su propio esquema físico. Cero riesgo de fuga de datos salariales entre clientes de tu estudio.</p>
-            </div>
-          </div>
-
-          <!-- Item 2: ARCA LSD -->
-          <div class="showcase-feature-item">
-            <div class="showcase-icon-box icon-emerald-glow">
-              <i class="ti ti-file-certificate"></i>
-            </div>
-            <div>
-              <h3>Libro de Sueldos Digital (ARCA LSD)</h3>
-              <p>Generación nativa de registros 01, 02, 03 y 04 oficiales sin descuadres de centavos para el Formulario 931.</p>
-            </div>
-          </div>
-
-          <!-- Item 3: Auditoría de Fórmulas -->
-          <div class="showcase-feature-item">
-            <div class="showcase-icon-box icon-purple-glow">
-              <i class="ti ti-receipt-2"></i>
-            </div>
-            <div>
-              <h3>Recibos Ley N° 20.744 y Ley 27.802</h3>
-              <p>Emisión en alta resolución A4 con distribución de costo patronal, resiliencia inflacionaria y aptos para firma digital.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Barra de Confianza & Normativa -->
-      <footer class="showcase-trust-bar">
-        <div class="trust-badge-pill">
-          <i class="ti ti-shield-check"></i> TLS 1.3 / AES-256
-        </div>
-        <div class="trust-badge-pill">
-          <i class="ti ti-check"></i> LCT 20.744 & Ley Bases
-        </div>
-        <div class="trust-badge-pill">
-          <i class="ti ti-server-2"></i> Uptime 99.98%
-        </div>
-      </footer>
-    </aside>
-
-  </div>
-
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
-
-  <!-- Scripts: Lógica desacoplada -->
-  <script type="module">
-    import { initLoginForm, checkAlreadyAuthenticated } from '/js/auth.js?v=2.3';
-    const toggleBtn = document.getElementById('btn-toggle-password');
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => {
-        const passwordInput = document.getElementById('password');
-        const icon = document.getElementById('password-toggle-icon');
-        if (!passwordInput || !icon) return;
-        const isPassword = passwordInput.type === 'password';
-        passwordInput.type = isPassword ? 'text' : 'password';
-        icon.className = isPassword ? 'ti ti-eye-off' : 'ti ti-eye';
-      });
-    }
-    checkAlreadyAuthenticated();
-    initLoginForm();
-  </script>
+  <script type="module" src="/js/login.page.js?v=nomina-2.0"></script>
 </body>
 </html>

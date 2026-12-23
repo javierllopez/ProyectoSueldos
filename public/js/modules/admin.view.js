@@ -155,7 +155,7 @@ class AdminMethods {
                 ${initials}
               </div>
               <div class="d-flex flex-column" style="max-width: 240px;">
-                <strong class="text-white text-truncate" title="${safeName}">${safeName}</strong>
+                <strong class="adm-row-title text-truncate" title="${safeName}">${safeName}</strong>
                 ${safeTradeName ? `<span class="text-muted small text-truncate" title="${safeTradeName}">${safeTradeName}</span>` : ''}
               </div>
             </div>
@@ -618,7 +618,7 @@ class AdminMethods {
               </div>
               <div class="d-flex flex-column" style="max-width: 280px;">
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                  <strong class="text-white text-truncate" title="${safeName}">${safeName}</strong>
+                  <strong class="adm-row-title text-truncate" title="${safeName}">${safeName}</strong>
                   ${safePosition ? `<span class="adm-badge adm-badge-clae" style="font-size: 0.7rem;">${safePosition}</span>` : ''}
                 </div>
                 <div class="text-muted small d-flex flex-wrap gap-2 mt-1">
@@ -964,7 +964,7 @@ class AdminMethods {
           <div class="form-check mb-0 d-flex align-items-center gap-2">
             <input class="form-check-input user-company-check" type="checkbox" data-company-id="${c.id}" id="check-comp-${c.id}" ${isChecked ? 'checked' : ''}>
             <label class="form-check-label ms-1" for="check-comp-${c.id}">
-              <strong class="d-block text-white text-truncate" style="max-width: 180px;" title="${safeName}">${safeName}</strong>
+              <strong class="d-block adm-row-title text-truncate" style="max-width: 180px;" title="${safeName}">${safeName}</strong>
               <small class="text-muted font-monospace">${formatCuit(c.cuit)}</small>
             </label>
           </div>

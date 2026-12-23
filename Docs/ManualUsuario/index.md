@@ -2,7 +2,7 @@
 layout: home
 
 hero:
-  name: "Manual de Usuario — ProyectoSueldos"
+  name: "Manual de Usuario — Nómina Activa"
   text: "Guía Operativa Exhaustiva 1-a-1"
   tagline: "Documentación completa de cada pantalla, filtro, grilla, modal y botón de acción para liquidación de haberes, ARCA LSD F.931, Ganancias 4ta Categoría y acreditación bancaria."
   actions:
@@ -45,7 +45,7 @@ features:
 
 ## Cómo usar la Ayuda Contextual dentro de la Aplicación {#ayuda-contextual}
 
-En cualquier pantalla o modal dentro de **ProyectoSueldos**:
+En cualquier pantalla o modal dentro de **Nómina Activa**:
 
 - Hacé clic en ![Botón Ayuda](/img/buttons/btn-open-contextual-manual.png) **Ayuda** en la barra superior o presioná la tecla <kbd>F1</kbd> para abrir este manual en el panel lateral derecho sobre exactamente la interfaz o modal activo.
 - Activá el interruptor **Seguir** en la cabecera del panel lateral para que la guía acompañe automáticamente cada cambio de módulo, pestaña o modal que abras, o usá ![Botón Sincronizar](/img/buttons/btn-manual-sync-context.png) **Sincronizar** si navegaste libremente por el manual y querés regresar al capítulo de la pantalla actual.

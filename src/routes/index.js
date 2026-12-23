@@ -15,6 +15,7 @@ import disciplinaryRoutes from '../modules/disciplinary/disciplinary.routes.js';
 import portalAuthRoutes from '../modules/portal/portalAuth.routes.js';
 import portalMeRoutes from '../modules/portal/portalMe.routes.js';
 import portalAdminRoutes from '../modules/portal/portalAdmin.routes.js';
+import demoRequestRoutes from '../modules/public/demoRequest.routes.js';
 
 const router = Router();
 
@@ -23,7 +24,7 @@ router.get('/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
     timestamp: new Date().toISOString(),
-    service: 'ProyectoSueldos API',
+    service: 'Nómina Activa API',
     version: '1.0.0',
   });
 });
@@ -42,6 +43,7 @@ router.use('/disciplinary', disciplinaryRoutes);
 router.use('/portal-admin', portalAdminRoutes);
 router.use('/portal/auth', portalAuthRoutes);
 router.use('/portal/me', portalMeRoutes);
+router.use('/public/demo-requests', demoRequestRoutes);
 router.use('/', organizationRoutes);
 router.use('/', affiliationRoutes);
 router.use('/', kinshipRoutes);

@@ -1,7 +1,7 @@
 import { escapeHtml } from './utils/sanitize.js?v=sanitize-1.0';
 
 /**
- * Cliente HTTP para consumir la API REST de ProyectoSueldos.
+ * Cliente HTTP para consumir la API REST de Nómina Activa.
  * Administra Access Token solo en memoria JS (Refresh Token vía cookie HttpOnly SameSite=Strict).
  */
 

@@ -1,10 +1,10 @@
 ---
-description: Estándar obligatorio de diseño, tamaño, ubicación y color de botones en ProyectoSueldos (public/css/buttons.css y CLAUDE.md).
+description: Estándar obligatorio de diseño, tamaño, ubicación y color de botones en Nómina Activa (public/css/buttons.css y CLAUDE.md).
 ---
 
 # Estándar Obligatorio del Sistema de Botones (`G1`–`G6`)
 
-Toda modificación o nueva pantalla en el workspace autenticado de `ProyectoSueldos` debe cumplir las siguientes reglas establecidas y asentadas en `CLAUDE.md` y `public/css/buttons.css`:
+Toda modificación o nueva pantalla en el workspace autenticado de `Nómina Activa` debe cumplir las siguientes reglas establecidas y asentadas en `CLAUDE.md` y `public/css/buttons.css`:
 
 1. **Agrupación por ubicación y tamaño exacto en escritorio (`pointer: fine`):**
    - **G1 — Encabezado de Vista / Pane:** `36px` de alto, `border-radius: 8px`, `padding: 0 16px` (`0 14px` secundarios).
@@ -15,9 +15,10 @@ Toda modificación o nueva pantalla en el workspace autenticado de `ProyectoSuel
    - **Accesibilidad táctil:** la ampliación a `>= 40px` se aplica exclusivamente mediante `@media (pointer: coarse)` en `public/css/buttons.css`. Está prohibido agregar `min-height: 44px !important` global sobre `.btn` en hojas modulares.
 
 2. **Paleta por módulo (heredada automáticamente vía CSS Custom Properties en `public/css/buttons.css`):**
-   - **Administración (tema oscuro Obsidian Glass):** Azul Real (`#2563eb` → `#1d4ed8`), superficie translúcida oscura en renglones.
+   - **Administración / Empresas / Usuarios (Paleta 01 Corporativa Clara):** Verde Esmeralda (`#14854E` → `#0F6B3E`) con neutros Azul Marino (`#0F1E36`) sobre `#FFFFFF` / `#F4F7F6`.
    - **Personal y Disciplinario (Emerald Titanium):** Esmeralda (`#059669` → `#047857`).
    - **Sueldos, Ganancias y Reportes (Royal Indigo):** Índigo (`#4f46e5` → `#4338ca`).
+   - **Portal del Personal (Copper Slate):** Terracota (`#b45309` → `#9a3412`).
    - **Semántica estricta de excepción:** usar únicamente Verde (`--ui-row-btn--success` / `btn-success`), Ámbar (`--ui-row-btn--warn` / `btn-warning`) y Rojo (`--ui-row-btn--danger` / `btn-danger`) para acciones de activación, advertencia/suspensión y baja/eliminación/cierre con contraste WCAG AA (`>= 4.5:1`).
 
 3. **Hooks JS y Documentación:**

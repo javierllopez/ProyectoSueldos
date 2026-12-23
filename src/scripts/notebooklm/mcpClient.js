@@ -96,7 +96,7 @@ export function callNotebooklmMcp(toolName, toolArgs = {}, timeoutMs = 60000) {
       params: {
         protocolVersion: '2024-11-05',
         capabilities: {},
-        clientInfo: { name: 'proyectosueldos-notebooklm-client', version: '1.0.0' }
+        clientInfo: { name: 'nomina-activa-notebooklm-client', version: '1.0.0' }
       }
     }) + '\n');
   });

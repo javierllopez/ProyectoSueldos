@@ -416,6 +416,7 @@ async function setupApiMocks(page) {
         body: JSON.stringify({ success: true, data, meta: { totalPages: 1, ...meta } }),
       });
 
+    if (p === '/auth/refresh') return ok({ accessToken: 'demo-jwt-token-manual', user: DEMO_USER });
     if (p === '/auth/me') return ok({ user: DEMO_USER });
     if (p === '/companies') return ok(DEMO_COMPANIES);
     if (p === '/companies/profile') return ok(DEMO_COMPANIES[0]);

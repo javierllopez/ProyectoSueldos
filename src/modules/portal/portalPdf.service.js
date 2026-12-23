@@ -60,7 +60,7 @@ function renderPdfBuffer(buildFn) {
       size: 'A4',
       margin: 28,
       bufferPages: true,
-      info: { Creator: 'ProyectoSueldos — Recibo Oficial de Haberes' },
+      info: { Creator: 'Nómina Activa — Recibo Oficial de Haberes' },
     });
     const chunks = [];
     doc.on('data', (c) => chunks.push(c));

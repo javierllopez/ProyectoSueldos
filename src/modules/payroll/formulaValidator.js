@@ -1,6 +1,6 @@
 /**
  * formulaValidator.js
- * Validador de consistencia y dependencias para fórmulas de liquidación en ProyectoSueldos.
+ * Validador de consistencia y dependencias para fórmulas de liquidación en Nómina Activa.
  * Chequea paréntesis, operadores, argumentos de funciones, existencia de conceptos,
  * orden de cálculo (prohibición de referencias hacia adelante) y detección de ciclos.
  */

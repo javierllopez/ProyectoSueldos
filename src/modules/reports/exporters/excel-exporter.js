@@ -20,7 +20,7 @@ export function sanitizeExcelText(value) {
  */
 export async function exportReportToExcel(reportData, chartImageBase64 = null) {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = 'ProyectoSueldos SaaS';
+  workbook.creator = 'Nómina Activa';
   workbook.lastModifiedBy = 'Report Engine';
   workbook.created = new Date();
 
