@@ -1,4 +1,4 @@
-import { apiRequest, apiRequestBlob, showToast } from '../../api.js?v=2.2';
+import { apiRequest, apiRequestBlob, showToast } from '../../api.js?v=2.3';
 import { escapeHtml } from '../../utils/sanitize.js?v=sanitize-1.0';
 import { getBootstrapModal, withSubmitLock } from '../../utils/helpers.js?v=helpers-2.1';
 import { renderSimplePagination } from './portalDashboardAndAccounts.js?v=portal-1.0';
@@ -10,6 +10,7 @@ const DOC_TYPE_LABELS = {
   BANK_CBU: 'CBU Bancario',
   SIRADIG_SUPPORT: 'Respaldo SiRADIG',
   UNION_AFFILIATION: 'Afiliación Sindical',
+  JOB_REQUIRED_DOCUMENT: 'Doc. Requerida por Puesto',
   OTHER: 'Otro',
 };
 
@@ -140,6 +141,26 @@ export function registerPortalDocumentsAndSettings(proto) {
       document.getElementById('portal-review-status').value = sub.status === 'SUBMITTED' ? 'IN_REVIEW' : sub.status;
       document.getElementById('portal-review-notes').value = sub.reviewNotes || '';
 
+      // Panel de verificación Opción 5A para Documentación Requerida por Puesto
+      const reqPanel = document.getElementById('portal-review-reqdoc-panel');
+      const isReqDoc = sub.documentType === 'JOB_REQUIRED_DOCUMENT' && Boolean(sub.requiredDocumentType);
+      this._currentReviewIsReqDoc = isReqDoc;
+      if (reqPanel) {
+        reqPanel.classList.toggle('d-none', !isReqDoc);
+        if (isReqDoc) {
+          const dt = sub.requiredDocumentType;
+          const prev = sub.currentLegajoRecord;
+          document.getElementById('portal-review-reqdoc-info').innerHTML =
+            `<strong>Requisito:</strong> ${escapeHtml(dt.name)}` +
+            (prev
+              ? ` &bull; <strong>En legajo actual:</strong> Emisión ${escapeHtml(prev.issueDate || '—')} / Vto. ${escapeHtml(prev.expirationDate || '—')}`
+              : ' &bull; <em>Sin presentación previa en legajo</em>');
+          document.getElementById('portal-review-issue-date').value = meta.verifiedIssueDate || meta.issueDate || '';
+          document.getElementById('portal-review-expiration-date').value = meta.verifiedExpirationDate || meta.expirationDate || '';
+          document.getElementById('portal-review-doc-number').value = meta.verifiedDocumentNumber || meta.documentNumber || '';
+        }
+      }
+
       const filesHtml = (sub.files || [])
         .map(
           (f) => `
@@ -202,10 +223,20 @@ export function registerPortalDocumentsAndSettings(proto) {
       const docId = document.getElementById('portal-review-doc-id')?.value;
       const status = document.getElementById('portal-review-status')?.value;
       const reviewNotes = document.getElementById('portal-review-notes')?.value.trim() || '';
+      if ((status === 'REJECTED' || status === 'OBSERVED') && reviewNotes.length < 5) {
+        showToast('Al rechazar u observar un trámite debés indicar el motivo (mínimo 5 caracteres).', 'warning');
+        return;
+      }
+      const payload = { status, reviewNotes };
+      if (this._currentReviewIsReqDoc) {
+        payload.issueDate = document.getElementById('portal-review-issue-date')?.value || null;
+        payload.expirationDate = document.getElementById('portal-review-expiration-date')?.value || null;
+        payload.documentNumber = document.getElementById('portal-review-doc-number')?.value.trim() || null;
+      }
       try {
         const res = await apiRequest(`/portal-admin/documents/${docId}/review`, {
           method: 'PATCH',
-          body: JSON.stringify({ status, reviewNotes }),
+          body: JSON.stringify(payload),
         });
         showToast(res.message || 'Resolución guardada.', 'success');
         getBootstrapModal(document.getElementById('modal-portal-document-review'))?.hide();

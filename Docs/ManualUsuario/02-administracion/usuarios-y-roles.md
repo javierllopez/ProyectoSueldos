@@ -39,14 +39,16 @@ El formulario se divide en dos paneles:
 | **CUIL / DNI** | No | 11 dígitos sin guiones. |
 | **Teléfono** | No | Teléfono laboral de contacto. |
 | **Cargo o Función** | No | Ej. *Liquidador de Sueldos*. |
-| **Rol en la Cuenta** | Sí | `MEMBER` (Operador / Miembro: accede únicamente a las empresas marcadas a la derecha) o `ADMIN` (Administrador de Cuenta: control operativo total sobre todas las empresas). |
+| **Rol en la Cuenta** | Sí | **Operador / Miembro**: accede únicamente a las empresas marcadas a la derecha con el nivel de permiso asignado. **Administrador**: reservado exclusivamente al **Propietario** de la cuenta; los Administradores no pueden crear, editar ni eliminar al Propietario ni a otros Administradores, ni modificar sus propios permisos o rol. |
 | **Contraseña Provisoria** | En alta sí (mín. 8 car.) | Obligatoria al crear el usuario; opcional al editar si no se desea cambiar la clave actual. |
 | **Usuario Activo (Permite acceso al sistema)** | — | Switch visible al editar para habilitar o bloquear temporalmente el ingreso. |
 
 ### Columna Derecha — Asignación de Empresas y Derechos
 
-- Si el rol elegido es `ADMIN`, se muestra el aviso confirmando acceso automático sobre todas las empresas.
-- Si el rol es `MEMBER` lista todas las empresas de la cuenta para marcar con checkbox a cuáles puede ingresar y con qué atribución operativa (ej. operador, liquidador, solo lectura).
+- Si el rol elegido es Administrador (solo asignable por el Propietario), se muestra el aviso confirmando acceso automático sobre todas las empresas.
+- Si el rol es Operador / Miembro, se listan las empresas habilitadas para asignar el nivel operativo correspondiente (Administrador de empresa, Operador o Lector). Un Administrador únicamente visualiza y gestiona usuarios dentro de las empresas que administra: no puede otorgar rol de Administrador sobre una empresa, ni modificar credenciales, correo o estado de usuarios que también accedan a empresas ajenas, ni alterar o revocar su propio acceso.
+
+> **Privacidad de datos de salud (Ley 25.326):** Los usuarios con rol **Lector** tienen excluidos por completo los certificados médicos y toda documentación marcada como dato sensible de salud en el **Panel y bandeja del Portal**, en la **Ficha del Legajo**, en el **Informe de Cumplimiento y Vencimientos** (pantalla y PDF) y en el **Historial Laboral**. Ese acceso queda habilitado únicamente para **Propietario**, **Administrador** y **Operador**.
 
 ### Botones del Modal
 

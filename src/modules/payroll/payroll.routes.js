@@ -37,6 +37,7 @@ import {
 import { authenticate } from '../../middlewares/auth.middleware.js';
 import { resolveTenant } from '../../middlewares/tenant.middleware.js';
 import { requireCompanyRole } from '../../middlewares/rbac.middleware.js';
+import { largeJsonParser } from '../../middlewares/largeBodyParser.js';
 
 const router = Router();
 
@@ -131,6 +132,7 @@ router.delete(
 router.post(
   '/periods/:id/novelties/batch',
   requireCompanyRole('ADMIN', 'OPERATOR'),
+  largeJsonParser,
   validate(batchPeriodNoveltiesSchema),
   payrollController.batchPeriodNovelties
 );

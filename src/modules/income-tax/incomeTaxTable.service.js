@@ -44,82 +44,89 @@ const DEFAULT_LIMITS = [
 export async function seedIncomeTaxDefaultsForYear(tenantClient, year) {
   await ensureTenantIncomeTaxSchema(tenantClient);
 
-  // 1. Tablas Art. 30
-  const countTables = await tenantClient.incomeTaxTable.count({ where: { year } });
-  if (countTables === 0) {
-    // Factor de ajuste para años futuros (ej. 2025/2026 vs 2024 base)
-    const factor = year === 2024 ? 1.0 : year === 2025 ? 1.35 : 1.55;
+  const [countTables, countScales, countLimits] = await Promise.all([
+    tenantClient.incomeTaxTable.count({ where: { year } }),
+    tenantClient.incomeTaxScale.count({ where: { year } }),
+    tenantClient.incomeTaxGeneralDeductionLimit.count({ where: { year } }),
+  ]);
 
+  if (countTables > 0 && countScales > 0 && countLimits > 0) {
+    return;
+  }
+
+  const factor = year === 2024 ? 1.0 : year === 2025 ? 1.35 : 1.55;
+
+  const tablesToCreate = [];
+  if (countTables === 0) {
     for (let month = 1; month <= 12; month++) {
       const sem = month <= 6 ? 1 : 2;
       const mFactor = month; // Progresión acumulativa mensual 1..12
-
-      await tenantClient.incomeTaxTable.create({
-        data: {
-          id: crypto.randomUUID(),
-          year,
-          semester: sem,
-          month,
-          description: `Tabla Art. 30 acumulada al mes ${month}/${year}`,
-          nonTaxableMinimum: Math.round(BASE_2024_S2.nonTaxableMinimum * factor * mFactor * 100) / 100,
-          specialDeduction: Math.round(BASE_2024_S2.specialDeduction * factor * mFactor * 100) / 100,
-          spouseDeduction: Math.round(BASE_2024_S2.spouseDeduction * factor * mFactor * 100) / 100,
-          childDeduction: Math.round(BASE_2024_S2.childDeduction * factor * mFactor * 100) / 100,
-          disabledChildDeduction: Math.round(BASE_2024_S2.disabledChildDeduction * factor * mFactor * 100) / 100,
-          specialDeductionNewProf: Math.round(BASE_2024_S2.specialDeductionNewProf * factor * mFactor * 100) / 100,
-        },
+      tablesToCreate.push({
+        id: crypto.randomUUID(),
+        year,
+        semester: sem,
+        month,
+        description: `Tabla Art. 30 acumulada al mes ${month}/${year}`,
+        nonTaxableMinimum: Math.round(BASE_2024_S2.nonTaxableMinimum * factor * mFactor * 100) / 100,
+        specialDeduction: Math.round(BASE_2024_S2.specialDeduction * factor * mFactor * 100) / 100,
+        spouseDeduction: Math.round(BASE_2024_S2.spouseDeduction * factor * mFactor * 100) / 100,
+        childDeduction: Math.round(BASE_2024_S2.childDeduction * factor * mFactor * 100) / 100,
+        disabledChildDeduction: Math.round(BASE_2024_S2.disabledChildDeduction * factor * mFactor * 100) / 100,
+        specialDeductionNewProf: Math.round(BASE_2024_S2.specialDeductionNewProf * factor * mFactor * 100) / 100,
       });
     }
   }
 
-  // 2. Escalas Art. 94
-  const countScales = await tenantClient.incomeTaxScale.count({ where: { year } });
+  const scalesToCreate = [];
   if (countScales === 0) {
-    const factor = year === 2024 ? 1.0 : year === 2025 ? 1.35 : 1.55;
-
     for (let month = 1; month <= 12; month++) {
       const monthRatio = month / 12;
-
       for (const scale of BASE_SCALES_ANNUAL) {
-        const fromAmount = Math.round(scale.fromAmount * factor * monthRatio * 100) / 100;
-        const toAmount = scale.toAmount !== null
-          ? Math.round(scale.toAmount * factor * monthRatio * 100) / 100
-          : null;
-        const fixedAmount = Math.round(scale.fixedAmount * factor * monthRatio * 100) / 100;
-
-        await tenantClient.incomeTaxScale.create({
-          data: {
-            id: crypto.randomUUID(),
-            year,
-            month,
-            step: scale.step,
-            fromAmount,
-            toAmount,
-            fixedAmount,
-            ratePercentage: scale.ratePercentage,
-          },
+        scalesToCreate.push({
+          id: crypto.randomUUID(),
+          year,
+          month,
+          step: scale.step,
+          fromAmount: Math.round(scale.fromAmount * factor * monthRatio * 100) / 100,
+          toAmount: scale.toAmount !== null
+            ? Math.round(scale.toAmount * factor * monthRatio * 100) / 100
+            : null,
+          fixedAmount: Math.round(scale.fixedAmount * factor * monthRatio * 100) / 100,
+          ratePercentage: scale.ratePercentage,
         });
       }
     }
   }
 
-  // 3. Límites Deducciones Generales
-  const countLimits = await tenantClient.incomeTaxGeneralDeductionLimit.count({ where: { year } });
+  const limitsToCreate = [];
   if (countLimits === 0) {
     for (const lim of DEFAULT_LIMITS) {
-      await tenantClient.incomeTaxGeneralDeductionLimit.create({
-        data: {
-          id: crypto.randomUUID(),
-          year,
-          code: lim.code,
-          name: lim.name,
-          limitType: lim.limitType,
-          limitValue: lim.limitValue,
-          description: lim.description,
-        },
+      limitsToCreate.push({
+        id: crypto.randomUUID(),
+        year,
+        code: lim.code,
+        name: lim.name,
+        limitType: lim.limitType,
+        limitValue: lim.limitValue,
+        description: lim.description,
       });
     }
   }
+
+  await tenantClient.$transaction(
+    async (tx) => {
+      if (tablesToCreate.length > 0) {
+        await tx.incomeTaxTable.createMany({ data: tablesToCreate, skipDuplicates: true });
+      }
+      if (scalesToCreate.length > 0) {
+        await tx.incomeTaxScale.createMany({ data: scalesToCreate, skipDuplicates: true });
+      }
+      if (limitsToCreate.length > 0) {
+        await tx.incomeTaxGeneralDeductionLimit.createMany({ data: limitsToCreate, skipDuplicates: true });
+      }
+    },
+    { timeout: 20000 }
+  );
 }
 
 /**
@@ -246,79 +253,96 @@ export async function updateGeneralDeductionLimit(tenantClient, id, data) {
 /**
  * Clona y/o ajusta tablas impositivas de un año hacia otro aplicando factor IPC.
  */
-export async function cloneAndAdjustYear(tenantClient, { sourceYear, targetYear, ipcPercentage }) {
+export async function cloneAndAdjustYear(tenantClient, { sourceYear, targetYear, ipcPercentage, autoSeedSource = false }) {
   await ensureTenantIncomeTaxSchema(tenantClient);
   const factor = 1 + (parseFloat(ipcPercentage) || 0) / 100;
 
-  await seedIncomeTaxDefaultsForYear(tenantClient, sourceYear);
-
-  // 1. Eliminar o sobreescribir año destino si ya existía
-  await tenantClient.incomeTaxScale.deleteMany({ where: { year: targetYear } });
-  await tenantClient.incomeTaxTable.deleteMany({ where: { year: targetYear } });
-
-  // 2. Clonar Art. 30
-  const sourceTables = await tenantClient.incomeTaxTable.findMany({
-    where: { year: sourceYear },
-    orderBy: { month: 'asc' },
-  });
-
-  for (const t of sourceTables) {
-    await tenantClient.incomeTaxTable.create({
-      data: {
-        id: crypto.randomUUID(),
-        year: targetYear,
-        semester: t.semester,
-        month: t.month,
-        description: `Ajustado IPC (+${ipcPercentage}%) desde ${sourceYear}`,
-        nonTaxableMinimum: Math.round(Number(t.nonTaxableMinimum) * factor * 100) / 100,
-        specialDeduction: Math.round(Number(t.specialDeduction) * factor * 100) / 100,
-        spouseDeduction: Math.round(Number(t.spouseDeduction) * factor * 100) / 100,
-        childDeduction: Math.round(Number(t.childDeduction) * factor * 100) / 100,
-        disabledChildDeduction: Math.round(Number(t.disabledChildDeduction) * factor * 100) / 100,
-        specialDeductionNewProf: Math.round(Number(t.specialDeductionNewProf || 0) * factor * 100) / 100,
-      },
-    });
+  if (autoSeedSource) {
+    await seedIncomeTaxDefaultsForYear(tenantClient, sourceYear);
   }
 
-  // 3. Clonar Escalas Art. 94
-  const sourceScales = await tenantClient.incomeTaxScale.findMany({
-    where: { year: sourceYear },
-    orderBy: [{ month: 'asc' }, { step: 'asc' }],
-  });
+  // 1. Leer TODAS las fuentes ANTES de eliminar el año destino
+  const [sourceTables, sourceScales, sourceLimits] = await Promise.all([
+    tenantClient.incomeTaxTable.findMany({
+      where: { year: sourceYear },
+      orderBy: { month: 'asc' },
+    }),
+    tenantClient.incomeTaxScale.findMany({
+      where: { year: sourceYear },
+      orderBy: [{ month: 'asc' }, { step: 'asc' }],
+    }),
+    tenantClient.incomeTaxGeneralDeductionLimit.findMany({
+      where: { year: sourceYear },
+    }),
+  ]);
 
-  for (const s of sourceScales) {
-    await tenantClient.incomeTaxScale.create({
-      data: {
-        id: crypto.randomUUID(),
-        year: targetYear,
-        month: s.month,
-        step: s.step,
-        fromAmount: Math.round(Number(s.fromAmount) * factor * 100) / 100,
-        toAmount: s.toAmount !== null ? Math.round(Number(s.toAmount) * factor * 100) / 100 : null,
-        fixedAmount: Math.round(Number(s.fixedAmount) * factor * 100) / 100,
-        ratePercentage: s.ratePercentage,
-      },
-    });
+  if (sourceTables.length === 0 && sourceScales.length === 0 && sourceLimits.length === 0) {
+    const err = new Error(`No existen tablas impositivas cargadas para el año origen ${sourceYear}`);
+    err.status = 404;
+    throw err;
   }
 
-  // 4. Clonar Límites Generales si no existen para targetYear
-  const existingLimits = await tenantClient.incomeTaxGeneralDeductionLimit.count({ where: { year: targetYear } });
-  if (existingLimits === 0) {
-    const sourceLimits = await tenantClient.incomeTaxGeneralDeductionLimit.findMany({ where: { year: sourceYear } });
-    for (const lim of sourceLimits) {
-      await tenantClient.incomeTaxGeneralDeductionLimit.create({
-        data: {
-          id: crypto.randomUUID(),
-          year: targetYear,
-          code: lim.code,
-          name: lim.name,
-          limitType: lim.limitType,
-          limitValue: lim.limitType === 'ANNUAL_FIXED' ? Math.round(Number(lim.limitValue) * factor * 100) / 100 : lim.limitValue,
-          description: lim.description,
-        },
-      });
-    }
-  }
+  const newTables = sourceTables.map((t) => ({
+    id: crypto.randomUUID(),
+    year: targetYear,
+    semester: t.semester,
+    month: t.month,
+    description: `Ajustado IPC (+${ipcPercentage}%) desde ${sourceYear}`,
+    nonTaxableMinimum: Math.round(Number(t.nonTaxableMinimum) * factor * 100) / 100,
+    specialDeduction: Math.round(Number(t.specialDeduction) * factor * 100) / 100,
+    spouseDeduction: Math.round(Number(t.spouseDeduction) * factor * 100) / 100,
+    childDeduction: Math.round(Number(t.childDeduction) * factor * 100) / 100,
+    disabledChildDeduction: Math.round(Number(t.disabledChildDeduction) * factor * 100) / 100,
+    specialDeductionNewProf: Math.round(Number(t.specialDeductionNewProf || 0) * factor * 100) / 100,
+  }));
+
+  const newScales = sourceScales.map((s) => ({
+    id: crypto.randomUUID(),
+    year: targetYear,
+    month: s.month,
+    step: s.step,
+    fromAmount: Math.round(Number(s.fromAmount) * factor * 100) / 100,
+    toAmount: s.toAmount !== null ? Math.round(Number(s.toAmount) * factor * 100) / 100 : null,
+    fixedAmount: Math.round(Number(s.fixedAmount) * factor * 100) / 100,
+    ratePercentage: s.ratePercentage,
+  }));
+
+  // Topes fijos legales que no se actualizan por IPC (Art. 85 LIG: intereses hipotecarios y gastos de sepelio)
+  const NON_IPC_FIXED_CODES = new Set(['HIPOTECARIO', 'SEPELIO']);
+  const newLimits = sourceLimits.map((lim) => ({
+    id: crypto.randomUUID(),
+    year: targetYear,
+    code: lim.code,
+    name: lim.name,
+    limitType: lim.limitType,
+    limitValue:
+      lim.limitType === 'ANNUAL_FIXED' && !NON_IPC_FIXED_CODES.has(String(lim.code || '').toUpperCase())
+        ? Math.round(Number(lim.limitValue) * factor * 100) / 100
+        : lim.limitValue,
+    description: lim.description,
+  }));
+
+  // 2. Reemplazar de forma atómica dentro de transacción (incluyendo límites anuales)
+  await tenantClient.$transaction(
+    async (tx) => {
+      await tx.incomeTaxScale.deleteMany({ where: { year: targetYear } });
+      await tx.incomeTaxTable.deleteMany({ where: { year: targetYear } });
+      if (newLimits.length > 0) {
+        await tx.incomeTaxGeneralDeductionLimit.deleteMany({ where: { year: targetYear } });
+      }
+
+      if (newTables.length > 0) {
+        await tx.incomeTaxTable.createMany({ data: newTables, skipDuplicates: true });
+      }
+      if (newScales.length > 0) {
+        await tx.incomeTaxScale.createMany({ data: newScales, skipDuplicates: true });
+      }
+      if (newLimits.length > 0) {
+        await tx.incomeTaxGeneralDeductionLimit.createMany({ data: newLimits, skipDuplicates: true });
+      }
+    },
+    { timeout: 20000 }
+  );
 
   return {
     sourceYear,

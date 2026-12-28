@@ -1,4 +1,4 @@
-import { apiRequest, storage, showToast } from '../api.js?v=2.2';
+import { apiRequest, storage, showToast } from '../api.js?v=2.3';
 import {
   isValidCuit,
   formatCuit,
@@ -143,9 +143,13 @@ class AdminMethods {
     tbody.innerHTML = filteredCompanies
       .map((c) => {
         const isCurrent = this.activeCompany && this.activeCompany.id === c.id;
-        const initials = (c.name || 'EM').substring(0, 2).toUpperCase();
+        const initials = escapeHtml((c.name || 'EM').substring(0, 2).toUpperCase());
         const safeName = escapeHtml(c.name || 'Sin Razón Social');
         const safeTradeName = c.tradeName ? escapeHtml(c.tradeName) : '';
+        const safeCuitRaw = escapeHtml(c.cuit || '');
+        const safeCuitFmt = escapeHtml(formatCuit(c.cuit));
+        const safeActivityCode = escapeHtml(c.activityCode || '');
+        const safeStatus = escapeHtml(c.status || 'ACTIVA');
 
         return `
         <tr class="${isCurrent ? 'adm-row-active' : ''}">
@@ -163,8 +167,8 @@ class AdminMethods {
           <td>
             <div class="d-flex align-items-center gap-2">
               <span class="adm-cuit-chip">
-                <code>${formatCuit(c.cuit)}</code>
-                <button type="button" class="adm-copy-btn btn-copy-cuit" data-cuit="${c.cuit}" title="Copiar CUIT" aria-label="Copiar CUIT">
+                <code>${safeCuitFmt}</code>
+                <button type="button" class="adm-copy-btn btn-copy-cuit" data-cuit="${safeCuitRaw}" title="Copiar CUIT" aria-label="Copiar CUIT">
                   <i class="ti ti-copy"></i>
                 </button>
               </span>
@@ -174,7 +178,7 @@ class AdminMethods {
             ${
               c.activityCode
                 ? `<span class="adm-badge adm-badge-clae" title="${escapeHtml(c.activity?.description || 'Actividad CLAE')}">
-                    <i class="ti ti-briefcase text-info"></i> CLAE ${c.activityCode}
+                    <i class="ti ti-briefcase text-info"></i> CLAE ${safeActivityCode}
                    </span>`
                 : '<span class="text-muted small">Sin asignar</span>'
             }
@@ -182,7 +186,7 @@ class AdminMethods {
           <td>
             <div class="d-flex align-items-center gap-2 flex-wrap">
               <span class="adm-badge adm-badge-active">
-                <i class="ti ti-check"></i> ${c.status || 'ACTIVA'}
+                <i class="ti ti-check"></i> ${safeStatus}
               </span>
               <span class="adm-badge adm-badge-db" title="Base física MySQL aprovisionada e independiente">
                 <i class="ti ti-database"></i> Aprovisionada
@@ -965,7 +969,7 @@ class AdminMethods {
             <input class="form-check-input user-company-check" type="checkbox" data-company-id="${c.id}" id="check-comp-${c.id}" ${isChecked ? 'checked' : ''}>
             <label class="form-check-label ms-1" for="check-comp-${c.id}">
               <strong class="d-block adm-row-title text-truncate" style="max-width: 180px;" title="${safeName}">${safeName}</strong>
-              <small class="text-muted font-monospace">${formatCuit(c.cuit)}</small>
+              <small class="text-muted font-monospace">${escapeHtml(formatCuit(c.cuit))}</small>
             </label>
           </div>
           <div style="width: 140px;">

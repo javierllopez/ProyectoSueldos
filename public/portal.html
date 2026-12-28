@@ -8,7 +8,7 @@
   <link rel="icon" href="/img/logo-nomina-activa-icon.png" type="image/png">
   <link rel="stylesheet" href="/vendor/tabler/css/tabler.min.css">
   <link rel="stylesheet" href="/vendor/tabler-icons/tabler-icons.min.css">
-  <link rel="stylesheet" href="/css/employee-portal.css?v=ep-1.2">
+  <link rel="stylesheet" href="/css/employee-portal.css?v=ep-1.3">
 </head>
 
 <body class="ep-body">
@@ -144,6 +144,21 @@
     <main class="container-lg py-3 px-3">
       <div id="ep-toast-zone" class="mb-3"></div>
 
+      <div id="ep-docs-alert-banner" class="alert ep-docs-alert-banner d-none mb-3" role="alert">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 w-100">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <i class="ti ti-alert-triangle fs-2 flex-shrink-0" id="ep-docs-alert-icon"></i>
+            <div class="min-w-0">
+              <div class="fw-bold" id="ep-docs-alert-title">Tenés documentación pendiente de tu puesto</div>
+              <div class="small" id="ep-docs-alert-text"></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm ep-btn-alert-cta flex-shrink-0" id="ep-btn-go-required-docs">
+            Regularizar ahora <i class="ti ti-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+
       <ul class="nav ep-nav-pills mb-3" id="ep-main-tabs" role="tablist">
         <li class="nav-item" role="presentation">
           <button class="nav-link active" id="ep-tab-payslips" data-bs-toggle="tab" data-bs-target="#ep-pane-payslips" type="button" role="tab">
@@ -166,6 +181,7 @@
             <i class="ti ti-upload"></i>
             <span class="ep-tab-label-full">Documentación</span>
             <span class="ep-tab-label-short">Docs</span>
+            <span class="badge bg-danger text-white d-none" id="ep-badge-docs-alert">0</span>
           </button>
         </li>
         <li class="nav-item" role="presentation">
@@ -200,6 +216,22 @@
 
         <!-- ENVIAR DOCUMENTACIÓN FEHACIENTE -->
         <div class="tab-pane fade" id="ep-pane-docs" role="tabpanel">
+          <div class="ep-card p-3 mb-3" id="ep-required-docs-card">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+              <div class="min-w-0">
+                <h2 class="fs-4 fw-bold mb-0"><i class="ti ti-checklist me-1" style="color: #9a3412;"></i>Documentación Requerida de mi Puesto</h2>
+                <div class="small text-muted" id="ep-req-docs-position-name">Consultando requisitos de tu puesto...</div>
+              </div>
+              <span class="badge bg-secondary-lt text-secondary" id="ep-req-docs-summary-badge">—</span>
+            </div>
+            <p class="small text-muted mb-3">
+              Presentá o renová acá la documentación exigida para tu puesto. Al enviarla se genera una constancia PDF con código de seguimiento y queda pendiente de validación por RR.HH.
+            </p>
+            <div id="ep-required-docs-list" class="d-flex flex-column gap-2">
+              <div class="text-muted small py-2">Cargando documentación requerida...</div>
+            </div>
+          </div>
+
           <div class="ep-card p-3 mb-3" id="ep-doc-form-card">
             <h2 class="fs-4 fw-bold mb-2"><i class="ti ti-file-upload me-1" style="color: #9a3412;"></i>Presentar Documentación Fehaciente</h2>
             <p class="small text-muted mb-3">
@@ -352,6 +384,55 @@
     </div>
   </div>
 
+  <!-- MODAL: PRESENTAR / RENOVAR DOCUMENTACIÓN REQUERIDA DEL PUESTO -->
+  <div class="modal fade" id="ep-modal-required-doc-submit" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <form id="ep-form-required-doc" class="d-flex flex-column flex-grow-1 m-0" style="min-height: 0; overflow: hidden;">
+          <input type="hidden" id="ep-reqdoc-type-id">
+          <div class="modal-header flex-shrink-0">
+            <h5 class="modal-title fw-bold" id="ep-reqdoc-modal-title">Presentar Documentación Requerida</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body flex-grow-1" style="overflow-y: auto; min-height: 0;">
+            <div id="ep-reqdoc-form-alert" class="alert alert-danger d-none mb-3" role="alert"></div>
+            <div id="ep-reqdoc-modal-desc" class="ep-legal-note mb-3"></div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6" id="ep-reqdoc-issue-wrap">
+                <label class="form-label fw-semibold" for="ep-reqdoc-issue-date" id="ep-reqdoc-issue-label">Fecha de emisión</label>
+                <input type="date" class="form-control" id="ep-reqdoc-issue-date">
+              </div>
+              <div class="col-sm-6" id="ep-reqdoc-exp-wrap">
+                <label class="form-label fw-semibold" for="ep-reqdoc-exp-date" id="ep-reqdoc-exp-label">Fecha de vencimiento</label>
+                <input type="date" class="form-control" id="ep-reqdoc-exp-date">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold" for="ep-reqdoc-number">Número / Matrícula / Referencia (opcional)</label>
+              <input type="text" class="form-control" id="ep-reqdoc-number" maxlength="100" placeholder="Ej. MP 12345 o N° de licencia">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold" for="ep-reqdoc-file" id="ep-reqdoc-file-label">Archivo digital (PDF, PNG, JPG o WebP)</label>
+              <input type="file" class="form-control" id="ep-reqdoc-file" accept=".pdf,.png,.jpg,.jpeg,.webp">
+              <div class="form-hint small text-muted mt-1">Tamaño máximo: 10 MB. No se admiten archivos SVG ni ejecutables.</div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label fw-semibold" for="ep-reqdoc-notes">Observaciones (opcional)</label>
+              <textarea class="form-control" id="ep-reqdoc-notes" rows="2" maxlength="2000"
+                placeholder="Información adicional para RR.HH."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer flex-shrink-0">
+            <button type="button" class="btn btn-link text-muted" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn ep-btn-primary ms-auto" id="ep-btn-confirm-reqdoc">
+              <i class="ti ti-send me-1"></i> Enviar para Validación
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: VISOR AMPLIADO (LIGHTBOX) DE BANNER -->
   <div class="modal fade" id="ep-modal-banner-lightbox" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered">
@@ -369,10 +450,8 @@
   </div>
 
   <script src="/vendor/tabler/js/tabler.min.js"></script>
-  <script>
-    if (window.tabler) window.bootstrap = window.tabler.bootstrap || window.tabler;
-  </script>
-  <script type="module" src="/js/portal-app/portalApp.js?v=ep-1.3"></script>
+  <script src="/js/bootstrap-shim.js?v=1.0"></script>
+  <script type="module" src="/js/portal-app/portalApp.js?v=ep-1.6"></script>
 </body>
 
 </html>

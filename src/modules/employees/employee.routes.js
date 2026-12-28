@@ -1,9 +1,11 @@
 import { Router } from 'express';
 import * as employeeController from './employee.controller.js';
+import { employeeDocumentsRouter } from '../employee-documents/employeeDocuments.routes.js';
 import { validate } from '../../middlewares/validate.js';
 import { authenticate } from '../../middlewares/auth.middleware.js';
 import { resolveTenant } from '../../middlewares/tenant.middleware.js';
 import { requireCompanyRole } from '../../middlewares/rbac.middleware.js';
+import { largeJsonParser } from '../../middlewares/largeBodyParser.js';
 import {
   createEmployeeSchema,
   updateEmployeeSchema,
@@ -70,6 +72,7 @@ router.post(
 router.post(
   '/by-concept/:conceptId/batch-import-novelties',
   requireCompanyRole('ADMIN', 'OPERATOR'),
+  largeJsonParser,
   validate(batchImportNoveltiesSchema),
   employeeController.batchImportNovelties
 );
@@ -82,6 +85,7 @@ router.delete(
 router.post(
   '/import',
   requireCompanyRole('ADMIN', 'OPERATOR'),
+  largeJsonParser,
   validate(importEmployeesSchema),
   employeeController.importEmployees
 );
@@ -179,5 +183,8 @@ router.patch(
   validate(voidCareerHistorySchema),
   employeeController.voidCareerHistory
 );
+
+// --- Rutas de Documentación Requerida por Puesto de Trabajo ---
+router.use('/:id/documents', employeeDocumentsRouter);
 
 export default router;

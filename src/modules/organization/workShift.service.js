@@ -9,7 +9,9 @@ export async function listWorkShifts(tenantPrisma, query = {}) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
   const { page = 1, limit = 50, search = '', cycleType = 'ALL', isActive } = query;
-  const skip = (Number(page) - 1) * Number(limit);
+  const safePage = Math.max(1, Number(page) || 1);
+  const safeLimit = Math.min(Math.max(1, Number(limit) || 50), 200);
+  const skip = (safePage - 1) * safeLimit;
 
   const where = {
     deletedAt: null,
@@ -36,7 +38,7 @@ export async function listWorkShifts(tenantPrisma, query = {}) {
     tenantPrisma.workShift.findMany({
       where,
       skip,
-      take: Number(limit),
+      take: safeLimit,
       orderBy: [{ name: 'asc' }],
       include: {
         _count: {
@@ -66,9 +68,9 @@ export async function listWorkShifts(tenantPrisma, query = {}) {
     data: formattedShifts,
     meta: {
       total,
-      page: Number(page),
-      limit: Number(limit),
-      totalPages: Math.ceil(total / Number(limit)) || 1,
+      page: safePage,
+      limit: safeLimit,
+      totalPages: Math.max(1, Math.ceil(total / safeLimit)),
     },
   };
 }
@@ -305,18 +307,18 @@ export async function deleteWorkShift(tenantPrisma, id) {
     throw err;
   }
 
-  // Verificar si hay empleados activos asociados a esta jornada
+  // Verificar si hay empleados activos o con licencia asociados a esta jornada (MED-10)
   const activeAssignedEmployees = await tenantPrisma.employee.count({
     where: {
       workShiftId: id,
       deletedAt: null,
-      status: 'ACTIVE',
+      status: { not: 'INACTIVE' },
     },
   });
 
   if (activeAssignedEmployees > 0) {
     const err = new Error(
-      `No es posible eliminar la jornada "${existing.name}" porque se encuentra asignada a ${activeAssignedEmployees} colaborador(es) activo(s). Por favor, reasigne a los colaboradores a otra jornada activa antes de eliminarla.`
+      `No es posible eliminar la jornada "${existing.name}" porque se encuentra asignada a ${activeAssignedEmployees} colaborador(es) activo(s) o con licencia. Por favor, reasigne a los colaboradores a otra jornada antes de eliminarla.`
     );
     err.status = 400;
     throw err;

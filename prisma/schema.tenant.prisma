@@ -66,6 +66,7 @@ model JobPosition {
   employees       Employee[]
   categories      JobPositionCategory[]
   salaryScales    JobPositionSalaryScale[]
+  requiredDocuments JobPositionDocumentRequirement[]
 
   @@index([cctCode])
   @@index([categoryCode])
@@ -305,6 +306,7 @@ model Employee {
   portalNotificationRecipients  PortalNotificationRecipient[]
   portalDocumentSubmissions     PortalDocumentSubmission[]
   portalEmailLogs               PortalEmailLog[]
+  documentRecords               EmployeeDocumentRecord[]
 
   @@index([departmentId])
   @@index([jobPositionId])
@@ -1440,6 +1442,7 @@ model PortalNotificationRecipient {
 model PortalDocumentSubmission {
   id                   String    @id @default(uuid())
   trackingCode         String    @unique @db.VarChar(32) @map("tracking_code")
+  requiredDocumentTypeId String? @map("required_document_type_id")
   employeeId           String    @map("employee_id")
   documentType         String    @db.VarChar(40) @map("document_type")
   title                String    @db.VarChar(200) @map("title")
@@ -1457,12 +1460,14 @@ model PortalDocumentSubmission {
   createdAt            DateTime  @default(now()) @map("created_at")
   updatedAt            DateTime  @updatedAt @map("updated_at")
 
-  employee Employee              @relation(fields: [employeeId], references: [id], onDelete: Restrict)
-  files    PortalDocumentFile[]
-  events   PortalDocumentEvent[]
+  employee             Employee              @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+  requiredDocumentType RequiredDocumentType? @relation(fields: [requiredDocumentTypeId], references: [id], onDelete: SetNull)
+  files                PortalDocumentFile[]
+  events               PortalDocumentEvent[]
 
   @@index([employeeId, submittedAt], map: "idx_portal_doc_emp_date")
   @@index([status, documentType], map: "idx_portal_doc_status_type")
+  @@index([employeeId, requiredDocumentTypeId, status], map: "idx_portal_doc_emp_req_status")
   @@map("portal_document_submissions")
 }
 
@@ -1515,6 +1520,73 @@ model PortalEmailLog {
   @@index([employeeId, sentAt], map: "idx_portal_email_emp")
   @@index([status, sentAt], map: "idx_portal_email_status")
   @@map("portal_email_logs")
+}
+
+model RequiredDocumentType {
+  id                    String    @id @default(uuid())
+  code                  String?   @db.VarChar(30) @map("code")
+  name                  String    @db.VarChar(150) @map("name")
+  description           String?   @db.Text @map("description")
+  isMandatory           Boolean   @default(true) @map("is_mandatory")
+  appliesToAllPositions Boolean   @default(false) @map("applies_to_all_positions")
+  requiresIssueDate     Boolean   @default(true) @map("requires_issue_date")
+  hasExpiration         Boolean   @default(false) @map("has_expiration")
+  requiresDigitalCopy   Boolean   @default(false) @map("requires_digital_copy")
+  isSensitiveHealthData Boolean   @default(false) @map("is_sensitive_health_data")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+  deletedAt             DateTime? @map("deleted_at")
+
+  jobPositionRequirements JobPositionDocumentRequirement[]
+  employeeRecords         EmployeeDocumentRecord[]
+  portalSubmissions       PortalDocumentSubmission[]
+
+  @@index([deletedAt, appliesToAllPositions], map: "idx_req_doc_type_active_global")
+  @@map("required_document_types")
+}
+
+model JobPositionDocumentRequirement {
+  id                  String   @id @default(uuid())
+  jobPositionId       String   @map("job_position_id")
+  documentTypeId      String   @map("document_type_id")
+  isMandatoryOverride Boolean? @map("is_mandatory_override")
+  createdAt           DateTime @default(now()) @map("created_at")
+
+  jobPosition  JobPosition          @relation(fields: [jobPositionId], references: [id], onDelete: Cascade)
+  documentType RequiredDocumentType @relation(fields: [documentTypeId], references: [id], onDelete: Cascade)
+
+  @@unique([jobPositionId, documentTypeId], map: "uniq_job_pos_req_doc")
+  @@index([jobPositionId], map: "idx_jp_req_doc_pos")
+  @@index([documentTypeId], map: "idx_jp_req_doc_type")
+  @@map("job_position_document_requirements")
+}
+
+model EmployeeDocumentRecord {
+  id                 String    @id @default(uuid())
+  employeeId         String    @map("employee_id")
+  documentTypeId     String    @map("document_type_id")
+  issueDate          DateTime? @map("issue_date")
+  expirationDate     DateTime? @map("expiration_date")
+  documentNumber     String?   @db.VarChar(100) @map("document_number")
+  notes              String?   @db.Text @map("notes")
+  originalFileName   String?   @db.VarChar(255) @map("original_file_name")
+  storedPath         String?   @db.VarChar(500) @map("stored_path")
+  mimeType           String?   @db.VarChar(100) @map("mime_type")
+  sizeBytes          Int?      @map("size_bytes")
+  fileHashSha256     String?   @db.VarChar(64) @map("file_hash_sha256")
+  sourceSubmissionId String?   @db.VarChar(191) @map("source_submission_id")
+  uploadedByUserId   String?   @db.VarChar(191) @map("uploaded_by_user_id")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+  deletedAt          DateTime? @map("deleted_at")
+
+  employee     Employee             @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  documentType RequiredDocumentType @relation(fields: [documentTypeId], references: [id], onDelete: Restrict)
+
+  @@unique([employeeId, documentTypeId], map: "uniq_emp_req_doc")
+  @@index([employeeId, deletedAt], map: "idx_emp_doc_emp_active")
+  @@index([documentTypeId, expirationDate], map: "idx_emp_doc_type_exp")
+  @@map("employee_document_records")
 }
 
 

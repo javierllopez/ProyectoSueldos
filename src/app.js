@@ -11,11 +11,12 @@ import path from 'path';
 
 const app = express();
 
-// Trust proxy configurable para rate limiting y req.ip detrás de reverse proxy
-if (env.TRUST_PROXY === 'true' || env.TRUST_PROXY === '1') {
+// Trust proxy normalizado para rate limiting y req.ip detrás de reverse proxy / Cloud Run
+const rawTrustProxy = env.TRUST_PROXY ?? (env.NODE_ENV === 'production' ? '1' : 'false');
+if (rawTrustProxy === 'true') {
   app.set('trust proxy', 1);
-} else if (env.TRUST_PROXY && env.TRUST_PROXY !== 'false' && env.TRUST_PROXY !== '0') {
-  app.set('trust proxy', Number.isNaN(Number(env.TRUST_PROXY)) ? env.TRUST_PROXY : Number(env.TRUST_PROXY));
+} else if (rawTrustProxy !== 'false' && rawTrustProxy !== '0') {
+  app.set('trust proxy', /^\d+$/.test(rawTrustProxy) ? Number(rawTrustProxy) : rawTrustProxy);
 }
 
 // Seguridad con Helmet (permitiendo assets locales, estilos del tema y bloqueando orígenes externos de scripts/objetos)
@@ -23,7 +24,7 @@ if (env.TRUST_PROXY === 'true' || env.TRUST_PROXY === '1') {
 // para no romper el acceso por HTTP plano en red local / desarrollo (ERR_SSL_PROTOCOL_ERROR en CSS/JS).
 const cspBaseDirectives = {
   defaultSrc: ["'self'"],
-  scriptSrc: ["'self'", "'unsafe-inline'"],
+  scriptSrc: ["'self'"],
   styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
   imgSrc: ["'self'", 'data:', 'blob:'],
   fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com'],
@@ -93,32 +94,13 @@ app.use(
   })
 );
 
-// Límites diferenciados de body: 64KB en auth, 50MB solo en rutas de importación masiva/fotos/XML, 2MB global
-const bulkJsonParser = express.json({ limit: '50mb' });
-const bulkUrlencodedParser = express.urlencoded({ extended: true, limit: '50mb' });
-app.use('/api/v1/auth', express.json({ limit: '64kb' }), express.urlencoded({ extended: true, limit: '64kb' }));
-app.use(
-  [
-    '/api/v1/employees',
-    '/api/v1/departments/import',
-    '/api/v1/job-positions/import',
-    '/api/v1/income-tax/siradig',
-    '/api/v1/disciplinary',
-    '/api/v1/payroll',
-  ],
-  bulkJsonParser,
-  bulkUrlencodedParser
-);
-app.use(express.json({ limit: '2mb' }));
-app.use(express.urlencoded({ extended: true, limit: '2mb' }));
-
 // Evitar caché en CDN/Firebase Hosting para respuestas de API
 app.use('/api/v1', (req, res, next) => {
   res.setHeader('Cache-Control', 'private, no-store, no-cache, must-revalidate');
   next();
 });
 
-// Rate limiter global para /api/v1 (excluyendo health check)
+// Rate limiter global para /api/v1 (ejecutado ANTES de parsear el body para mitigar DoS)
 const apiGlobalLimiter = rateLimit({
   windowMs: 60 * 1000,
   limit: 600,
@@ -133,6 +115,39 @@ const apiGlobalLimiter = rateLimit({
   },
 });
 app.use('/api/v1', apiGlobalLimiter);
+
+// Límites diferenciados de body:
+// - 64KB en auth y portal/auth
+// - 2MB global por defecto (incluye solicitudes sin JWT hacia cualquier ruta)
+// - 50MB diferido exclusivamente a routers autenticados/autorizados (largeJsonParser)
+const authJsonParser = express.json({ limit: '64kb' });
+const authUrlencodedParser = express.urlencoded({ extended: true, limit: '64kb' });
+app.use(['/api/v1/auth', '/api/v1/portal/auth'], authJsonParser, authUrlencodedParser);
+
+const LARGE_JSON_PATH_PATTERNS = [
+  /^\/api\/v1\/employees\/import\/?$/i,
+  /^\/api\/v1\/employees\/by-concept\/[^/]+\/batch-import-novelties\/?$/i,
+  /^\/api\/v1\/departments\/import\/?$/i,
+  /^\/api\/v1\/job-positions\/import\/?$/i,
+  /^\/api\/v1\/income-tax\/siradig\/(preview|import)\/?$/i,
+  /^\/api\/v1\/disciplinary\/(incidents|sanctions)(\/[^/]+)?\/?$/i,
+  /^\/api\/v1\/payroll\/periods\/[^/]+\/novelties\/batch\/?$/i,
+];
+
+const defaultJsonParser = express.json({ limit: '2mb' });
+const defaultUrlencodedParser = express.urlencoded({ extended: true, limit: '2mb' });
+
+const shouldDeferLargeParser = (req) => {
+  const hasBearer =
+    typeof req.headers.authorization === 'string' && req.headers.authorization.startsWith('Bearer ');
+  if (!hasBearer) return false;
+  const contentType = String(req.headers['content-type'] || '').toLowerCase();
+  if (!contentType.includes('json')) return false;
+  return LARGE_JSON_PATH_PATTERNS.some((re) => re.test(req.path));
+};
+
+app.use((req, res, next) => (shouldDeferLargeParser(req) ? next() : defaultJsonParser(req, res, next)));
+app.use(defaultUrlencodedParser);
 
 // Servir archivos estáticos del frontend y dependencias de Tabler y utilidades
 app.use(express.static('public'));

@@ -5,6 +5,10 @@ import env from '../config/env.js';
  * Middleware central de manejo de errores para Express 5.
  */
 export default function errorHandler(err, req, res, next) {
+  if (res.headersSent) {
+    return next(err);
+  }
+
   // Errores de validación de Zod
   if (err instanceof ZodError) {
     const formattedErrors = err.issues.map((issue) => ({
@@ -63,6 +67,15 @@ export default function errorHandler(err, req, res, next) {
     });
   }
 
+  if (err.code === 'P2024') {
+    return res.status(503).json({
+      error: {
+        message: 'El servidor está experimentando alta demanda temporal. Intentá nuevamente en unos segundos.',
+        status: 503,
+      },
+    });
+  }
+
   // Errores de autenticación JWT
   if (err.name === 'JsonWebTokenError') {
     return res.status(401).json({
@@ -92,13 +105,12 @@ export default function errorHandler(err, req, res, next) {
     });
   }
 
-  // Errores de negocio personalizados (con status explícito) o internos
+  // Errores de negocio personalizados (con status explícito < 500) o internos
   const status = err.status || (res.statusCode >= 400 ? res.statusCode : 500);
-  const message = err.status
-    ? err.message
-    : (status >= 500 && env.NODE_ENV !== 'development'
-        ? 'Error interno del servidor'
-        : (err.message || 'Error interno del servidor'));
+  const message =
+    status >= 500 && env.NODE_ENV !== 'development'
+      ? 'Error interno del servidor'
+      : (err.message || 'Error interno del servidor');
 
   if (status >= 500 && env.NODE_ENV !== 'test') {
     console.error('💥 Error no manejado:', err);

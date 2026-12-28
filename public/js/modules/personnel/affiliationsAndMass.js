@@ -1,4 +1,5 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.2';
+import { apiRequest, storage, showToast } from '../../api.js?v=2.3';
+import { ensureXlsx } from '../../utils/lazyVendor.js?v=lazy-1.0';
 import {
   isValidCuit,
   formatCuit,
@@ -905,12 +906,10 @@ class MixinMethods {
     getBootstrapModal(document.getElementById('modal-import-departments'))?.show();
   }
 
-  downloadDepartmentTemplate() {
+  async downloadDepartmentTemplate() {
     try {
-      if (!window.XLSX) {
-        throw new Error('La librería SheetJS no está disponible');
-      }
-      const wb = window.XLSX.utils.book_new();
+      const XLSX = await ensureXlsx();
+      const wb = XLSX.utils.book_new();
       const sampleData = [
         ['Código', 'Descripción'],
         ['ADM', 'Administración y Finanzas'],
@@ -921,10 +920,10 @@ class MixinMethods {
         ['SIST', 'Sistemas y Tecnología'],
         ['MANT', 'Mantenimiento y Servicios'],
       ];
-      const ws = window.XLSX.utils.aoa_to_sheet(sampleData);
+      const ws = XLSX.utils.aoa_to_sheet(sampleData);
       ws['!cols'] = [{ wch: 15 }, { wch: 35 }];
-      window.XLSX.utils.book_append_sheet(wb, ws, 'Sectores');
-      window.XLSX.writeFile(wb, 'plantilla_sectores.xlsx');
+      XLSX.utils.book_append_sheet(wb, ws, 'Sectores');
+      XLSX.writeFile(wb, 'plantilla_sectores.xlsx');
       showToast('Plantilla descargada con éxito', 'success');
     } catch (err) {
       console.error('Error al descargar plantilla:', err);
@@ -932,7 +931,7 @@ class MixinMethods {
     }
   }
 
-  handleDepartmentFileSelect(e) {
+  async handleDepartmentFileSelect(e) {
     const file = e.target.files?.[0];
     const alertBox = document.getElementById('department-import-alert');
     const previewContainer = document.getElementById('department-import-preview-container');
@@ -945,9 +944,11 @@ class MixinMethods {
 
     if (!file) return;
 
-    if (!window.XLSX) {
+    try {
+      await ensureXlsx();
+    } catch (err) {
       if (alertBox) {
-        alertBox.textContent = 'La librería de lectura Excel (SheetJS) no se encuentra disponible. Por favor recarga la página.';
+        alertBox.textContent = err.message || 'La librería de lectura Excel (SheetJS) no se encuentra disponible. Por favor recarga la página.';
         alertBox.classList.remove('d-none');
       }
       return;
@@ -1264,12 +1265,10 @@ class MixinMethods {
     getBootstrapModal(document.getElementById('modal-import-job-positions'))?.show();
   }
 
-  downloadJobPositionTemplate() {
+  async downloadJobPositionTemplate() {
     try {
-      if (!window.XLSX) {
-        throw new Error('La librería SheetJS no está disponible');
-      }
-      const wb = window.XLSX.utils.book_new();
+      const XLSX = await ensureXlsx();
+      const wb = XLSX.utils.book_new();
       const sampleData = [
         ['Código *', 'Denominación / Puesto *', 'Convenio CCT (Opcional)', 'Categoría CCT (Opcional)', 'Puesto ARCA (Opcional)', 'Tipo Servicio ARCA (Opcional)'],
         ['ADM-01', 'Administrativo Contable Senior', '0130/75', '', '', ''],
@@ -1278,7 +1277,7 @@ class MixinMethods {
         ['LOG-01', 'Coordinador de Depósito y Logística', '', '', '', ''],
         ['GER-01', 'Gerente de Operaciones y Servicios', 'FC', '', '', ''],
       ];
-      const ws = window.XLSX.utils.aoa_to_sheet(sampleData);
+      const ws = XLSX.utils.aoa_to_sheet(sampleData);
       ws['!cols'] = [
         { wch: 15 },
         { wch: 38 },
@@ -1287,8 +1286,8 @@ class MixinMethods {
         { wch: 22 },
         { wch: 26 },
       ];
-      window.XLSX.utils.book_append_sheet(wb, ws, 'Puestos');
-      window.XLSX.writeFile(wb, 'plantilla_puestos_trabajo.xlsx');
+      XLSX.utils.book_append_sheet(wb, ws, 'Puestos');
+      XLSX.writeFile(wb, 'plantilla_puestos_trabajo.xlsx');
       showToast('Plantilla de puestos descargada con éxito', 'success');
     } catch (err) {
       console.error('Error al descargar plantilla:', err);
@@ -1296,7 +1295,7 @@ class MixinMethods {
     }
   }
 
-  handleJobPositionFileSelect(e) {
+  async handleJobPositionFileSelect(e) {
     const file = e.target.files?.[0];
     const alertBox = document.getElementById('job-position-import-alert');
     const previewContainer = document.getElementById('job-position-import-preview-container');
@@ -1309,9 +1308,11 @@ class MixinMethods {
 
     if (!file) return;
 
-    if (!window.XLSX) {
+    try {
+      await ensureXlsx();
+    } catch (err) {
       if (alertBox) {
-        alertBox.textContent = 'La librería de lectura Excel (SheetJS) no se encuentra disponible. Por favor recarga la página.';
+        alertBox.textContent = err.message || 'La librería de lectura Excel (SheetJS) no se encuentra disponible. Por favor recarga la página.';
         alertBox.classList.remove('d-none');
       }
       return;
@@ -1670,10 +1671,10 @@ class MixinMethods {
     getBootstrapModal(document.getElementById('modal-import-employees'))?.show();
   }
 
-  downloadEmployeeTemplate() {
+  async downloadEmployeeTemplate() {
     try {
-      if (!window.XLSX) throw new Error('La librería SheetJS no está disponible');
-      const wb = window.XLSX.utils.book_new();
+      const XLSX = await ensureXlsx();
+      const wb = XLSX.utils.book_new();
       const headers = [
         'Legajo *', 'Apellido *', 'Nombres *', 'Tipo Documento *', 'Número Documento *', 'CUIL *', 'Género *',
         'Fecha Nacimiento *', 'Fecha Ingreso *', 'Sector *', 'Puesto *', 'Obra Social *', 'Sindicato', 'Mutual',
@@ -1701,15 +1702,15 @@ class MixinMethods {
           'Córdoba', 'juan.perez@empresa.com', '3514223344', '31/12/2023', 'Renuncia voluntaria'
         ]
       ];
-      const ws = window.XLSX.utils.aoa_to_sheet(sampleRows);
+      const ws = XLSX.utils.aoa_to_sheet(sampleRows);
       ws['!cols'] = [
         { wch: 12 }, { wch: 18 }, { wch: 20 }, { wch: 16 }, { wch: 18 }, { wch: 16 }, { wch: 10 },
         { wch: 18 }, { wch: 16 }, { wch: 24 }, { wch: 26 }, { wch: 22 }, { wch: 16 }, { wch: 16 },
         { wch: 22 }, { wch: 20 }, { wch: 10 }, { wch: 8 }, { wch: 14 }, { wch: 18 }, { wch: 14 },
         { wch: 18 }, { wch: 28 }, { wch: 16 }, { wch: 14 }, { wch: 24 }
       ];
-      window.XLSX.utils.book_append_sheet(wb, ws, 'Personal');
-      window.XLSX.writeFile(wb, 'plantilla_personal.xlsx');
+      XLSX.utils.book_append_sheet(wb, ws, 'Personal');
+      XLSX.writeFile(wb, 'plantilla_personal.xlsx');
       showToast('Plantilla de personal descargada con éxito', 'success');
     } catch (err) {
       console.error('Error al descargar plantilla:', err);
@@ -1717,7 +1718,7 @@ class MixinMethods {
     }
   }
 
-  handleEmployeeFileSelect(e) {
+  async handleEmployeeFileSelect(e) {
     const file = e.target.files?.[0];
     const alertBox = document.getElementById('employee-import-alert');
     const previewContainer = document.getElementById('employee-import-preview-container');
@@ -1729,9 +1730,11 @@ class MixinMethods {
     this.pendingImportEmployees = [];
 
     if (!file) return;
-    if (!window.XLSX) {
+    try {
+      await ensureXlsx();
+    } catch (err) {
       if (alertBox) {
-        alertBox.textContent = 'La librería SheetJS no se encuentra disponible. Por favor recarga la página.';
+        alertBox.textContent = err.message || 'La librería SheetJS no se encuentra disponible. Por favor recarga la página.';
         alertBox.classList.remove('d-none');
       }
       return;

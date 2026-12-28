@@ -1,4 +1,5 @@
-import { apiRequest, showToast, storage } from '../api.js?v=2.2';
+import { apiRequest, apiRequestBlob, showToast, storage } from '../api.js?v=2.3';
+import { ensureApexCharts } from '../utils/lazyVendor.js?v=lazy-1.0';
 
 let reportsChartInstance = null;
 let wizardPreviewChartInstance = null;
@@ -624,10 +625,11 @@ export function registerReportsMethods(proto) {
     const chartCard = document.getElementById('reports-result-chart-card');
     const chartContainer = document.getElementById('reports-result-chart-container');
 
-    if (chartData && chartData.categories && chartData.categories.length > 0 && window.ApexCharts) {
+    if (chartData && chartData.categories && chartData.categories.length > 0) {
       if (chartCard) chartCard.classList.remove('d-none');
       if (reportsChartInstance) {
         reportsChartInstance.destroy();
+        reportsChartInstance = null;
       }
 
       const isCircular = chartData.type === 'donut' || chartData.type === 'pie';
@@ -654,8 +656,16 @@ export function registerReportsMethods(proto) {
         options.xaxis = { categories: chartData.categories };
       }
 
-      reportsChartInstance = new window.ApexCharts(chartContainer, options);
-      reportsChartInstance.render();
+      ensureApexCharts()
+        .then((ApexCharts) => {
+          if (!chartContainer || !document.body.contains(chartContainer)) return;
+          if (reportsChartInstance) reportsChartInstance.destroy();
+          reportsChartInstance = new ApexCharts(chartContainer, options);
+          reportsChartInstance.render();
+        })
+        .catch((err) => {
+          console.warn('No se pudo cargar ApexCharts:', err?.message || err);
+        });
     } else {
       if (chartCard) chartCard.classList.add('d-none');
       if (reportsChartInstance) {
@@ -886,26 +896,15 @@ export function registerReportsMethods(proto) {
       };
       if (chartImageBase64) exportPayload.chartImageBase64 = chartImageBase64;
 
-      const response = await fetch('/api/v1/reports/export', {
+      const { blob, filename } = await apiRequestBlob('/reports/export', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'x-company-id': companyId,
-        },
-        body: JSON.stringify(exportPayload),
+        body: exportPayload,
       });
 
-      if (!response.ok) {
-        const errJson = await response.json().catch(() => ({}));
-        throw new Error(errJson.error?.message || `Error al exportar ${format}`);
-      }
-
-      const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `informe-${Date.now()}.${format === 'excel' ? 'xlsx' : 'pdf'}`;
+      a.download = filename || `informe-${Date.now()}.${format === 'excel' ? 'xlsx' : 'pdf'}`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1490,13 +1489,6 @@ export function registerReportsMethods(proto) {
       </head>
       <body>
         ${pagesHtml}
-        <script>
-          window.onload = function () {
-            setTimeout(function () {
-              window.print();
-            }, 250);
-          };
-        </script>
       </body>
       </html>
     `;
@@ -1504,6 +1496,8 @@ export function registerReportsMethods(proto) {
     printWin.document.open();
     printWin.document.write(printDocHtml);
     printWin.document.close();
+    printWin.focus();
+    setTimeout(() => { try { printWin.print(); } catch {} }, 250);
   };
 
   /* ==========================================================================

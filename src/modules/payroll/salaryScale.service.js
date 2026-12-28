@@ -805,7 +805,7 @@ function normalizeMassIncreasePeriods(options = {}) {
         },
       ];
 
-  return rawList
+  const sorted = rawList
     .map((p) => ({
       validFrom: String(p.validFrom).slice(0, 10),
       validTo: String(p.validTo).slice(0, 10),
@@ -815,6 +815,22 @@ function normalizeMassIncreasePeriods(options = {}) {
       rounding: p.rounding || 'DECIMAL_2',
     }))
     .sort((a, b) => a.validFrom.localeCompare(b.validFrom));
+
+  for (let i = 0; i < sorted.length; i += 1) {
+    if (sorted[i].validFrom > sorted[i].validTo) {
+      const err = new Error(`El tramo ${sorted[i].validFrom} → ${sorted[i].validTo} tiene una fecha inicial posterior a la final.`);
+      err.status = 400;
+      throw err;
+    }
+    if (i > 0 && sorted[i].validFrom <= sorted[i - 1].validTo) {
+      const err = new Error(
+        `Los tramos de aumento se superponen (${sorted[i - 1].validFrom}–${sorted[i - 1].validTo} con ${sorted[i].validFrom}–${sorted[i].validTo}).`
+      );
+      err.status = 400;
+      throw err;
+    }
+  }
+  return sorted;
 }
 
 function parseLocalDateNoon(isoDateStr) {
@@ -967,6 +983,30 @@ export async function applyMassScaleIncrease(tenantPrisma, options, actor = null
     throw err;
   }
 
+  // ALT-16: impedir modificar vigencias que cubran períodos fiscales/liquidaciones CERRADOS (Art. 143 LCT)
+  const closedYmSet = await getClosedYearMonthSet(tenantPrisma);
+  for (const pd of normalizedPeriods) {
+    const [fy, fm] = pd.validFrom.split('-').map(Number);
+    const [ty, tm] = pd.validTo.split('-').map(Number);
+    let cy = fy;
+    let cm = fm;
+    while (cy * 100 + cm <= ty * 100 + tm) {
+      const ymNum = cy * 100 + cm;
+      if (closedYmSet.has(ymNum)) {
+        const err = new Error(
+          `No se puede aplicar un aumento masivo sobre el mes cerrado ${String(cm).padStart(2, '0')}/${cy}. Utilizá el asistente de Retroactivos Paritarios para preservar el histórico.`
+        );
+        err.status = 409;
+        throw err;
+      }
+      cm += 1;
+      if (cm > 12) {
+        cm = 1;
+        cy += 1;
+      }
+    }
+  }
+
   const refYM = refPeriod.ym;
   const batchId = crypto.randomUUID();
   const scaleIdsList = scales.map((s) => s.id);
@@ -994,6 +1034,18 @@ export async function applyMassScaleIncrease(tenantPrisma, options, actor = null
   const scaleUpdateOps = [];
   const changes = [];
   let totalEmployeesUpdated = 0;
+
+  const periodIdsToDelete = [];
+  const periodRowsToCreate = [];
+  const periodRowsToUpdate = [];
+  const toDateKey = (d) => {
+    const dt = new Date(d);
+    return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+  };
+  const normalizeNoonUtc = (d) => {
+    const dt = new Date(d);
+    return new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate(), 12, 0, 0, 0));
+  };
 
   for (const scale of scales) {
     const currentAmount = resolveSalaryScaleAmountForPeriod(scale, refPeriod.year, refPeriod.month);
@@ -1051,31 +1103,104 @@ export async function applyMassScaleIncrease(tenantPrisma, options, actor = null
       assignedEmployeesCount: assignedCount,
     });
 
-    // 1. Guardar vigencias en salary_scale_periods (reemplazando solapamientos previos para la misma nómina)
+    // 1. ALT-16: Interval splitting — preservar tramos previos/posteriores no solapados en lugar de borrarlos
+    let workingPeriods = (scale.periods || []).map((ep) => ({
+      id: ep.id,
+      validFrom: normalizeNoonUtc(ep.validFrom),
+      validTo: normalizeNoonUtc(ep.validTo),
+      amount: ep.amount,
+      increaseType: ep.increaseType,
+      increaseValue: ep.increaseValue,
+      rounding: ep.rounding,
+      batchId: ep.batchId,
+      isPersisted: true,
+    }));
+    const deletedExistingSet = new Set();
+
     for (const pv of periodValues) {
       const fromDate = parseLocalDateNoon(pv.validFrom);
       const toDate = parseLocalDateNoon(pv.validTo);
-      const startWindow = new Date(Date.UTC(fromDate.getUTCFullYear(), fromDate.getUTCMonth(), fromDate.getUTCDate(), 0, 0, 0, 0));
-      const endWindow = new Date(Date.UTC(toDate.getUTCFullYear(), toDate.getUTCMonth(), toDate.getUTCDate(), 23, 59, 59, 999));
+      const fromKey = toDateKey(fromDate);
+      const toKey = toDateKey(toDate);
+      const dayBefore = new Date(Date.UTC(fromDate.getUTCFullYear(), fromDate.getUTCMonth(), fromDate.getUTCDate() - 1, 12, 0, 0, 0));
+      const dayAfter = new Date(Date.UTC(toDate.getUTCFullYear(), toDate.getUTCMonth(), toDate.getUTCDate() + 1, 12, 0, 0, 0));
 
-      scalePeriodOps.push({
-        deleteWhere: {
+      const nextWorking = [];
+      for (const wp of workingPeriods) {
+        const wFromKey = toDateKey(wp.validFrom);
+        const wToKey = toDateKey(wp.validTo);
+        if (wFromKey > toKey || wToKey < fromKey) {
+          nextWorking.push(wp);
+          continue;
+        }
+        const startsBefore = wFromKey < fromKey;
+        const endsAfter = wToKey > toKey;
+        if (!startsBefore && !endsAfter) {
+          if (wp.isPersisted && !deletedExistingSet.has(wp.id)) {
+            deletedExistingSet.add(wp.id);
+            periodIdsToDelete.push(wp.id);
+          }
+        } else if (startsBefore && endsAfter) {
+          const head = { ...wp, validTo: dayBefore };
+          const tail = {
+            id: crypto.randomUUID(),
+            validFrom: dayAfter,
+            validTo: wp.validTo,
+            amount: wp.amount,
+            increaseType: wp.increaseType,
+            increaseValue: wp.increaseValue,
+            rounding: wp.rounding,
+            batchId: wp.batchId,
+            isPersisted: false,
+          };
+          if (wp.isPersisted) {
+            periodRowsToUpdate.push({ id: wp.id, validFrom: head.validFrom, validTo: head.validTo });
+          }
+          nextWorking.push(head, tail);
+        } else if (startsBefore) {
+          const trimmed = { ...wp, validTo: dayBefore };
+          if (wp.isPersisted) {
+            periodRowsToUpdate.push({ id: wp.id, validFrom: trimmed.validFrom, validTo: trimmed.validTo });
+          }
+          nextWorking.push(trimmed);
+        } else {
+          const trimmed = { ...wp, validFrom: dayAfter };
+          if (wp.isPersisted) {
+            periodRowsToUpdate.push({ id: wp.id, validFrom: trimmed.validFrom, validTo: trimmed.validTo });
+          }
+          nextWorking.push(trimmed);
+        }
+      }
+
+      const newSlice = {
+        id: crypto.randomUUID(),
+        validFrom: fromDate,
+        validTo: toDate,
+        amount: pv.newAmount,
+        increaseType: pv.increaseType,
+        increaseValue: pv.value,
+        rounding: pv.rounding,
+        batchId,
+        isPersisted: false,
+      };
+      nextWorking.push(newSlice);
+      workingPeriods = nextWorking;
+    }
+
+    for (const wp of workingPeriods) {
+      if (!wp.isPersisted) {
+        periodRowsToCreate.push({
+          id: wp.id,
           salaryScaleId: scale.id,
-          validFrom: { lte: endWindow },
-          validTo: { gte: startWindow },
-        },
-        createData: {
-          id: crypto.randomUUID(),
-          salaryScaleId: scale.id,
-          validFrom: fromDate,
-          validTo: toDate,
-          amount: pv.newAmount,
-          increaseType: pv.increaseType,
-          increaseValue: pv.value,
-          rounding: pv.rounding,
-          batchId,
-        },
-      });
+          validFrom: wp.validFrom,
+          validTo: wp.validTo,
+          amount: wp.amount,
+          increaseType: wp.increaseType,
+          increaseValue: wp.increaseValue,
+          rounding: wp.rounding,
+          batchId: wp.batchId,
+        });
+      }
     }
 
     targetAmountsByScaleId.set(scale.id, nominalTargetAmount);
@@ -1085,35 +1210,46 @@ export async function applyMassScaleIncrease(tenantPrisma, options, actor = null
   const firstPeriod = normalizedPeriods[0] || {};
   const firstValidFrom = firstPeriod.validFrom ? parseLocalDateNoon(firstPeriod.validFrom) : new Date();
 
-  await tenantPrisma.$transaction(async (tx) => {
-    for (const op of scalePeriodOps) {
-      await tx.salaryScalePeriod.deleteMany({ where: op.deleteWhere });
-      await tx.salaryScalePeriod.create({ data: op.createData });
-    }
-    for (const upd of scaleUpdateOps) {
-      await tx.salaryScale.update({
-        where: { id: upd.scaleId },
-        data: { amount: upd.nominalTargetAmount },
-      });
-      await tx.employee.updateMany({
-        where: { salaryScaleId: upd.scaleId, deletedAt: null, status: { not: 'INACTIVE' } },
-        data: { basicSalary: upd.nominalTargetAmount },
-      });
-    }
+  await tenantPrisma.$transaction(
+    async (tx) => {
+      if (periodIdsToDelete.length > 0) {
+        await tx.salaryScalePeriod.deleteMany({ where: { id: { in: periodIdsToDelete } } });
+      }
+      for (const upd of periodRowsToUpdate) {
+        await tx.salaryScalePeriod.update({
+          where: { id: upd.id },
+          data: { validFrom: upd.validFrom, validTo: upd.validTo },
+        });
+      }
+      for (let i = 0; i < periodRowsToCreate.length; i += 500) {
+        await tx.salaryScalePeriod.createMany({ data: periodRowsToCreate.slice(i, i + 500) });
+      }
+      for (const upd of scaleUpdateOps) {
+        await tx.salaryScale.update({
+          where: { id: upd.scaleId },
+          data: { amount: upd.nominalTargetAmount },
+        });
+        await tx.employee.updateMany({
+          where: { salaryScaleId: upd.scaleId, deletedAt: null, status: { not: 'INACTIVE' } },
+          data: { basicSalary: upd.nominalTargetAmount },
+        });
+      }
 
-    if (employeesBefore.length > 0) {
-      await recordBulkScaleCareerEvents(tx, {
-        employeesBefore,
-        scalesById,
-        targetAmountsByScaleId,
-        effectiveDate: firstValidFrom,
-        source: 'MASS_PARITARIA',
-        reason: `Aumento masivo paritario (${cctCode || 'Nóminas seleccionadas'})`,
-        referenceId: batchId,
-        actor,
-      });
-    }
-  });
+      if (employeesBefore.length > 0) {
+        await recordBulkScaleCareerEvents(tx, {
+          employeesBefore,
+          scalesById,
+          targetAmountsByScaleId,
+          effectiveDate: firstValidFrom,
+          source: 'MASS_PARITARIA',
+          reason: `Aumento masivo paritario (${cctCode || 'Nóminas seleccionadas'})`,
+          referenceId: batchId,
+          actor,
+        });
+      }
+    },
+    { maxWait: 15000, timeout: 60000 }
+  );
 
   return {
     cctCode: cctCode || 'ALL',

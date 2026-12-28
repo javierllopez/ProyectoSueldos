@@ -30,7 +30,7 @@ Detalle de los topes máximos deducibles por rubro F.572 Web (seguros de vida/re
 
 ## Modal Proyección / Ajuste por IPC {#modal-income-tax-adjust-ipc}
 
-- **Campos:** `Año Base (Origen)`, `Año Destino` y `% Variación IPC a Aplicar`.
+- **Campos:** `Año Base (Origen)`, `Año Destino` y `% Variación IPC a Aplicar`. El año base debe existir previamente en el sistema; si no posee tablas cargadas, la operación informará que no se encontraron datos de origen. Al confirmar, se actualizan atómicamente los valores Art. 30, la escala Art. 94 y los topes anuales actualizables por IPC (preservando fijos legales como intereses hipotecarios y gastos de sepelio).
 - ![Botón Cancelar](/img/buttons/generic-cancel.png) **Cancelar** · ![Botón Proyectar y Actualizar Tablas](/img/buttons/it-submit-adjust-ipc.png) **Proyectar y Actualizar Tablas**.
 
 ::: warning Verificación Normativa Obligatoria

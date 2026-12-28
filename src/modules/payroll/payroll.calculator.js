@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { evaluateFormulaWithExplanation, evaluateSafeExpression } from './formulaEvaluator.js';
+import { evaluateFormula, evaluateFormulaWithExplanation, evaluateSafeExpression } from './formulaEvaluator.js';
 import { hoursToDecimal } from '../../utils/timeFormat.js';
 import {
   computeMonthlyCapContext,
@@ -1636,12 +1636,8 @@ export function calculateEmployeePayroll({
         } else if (isStatutoryDeduction) {
           cappedBase = currentCaps.current.cappedBaseSipa;
         } else {
-          cappedBase = round2(
-            Math.min(
-              Math.max(baseForDeduction, currentCaps.current.remainingMinCapSipa),
-              currentCaps.current.remainingMaxCapSipa
-            )
-          );
+          // ALT-14: Ley 24.241 Art. 9 y Ley 23.551 Art. 38 — topes ANSES NO aplican a cuota sindical, mutuales ni otras deducciones no legales
+          cappedBase = baseForDeduction;
         }
       }
 
@@ -1697,7 +1693,7 @@ export function calculateEmployeePayroll({
         } else if (isStatutoryDeduction) {
           rawAmount = cappedBase * pct;
         } else {
-          rawAmount = (cappedBase > 0 ? cappedBase : baseForDeduction) * pct;
+          rawAmount = baseForDeduction * pct;
         }
       } else {
         rawAmount = resolveConceptValue(concept, inputOverride);
@@ -1865,6 +1861,16 @@ export function calculateEmployeePayroll({
   const artFixed = Number(payrollSettings.artFixedFee ?? 850.00);
   const scvoFee = Number(payrollSettings.scvoFee ?? 650.00);
 
+  // MED-11: cuotas fijas mensuales ART (FFEP) y SCVO se devengan 1 sola vez por mes calendario por trabajador
+  const priorSlipsForFixedFees = monthlyCapInput?.priorSlips || [];
+  const priorArtFixedCharged = priorSlipsForFixedFees.some(
+    (s) => Number(s?.artContrib || 0) > 0 || Number(s?.basis?.baseImponible9 || 0) > 0
+  );
+  const priorScvoCharged = priorSlipsForFixedFees.some(
+    (s) => Number(s?.scvoContrib || 0) > 0 || Boolean(s?.basis?.hasScvo)
+  );
+  const effectiveArtFixed = priorArtFixedCharged ? 0 : artFixed;
+
   const sipaContrib = (!isIntern && !isDirector && hasSipaBase) ? Math.round(biSipaWithDetraction * sipaRate * 100) / 100 : 0.00;
   const inssjypContrib = (!isIntern && !isDirector && hasSipaBase) ? Math.round(biSipaContrib * inssjypRate * 100) / 100 : 0.00;
   const biOsContribTotal = (!isDirector && hasOsBase)
@@ -1873,8 +1879,8 @@ export function calculateEmployeePayroll({
   const osContrib = (!isDirector && hasOsBase) ? Math.round(biOsContribTotal * osRate * 100) / 100 : 0.00;
   const fneContrib = (!isIntern && !isDirector && hasSipaBase) ? Math.round(biSipaContrib * fneRate * 100) / 100 : 0.00;
   const aaffContrib = (!isIntern && !isDirector && hasSipaBase) ? Math.round(biSipaContrib * aaffRate * 100) / 100 : 0.00;
-  const artContrib = hasLrtBase ? Math.round((biLrt * artRate + artFixed) * 100) / 100 : 0.00;
-  const scvoContrib = hasAnyStatutoryBase ? scvoFee : 0.00;
+  const artContrib = hasLrtBase ? Math.round((biLrt * artRate + effectiveArtFixed) * 100) / 100 : 0.00;
+  const scvoContrib = (hasAnyStatutoryBase && !priorScvoCharged) ? scvoFee : 0.00;
   // Se elimina el cálculo automático oculto (0.5%); cualquier contribución sindical debe definirse explícitamente
   const unionContrib = 0.00;
 

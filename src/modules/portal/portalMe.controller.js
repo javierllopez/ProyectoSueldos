@@ -1,11 +1,19 @@
+import { pipeline } from 'stream/promises';
 import * as service from './portalMe.service.js';
 import { setPortalRefreshTokenCookie } from '../../utils/cookies.js';
+import { buildContentDisposition } from '../../utils/httpHeaders.js';
 
-function sendBinaryAttachment(res, { buffer, fileName, mimeType }) {
-  const safeName = String(fileName || 'archivo').replace(/[\r\n"]/g, '_');
+async function sendBinaryAttachment(res, { buffer, stream, sizeBytes, fileName, mimeType }) {
   res.setHeader('Content-Type', mimeType || 'application/octet-stream');
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
+  res.setHeader('Content-Disposition', buildContentDisposition('attachment', fileName, mimeType));
+  if (stream) {
+    if (Number.isFinite(sizeBytes) && sizeBytes >= 0) {
+      res.setHeader('Content-Length', String(sizeBytes));
+    }
+    await pipeline(stream, res);
+    return;
+  }
   return res.status(200).send(buffer);
 }
 
@@ -118,4 +126,24 @@ export async function downloadDocumentReceipt(req, res) {
 export async function downloadDocumentFile(req, res) {
   const file = await service.downloadMyDocumentFile(req.tenantPrisma, req.portalUser, req.params.id, req.params.fileId);
   return sendBinaryAttachment(res, file);
+}
+
+export async function listRequiredDocuments(req, res) {
+  const data = await service.listMyRequiredDocuments(req.tenantPrisma, req.portalUser);
+  return res.status(200).json({ data });
+}
+
+export async function submitRequiredDocument(req, res) {
+  const data = await service.submitMyRequiredDocument(req.tenantPrisma, req.company, req.portalUser, {
+    docTypeId: req.params.docTypeId,
+    body: req.body,
+    file: req.file || null,
+    ipAddress: req.ip,
+    userAgent: req.get('user-agent'),
+    req,
+  });
+  return res.status(201).json({
+    data,
+    message: `Documentación enviada para validación de RR.HH. (código ${data.trackingCode}).`,
+  });
 }

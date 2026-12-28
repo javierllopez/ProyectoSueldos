@@ -32,6 +32,11 @@ export function resolveDateValue(argStr, context = {}) {
     clean = clean.slice(1, -1).trim();
   }
 
+  // Rechazar números puros (ej. "12", "2000", "1500.50") para no confundirlos con fechas en comparaciones numéricas
+  if (/^-?\d+(?:[.,]\d+)?$/.test(clean)) {
+    return null;
+  }
+
   const upper = clean.toUpperCase();
 
   // 1. Si es un token en context (o alias conocido)
@@ -64,32 +69,43 @@ export function resolveDateValue(argStr, context = {}) {
   if (upper === 'INICIO_ANIO') return new Date(refYear, 0, 1, 12, 0, 0);
   if (upper === 'FIN_ANIO') return new Date(refYear, 11, 31, 12, 0, 0);
 
-  // 3. Formato YYYY-MM-DD
-  const isoMatch = clean.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  // 3. Formato YYYY-MM-DD (anclado con $ y validación anti-rollover de calendario)
+  const isoMatch = clean.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
   if (isoMatch) {
     const y = parseInt(isoMatch[1], 10);
     const m = parseInt(isoMatch[2], 10) - 1;
     const d = parseInt(isoMatch[3], 10);
-    const dateObj = new Date(y, m, d, 12, 0, 0);
-    return isNaN(dateObj.getTime()) ? null : dateObj;
+    const dateObj = new Date(Date.UTC(y, m, d, 12, 0, 0));
+    if (
+      isNaN(dateObj.getTime()) ||
+      dateObj.getUTCFullYear() !== y ||
+      dateObj.getUTCMonth() !== m ||
+      dateObj.getUTCDate() !== d
+    ) {
+      return null;
+    }
+    return dateObj;
   }
 
-  // 4. Formato DD/MM/YYYY
-  const esMatch = clean.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  // 4. Formato DD/MM/YYYY o DD-MM-YYYY (con validación anti-rollover de calendario)
+  const esMatch = clean.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
   if (esMatch) {
     const d = parseInt(esMatch[1], 10);
     const m = parseInt(esMatch[2], 10) - 1;
     const y = parseInt(esMatch[3], 10);
-    const dateObj = new Date(y, m, d, 12, 0, 0);
-    return isNaN(dateObj.getTime()) ? null : dateObj;
+    const dateObj = new Date(Date.UTC(y, m, d, 12, 0, 0));
+    if (
+      isNaN(dateObj.getTime()) ||
+      dateObj.getUTCFullYear() !== y ||
+      dateObj.getUTCMonth() !== m ||
+      dateObj.getUTCDate() !== d
+    ) {
+      return null;
+    }
+    return dateObj;
   }
 
-  // 5. Fallback Date.parse
-  const parsed = new Date(clean);
-  if (!isNaN(parsed.getTime())) {
-    return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate(), 12, 0, 0);
-  }
-
+  // Sin fallback genérico `new Date(clean)`: evita interpretar números o textos arbitrarios como fechas
   return null;
 }
 
@@ -799,16 +815,19 @@ function evaluateSingleComparison(rawCond, context = {}, historicalData = {}, ma
     }
   }
 
-  // 2. Comparación de cadenas de texto (literales con comillas o variables textuales)
+  // 2. Normalizar coma decimal (ej. "10,5" -> "10.5") y comparar texto solo cuando corresponde
   const isLeftQuoted = isQuotedString(leftStr);
   const isRightQuoted = isQuotedString(rightStr);
   const cleanLeft = cleanOperandString(leftStr);
   const cleanRight = cleanOperandString(rightStr);
+  const normalizeDecimal = (s) => {
+    const t = String(s ?? '').trim();
+    return /^-?\d+,\d+$/.test(t) ? t.replace(',', '.') : t;
+  };
+  const normLeft = normalizeDecimal(cleanLeft);
+  const normRight = normalizeDecimal(cleanRight);
 
-  const isLeftNum = !isNaN(Number(cleanLeft)) && cleanLeft !== '';
-  const isRightNum = !isNaN(Number(cleanRight)) && cleanRight !== '';
-
-  if (isLeftQuoted || isRightQuoted || (!isLeftNum && !isRightNum && !leftStr.includes('+') && !leftStr.includes('-') && !leftStr.includes('*') && !leftStr.includes('/'))) {
+  if (isLeftQuoted || isRightQuoted) {
     const resLeft = substituteTokens(cleanLeft, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
     const resRight = substituteTokens(cleanRight, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
     const s1 = cleanOperandString(resLeft).toUpperCase();
@@ -827,9 +846,40 @@ function evaluateSingleComparison(rawCond, context = {}, historicalData = {}, ma
     }
   }
 
-  // 3. Comparación numérica / matemática
-  const leftVal = evaluateFormula(leftStr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
-  const rightVal = evaluateFormula(rightStr, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
+  const isSimpleLeftNum = normLeft !== '' && !isNaN(Number(normLeft));
+  const isSimpleRightNum = normRight !== '' && !isNaN(Number(normRight));
+  if (!isSimpleLeftNum || !isSimpleRightNum) {
+    const subLeft = substituteTokens(normLeft, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
+    const subRight = substituteTokens(normRight, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
+    const sLeft = normalizeDecimal(cleanOperandString(subLeft));
+    const sRight = normalizeDecimal(cleanOperandString(subRight));
+    const leftNumCheck = sLeft !== '' && Number.isFinite(Number(sLeft));
+    const rightNumCheck = sRight !== '' && Number.isFinite(Number(sRight));
+    const hasMathOp = /[+\-*/]/.test(sLeft) || /[+\-*/]/.test(sRight);
+    if (!hasMathOp && (!leftNumCheck || !rightNumCheck)) {
+      const s1 = cleanOperandString(subLeft).toUpperCase();
+      const s2 = cleanOperandString(subRight).toUpperCase();
+      switch (opFound) {
+        case '==':
+        case '=': return s1 === s2;
+        case '!=':
+        case '<>': return s1 !== s2;
+        case '>': return s1 > s2;
+        case '<': return s1 < s2;
+        case '>=': return s1 >= s2;
+        case '<=': return s1 <= s2;
+        default: return false;
+      }
+    }
+  }
+
+  // 3. Comparación numérica / matemática (respetando comas decimales normalizadas)
+  const leftVal = isSimpleLeftNum
+    ? Number(normLeft)
+    : evaluateFormula(normLeft, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
+  const rightVal = isSimpleRightNum
+    ? Number(normRight)
+    : evaluateFormula(normRight, context, historicalData, matrixResolver, fixedValueResolver, salaryScaleResolver, traceCollector);
 
   switch (opFound) {
     case '>=': return leftVal >= rightVal;

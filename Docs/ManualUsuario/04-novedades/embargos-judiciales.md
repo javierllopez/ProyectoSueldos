@@ -36,7 +36,7 @@ Columnas: `Colaborador`, `Juicio / Carátula y Juzgado`, `Tipo / Conceptos`, `De
 | **Autos / Carátula Judicial** | Carátula exacta del expediente. |
 | **N° Expte. / Oficio**, **Juzgado**, **Secretaría**, **Depto. Judicial** | Datos identificatorios del oficio judicial recibido. |
 | **Naturaleza del Embargo** | Comercial/Ejecutivo (sujeto a topes Decreto 484/87 sobre SMVM) o Alimentario (porcentaje/fijo ordenado por juez sin tope automático de Decreto 484/87). |
-| **Tiene Tope de Deuda** / **Monto Total Oficio ($)** | Si tiene tope de capital/intereses, el sistema detiene la retención automáticamente al alcanzar el 100% amortizado. |
+| **Tiene Tope de Deuda** / **Monto Total Oficio ($)** | Si tiene tope de capital/intereses, el sistema consolida el saldo amortizado y marca el embargo como **Completado** únicamente al **cerrar definitivamente** la liquidación que alcanza el 100% (mientras el período permanezca abierto, recalcular conserva intacta la última cuota). |
 | **Prelación** | Orden de prioridad ante concurrencia de múltiples oficios sobre un mismo legajo. |
 | **Conceptos por Tipo de Liquidación (`SU`, `SA`, `VA`, `FI`)** | Asigna el concepto de retención para Sueldo Mensual/Quincenal (`SU`), Aguinaldo SAC (`SA`), Adelanto Vacaciones (`VA`) y Liquidación Final (`FI`). Botón ![Botón Autocompletar Similares](/img/buttons/embargo-autocomplete.png) **Autocompletar similares**. |
 | **Estado**, **Fecha Notificación**, **Observaciones / Criterio Judicial** | Vigencia operativa, fecha de recepción y CBU judicial / pautas del oficio. |

@@ -1131,6 +1131,7 @@ exports.Prisma.PortalNotificationRecipientScalarFieldEnum = {
 exports.Prisma.PortalDocumentSubmissionScalarFieldEnum = {
   id: 'id',
   trackingCode: 'trackingCode',
+  requiredDocumentTypeId: 'requiredDocumentTypeId',
   employeeId: 'employeeId',
   documentType: 'documentType',
   title: 'title',
@@ -1182,6 +1183,50 @@ exports.Prisma.PortalEmailLogScalarFieldEnum = {
   status: 'status',
   errorMessage: 'errorMessage',
   sentAt: 'sentAt'
+};
+
+exports.Prisma.RequiredDocumentTypeScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description',
+  isMandatory: 'isMandatory',
+  appliesToAllPositions: 'appliesToAllPositions',
+  requiresIssueDate: 'requiresIssueDate',
+  hasExpiration: 'hasExpiration',
+  requiresDigitalCopy: 'requiresDigitalCopy',
+  isSensitiveHealthData: 'isSensitiveHealthData',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+};
+
+exports.Prisma.JobPositionDocumentRequirementScalarFieldEnum = {
+  id: 'id',
+  jobPositionId: 'jobPositionId',
+  documentTypeId: 'documentTypeId',
+  isMandatoryOverride: 'isMandatoryOverride',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.EmployeeDocumentRecordScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  documentTypeId: 'documentTypeId',
+  issueDate: 'issueDate',
+  expirationDate: 'expirationDate',
+  documentNumber: 'documentNumber',
+  notes: 'notes',
+  originalFileName: 'originalFileName',
+  storedPath: 'storedPath',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  fileHashSha256: 'fileHashSha256',
+  sourceSubmissionId: 'sourceSubmissionId',
+  uploadedByUserId: 'uploadedByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -1783,6 +1828,7 @@ exports.Prisma.PortalNotificationRecipientOrderByRelevanceFieldEnum = {
 exports.Prisma.PortalDocumentSubmissionOrderByRelevanceFieldEnum = {
   id: 'id',
   trackingCode: 'trackingCode',
+  requiredDocumentTypeId: 'requiredDocumentTypeId',
   employeeId: 'employeeId',
   documentType: 'documentType',
   title: 'title',
@@ -1825,6 +1871,33 @@ exports.Prisma.PortalEmailLogOrderByRelevanceFieldEnum = {
   subject: 'subject',
   status: 'status',
   errorMessage: 'errorMessage'
+};
+
+exports.Prisma.RequiredDocumentTypeOrderByRelevanceFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  description: 'description'
+};
+
+exports.Prisma.JobPositionDocumentRequirementOrderByRelevanceFieldEnum = {
+  id: 'id',
+  jobPositionId: 'jobPositionId',
+  documentTypeId: 'documentTypeId'
+};
+
+exports.Prisma.EmployeeDocumentRecordOrderByRelevanceFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  documentTypeId: 'documentTypeId',
+  documentNumber: 'documentNumber',
+  notes: 'notes',
+  originalFileName: 'originalFileName',
+  storedPath: 'storedPath',
+  mimeType: 'mimeType',
+  fileHashSha256: 'fileHashSha256',
+  sourceSubmissionId: 'sourceSubmissionId',
+  uploadedByUserId: 'uploadedByUserId'
 };
 
 
@@ -1889,7 +1962,10 @@ exports.Prisma.ModelName = {
   PortalDocumentSubmission: 'PortalDocumentSubmission',
   PortalDocumentFile: 'PortalDocumentFile',
   PortalDocumentEvent: 'PortalDocumentEvent',
-  PortalEmailLog: 'PortalEmailLog'
+  PortalEmailLog: 'PortalEmailLog',
+  RequiredDocumentType: 'RequiredDocumentType',
+  JobPositionDocumentRequirement: 'JobPositionDocumentRequirement',
+  EmployeeDocumentRecord: 'EmployeeDocumentRecord'
 };
 
 /**

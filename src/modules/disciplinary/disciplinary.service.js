@@ -312,9 +312,29 @@ export async function deleteSanctionType(tenantPrisma, id) {
 // 3. NOVEDADES: REGISTRO DE INCIDENTES DEL PERSONAL
 // ============================================================================
 
+async function fetchAttachmentsCountMap(tenantPrisma, tableName, ids) {
+  const map = new Map();
+  if (!Array.isArray(ids) || ids.length === 0 || !tenantPrisma?.$queryRawUnsafe) return map;
+  const placeholders = ids.map(() => '?').join(',');
+  try {
+    const rows = await tenantPrisma.$queryRawUnsafe(
+      `SELECT id, COALESCE(CASE WHEN JSON_VALID(attachments) THEN JSON_LENGTH(attachments) ELSE 0 END, 0) AS cnt
+       FROM \`${tableName}\`
+       WHERE id IN (${placeholders})`,
+      ...ids
+    );
+    for (const r of rows || []) {
+      map.set(String(r.id), Number(r.cnt || 0));
+    }
+  } catch {
+    // Fallback silencioso si el motor mock/BD no soporta JSON_VALID
+  }
+  return map;
+}
+
 export async function listIncidents(
   tenantPrisma,
-  { employeeId, incidentTypeId, dateFrom, dateTo, sanctionedStatus = 'ALL', search = '', includeAttachments = true, limit = 500 } = {}
+  { employeeId, incidentTypeId, dateFrom, dateTo, sanctionedStatus = 'ALL', search = '', includeAttachments = false, limit = 500 } = {}
 ) {
   await ensureTenantDisciplinarySchema(tenantPrisma);
 
@@ -380,11 +400,18 @@ export async function listIncidents(
     orderBy: [{ incidentDate: 'desc' }, { createdAt: 'desc' }],
   });
 
+  const attCountMap = !includeAttachments
+    ? await fetchAttachmentsCountMap(tenantPrisma, 'employee_incidents', rows.map((r) => r.id))
+    : null;
+
   const mapped = rows.map((row) => {
     const activeSanctions = (row.sanctionLinks || [])
       .map((l) => l.sanction)
       .filter((s) => s && !s.deletedAt);
     const attachments = includeAttachments ? parseAttachments(row.attachments) : [];
+    const attachmentsCount = includeAttachments
+      ? attachments.length
+      : (attCountMap?.get(row.id) ?? 0);
     return {
       id: row.id,
       employeeId: row.employeeId,
@@ -392,7 +419,7 @@ export async function listIncidents(
       incidentDate: row.incidentDate,
       observations: row.observations || '',
       attachments,
-      attachmentsCount: attachments.length,
+      attachmentsCount,
       employee: row.employee,
       incidentType: row.incidentType,
       isSanctioned: activeSanctions.length > 0,
@@ -420,6 +447,43 @@ export async function listIncidents(
     return mapped.filter((m) => !m.isSanctioned);
   }
   return mapped;
+}
+
+export async function getIncidentById(tenantPrisma, id) {
+  await ensureTenantDisciplinarySchema(tenantPrisma);
+  const row = await tenantPrisma.employeeIncident.findFirst({
+    where: { id, deletedAt: null },
+    include: {
+      employee: {
+        select: {
+          id: true,
+          fileNumber: true,
+          lastName: true,
+          firstName: true,
+          cuil: true,
+          department: { select: { id: true, name: true } },
+          jobPosition: { select: { id: true, name: true } },
+        },
+      },
+      incidentType: true,
+      sanctionLinks: {
+        where: { sanction: { deletedAt: null } },
+        include: { sanction: { include: { sanctionType: true } } },
+      },
+    },
+  });
+  if (!row) {
+    const err = new Error('Incidente no encontrado');
+    err.status = 404;
+    throw err;
+  }
+  const attachments = parseAttachments(row.attachments);
+  return {
+    ...row,
+    observations: row.observations || '',
+    attachments,
+    attachmentsCount: attachments.length,
+  };
 }
 
 export async function createIncident(tenantPrisma, data) {
@@ -529,23 +593,6 @@ export async function deleteIncident(tenantPrisma, id) {
     throw err;
   }
 
-  if (data.employeeId && data.employeeId !== existing.employeeId) {
-    const emp = await tenantPrisma.employee.findFirst({ where: { id: data.employeeId, deletedAt: null } });
-    if (!emp) {
-      const err = new Error('El colaborador seleccionado no existe');
-      err.status = 404;
-      throw err;
-    }
-  }
-  if (data.incidentTypeId && data.incidentTypeId !== existing.incidentTypeId) {
-    const incType = await tenantPrisma.incidentType.findFirst({ where: { id: data.incidentTypeId, deletedAt: null } });
-    if (!incType) {
-      const err = new Error('El tipo de incidente seleccionado no existe');
-      err.status = 404;
-      throw err;
-    }
-  }
-
   await tenantPrisma.$transaction([
     tenantPrisma.sanctionIncidentLink.deleteMany({ where: { incidentId: id } }),
     tenantPrisma.employeeIncident.update({
@@ -563,7 +610,7 @@ export async function deleteIncident(tenantPrisma, id) {
 
 export async function listSanctions(
   tenantPrisma,
-  { employeeId, sanctionTypeId, dateFrom, dateTo, search = '', includeAttachments = true, limit = 500 } = {}
+  { employeeId, sanctionTypeId, dateFrom, dateTo, search = '', includeAttachments = false, limit = 500 } = {}
 ) {
   await ensureTenantDisciplinarySchema(tenantPrisma);
 
@@ -630,6 +677,10 @@ export async function listSanctions(
     orderBy: [{ sanctionDate: 'desc' }, { createdAt: 'desc' }],
   });
 
+  const attCountMap = !includeAttachments
+    ? await fetchAttachmentsCountMap(tenantPrisma, 'employee_sanctions', rows.map((r) => r.id))
+    : null;
+
   return rows.map((row) => {
     const linkedIncidents = (row.incidentLinks || [])
       .map((l) => l.incident)
@@ -645,6 +696,9 @@ export async function listSanctions(
       }));
 
     const attachments = includeAttachments ? parseAttachments(row.attachments) : [];
+    const attachmentsCount = includeAttachments
+      ? attachments.length
+      : (attCountMap?.get(row.id) ?? 0);
     return {
       id: row.id,
       employeeId: row.employeeId,
@@ -653,7 +707,7 @@ export async function listSanctions(
       suspensionDays: row.suspensionDays,
       observations: row.observations || '',
       attachments,
-      attachmentsCount: attachments.length,
+      attachmentsCount,
       employee: row.employee,
       sanctionType: row.sanctionType,
       linkedIncidents,
@@ -739,6 +793,47 @@ export async function createSanction(tenantPrisma, data) {
 
     return created;
   });
+}
+
+export async function getSanctionById(tenantPrisma, id) {
+  await ensureTenantDisciplinarySchema(tenantPrisma);
+  const row = await tenantPrisma.employeeSanction.findFirst({
+    where: { id, deletedAt: null },
+    include: {
+      employee: {
+        select: {
+          id: true,
+          fileNumber: true,
+          lastName: true,
+          firstName: true,
+          cuil: true,
+          department: { select: { id: true, name: true } },
+          jobPosition: { select: { id: true, name: true } },
+        },
+      },
+      sanctionType: true,
+      incidentLinks: {
+        where: { incident: { deletedAt: null } },
+        include: { incident: { include: { incidentType: true } } },
+      },
+    },
+  });
+  if (!row) {
+    const err = new Error('Sanción no encontrada');
+    err.status = 404;
+    throw err;
+  }
+  const attachments = parseAttachments(row.attachments);
+  return {
+    ...row,
+    observations: row.observations || '',
+    attachments,
+    attachmentsCount: attachments.length,
+    incidentIds: (row.incidentLinks || [])
+      .map((l) => l.incident)
+      .filter((i) => i && !i.deletedAt)
+      .map((i) => i.id),
+  };
 }
 
 export async function updateSanction(tenantPrisma, id, data) {

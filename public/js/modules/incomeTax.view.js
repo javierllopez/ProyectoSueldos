@@ -1,4 +1,4 @@
-import { apiRequest, showToast } from '../api.js?v=2.2';
+import { apiRequest, showToast } from '../api.js?v=2.3';
 import { formatNumber, formatCuit, escapeHtml, getBootstrapModal, withSubmitLock } from '../utils/helpers.js?v=helpers-2.1';
 
 function formatCurrency(val) {
@@ -32,9 +32,8 @@ export function formatDeductionType(type) {
   return DEDUCTION_TYPE_NAMES[type] || type || 'Deducción General';
 }
 
-export function registerIncomeTaxMethods(proto) {
-  // Estado interno del módulo de Ganancias
-  proto.incomeTaxState = {
+export function createDefaultIncomeTaxState() {
+  return {
     selectedYear: new Date().getFullYear(),
     selectedMonth: new Date().getMonth() + 1,
     userChangedPeriod: false,
@@ -52,11 +51,16 @@ export function registerIncomeTaxMethods(proto) {
     cachedScales: [],
     cachedLimits: [],
   };
+}
 
+export function registerIncomeTaxMethods(proto) {
   /**
    * Inicializa y carga la vista principal de Ganancias 4ta Categoría.
    */
   proto.renderIncomeTaxView = async function () {
+    if (!this.incomeTaxState) {
+      this.incomeTaxState = createDefaultIncomeTaxState();
+    }
     if (!this.activeFiscalPeriod && typeof this.loadActiveFiscalPeriod === 'function') {
       try {
         await this.loadActiveFiscalPeriod();
@@ -1306,7 +1310,7 @@ export function registerIncomeTaxMethods(proto) {
             const isArcaMatch = c.arcaConceptCode === '820000';
             const isDefault = c.code === 'SU8200' || isArcaMatch;
             return `
-              <option value="${c.id}" data-arca="${c.arcaConceptCode || ''}" ${isDefault ? 'selected' : ''}>
+              <option value="${escapeHtml(c.id)}" data-arca="${escapeHtml(c.arcaConceptCode || '')}" ${isDefault ? 'selected' : ''}>
                 ${escapeHtml(c.code)} - ${escapeHtml(c.name)} [ARCA: ${escapeHtml(c.arcaConceptCode || 'S/D')}] ${isArcaMatch ? '✅ (Válido ARCA)' : '⚠️ (No oficial)'}
               </option>
             `;
@@ -1320,7 +1324,7 @@ export function registerIncomeTaxMethods(proto) {
             const isArcaMatch = c.arcaConceptCode === '520002';
             const isDefault = c.code === 'SU5200' || isArcaMatch;
             return `
-              <option value="${c.id}" data-arca="${c.arcaConceptCode || ''}" ${isDefault ? 'selected' : ''}>
+              <option value="${escapeHtml(c.id)}" data-arca="${escapeHtml(c.arcaConceptCode || '')}" ${isDefault ? 'selected' : ''}>
                 ${escapeHtml(c.code)} - ${escapeHtml(c.name)} [ARCA: ${escapeHtml(c.arcaConceptCode || 'S/D')}] ${isArcaMatch ? '✅ (Válido ARCA)' : '⚠️ (No oficial)'}
               </option>
             `;
@@ -1356,10 +1360,7 @@ export function registerIncomeTaxMethods(proto) {
     }
 
     const modalEl = document.getElementById('modal-income-tax-export-payroll');
-    if (modalEl && window.bootstrap) {
-      const modal = new window.bootstrap.Modal(modalEl);
-      modal.show();
-    }
+    getBootstrapModal(modalEl)?.show();
   };
 
   proto.updateExportPeriodMatchUi = function () {
@@ -1410,7 +1411,7 @@ export function registerIncomeTaxMethods(proto) {
         badgeWithholding.innerHTML = '<i class="ti ti-check me-1"></i> Código ARCA 820000 Válido';
       } else {
         badgeWithholding.className = 'badge bg-danger-lt';
-        badgeWithholding.innerHTML = `<i class="ti ti-alert-triangle me-1"></i> Código ARCA "${arcaCode || 'S/D'}" (Inválido: debe ser 820000)`;
+        badgeWithholding.innerHTML = `<i class="ti ti-alert-triangle me-1"></i> Código ARCA "${escapeHtml(arcaCode || 'S/D')}" (Inválido: debe ser 820000)`;
       }
     }
 
@@ -1424,7 +1425,7 @@ export function registerIncomeTaxMethods(proto) {
         badgeRefund.innerHTML = '<i class="ti ti-check me-1"></i> Código ARCA 520002 Válido';
       } else {
         badgeRefund.className = 'badge bg-danger-lt';
-        badgeRefund.innerHTML = `<i class="ti ti-alert-triangle me-1"></i> Código ARCA "${arcaCode || 'S/D'}" (Inválido: debe ser 520002)`;
+        badgeRefund.innerHTML = `<i class="ti ti-alert-triangle me-1"></i> Código ARCA "${escapeHtml(arcaCode || 'S/D')}" (Inválido: debe ser 520002)`;
       }
     }
   };
@@ -1619,14 +1620,14 @@ export function registerIncomeTaxMethods(proto) {
                             (f) => `
                         <tr>
                           <td>
-                            <div class="fw-bold text-dark text-truncate" title="${f.fullName}">${f.fullName}</div>
+                            <div class="fw-bold text-dark text-truncate" title="${escapeHtml(f.fullName)}">${escapeHtml(f.fullName)}</div>
                             <div class="text-muted small">
-                              ${f.kinshipName || 'Familiar'} · ${f.age} años
-                              ${f.isFiscalOnly ? `<span class="badge bg-warning-lt ms-1 text-warning" style="font-size: 0.65rem;" title="Carga transitoria declarada en SiRADIG para Ganancias ${f.fiscalYear} (No empadronada en Personal)"><i class="ti ti-file-certificate me-1"></i>Solo Ganancias ${f.fiscalYear}</span>` : ''}
+                              ${escapeHtml(f.kinshipName || 'Familiar')} · ${escapeHtml(f.age)} años
+                              ${f.isFiscalOnly ? `<span class="badge bg-warning-lt ms-1 text-warning" style="font-size: 0.65rem;" title="Carga transitoria declarada en SiRADIG para Ganancias ${escapeHtml(f.fiscalYear)} (No empadronada en Personal)"><i class="ti ti-file-certificate me-1"></i>Solo Ganancias ${escapeHtml(f.fiscalYear)}</span>` : ''}
                             </div>
                           </td>
                           <td>
-                            ${f.appliesIncomeTax ? `<span class="badge bg-azure-lt">${f.incomeTaxDeductionType || 'Asignado'} (${f.deductionPercentage}%)</span>` : '<span class="text-muted small">No aplica</span>'}
+                            ${f.appliesIncomeTax ? `<span class="badge bg-azure-lt">${escapeHtml(f.incomeTaxDeductionType || 'Asignado')} (${escapeHtml(f.deductionPercentage)}%)</span>` : '<span class="text-muted small">No aplica</span>'}
                           </td>
                           <td class="small text-muted text-truncate">
                             ${f.appliesIncomeTax ? `Mes ${f.validFromMonth || 1} a ${f.validToMonth || 12}` : '-'}
@@ -1835,8 +1836,8 @@ export function registerIncomeTaxMethods(proto) {
               <div class="d-flex align-items-center gap-2">
                 <span class="avatar avatar-md bg-teal text-white rounded-circle"><i class="ti ti-user-check fs-2"></i></span>
                 <div>
-                  <h4 class="mb-0 fw-bold text-dark">${fullName}</h4>
-                  <div class="text-muted small">CUIL: <strong>${cuil}</strong> · Legajo: <strong>${fileNo}</strong> · Puesto: <strong>${emp.jobPosition || '-'}</strong></div>
+                  <h4 class="mb-0 fw-bold text-dark">${escapeHtml(fullName)}</h4>
+                  <div class="text-muted small">CUIL: <strong>${escapeHtml(cuil)}</strong> · Legajo: <strong>${escapeHtml(fileNo)}</strong> · Puesto: <strong>${escapeHtml(emp.jobPosition || '-')}</strong></div>
                 </div>
               </div>
               <span class="badge bg-teal-lt fs-4 px-3 py-1">Período Fiscal ${profile.fiscalYear || this.incomeTaxState.selectedYear}</span>
@@ -1952,7 +1953,7 @@ export function registerIncomeTaxMethods(proto) {
                         <td class="font-monospace">${d.providerCuit ? formatCuit(d.providerCuit) : '-'}</td>
                         <td>${d.month ? `Mes ${d.month}` : 'Anual'}</td>
                         <td class="text-end font-monospace fw-bold text-teal">${formatCurrency(d.amount)}</td>
-                        <td class="text-end"><span class="badge ${d.source === 'SIRADIG' ? 'bg-primary-lt' : 'bg-secondary-lt'}">${d.source || 'MANUAL'}</span></td>
+                        <td class="text-end"><span class="badge ${d.source === 'SIRADIG' ? 'bg-primary-lt' : 'bg-secondary-lt'}">${escapeHtml(d.source || 'MANUAL')}</span></td>
                       </tr>
                     `).join('')
                 }
@@ -2116,7 +2117,7 @@ export function registerIncomeTaxMethods(proto) {
             <td style="font-family: monospace;">${d.providerCuit ? formatCuit(d.providerCuit) : '-'}</td>
             <td style="text-align: center;">${d.month ? `Mes ${d.month}` : 'Anual'}</td>
             <td style="text-align: right; font-family: monospace; font-weight: bold; color: #0d9488;">${formatCurrency(d.amount)}</td>
-            <td style="text-align: center;">${d.source || 'SIRADIG'}</td>
+            <td style="text-align: center;">${escapeHtml(d.source || 'SIRADIG')}</td>
           </tr>
         `).join('')
       : '<tr><td colspan="6" style="text-align: center; color: #64748b; padding: 10px;">Sin deducciones generales declaradas en el ejercicio.</td></tr>';
@@ -2454,7 +2455,7 @@ export function registerIncomeTaxMethods(proto) {
                     <div class="small text-muted font-monospace">${item.employeeCuil ? formatCuit(item.employeeCuil) : '-'}</div>
                   </td>
                   <td class="fw-bold">${escapeHtml(item.relative.fullName)}</td>
-                  <td class="font-monospace">${item.relative.documentNumber || '-'}</td>
+                  <td class="font-monospace">${escapeHtml(item.relative.documentNumber || '-')}</td>
                   <td><span class="badge bg-indigo-lt">${escapeHtml(item.relative.deductionType || 'Carga')}</span></td>
                   <td class="text-center fw-bold text-primary font-monospace">${item.relative.deductionPercentage}%</td>
                   <td class="text-center small text-muted">Meses ${item.relative.fromMonth} a ${item.relative.toMonth}</td>
@@ -2466,10 +2467,7 @@ export function registerIncomeTaxMethods(proto) {
 
           // Mostrar modal interactivo
           const modalEl = document.getElementById('modal-siradig-unregistered-relatives');
-          if (modalEl && window.bootstrap) {
-            const modal = new window.bootstrap.Modal(modalEl);
-            modal.show();
-          }
+          getBootstrapModal(modalEl)?.show();
           return;
         }
 
@@ -2526,7 +2524,7 @@ export function registerIncomeTaxMethods(proto) {
               </div>
               ${
                 res.data.notFoundCuils && res.data.notFoundCuils.length > 0
-                  ? `<div class="mt-2 text-danger small">CUILs no encontrados en el sistema: ${res.data.notFoundCuils.join(', ')}</div>`
+                  ? `<div class="mt-2 text-danger small">CUILs no encontrados en el sistema: ${res.data.notFoundCuils.map((c) => escapeHtml(c)).join(', ')}</div>`
                   : ''
               }
             </div>

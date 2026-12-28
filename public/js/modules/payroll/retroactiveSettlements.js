@@ -1,4 +1,5 @@
-import { apiRequest, showToast } from '../../api.js?v=2.2';
+import { apiRequest, showToast } from '../../api.js?v=2.3';
+import { ensureXlsx } from '../../utils/lazyVendor.js?v=lazy-1.0';
 import {
   formatNumber,
   escapeHtml,
@@ -617,9 +618,16 @@ class RetroactiveSettlementMethods {
     }
   }
 
-  exportRetroactiveExcel() {
-    if (!this._retroLastPreview || !window.XLSX) {
+  async exportRetroactiveExcel() {
+    if (!this._retroLastPreview) {
       showToast('Genere primero una vista previa para exportar.', 'warning');
+      return;
+    }
+    let XLSX;
+    try {
+      XLSX = await ensureXlsx();
+    } catch (err) {
+      showToast(err.message || 'La librería Excel (SheetJS) no está disponible.', 'warning');
       return;
     }
     const rows = [
@@ -644,10 +652,10 @@ class RetroactiveSettlementMethods {
         ]);
       }
     }
-    const wb = window.XLSX.utils.book_new();
-    const ws = window.XLSX.utils.aoa_to_sheet(aoa);
-    window.XLSX.utils.book_append_sheet(wb, ws, 'Retroactivos Paritarios');
-    window.XLSX.writeFile(wb, 'Retroactivos_Paritarios_Papel_Trabajo.xlsx');
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    XLSX.utils.book_append_sheet(wb, ws, 'Retroactivos Paritarios');
+    XLSX.writeFile(wb, 'Retroactivos_Paritarios_Papel_Trabajo.xlsx');
   }
 
   async loadRetroactiveRunsHistory() {

@@ -1,6 +1,103 @@
 import { evaluateCalculatedColumn, getConceptAmount } from './formula-evaluator.js';
 import { hydrateEmployees, hydratePaySlips } from '../../../services/arcaCatalog.service.js';
 
+const REPORT_TOKEN_REGEX = /\{([a-zA-Z0-9_.:-]+)\}|(\bconcept\.[a-zA-Z0-9_.:-]+)/g;
+
+function parseIsoDateComparable(val) {
+  if (val === null || val === undefined) return null;
+  const s = String(val).trim();
+  const iso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (iso) {
+    const y = Number(iso[1]);
+    const m = Number(iso[2]) - 1;
+    const d = Number(iso[3]);
+    const dt = new Date(Date.UTC(y, m, d, 12, 0, 0));
+    if (dt.getUTCFullYear() === y && dt.getUTCMonth() === m && dt.getUTCDate() === d) {
+      return dt.getTime();
+    }
+    return null;
+  }
+  const es = s.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
+  if (es) {
+    const d = Number(es[1]);
+    const m = Number(es[2]) - 1;
+    const y = Number(es[3]);
+    const dt = new Date(Date.UTC(y, m, d, 12, 0, 0));
+    if (dt.getUTCFullYear() === y && dt.getUTCMonth() === m && dt.getUTCDate() === d) {
+      return dt.getTime();
+    }
+    return null;
+  }
+  return null;
+}
+
+function collectNeededConceptCodes(config = {}, filtersOverride = []) {
+  const needed = new Set();
+  const pushCode = (raw) => {
+    if (!raw || typeof raw !== 'string') return;
+    const cleaned = raw.trim().replace(/^concept\./, '');
+    if (!cleaned) return;
+    if (/^(emp|employee|slip|payslip|period)\./i.test(cleaned)) return;
+    needed.add(cleaned);
+  };
+
+  const columns = Array.isArray(config.columns) ? config.columns : [];
+  for (const col of columns) {
+    if (col.type === 'CONCEPT' || String(col.id || '').startsWith('concept.') || String(col.source || '').startsWith('concept.')) {
+      pushCode(col.source || col.id);
+    }
+    if (col.type === 'CALCULATED' && col.formula) {
+      if (Array.isArray(col.formula.terms)) {
+        for (const t of col.formula.terms) {
+          pushCode(t.conceptCode);
+        }
+      }
+      if (typeof col.formula.customFormula === 'string') {
+        for (const match of col.formula.customFormula.matchAll(REPORT_TOKEN_REGEX)) {
+          pushCode(match[1] || match[2]);
+        }
+      }
+    }
+  }
+
+  const allFilters = [
+    ...(Array.isArray(config.filters) ? config.filters : []),
+    ...(Array.isArray(filtersOverride) ? filtersOverride : []),
+  ];
+  for (const f of allFilters) {
+    if (String(f?.field || '').startsWith('concept.')) pushCode(f.field);
+  }
+  const groupings = Array.isArray(config.groupings) ? config.groupings : [];
+  for (const g of groupings) {
+    const gField = typeof g === 'string' ? g : g?.field;
+    if (String(gField || '').startsWith('concept.')) pushCode(gField);
+  }
+  if (config.chart?.xAxisField && String(config.chart.xAxisField).startsWith('concept.')) {
+    pushCode(config.chart.xAxisField);
+  }
+  if (config.chart?.yAxisField && String(config.chart.yAxisField).startsWith('concept.')) {
+    pushCode(config.chart.yAxisField);
+  }
+
+  return needed;
+}
+
+function buildPaySlipItemsSelect(config = {}, filtersOverride = []) {
+  const needed = collectNeededConceptCodes(config, filtersOverride);
+  if (needed.size === 0) return {};
+  return {
+    items: {
+      where: { conceptCode: { in: [...needed] } },
+      select: {
+        conceptCode: true,
+        conceptName: true,
+        type: true,
+        amount: true,
+      },
+    },
+  };
+}
+
 /**
  * Obtiene el catálogo de campos disponibles en el sistema para diseñar informes,
  * más el padrón de legajos y valores de agrupación para los filtros de emisión.
@@ -205,7 +302,7 @@ function resolveFieldValue(fieldId, row) {
       return Math.round((gross + contrib) * 100) / 100;
     }
     case 'payslip.workedDays':
-      return row.payslip?.workedDays || 30;
+      return row.payslip?.workedDays ?? 30;
     case 'payslip.paymentMethod':
       return row.payslip?.paymentMethod || 'CBU';
     case 'payslip.bankName':
@@ -487,19 +584,14 @@ export async function executeReportData(
           hireDate: true,
           status: true,
           cbu: true,
+          basicSalary: true,
+          payrollGroup: true,
           department: { select: { id: true, name: true } },
           jobPosition: { select: { id: true, name: true, cctCode: true, categoryCode: true } },
           salaryScale: { select: { id: true, name: true } },
         },
       },
-      items: {
-        select: {
-          conceptCode: true,
-          conceptName: true,
-          type: true,
-          amount: true,
-        },
-      },
+      ...buildPaySlipItemsSelect(config, filtersOverride),
     },
     orderBy: [{ employee: { fileNumber: 'asc' } }],
   });
@@ -646,7 +738,7 @@ export async function executeReportData(
       employeeId: ps.employeeId,
       employee: ps.employee,
       payslip: ps,
-      items: ps.items,
+      items: ps.items || [],
       conceptsMap,
       periodLabel,
     };
@@ -751,14 +843,30 @@ export async function executeReportData(
             return String(val).toLowerCase().includes(String(f.value).toLowerCase());
           case 'IN':
             return Array.isArray(f.value) ? f.value.includes(val) : false;
-          case 'GT':
+          case 'GT': {
+            const dVal = parseIsoDateComparable(val);
+            const dTarget = parseIsoDateComparable(f.value);
+            if (dVal !== null && dTarget !== null) return dVal > dTarget;
             return Number(val) > Number(f.value);
-          case 'GTE':
+          }
+          case 'GTE': {
+            const dVal = parseIsoDateComparable(val);
+            const dTarget = parseIsoDateComparable(f.value);
+            if (dVal !== null && dTarget !== null) return dVal >= dTarget;
             return Number(val) >= Number(f.value);
-          case 'LT':
+          }
+          case 'LT': {
+            const dVal = parseIsoDateComparable(val);
+            const dTarget = parseIsoDateComparable(f.value);
+            if (dVal !== null && dTarget !== null) return dVal < dTarget;
             return Number(val) < Number(f.value);
-          case 'LTE':
+          }
+          case 'LTE': {
+            const dVal = parseIsoDateComparable(val);
+            const dTarget = parseIsoDateComparable(f.value);
+            if (dVal !== null && dTarget !== null) return dVal <= dTarget;
             return Number(val) <= Number(f.value);
+          }
           case 'BETWEEN': {
             const range = Array.isArray(f.value)
               ? f.value
@@ -766,6 +874,12 @@ export async function executeReportData(
                   .split(',')
                   .map((s) => s.trim());
             if (range.length < 2) return true;
+            const dVal = parseIsoDateComparable(val);
+            const dMin = parseIsoDateComparable(range[0]);
+            const dMax = parseIsoDateComparable(range[1]);
+            if (dVal !== null && dMin !== null && dMax !== null) {
+              return dVal >= dMin && dVal <= dMax;
+            }
             const numVal = Number(val);
             const min = Number(range[0]);
             const max = Number(range[1]);
@@ -797,12 +911,47 @@ export async function executeReportData(
     );
   }
 
-  // 6. Calcular Totales Generales (sobre valores base antes de transformar porcentajes)
+  // 6. Calcular Totales Generales y ChartData sobre valores CRUDOS (antes de mutar PERCENT_GROUP / PERCENT_TOTAL)
   const totals = {};
   for (const col of columns) {
     if (col.totalize || col.format === 'PERCENT_GROUP' || col.format === 'PERCENT_TOTAL') {
       totals[col.id] = computeAggregation(filteredRows, col.id, col.aggregation || 'SUM');
     }
+  }
+
+  let chartData = null;
+  if (config.chart && config.chart.enabled && config.chart.xAxisField && config.chart.yAxisField) {
+    const xField = config.chart.xAxisField;
+    const yField = config.chart.yAxisField;
+    const aggMode = config.chart.aggregation || 'SUM';
+    const groupRowsMap = new Map();
+
+    for (const r of filteredRows) {
+      let xValRaw = r[xField];
+      if (xValRaw === undefined) {
+        xValRaw = 'Otros';
+      }
+      const xVal = String(xValRaw || 'Sin Asignar');
+      if (!groupRowsMap.has(xVal)) {
+        groupRowsMap.set(xVal, []);
+      }
+      groupRowsMap.get(xVal).push(r);
+    }
+
+    const categories = Array.from(groupRowsMap.keys());
+    const seriesData = categories.map((cat) => computeAggregation(groupRowsMap.get(cat), yField, aggMode));
+
+    chartData = {
+      type: config.chart.type || 'bar',
+      title: config.chart.title || 'Resumen Gráfico',
+      categories,
+      series: [
+        {
+          name: columns.find((c) => c.id === yField)?.title || yField,
+          data: seriesData,
+        },
+      ],
+    };
   }
 
   // 7. Construir árbol de grupos (calculando subtotales y groupPercentages)
@@ -845,42 +994,6 @@ export async function executeReportData(
       }
       totals[col.id] = Math.abs(grandTotal) > 0 ? 100 : 0;
     }
-  }
-
-  // 8. Construir datos para el Gráfico si está habilitado
-  let chartData = null;
-  if (config.chart && config.chart.enabled && config.chart.xAxisField && config.chart.yAxisField) {
-    const xField = config.chart.xAxisField;
-    const yField = config.chart.yAxisField;
-    const aggMode = config.chart.aggregation || 'SUM';
-    const groupRowsMap = new Map();
-
-    for (const r of filteredRows) {
-      let xValRaw = r[xField];
-      if (xValRaw === undefined) {
-        xValRaw = 'Otros';
-      }
-      const xVal = String(xValRaw || 'Sin Asignar');
-      if (!groupRowsMap.has(xVal)) {
-        groupRowsMap.set(xVal, []);
-      }
-      groupRowsMap.get(xVal).push(r);
-    }
-
-    const categories = Array.from(groupRowsMap.keys());
-    const seriesData = categories.map((cat) => computeAggregation(groupRowsMap.get(cat), yField, aggMode));
-
-    chartData = {
-      type: config.chart.type || 'bar',
-      title: config.chart.title || 'Resumen Gráfico',
-      categories,
-      series: [
-        {
-          name: columns.find((c) => c.id === yField)?.title || yField,
-          data: seriesData,
-        },
-      ],
-    };
   }
 
   // 9. Si hay agrupaciones activas, no repetir las columnas de agrupación en el detalle

@@ -48,6 +48,8 @@ Columnas: `Fecha`, `Legajo`, `Colaborador / Sector`, `Tipo de Sanción`, `Incide
 
 Muestra la vista previa o enlaces de descarga de cada imagen o documento PDF adjunto al incidente o sanción (`Descargar`), y se cierra con ![Botón Cerrar](/img/buttons/generic-close.png) **Cerrar**.
 
+Para mantener ágil la pantalla principal, los archivos adjuntos se descargan **bajo demanda** únicamente cuando abrís el visor o editás el registro (el listado muestra solo la cantidad de adjuntos). Al guardar, el sistema verifica el contenido real de cada archivo y admite PDF, imágenes estándar (PNG, JPG, WebP, GIF), documentos Office y texto plano limpio, preservando intactos los adjuntos previos si no fueron modificados.
+
 ::: warning Criterio Laboral (Arts. 67 y 218 LCT)
 La sanción debe mantener contemporaneidad, proporcionalidad y notificación fehaciente escrita para ser oponible. Cada sanción asentada queda vinculada automáticamente al historial del legajo ([Pestaña Disciplinaria](/03-personal/colaboradores#tab-pane-emp-disciplinary)).
 :::

@@ -25,6 +25,10 @@ async function bootstrap() {
       console.log(`🌍 Entorno: ${env.NODE_ENV}`);
     });
 
+    // Timeouts HTTP compatibles con Load Balancer / Cloud Run (idle timeout = 60s)
+    server.keepAliveTimeout = 65_000;
+    server.headersTimeout = 66_000;
+
     // 3. Graceful shutdown idempotente con cierre de keep-alive y timeout
     let isShuttingDown = false;
     const shutdown = async (signal, exitCode = 0) => {

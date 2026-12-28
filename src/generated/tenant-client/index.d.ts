@@ -318,6 +318,21 @@ export type PortalDocumentEvent = $Result.DefaultSelection<Prisma.$PortalDocumen
  * 
  */
 export type PortalEmailLog = $Result.DefaultSelection<Prisma.$PortalEmailLogPayload>
+/**
+ * Model RequiredDocumentType
+ * 
+ */
+export type RequiredDocumentType = $Result.DefaultSelection<Prisma.$RequiredDocumentTypePayload>
+/**
+ * Model JobPositionDocumentRequirement
+ * 
+ */
+export type JobPositionDocumentRequirement = $Result.DefaultSelection<Prisma.$JobPositionDocumentRequirementPayload>
+/**
+ * Model EmployeeDocumentRecord
+ * 
+ */
+export type EmployeeDocumentRecord = $Result.DefaultSelection<Prisma.$EmployeeDocumentRecordPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1046,6 +1061,36 @@ export class PrismaClient<
     * ```
     */
   get portalEmailLog(): Prisma.PortalEmailLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.requiredDocumentType`: Exposes CRUD operations for the **RequiredDocumentType** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RequiredDocumentTypes
+    * const requiredDocumentTypes = await prisma.requiredDocumentType.findMany()
+    * ```
+    */
+  get requiredDocumentType(): Prisma.RequiredDocumentTypeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.jobPositionDocumentRequirement`: Exposes CRUD operations for the **JobPositionDocumentRequirement** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more JobPositionDocumentRequirements
+    * const jobPositionDocumentRequirements = await prisma.jobPositionDocumentRequirement.findMany()
+    * ```
+    */
+  get jobPositionDocumentRequirement(): Prisma.JobPositionDocumentRequirementDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.employeeDocumentRecord`: Exposes CRUD operations for the **EmployeeDocumentRecord** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EmployeeDocumentRecords
+    * const employeeDocumentRecords = await prisma.employeeDocumentRecord.findMany()
+    * ```
+    */
+  get employeeDocumentRecord(): Prisma.EmployeeDocumentRecordDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1547,7 +1592,10 @@ export namespace Prisma {
     PortalDocumentSubmission: 'PortalDocumentSubmission',
     PortalDocumentFile: 'PortalDocumentFile',
     PortalDocumentEvent: 'PortalDocumentEvent',
-    PortalEmailLog: 'PortalEmailLog'
+    PortalEmailLog: 'PortalEmailLog',
+    RequiredDocumentType: 'RequiredDocumentType',
+    JobPositionDocumentRequirement: 'JobPositionDocumentRequirement',
+    EmployeeDocumentRecord: 'EmployeeDocumentRecord'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1566,7 +1614,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "companyProfile" | "department" | "jobPosition" | "jobPositionCategory" | "jobPositionSalaryScale" | "workShift" | "workShiftDetail" | "healthInsurance" | "union" | "unionConcept" | "mutual" | "mutualConcept" | "employee" | "paymentMethod" | "employeeCareerHistory" | "salaryScale" | "salaryScalePeriod" | "kinship" | "employeeRelative" | "concept" | "employeeConcept" | "payrollMatrix" | "payrollFixedValue" | "payrollFiscalPeriod" | "payrollPeriod" | "paySlip" | "paySlipItem" | "payrollClosingAudit" | "paySlipBasis" | "payrollSetting" | "periodNovelty" | "employeeEmbargo" | "employeeEmbargoConcept" | "incomeTaxTable" | "incomeTaxScale" | "incomeTaxGeneralDeductionLimit" | "employeeIncomeTaxDeduction" | "employeeOtherIncome" | "employeeIncomeTaxPaymentOnAccount" | "siradigImport" | "incomeTaxSettlement" | "incomeTaxSettlementDetail" | "reportTemplate" | "incidentType" | "sanctionType" | "employeeIncident" | "employeeSanction" | "sanctionIncidentLink" | "payrollSettlementType" | "finalSettlementWorksheet" | "retroactiveAdjustmentRun" | "bankAccreditationBatch" | "portalConfig" | "portalPayslipPublication" | "portalNotification" | "portalNotificationMedia" | "portalNotificationRecipient" | "portalDocumentSubmission" | "portalDocumentFile" | "portalDocumentEvent" | "portalEmailLog"
+      modelProps: "companyProfile" | "department" | "jobPosition" | "jobPositionCategory" | "jobPositionSalaryScale" | "workShift" | "workShiftDetail" | "healthInsurance" | "union" | "unionConcept" | "mutual" | "mutualConcept" | "employee" | "paymentMethod" | "employeeCareerHistory" | "salaryScale" | "salaryScalePeriod" | "kinship" | "employeeRelative" | "concept" | "employeeConcept" | "payrollMatrix" | "payrollFixedValue" | "payrollFiscalPeriod" | "payrollPeriod" | "paySlip" | "paySlipItem" | "payrollClosingAudit" | "paySlipBasis" | "payrollSetting" | "periodNovelty" | "employeeEmbargo" | "employeeEmbargoConcept" | "incomeTaxTable" | "incomeTaxScale" | "incomeTaxGeneralDeductionLimit" | "employeeIncomeTaxDeduction" | "employeeOtherIncome" | "employeeIncomeTaxPaymentOnAccount" | "siradigImport" | "incomeTaxSettlement" | "incomeTaxSettlementDetail" | "reportTemplate" | "incidentType" | "sanctionType" | "employeeIncident" | "employeeSanction" | "sanctionIncidentLink" | "payrollSettlementType" | "finalSettlementWorksheet" | "retroactiveAdjustmentRun" | "bankAccreditationBatch" | "portalConfig" | "portalPayslipPublication" | "portalNotification" | "portalNotificationMedia" | "portalNotificationRecipient" | "portalDocumentSubmission" | "portalDocumentFile" | "portalDocumentEvent" | "portalEmailLog" | "requiredDocumentType" | "jobPositionDocumentRequirement" | "employeeDocumentRecord"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5596,6 +5644,204 @@ export namespace Prisma {
           }
         }
       }
+      RequiredDocumentType: {
+        payload: Prisma.$RequiredDocumentTypePayload<ExtArgs>
+        fields: Prisma.RequiredDocumentTypeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RequiredDocumentTypeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RequiredDocumentTypePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RequiredDocumentTypeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RequiredDocumentTypePayload>
+          }
+          findFirst: {
+            args: Prisma.RequiredDocumentTypeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RequiredDocumentTypePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RequiredDocumentTypeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RequiredDocumentTypePayload>
+          }
+          findMany: {
+            args: Prisma.RequiredDocumentTypeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RequiredDocumentTypePayload>[]
+          }
+          create: {
+            args: Prisma.RequiredDocumentTypeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RequiredDocumentTypePayload>
+          }
+          createMany: {
+            args: Prisma.RequiredDocumentTypeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.RequiredDocumentTypeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RequiredDocumentTypePayload>
+          }
+          update: {
+            args: Prisma.RequiredDocumentTypeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RequiredDocumentTypePayload>
+          }
+          deleteMany: {
+            args: Prisma.RequiredDocumentTypeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RequiredDocumentTypeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.RequiredDocumentTypeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RequiredDocumentTypePayload>
+          }
+          aggregate: {
+            args: Prisma.RequiredDocumentTypeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRequiredDocumentType>
+          }
+          groupBy: {
+            args: Prisma.RequiredDocumentTypeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RequiredDocumentTypeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RequiredDocumentTypeCountArgs<ExtArgs>
+            result: $Utils.Optional<RequiredDocumentTypeCountAggregateOutputType> | number
+          }
+        }
+      }
+      JobPositionDocumentRequirement: {
+        payload: Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>
+        fields: Prisma.JobPositionDocumentRequirementFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.JobPositionDocumentRequirementFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionDocumentRequirementPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.JobPositionDocumentRequirementFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionDocumentRequirementPayload>
+          }
+          findFirst: {
+            args: Prisma.JobPositionDocumentRequirementFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionDocumentRequirementPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.JobPositionDocumentRequirementFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionDocumentRequirementPayload>
+          }
+          findMany: {
+            args: Prisma.JobPositionDocumentRequirementFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionDocumentRequirementPayload>[]
+          }
+          create: {
+            args: Prisma.JobPositionDocumentRequirementCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionDocumentRequirementPayload>
+          }
+          createMany: {
+            args: Prisma.JobPositionDocumentRequirementCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.JobPositionDocumentRequirementDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionDocumentRequirementPayload>
+          }
+          update: {
+            args: Prisma.JobPositionDocumentRequirementUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionDocumentRequirementPayload>
+          }
+          deleteMany: {
+            args: Prisma.JobPositionDocumentRequirementDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.JobPositionDocumentRequirementUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.JobPositionDocumentRequirementUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$JobPositionDocumentRequirementPayload>
+          }
+          aggregate: {
+            args: Prisma.JobPositionDocumentRequirementAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateJobPositionDocumentRequirement>
+          }
+          groupBy: {
+            args: Prisma.JobPositionDocumentRequirementGroupByArgs<ExtArgs>
+            result: $Utils.Optional<JobPositionDocumentRequirementGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.JobPositionDocumentRequirementCountArgs<ExtArgs>
+            result: $Utils.Optional<JobPositionDocumentRequirementCountAggregateOutputType> | number
+          }
+        }
+      }
+      EmployeeDocumentRecord: {
+        payload: Prisma.$EmployeeDocumentRecordPayload<ExtArgs>
+        fields: Prisma.EmployeeDocumentRecordFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EmployeeDocumentRecordFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeDocumentRecordPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EmployeeDocumentRecordFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeDocumentRecordPayload>
+          }
+          findFirst: {
+            args: Prisma.EmployeeDocumentRecordFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeDocumentRecordPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EmployeeDocumentRecordFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeDocumentRecordPayload>
+          }
+          findMany: {
+            args: Prisma.EmployeeDocumentRecordFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeDocumentRecordPayload>[]
+          }
+          create: {
+            args: Prisma.EmployeeDocumentRecordCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeDocumentRecordPayload>
+          }
+          createMany: {
+            args: Prisma.EmployeeDocumentRecordCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.EmployeeDocumentRecordDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeDocumentRecordPayload>
+          }
+          update: {
+            args: Prisma.EmployeeDocumentRecordUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeDocumentRecordPayload>
+          }
+          deleteMany: {
+            args: Prisma.EmployeeDocumentRecordDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EmployeeDocumentRecordUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.EmployeeDocumentRecordUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeeDocumentRecordPayload>
+          }
+          aggregate: {
+            args: Prisma.EmployeeDocumentRecordAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEmployeeDocumentRecord>
+          }
+          groupBy: {
+            args: Prisma.EmployeeDocumentRecordGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EmployeeDocumentRecordGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EmployeeDocumentRecordCountArgs<ExtArgs>
+            result: $Utils.Optional<EmployeeDocumentRecordCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -5753,6 +5999,9 @@ export namespace Prisma {
     portalDocumentFile?: PortalDocumentFileOmit
     portalDocumentEvent?: PortalDocumentEventOmit
     portalEmailLog?: PortalEmailLogOmit
+    requiredDocumentType?: RequiredDocumentTypeOmit
+    jobPositionDocumentRequirement?: JobPositionDocumentRequirementOmit
+    employeeDocumentRecord?: EmployeeDocumentRecordOmit
   }
 
   /* Types for Logging */
@@ -5867,12 +6116,14 @@ export namespace Prisma {
     employees: number
     categories: number
     salaryScales: number
+    requiredDocuments: number
   }
 
   export type JobPositionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employees?: boolean | JobPositionCountOutputTypeCountEmployeesArgs
     categories?: boolean | JobPositionCountOutputTypeCountCategoriesArgs
     salaryScales?: boolean | JobPositionCountOutputTypeCountSalaryScalesArgs
+    requiredDocuments?: boolean | JobPositionCountOutputTypeCountRequiredDocumentsArgs
   }
 
   // Custom InputTypes
@@ -5905,6 +6156,13 @@ export namespace Prisma {
    */
   export type JobPositionCountOutputTypeCountSalaryScalesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: JobPositionSalaryScaleWhereInput
+  }
+
+  /**
+   * JobPositionCountOutputType without action
+   */
+  export type JobPositionCountOutputTypeCountRequiredDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JobPositionDocumentRequirementWhereInput
   }
 
 
@@ -6081,6 +6339,7 @@ export namespace Prisma {
     portalNotificationRecipients: number
     portalDocumentSubmissions: number
     portalEmailLogs: number
+    documentRecords: number
   }
 
   export type EmployeeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6101,6 +6360,7 @@ export namespace Prisma {
     portalNotificationRecipients?: boolean | EmployeeCountOutputTypeCountPortalNotificationRecipientsArgs
     portalDocumentSubmissions?: boolean | EmployeeCountOutputTypeCountPortalDocumentSubmissionsArgs
     portalEmailLogs?: boolean | EmployeeCountOutputTypeCountPortalEmailLogsArgs
+    documentRecords?: boolean | EmployeeCountOutputTypeCountDocumentRecordsArgs
   }
 
   // Custom InputTypes
@@ -6231,6 +6491,13 @@ export namespace Prisma {
    */
   export type EmployeeCountOutputTypeCountPortalEmailLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PortalEmailLogWhereInput
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountDocumentRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmployeeDocumentRecordWhereInput
   }
 
 
@@ -6853,6 +7120,55 @@ export namespace Prisma {
    */
   export type PortalDocumentSubmissionCountOutputTypeCountEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PortalDocumentEventWhereInput
+  }
+
+
+  /**
+   * Count Type RequiredDocumentTypeCountOutputType
+   */
+
+  export type RequiredDocumentTypeCountOutputType = {
+    jobPositionRequirements: number
+    employeeRecords: number
+    portalSubmissions: number
+  }
+
+  export type RequiredDocumentTypeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    jobPositionRequirements?: boolean | RequiredDocumentTypeCountOutputTypeCountJobPositionRequirementsArgs
+    employeeRecords?: boolean | RequiredDocumentTypeCountOutputTypeCountEmployeeRecordsArgs
+    portalSubmissions?: boolean | RequiredDocumentTypeCountOutputTypeCountPortalSubmissionsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * RequiredDocumentTypeCountOutputType without action
+   */
+  export type RequiredDocumentTypeCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequiredDocumentTypeCountOutputType
+     */
+    select?: RequiredDocumentTypeCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * RequiredDocumentTypeCountOutputType without action
+   */
+  export type RequiredDocumentTypeCountOutputTypeCountJobPositionRequirementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JobPositionDocumentRequirementWhereInput
+  }
+
+  /**
+   * RequiredDocumentTypeCountOutputType without action
+   */
+  export type RequiredDocumentTypeCountOutputTypeCountEmployeeRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmployeeDocumentRecordWhereInput
+  }
+
+  /**
+   * RequiredDocumentTypeCountOutputType without action
+   */
+  export type RequiredDocumentTypeCountOutputTypeCountPortalSubmissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PortalDocumentSubmissionWhereInput
   }
 
 
@@ -9132,6 +9448,7 @@ export namespace Prisma {
     employees?: boolean | JobPosition$employeesArgs<ExtArgs>
     categories?: boolean | JobPosition$categoriesArgs<ExtArgs>
     salaryScales?: boolean | JobPosition$salaryScalesArgs<ExtArgs>
+    requiredDocuments?: boolean | JobPosition$requiredDocumentsArgs<ExtArgs>
     _count?: boolean | JobPositionCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["jobPosition"]>
 
@@ -9156,6 +9473,7 @@ export namespace Prisma {
     employees?: boolean | JobPosition$employeesArgs<ExtArgs>
     categories?: boolean | JobPosition$categoriesArgs<ExtArgs>
     salaryScales?: boolean | JobPosition$salaryScalesArgs<ExtArgs>
+    requiredDocuments?: boolean | JobPosition$requiredDocumentsArgs<ExtArgs>
     _count?: boolean | JobPositionCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -9165,6 +9483,7 @@ export namespace Prisma {
       employees: Prisma.$EmployeePayload<ExtArgs>[]
       categories: Prisma.$JobPositionCategoryPayload<ExtArgs>[]
       salaryScales: Prisma.$JobPositionSalaryScalePayload<ExtArgs>[]
+      requiredDocuments: Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9521,6 +9840,7 @@ export namespace Prisma {
     employees<T extends JobPosition$employeesArgs<ExtArgs> = {}>(args?: Subset<T, JobPosition$employeesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     categories<T extends JobPosition$categoriesArgs<ExtArgs> = {}>(args?: Subset<T, JobPosition$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobPositionCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     salaryScales<T extends JobPosition$salaryScalesArgs<ExtArgs> = {}>(args?: Subset<T, JobPosition$salaryScalesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobPositionSalaryScalePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    requiredDocuments<T extends JobPosition$requiredDocumentsArgs<ExtArgs> = {}>(args?: Subset<T, JobPosition$requiredDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9973,6 +10293,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: JobPositionSalaryScaleScalarFieldEnum | JobPositionSalaryScaleScalarFieldEnum[]
+  }
+
+  /**
+   * JobPosition.requiredDocuments
+   */
+  export type JobPosition$requiredDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionDocumentRequirement
+     */
+    select?: JobPositionDocumentRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionDocumentRequirement
+     */
+    omit?: JobPositionDocumentRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionDocumentRequirementInclude<ExtArgs> | null
+    where?: JobPositionDocumentRequirementWhereInput
+    orderBy?: JobPositionDocumentRequirementOrderByWithRelationInput | JobPositionDocumentRequirementOrderByWithRelationInput[]
+    cursor?: JobPositionDocumentRequirementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: JobPositionDocumentRequirementScalarFieldEnum | JobPositionDocumentRequirementScalarFieldEnum[]
   }
 
   /**
@@ -19465,6 +19809,7 @@ export namespace Prisma {
     portalNotificationRecipients?: boolean | Employee$portalNotificationRecipientsArgs<ExtArgs>
     portalDocumentSubmissions?: boolean | Employee$portalDocumentSubmissionsArgs<ExtArgs>
     portalEmailLogs?: boolean | Employee$portalEmailLogsArgs<ExtArgs>
+    documentRecords?: boolean | Employee$documentRecordsArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employee"]>
 
@@ -19545,6 +19890,7 @@ export namespace Prisma {
     portalNotificationRecipients?: boolean | Employee$portalNotificationRecipientsArgs<ExtArgs>
     portalDocumentSubmissions?: boolean | Employee$portalDocumentSubmissionsArgs<ExtArgs>
     portalEmailLogs?: boolean | Employee$portalEmailLogsArgs<ExtArgs>
+    documentRecords?: boolean | Employee$documentRecordsArgs<ExtArgs>
     _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -19576,6 +19922,7 @@ export namespace Prisma {
       portalNotificationRecipients: Prisma.$PortalNotificationRecipientPayload<ExtArgs>[]
       portalDocumentSubmissions: Prisma.$PortalDocumentSubmissionPayload<ExtArgs>[]
       portalEmailLogs: Prisma.$PortalEmailLogPayload<ExtArgs>[]
+      documentRecords: Prisma.$EmployeeDocumentRecordPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -19988,6 +20335,7 @@ export namespace Prisma {
     portalNotificationRecipients<T extends Employee$portalNotificationRecipientsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$portalNotificationRecipientsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalNotificationRecipientPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     portalDocumentSubmissions<T extends Employee$portalDocumentSubmissionsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$portalDocumentSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     portalEmailLogs<T extends Employee$portalEmailLogsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$portalEmailLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalEmailLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    documentRecords<T extends Employee$documentRecordsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$documentRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeeDocumentRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -20962,6 +21310,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PortalEmailLogScalarFieldEnum | PortalEmailLogScalarFieldEnum[]
+  }
+
+  /**
+   * Employee.documentRecords
+   */
+  export type Employee$documentRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeDocumentRecord
+     */
+    select?: EmployeeDocumentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeDocumentRecord
+     */
+    omit?: EmployeeDocumentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeDocumentRecordInclude<ExtArgs> | null
+    where?: EmployeeDocumentRecordWhereInput
+    orderBy?: EmployeeDocumentRecordOrderByWithRelationInput | EmployeeDocumentRecordOrderByWithRelationInput[]
+    cursor?: EmployeeDocumentRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EmployeeDocumentRecordScalarFieldEnum | EmployeeDocumentRecordScalarFieldEnum[]
   }
 
   /**
@@ -69064,6 +69436,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionMinAggregateOutputType = {
     id: string | null
     trackingCode: string | null
+    requiredDocumentTypeId: string | null
     employeeId: string | null
     documentType: string | null
     title: string | null
@@ -69084,6 +69457,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionMaxAggregateOutputType = {
     id: string | null
     trackingCode: string | null
+    requiredDocumentTypeId: string | null
     employeeId: string | null
     documentType: string | null
     title: string | null
@@ -69104,6 +69478,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionCountAggregateOutputType = {
     id: number
     trackingCode: number
+    requiredDocumentTypeId: number
     employeeId: number
     documentType: number
     title: number
@@ -69127,6 +69502,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionMinAggregateInputType = {
     id?: true
     trackingCode?: true
+    requiredDocumentTypeId?: true
     employeeId?: true
     documentType?: true
     title?: true
@@ -69147,6 +69523,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionMaxAggregateInputType = {
     id?: true
     trackingCode?: true
+    requiredDocumentTypeId?: true
     employeeId?: true
     documentType?: true
     title?: true
@@ -69167,6 +69544,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionCountAggregateInputType = {
     id?: true
     trackingCode?: true
+    requiredDocumentTypeId?: true
     employeeId?: true
     documentType?: true
     title?: true
@@ -69261,6 +69639,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionGroupByOutputType = {
     id: string
     trackingCode: string
+    requiredDocumentTypeId: string | null
     employeeId: string
     documentType: string
     title: string
@@ -69299,6 +69678,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     trackingCode?: boolean
+    requiredDocumentTypeId?: boolean
     employeeId?: boolean
     documentType?: boolean
     title?: boolean
@@ -69316,6 +69696,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+    requiredDocumentType?: boolean | PortalDocumentSubmission$requiredDocumentTypeArgs<ExtArgs>
     files?: boolean | PortalDocumentSubmission$filesArgs<ExtArgs>
     events?: boolean | PortalDocumentSubmission$eventsArgs<ExtArgs>
     _count?: boolean | PortalDocumentSubmissionCountOutputTypeDefaultArgs<ExtArgs>
@@ -69326,6 +69707,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionSelectScalar = {
     id?: boolean
     trackingCode?: boolean
+    requiredDocumentTypeId?: boolean
     employeeId?: boolean
     documentType?: boolean
     title?: boolean
@@ -69344,9 +69726,10 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type PortalDocumentSubmissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "trackingCode" | "employeeId" | "documentType" | "title" | "notes" | "metadataJson" | "status" | "submissionHashSha256" | "submittedAt" | "submitterIp" | "submitterUserAgent" | "reviewedAt" | "reviewedByUserId" | "reviewedByName" | "reviewNotes" | "createdAt" | "updatedAt", ExtArgs["result"]["portalDocumentSubmission"]>
+  export type PortalDocumentSubmissionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "trackingCode" | "requiredDocumentTypeId" | "employeeId" | "documentType" | "title" | "notes" | "metadataJson" | "status" | "submissionHashSha256" | "submittedAt" | "submitterIp" | "submitterUserAgent" | "reviewedAt" | "reviewedByUserId" | "reviewedByName" | "reviewNotes" | "createdAt" | "updatedAt", ExtArgs["result"]["portalDocumentSubmission"]>
   export type PortalDocumentSubmissionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+    requiredDocumentType?: boolean | PortalDocumentSubmission$requiredDocumentTypeArgs<ExtArgs>
     files?: boolean | PortalDocumentSubmission$filesArgs<ExtArgs>
     events?: boolean | PortalDocumentSubmission$eventsArgs<ExtArgs>
     _count?: boolean | PortalDocumentSubmissionCountOutputTypeDefaultArgs<ExtArgs>
@@ -69356,12 +69739,14 @@ export namespace Prisma {
     name: "PortalDocumentSubmission"
     objects: {
       employee: Prisma.$EmployeePayload<ExtArgs>
+      requiredDocumentType: Prisma.$RequiredDocumentTypePayload<ExtArgs> | null
       files: Prisma.$PortalDocumentFilePayload<ExtArgs>[]
       events: Prisma.$PortalDocumentEventPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       trackingCode: string
+      requiredDocumentTypeId: string | null
       employeeId: string
       documentType: string
       title: string
@@ -69719,6 +70104,7 @@ export namespace Prisma {
   export interface Prisma__PortalDocumentSubmissionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    requiredDocumentType<T extends PortalDocumentSubmission$requiredDocumentTypeArgs<ExtArgs> = {}>(args?: Subset<T, PortalDocumentSubmission$requiredDocumentTypeArgs<ExtArgs>>): Prisma__RequiredDocumentTypeClient<$Result.GetResult<Prisma.$RequiredDocumentTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     files<T extends PortalDocumentSubmission$filesArgs<ExtArgs> = {}>(args?: Subset<T, PortalDocumentSubmission$filesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalDocumentFilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     events<T extends PortalDocumentSubmission$eventsArgs<ExtArgs> = {}>(args?: Subset<T, PortalDocumentSubmission$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalDocumentEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -69752,6 +70138,7 @@ export namespace Prisma {
   interface PortalDocumentSubmissionFieldRefs {
     readonly id: FieldRef<"PortalDocumentSubmission", 'String'>
     readonly trackingCode: FieldRef<"PortalDocumentSubmission", 'String'>
+    readonly requiredDocumentTypeId: FieldRef<"PortalDocumentSubmission", 'String'>
     readonly employeeId: FieldRef<"PortalDocumentSubmission", 'String'>
     readonly documentType: FieldRef<"PortalDocumentSubmission", 'String'>
     readonly title: FieldRef<"PortalDocumentSubmission", 'String'>
@@ -70108,6 +70495,25 @@ export namespace Prisma {
      * Limit how many PortalDocumentSubmissions to delete.
      */
     limit?: number
+  }
+
+  /**
+   * PortalDocumentSubmission.requiredDocumentType
+   */
+  export type PortalDocumentSubmission$requiredDocumentTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequiredDocumentType
+     */
+    select?: RequiredDocumentTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RequiredDocumentType
+     */
+    omit?: RequiredDocumentTypeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RequiredDocumentTypeInclude<ExtArgs> | null
+    where?: RequiredDocumentTypeWhereInput
   }
 
   /**
@@ -73139,6 +73545,3137 @@ export namespace Prisma {
 
 
   /**
+   * Model RequiredDocumentType
+   */
+
+  export type AggregateRequiredDocumentType = {
+    _count: RequiredDocumentTypeCountAggregateOutputType | null
+    _min: RequiredDocumentTypeMinAggregateOutputType | null
+    _max: RequiredDocumentTypeMaxAggregateOutputType | null
+  }
+
+  export type RequiredDocumentTypeMinAggregateOutputType = {
+    id: string | null
+    code: string | null
+    name: string | null
+    description: string | null
+    isMandatory: boolean | null
+    appliesToAllPositions: boolean | null
+    requiresIssueDate: boolean | null
+    hasExpiration: boolean | null
+    requiresDigitalCopy: boolean | null
+    isSensitiveHealthData: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type RequiredDocumentTypeMaxAggregateOutputType = {
+    id: string | null
+    code: string | null
+    name: string | null
+    description: string | null
+    isMandatory: boolean | null
+    appliesToAllPositions: boolean | null
+    requiresIssueDate: boolean | null
+    hasExpiration: boolean | null
+    requiresDigitalCopy: boolean | null
+    isSensitiveHealthData: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type RequiredDocumentTypeCountAggregateOutputType = {
+    id: number
+    code: number
+    name: number
+    description: number
+    isMandatory: number
+    appliesToAllPositions: number
+    requiresIssueDate: number
+    hasExpiration: number
+    requiresDigitalCopy: number
+    isSensitiveHealthData: number
+    createdAt: number
+    updatedAt: number
+    deletedAt: number
+    _all: number
+  }
+
+
+  export type RequiredDocumentTypeMinAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    description?: true
+    isMandatory?: true
+    appliesToAllPositions?: true
+    requiresIssueDate?: true
+    hasExpiration?: true
+    requiresDigitalCopy?: true
+    isSensitiveHealthData?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type RequiredDocumentTypeMaxAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    description?: true
+    isMandatory?: true
+    appliesToAllPositions?: true
+    requiresIssueDate?: true
+    hasExpiration?: true
+    requiresDigitalCopy?: true
+    isSensitiveHealthData?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type RequiredDocumentTypeCountAggregateInputType = {
+    id?: true
+    code?: true
+    name?: true
+    description?: true
+    isMandatory?: true
+    appliesToAllPositions?: true
+    requiresIssueDate?: true
+    hasExpiration?: true
+    requiresDigitalCopy?: true
+    isSensitiveHealthData?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+    _all?: true
+  }
+
+  export type RequiredDocumentTypeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RequiredDocumentType to aggregate.
+     */
+    where?: RequiredDocumentTypeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RequiredDocumentTypes to fetch.
+     */
+    orderBy?: RequiredDocumentTypeOrderByWithRelationInput | RequiredDocumentTypeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RequiredDocumentTypeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RequiredDocumentTypes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RequiredDocumentTypes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RequiredDocumentTypes
+    **/
+    _count?: true | RequiredDocumentTypeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RequiredDocumentTypeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RequiredDocumentTypeMaxAggregateInputType
+  }
+
+  export type GetRequiredDocumentTypeAggregateType<T extends RequiredDocumentTypeAggregateArgs> = {
+        [P in keyof T & keyof AggregateRequiredDocumentType]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRequiredDocumentType[P]>
+      : GetScalarType<T[P], AggregateRequiredDocumentType[P]>
+  }
+
+
+
+
+  export type RequiredDocumentTypeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RequiredDocumentTypeWhereInput
+    orderBy?: RequiredDocumentTypeOrderByWithAggregationInput | RequiredDocumentTypeOrderByWithAggregationInput[]
+    by: RequiredDocumentTypeScalarFieldEnum[] | RequiredDocumentTypeScalarFieldEnum
+    having?: RequiredDocumentTypeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RequiredDocumentTypeCountAggregateInputType | true
+    _min?: RequiredDocumentTypeMinAggregateInputType
+    _max?: RequiredDocumentTypeMaxAggregateInputType
+  }
+
+  export type RequiredDocumentTypeGroupByOutputType = {
+    id: string
+    code: string | null
+    name: string
+    description: string | null
+    isMandatory: boolean
+    appliesToAllPositions: boolean
+    requiresIssueDate: boolean
+    hasExpiration: boolean
+    requiresDigitalCopy: boolean
+    isSensitiveHealthData: boolean
+    createdAt: Date
+    updatedAt: Date
+    deletedAt: Date | null
+    _count: RequiredDocumentTypeCountAggregateOutputType | null
+    _min: RequiredDocumentTypeMinAggregateOutputType | null
+    _max: RequiredDocumentTypeMaxAggregateOutputType | null
+  }
+
+  type GetRequiredDocumentTypeGroupByPayload<T extends RequiredDocumentTypeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RequiredDocumentTypeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RequiredDocumentTypeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RequiredDocumentTypeGroupByOutputType[P]>
+            : GetScalarType<T[P], RequiredDocumentTypeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RequiredDocumentTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    description?: boolean
+    isMandatory?: boolean
+    appliesToAllPositions?: boolean
+    requiresIssueDate?: boolean
+    hasExpiration?: boolean
+    requiresDigitalCopy?: boolean
+    isSensitiveHealthData?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    jobPositionRequirements?: boolean | RequiredDocumentType$jobPositionRequirementsArgs<ExtArgs>
+    employeeRecords?: boolean | RequiredDocumentType$employeeRecordsArgs<ExtArgs>
+    portalSubmissions?: boolean | RequiredDocumentType$portalSubmissionsArgs<ExtArgs>
+    _count?: boolean | RequiredDocumentTypeCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["requiredDocumentType"]>
+
+
+
+  export type RequiredDocumentTypeSelectScalar = {
+    id?: boolean
+    code?: boolean
+    name?: boolean
+    description?: boolean
+    isMandatory?: boolean
+    appliesToAllPositions?: boolean
+    requiresIssueDate?: boolean
+    hasExpiration?: boolean
+    requiresDigitalCopy?: boolean
+    isSensitiveHealthData?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+  }
+
+  export type RequiredDocumentTypeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "description" | "isMandatory" | "appliesToAllPositions" | "requiresIssueDate" | "hasExpiration" | "requiresDigitalCopy" | "isSensitiveHealthData" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["requiredDocumentType"]>
+  export type RequiredDocumentTypeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    jobPositionRequirements?: boolean | RequiredDocumentType$jobPositionRequirementsArgs<ExtArgs>
+    employeeRecords?: boolean | RequiredDocumentType$employeeRecordsArgs<ExtArgs>
+    portalSubmissions?: boolean | RequiredDocumentType$portalSubmissionsArgs<ExtArgs>
+    _count?: boolean | RequiredDocumentTypeCountOutputTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $RequiredDocumentTypePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RequiredDocumentType"
+    objects: {
+      jobPositionRequirements: Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>[]
+      employeeRecords: Prisma.$EmployeeDocumentRecordPayload<ExtArgs>[]
+      portalSubmissions: Prisma.$PortalDocumentSubmissionPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      code: string | null
+      name: string
+      description: string | null
+      isMandatory: boolean
+      appliesToAllPositions: boolean
+      requiresIssueDate: boolean
+      hasExpiration: boolean
+      requiresDigitalCopy: boolean
+      isSensitiveHealthData: boolean
+      createdAt: Date
+      updatedAt: Date
+      deletedAt: Date | null
+    }, ExtArgs["result"]["requiredDocumentType"]>
+    composites: {}
+  }
+
+  type RequiredDocumentTypeGetPayload<S extends boolean | null | undefined | RequiredDocumentTypeDefaultArgs> = $Result.GetResult<Prisma.$RequiredDocumentTypePayload, S>
+
+  type RequiredDocumentTypeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RequiredDocumentTypeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RequiredDocumentTypeCountAggregateInputType | true
+    }
+
+  export interface RequiredDocumentTypeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RequiredDocumentType'], meta: { name: 'RequiredDocumentType' } }
+    /**
+     * Find zero or one RequiredDocumentType that matches the filter.
+     * @param {RequiredDocumentTypeFindUniqueArgs} args - Arguments to find a RequiredDocumentType
+     * @example
+     * // Get one RequiredDocumentType
+     * const requiredDocumentType = await prisma.requiredDocumentType.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RequiredDocumentTypeFindUniqueArgs>(args: SelectSubset<T, RequiredDocumentTypeFindUniqueArgs<ExtArgs>>): Prisma__RequiredDocumentTypeClient<$Result.GetResult<Prisma.$RequiredDocumentTypePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RequiredDocumentType that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RequiredDocumentTypeFindUniqueOrThrowArgs} args - Arguments to find a RequiredDocumentType
+     * @example
+     * // Get one RequiredDocumentType
+     * const requiredDocumentType = await prisma.requiredDocumentType.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RequiredDocumentTypeFindUniqueOrThrowArgs>(args: SelectSubset<T, RequiredDocumentTypeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RequiredDocumentTypeClient<$Result.GetResult<Prisma.$RequiredDocumentTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RequiredDocumentType that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RequiredDocumentTypeFindFirstArgs} args - Arguments to find a RequiredDocumentType
+     * @example
+     * // Get one RequiredDocumentType
+     * const requiredDocumentType = await prisma.requiredDocumentType.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RequiredDocumentTypeFindFirstArgs>(args?: SelectSubset<T, RequiredDocumentTypeFindFirstArgs<ExtArgs>>): Prisma__RequiredDocumentTypeClient<$Result.GetResult<Prisma.$RequiredDocumentTypePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RequiredDocumentType that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RequiredDocumentTypeFindFirstOrThrowArgs} args - Arguments to find a RequiredDocumentType
+     * @example
+     * // Get one RequiredDocumentType
+     * const requiredDocumentType = await prisma.requiredDocumentType.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RequiredDocumentTypeFindFirstOrThrowArgs>(args?: SelectSubset<T, RequiredDocumentTypeFindFirstOrThrowArgs<ExtArgs>>): Prisma__RequiredDocumentTypeClient<$Result.GetResult<Prisma.$RequiredDocumentTypePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RequiredDocumentTypes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RequiredDocumentTypeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RequiredDocumentTypes
+     * const requiredDocumentTypes = await prisma.requiredDocumentType.findMany()
+     * 
+     * // Get first 10 RequiredDocumentTypes
+     * const requiredDocumentTypes = await prisma.requiredDocumentType.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const requiredDocumentTypeWithIdOnly = await prisma.requiredDocumentType.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RequiredDocumentTypeFindManyArgs>(args?: SelectSubset<T, RequiredDocumentTypeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RequiredDocumentTypePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RequiredDocumentType.
+     * @param {RequiredDocumentTypeCreateArgs} args - Arguments to create a RequiredDocumentType.
+     * @example
+     * // Create one RequiredDocumentType
+     * const RequiredDocumentType = await prisma.requiredDocumentType.create({
+     *   data: {
+     *     // ... data to create a RequiredDocumentType
+     *   }
+     * })
+     * 
+     */
+    create<T extends RequiredDocumentTypeCreateArgs>(args: SelectSubset<T, RequiredDocumentTypeCreateArgs<ExtArgs>>): Prisma__RequiredDocumentTypeClient<$Result.GetResult<Prisma.$RequiredDocumentTypePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RequiredDocumentTypes.
+     * @param {RequiredDocumentTypeCreateManyArgs} args - Arguments to create many RequiredDocumentTypes.
+     * @example
+     * // Create many RequiredDocumentTypes
+     * const requiredDocumentType = await prisma.requiredDocumentType.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RequiredDocumentTypeCreateManyArgs>(args?: SelectSubset<T, RequiredDocumentTypeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a RequiredDocumentType.
+     * @param {RequiredDocumentTypeDeleteArgs} args - Arguments to delete one RequiredDocumentType.
+     * @example
+     * // Delete one RequiredDocumentType
+     * const RequiredDocumentType = await prisma.requiredDocumentType.delete({
+     *   where: {
+     *     // ... filter to delete one RequiredDocumentType
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RequiredDocumentTypeDeleteArgs>(args: SelectSubset<T, RequiredDocumentTypeDeleteArgs<ExtArgs>>): Prisma__RequiredDocumentTypeClient<$Result.GetResult<Prisma.$RequiredDocumentTypePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RequiredDocumentType.
+     * @param {RequiredDocumentTypeUpdateArgs} args - Arguments to update one RequiredDocumentType.
+     * @example
+     * // Update one RequiredDocumentType
+     * const requiredDocumentType = await prisma.requiredDocumentType.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RequiredDocumentTypeUpdateArgs>(args: SelectSubset<T, RequiredDocumentTypeUpdateArgs<ExtArgs>>): Prisma__RequiredDocumentTypeClient<$Result.GetResult<Prisma.$RequiredDocumentTypePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RequiredDocumentTypes.
+     * @param {RequiredDocumentTypeDeleteManyArgs} args - Arguments to filter RequiredDocumentTypes to delete.
+     * @example
+     * // Delete a few RequiredDocumentTypes
+     * const { count } = await prisma.requiredDocumentType.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RequiredDocumentTypeDeleteManyArgs>(args?: SelectSubset<T, RequiredDocumentTypeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RequiredDocumentTypes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RequiredDocumentTypeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RequiredDocumentTypes
+     * const requiredDocumentType = await prisma.requiredDocumentType.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RequiredDocumentTypeUpdateManyArgs>(args: SelectSubset<T, RequiredDocumentTypeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one RequiredDocumentType.
+     * @param {RequiredDocumentTypeUpsertArgs} args - Arguments to update or create a RequiredDocumentType.
+     * @example
+     * // Update or create a RequiredDocumentType
+     * const requiredDocumentType = await prisma.requiredDocumentType.upsert({
+     *   create: {
+     *     // ... data to create a RequiredDocumentType
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RequiredDocumentType we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RequiredDocumentTypeUpsertArgs>(args: SelectSubset<T, RequiredDocumentTypeUpsertArgs<ExtArgs>>): Prisma__RequiredDocumentTypeClient<$Result.GetResult<Prisma.$RequiredDocumentTypePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RequiredDocumentTypes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RequiredDocumentTypeCountArgs} args - Arguments to filter RequiredDocumentTypes to count.
+     * @example
+     * // Count the number of RequiredDocumentTypes
+     * const count = await prisma.requiredDocumentType.count({
+     *   where: {
+     *     // ... the filter for the RequiredDocumentTypes we want to count
+     *   }
+     * })
+    **/
+    count<T extends RequiredDocumentTypeCountArgs>(
+      args?: Subset<T, RequiredDocumentTypeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RequiredDocumentTypeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RequiredDocumentType.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RequiredDocumentTypeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RequiredDocumentTypeAggregateArgs>(args: Subset<T, RequiredDocumentTypeAggregateArgs>): Prisma.PrismaPromise<GetRequiredDocumentTypeAggregateType<T>>
+
+    /**
+     * Group by RequiredDocumentType.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RequiredDocumentTypeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RequiredDocumentTypeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RequiredDocumentTypeGroupByArgs['orderBy'] }
+        : { orderBy?: RequiredDocumentTypeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RequiredDocumentTypeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRequiredDocumentTypeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RequiredDocumentType model
+   */
+  readonly fields: RequiredDocumentTypeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RequiredDocumentType.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RequiredDocumentTypeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    jobPositionRequirements<T extends RequiredDocumentType$jobPositionRequirementsArgs<ExtArgs> = {}>(args?: Subset<T, RequiredDocumentType$jobPositionRequirementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    employeeRecords<T extends RequiredDocumentType$employeeRecordsArgs<ExtArgs> = {}>(args?: Subset<T, RequiredDocumentType$employeeRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeeDocumentRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    portalSubmissions<T extends RequiredDocumentType$portalSubmissionsArgs<ExtArgs> = {}>(args?: Subset<T, RequiredDocumentType$portalSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PortalDocumentSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RequiredDocumentType model
+   */
+  interface RequiredDocumentTypeFieldRefs {
+    readonly id: FieldRef<"RequiredDocumentType", 'String'>
+    readonly code: FieldRef<"RequiredDocumentType", 'String'>
+    readonly name: FieldRef<"RequiredDocumentType", 'String'>
+    readonly description: FieldRef<"RequiredDocumentType", 'String'>
+    readonly isMandatory: FieldRef<"RequiredDocumentType", 'Boolean'>
+    readonly appliesToAllPositions: FieldRef<"RequiredDocumentType", 'Boolean'>
+    readonly requiresIssueDate: FieldRef<"RequiredDocumentType", 'Boolean'>
+    readonly hasExpiration: FieldRef<"RequiredDocumentType", 'Boolean'>
+    readonly requiresDigitalCopy: FieldRef<"RequiredDocumentType", 'Boolean'>
+    readonly isSensitiveHealthData: FieldRef<"RequiredDocumentType", 'Boolean'>
+    readonly createdAt: FieldRef<"RequiredDocumentType", 'DateTime'>
+    readonly updatedAt: FieldRef<"RequiredDocumentType", 'DateTime'>
+    readonly deletedAt: FieldRef<"RequiredDocumentType", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RequiredDocumentType findUnique
+   */
+  export type RequiredDocumentTypeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequiredDocumentType
+     */
+    select?: RequiredDocumentTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RequiredDocumentType
+     */
+    omit?: RequiredDocumentTypeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RequiredDocumentTypeInclude<ExtArgs> | null
+    /**
+     * Filter, which RequiredDocumentType to fetch.
+     */
+    where: RequiredDocumentTypeWhereUniqueInput
+  }
+
+  /**
+   * RequiredDocumentType findUniqueOrThrow
+   */
+  export type RequiredDocumentTypeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequiredDocumentType
+     */
+    select?: RequiredDocumentTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RequiredDocumentType
+     */
+    omit?: RequiredDocumentTypeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RequiredDocumentTypeInclude<ExtArgs> | null
+    /**
+     * Filter, which RequiredDocumentType to fetch.
+     */
+    where: RequiredDocumentTypeWhereUniqueInput
+  }
+
+  /**
+   * RequiredDocumentType findFirst
+   */
+  export type RequiredDocumentTypeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequiredDocumentType
+     */
+    select?: RequiredDocumentTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RequiredDocumentType
+     */
+    omit?: RequiredDocumentTypeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RequiredDocumentTypeInclude<ExtArgs> | null
+    /**
+     * Filter, which RequiredDocumentType to fetch.
+     */
+    where?: RequiredDocumentTypeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RequiredDocumentTypes to fetch.
+     */
+    orderBy?: RequiredDocumentTypeOrderByWithRelationInput | RequiredDocumentTypeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RequiredDocumentTypes.
+     */
+    cursor?: RequiredDocumentTypeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RequiredDocumentTypes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RequiredDocumentTypes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RequiredDocumentTypes.
+     */
+    distinct?: RequiredDocumentTypeScalarFieldEnum | RequiredDocumentTypeScalarFieldEnum[]
+  }
+
+  /**
+   * RequiredDocumentType findFirstOrThrow
+   */
+  export type RequiredDocumentTypeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequiredDocumentType
+     */
+    select?: RequiredDocumentTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RequiredDocumentType
+     */
+    omit?: RequiredDocumentTypeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RequiredDocumentTypeInclude<ExtArgs> | null
+    /**
+     * Filter, which RequiredDocumentType to fetch.
+     */
+    where?: RequiredDocumentTypeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RequiredDocumentTypes to fetch.
+     */
+    orderBy?: RequiredDocumentTypeOrderByWithRelationInput | RequiredDocumentTypeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RequiredDocumentTypes.
+     */
+    cursor?: RequiredDocumentTypeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RequiredDocumentTypes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RequiredDocumentTypes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RequiredDocumentTypes.
+     */
+    distinct?: RequiredDocumentTypeScalarFieldEnum | RequiredDocumentTypeScalarFieldEnum[]
+  }
+
+  /**
+   * RequiredDocumentType findMany
+   */
+  export type RequiredDocumentTypeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequiredDocumentType
+     */
+    select?: RequiredDocumentTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RequiredDocumentType
+     */
+    omit?: RequiredDocumentTypeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RequiredDocumentTypeInclude<ExtArgs> | null
+    /**
+     * Filter, which RequiredDocumentTypes to fetch.
+     */
+    where?: RequiredDocumentTypeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RequiredDocumentTypes to fetch.
+     */
+    orderBy?: RequiredDocumentTypeOrderByWithRelationInput | RequiredDocumentTypeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RequiredDocumentTypes.
+     */
+    cursor?: RequiredDocumentTypeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RequiredDocumentTypes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RequiredDocumentTypes.
+     */
+    skip?: number
+    distinct?: RequiredDocumentTypeScalarFieldEnum | RequiredDocumentTypeScalarFieldEnum[]
+  }
+
+  /**
+   * RequiredDocumentType create
+   */
+  export type RequiredDocumentTypeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequiredDocumentType
+     */
+    select?: RequiredDocumentTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RequiredDocumentType
+     */
+    omit?: RequiredDocumentTypeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RequiredDocumentTypeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RequiredDocumentType.
+     */
+    data: XOR<RequiredDocumentTypeCreateInput, RequiredDocumentTypeUncheckedCreateInput>
+  }
+
+  /**
+   * RequiredDocumentType createMany
+   */
+  export type RequiredDocumentTypeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RequiredDocumentTypes.
+     */
+    data: RequiredDocumentTypeCreateManyInput | RequiredDocumentTypeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RequiredDocumentType update
+   */
+  export type RequiredDocumentTypeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequiredDocumentType
+     */
+    select?: RequiredDocumentTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RequiredDocumentType
+     */
+    omit?: RequiredDocumentTypeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RequiredDocumentTypeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RequiredDocumentType.
+     */
+    data: XOR<RequiredDocumentTypeUpdateInput, RequiredDocumentTypeUncheckedUpdateInput>
+    /**
+     * Choose, which RequiredDocumentType to update.
+     */
+    where: RequiredDocumentTypeWhereUniqueInput
+  }
+
+  /**
+   * RequiredDocumentType updateMany
+   */
+  export type RequiredDocumentTypeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RequiredDocumentTypes.
+     */
+    data: XOR<RequiredDocumentTypeUpdateManyMutationInput, RequiredDocumentTypeUncheckedUpdateManyInput>
+    /**
+     * Filter which RequiredDocumentTypes to update
+     */
+    where?: RequiredDocumentTypeWhereInput
+    /**
+     * Limit how many RequiredDocumentTypes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RequiredDocumentType upsert
+   */
+  export type RequiredDocumentTypeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequiredDocumentType
+     */
+    select?: RequiredDocumentTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RequiredDocumentType
+     */
+    omit?: RequiredDocumentTypeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RequiredDocumentTypeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RequiredDocumentType to update in case it exists.
+     */
+    where: RequiredDocumentTypeWhereUniqueInput
+    /**
+     * In case the RequiredDocumentType found by the `where` argument doesn't exist, create a new RequiredDocumentType with this data.
+     */
+    create: XOR<RequiredDocumentTypeCreateInput, RequiredDocumentTypeUncheckedCreateInput>
+    /**
+     * In case the RequiredDocumentType was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RequiredDocumentTypeUpdateInput, RequiredDocumentTypeUncheckedUpdateInput>
+  }
+
+  /**
+   * RequiredDocumentType delete
+   */
+  export type RequiredDocumentTypeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequiredDocumentType
+     */
+    select?: RequiredDocumentTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RequiredDocumentType
+     */
+    omit?: RequiredDocumentTypeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RequiredDocumentTypeInclude<ExtArgs> | null
+    /**
+     * Filter which RequiredDocumentType to delete.
+     */
+    where: RequiredDocumentTypeWhereUniqueInput
+  }
+
+  /**
+   * RequiredDocumentType deleteMany
+   */
+  export type RequiredDocumentTypeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RequiredDocumentTypes to delete
+     */
+    where?: RequiredDocumentTypeWhereInput
+    /**
+     * Limit how many RequiredDocumentTypes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RequiredDocumentType.jobPositionRequirements
+   */
+  export type RequiredDocumentType$jobPositionRequirementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionDocumentRequirement
+     */
+    select?: JobPositionDocumentRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionDocumentRequirement
+     */
+    omit?: JobPositionDocumentRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionDocumentRequirementInclude<ExtArgs> | null
+    where?: JobPositionDocumentRequirementWhereInput
+    orderBy?: JobPositionDocumentRequirementOrderByWithRelationInput | JobPositionDocumentRequirementOrderByWithRelationInput[]
+    cursor?: JobPositionDocumentRequirementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: JobPositionDocumentRequirementScalarFieldEnum | JobPositionDocumentRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * RequiredDocumentType.employeeRecords
+   */
+  export type RequiredDocumentType$employeeRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeDocumentRecord
+     */
+    select?: EmployeeDocumentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeDocumentRecord
+     */
+    omit?: EmployeeDocumentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeDocumentRecordInclude<ExtArgs> | null
+    where?: EmployeeDocumentRecordWhereInput
+    orderBy?: EmployeeDocumentRecordOrderByWithRelationInput | EmployeeDocumentRecordOrderByWithRelationInput[]
+    cursor?: EmployeeDocumentRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EmployeeDocumentRecordScalarFieldEnum | EmployeeDocumentRecordScalarFieldEnum[]
+  }
+
+  /**
+   * RequiredDocumentType.portalSubmissions
+   */
+  export type RequiredDocumentType$portalSubmissionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PortalDocumentSubmission
+     */
+    select?: PortalDocumentSubmissionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PortalDocumentSubmission
+     */
+    omit?: PortalDocumentSubmissionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PortalDocumentSubmissionInclude<ExtArgs> | null
+    where?: PortalDocumentSubmissionWhereInput
+    orderBy?: PortalDocumentSubmissionOrderByWithRelationInput | PortalDocumentSubmissionOrderByWithRelationInput[]
+    cursor?: PortalDocumentSubmissionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PortalDocumentSubmissionScalarFieldEnum | PortalDocumentSubmissionScalarFieldEnum[]
+  }
+
+  /**
+   * RequiredDocumentType without action
+   */
+  export type RequiredDocumentTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequiredDocumentType
+     */
+    select?: RequiredDocumentTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RequiredDocumentType
+     */
+    omit?: RequiredDocumentTypeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RequiredDocumentTypeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model JobPositionDocumentRequirement
+   */
+
+  export type AggregateJobPositionDocumentRequirement = {
+    _count: JobPositionDocumentRequirementCountAggregateOutputType | null
+    _min: JobPositionDocumentRequirementMinAggregateOutputType | null
+    _max: JobPositionDocumentRequirementMaxAggregateOutputType | null
+  }
+
+  export type JobPositionDocumentRequirementMinAggregateOutputType = {
+    id: string | null
+    jobPositionId: string | null
+    documentTypeId: string | null
+    isMandatoryOverride: boolean | null
+    createdAt: Date | null
+  }
+
+  export type JobPositionDocumentRequirementMaxAggregateOutputType = {
+    id: string | null
+    jobPositionId: string | null
+    documentTypeId: string | null
+    isMandatoryOverride: boolean | null
+    createdAt: Date | null
+  }
+
+  export type JobPositionDocumentRequirementCountAggregateOutputType = {
+    id: number
+    jobPositionId: number
+    documentTypeId: number
+    isMandatoryOverride: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type JobPositionDocumentRequirementMinAggregateInputType = {
+    id?: true
+    jobPositionId?: true
+    documentTypeId?: true
+    isMandatoryOverride?: true
+    createdAt?: true
+  }
+
+  export type JobPositionDocumentRequirementMaxAggregateInputType = {
+    id?: true
+    jobPositionId?: true
+    documentTypeId?: true
+    isMandatoryOverride?: true
+    createdAt?: true
+  }
+
+  export type JobPositionDocumentRequirementCountAggregateInputType = {
+    id?: true
+    jobPositionId?: true
+    documentTypeId?: true
+    isMandatoryOverride?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type JobPositionDocumentRequirementAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which JobPositionDocumentRequirement to aggregate.
+     */
+    where?: JobPositionDocumentRequirementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobPositionDocumentRequirements to fetch.
+     */
+    orderBy?: JobPositionDocumentRequirementOrderByWithRelationInput | JobPositionDocumentRequirementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: JobPositionDocumentRequirementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobPositionDocumentRequirements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobPositionDocumentRequirements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned JobPositionDocumentRequirements
+    **/
+    _count?: true | JobPositionDocumentRequirementCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: JobPositionDocumentRequirementMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: JobPositionDocumentRequirementMaxAggregateInputType
+  }
+
+  export type GetJobPositionDocumentRequirementAggregateType<T extends JobPositionDocumentRequirementAggregateArgs> = {
+        [P in keyof T & keyof AggregateJobPositionDocumentRequirement]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateJobPositionDocumentRequirement[P]>
+      : GetScalarType<T[P], AggregateJobPositionDocumentRequirement[P]>
+  }
+
+
+
+
+  export type JobPositionDocumentRequirementGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: JobPositionDocumentRequirementWhereInput
+    orderBy?: JobPositionDocumentRequirementOrderByWithAggregationInput | JobPositionDocumentRequirementOrderByWithAggregationInput[]
+    by: JobPositionDocumentRequirementScalarFieldEnum[] | JobPositionDocumentRequirementScalarFieldEnum
+    having?: JobPositionDocumentRequirementScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: JobPositionDocumentRequirementCountAggregateInputType | true
+    _min?: JobPositionDocumentRequirementMinAggregateInputType
+    _max?: JobPositionDocumentRequirementMaxAggregateInputType
+  }
+
+  export type JobPositionDocumentRequirementGroupByOutputType = {
+    id: string
+    jobPositionId: string
+    documentTypeId: string
+    isMandatoryOverride: boolean | null
+    createdAt: Date
+    _count: JobPositionDocumentRequirementCountAggregateOutputType | null
+    _min: JobPositionDocumentRequirementMinAggregateOutputType | null
+    _max: JobPositionDocumentRequirementMaxAggregateOutputType | null
+  }
+
+  type GetJobPositionDocumentRequirementGroupByPayload<T extends JobPositionDocumentRequirementGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<JobPositionDocumentRequirementGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof JobPositionDocumentRequirementGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], JobPositionDocumentRequirementGroupByOutputType[P]>
+            : GetScalarType<T[P], JobPositionDocumentRequirementGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type JobPositionDocumentRequirementSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    jobPositionId?: boolean
+    documentTypeId?: boolean
+    isMandatoryOverride?: boolean
+    createdAt?: boolean
+    jobPosition?: boolean | JobPositionDefaultArgs<ExtArgs>
+    documentType?: boolean | RequiredDocumentTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["jobPositionDocumentRequirement"]>
+
+
+
+  export type JobPositionDocumentRequirementSelectScalar = {
+    id?: boolean
+    jobPositionId?: boolean
+    documentTypeId?: boolean
+    isMandatoryOverride?: boolean
+    createdAt?: boolean
+  }
+
+  export type JobPositionDocumentRequirementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "jobPositionId" | "documentTypeId" | "isMandatoryOverride" | "createdAt", ExtArgs["result"]["jobPositionDocumentRequirement"]>
+  export type JobPositionDocumentRequirementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    jobPosition?: boolean | JobPositionDefaultArgs<ExtArgs>
+    documentType?: boolean | RequiredDocumentTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $JobPositionDocumentRequirementPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "JobPositionDocumentRequirement"
+    objects: {
+      jobPosition: Prisma.$JobPositionPayload<ExtArgs>
+      documentType: Prisma.$RequiredDocumentTypePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      jobPositionId: string
+      documentTypeId: string
+      isMandatoryOverride: boolean | null
+      createdAt: Date
+    }, ExtArgs["result"]["jobPositionDocumentRequirement"]>
+    composites: {}
+  }
+
+  type JobPositionDocumentRequirementGetPayload<S extends boolean | null | undefined | JobPositionDocumentRequirementDefaultArgs> = $Result.GetResult<Prisma.$JobPositionDocumentRequirementPayload, S>
+
+  type JobPositionDocumentRequirementCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<JobPositionDocumentRequirementFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: JobPositionDocumentRequirementCountAggregateInputType | true
+    }
+
+  export interface JobPositionDocumentRequirementDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['JobPositionDocumentRequirement'], meta: { name: 'JobPositionDocumentRequirement' } }
+    /**
+     * Find zero or one JobPositionDocumentRequirement that matches the filter.
+     * @param {JobPositionDocumentRequirementFindUniqueArgs} args - Arguments to find a JobPositionDocumentRequirement
+     * @example
+     * // Get one JobPositionDocumentRequirement
+     * const jobPositionDocumentRequirement = await prisma.jobPositionDocumentRequirement.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends JobPositionDocumentRequirementFindUniqueArgs>(args: SelectSubset<T, JobPositionDocumentRequirementFindUniqueArgs<ExtArgs>>): Prisma__JobPositionDocumentRequirementClient<$Result.GetResult<Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one JobPositionDocumentRequirement that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {JobPositionDocumentRequirementFindUniqueOrThrowArgs} args - Arguments to find a JobPositionDocumentRequirement
+     * @example
+     * // Get one JobPositionDocumentRequirement
+     * const jobPositionDocumentRequirement = await prisma.jobPositionDocumentRequirement.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends JobPositionDocumentRequirementFindUniqueOrThrowArgs>(args: SelectSubset<T, JobPositionDocumentRequirementFindUniqueOrThrowArgs<ExtArgs>>): Prisma__JobPositionDocumentRequirementClient<$Result.GetResult<Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first JobPositionDocumentRequirement that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionDocumentRequirementFindFirstArgs} args - Arguments to find a JobPositionDocumentRequirement
+     * @example
+     * // Get one JobPositionDocumentRequirement
+     * const jobPositionDocumentRequirement = await prisma.jobPositionDocumentRequirement.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends JobPositionDocumentRequirementFindFirstArgs>(args?: SelectSubset<T, JobPositionDocumentRequirementFindFirstArgs<ExtArgs>>): Prisma__JobPositionDocumentRequirementClient<$Result.GetResult<Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first JobPositionDocumentRequirement that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionDocumentRequirementFindFirstOrThrowArgs} args - Arguments to find a JobPositionDocumentRequirement
+     * @example
+     * // Get one JobPositionDocumentRequirement
+     * const jobPositionDocumentRequirement = await prisma.jobPositionDocumentRequirement.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends JobPositionDocumentRequirementFindFirstOrThrowArgs>(args?: SelectSubset<T, JobPositionDocumentRequirementFindFirstOrThrowArgs<ExtArgs>>): Prisma__JobPositionDocumentRequirementClient<$Result.GetResult<Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more JobPositionDocumentRequirements that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionDocumentRequirementFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all JobPositionDocumentRequirements
+     * const jobPositionDocumentRequirements = await prisma.jobPositionDocumentRequirement.findMany()
+     * 
+     * // Get first 10 JobPositionDocumentRequirements
+     * const jobPositionDocumentRequirements = await prisma.jobPositionDocumentRequirement.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const jobPositionDocumentRequirementWithIdOnly = await prisma.jobPositionDocumentRequirement.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends JobPositionDocumentRequirementFindManyArgs>(args?: SelectSubset<T, JobPositionDocumentRequirementFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a JobPositionDocumentRequirement.
+     * @param {JobPositionDocumentRequirementCreateArgs} args - Arguments to create a JobPositionDocumentRequirement.
+     * @example
+     * // Create one JobPositionDocumentRequirement
+     * const JobPositionDocumentRequirement = await prisma.jobPositionDocumentRequirement.create({
+     *   data: {
+     *     // ... data to create a JobPositionDocumentRequirement
+     *   }
+     * })
+     * 
+     */
+    create<T extends JobPositionDocumentRequirementCreateArgs>(args: SelectSubset<T, JobPositionDocumentRequirementCreateArgs<ExtArgs>>): Prisma__JobPositionDocumentRequirementClient<$Result.GetResult<Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many JobPositionDocumentRequirements.
+     * @param {JobPositionDocumentRequirementCreateManyArgs} args - Arguments to create many JobPositionDocumentRequirements.
+     * @example
+     * // Create many JobPositionDocumentRequirements
+     * const jobPositionDocumentRequirement = await prisma.jobPositionDocumentRequirement.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends JobPositionDocumentRequirementCreateManyArgs>(args?: SelectSubset<T, JobPositionDocumentRequirementCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a JobPositionDocumentRequirement.
+     * @param {JobPositionDocumentRequirementDeleteArgs} args - Arguments to delete one JobPositionDocumentRequirement.
+     * @example
+     * // Delete one JobPositionDocumentRequirement
+     * const JobPositionDocumentRequirement = await prisma.jobPositionDocumentRequirement.delete({
+     *   where: {
+     *     // ... filter to delete one JobPositionDocumentRequirement
+     *   }
+     * })
+     * 
+     */
+    delete<T extends JobPositionDocumentRequirementDeleteArgs>(args: SelectSubset<T, JobPositionDocumentRequirementDeleteArgs<ExtArgs>>): Prisma__JobPositionDocumentRequirementClient<$Result.GetResult<Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one JobPositionDocumentRequirement.
+     * @param {JobPositionDocumentRequirementUpdateArgs} args - Arguments to update one JobPositionDocumentRequirement.
+     * @example
+     * // Update one JobPositionDocumentRequirement
+     * const jobPositionDocumentRequirement = await prisma.jobPositionDocumentRequirement.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends JobPositionDocumentRequirementUpdateArgs>(args: SelectSubset<T, JobPositionDocumentRequirementUpdateArgs<ExtArgs>>): Prisma__JobPositionDocumentRequirementClient<$Result.GetResult<Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more JobPositionDocumentRequirements.
+     * @param {JobPositionDocumentRequirementDeleteManyArgs} args - Arguments to filter JobPositionDocumentRequirements to delete.
+     * @example
+     * // Delete a few JobPositionDocumentRequirements
+     * const { count } = await prisma.jobPositionDocumentRequirement.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends JobPositionDocumentRequirementDeleteManyArgs>(args?: SelectSubset<T, JobPositionDocumentRequirementDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more JobPositionDocumentRequirements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionDocumentRequirementUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many JobPositionDocumentRequirements
+     * const jobPositionDocumentRequirement = await prisma.jobPositionDocumentRequirement.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends JobPositionDocumentRequirementUpdateManyArgs>(args: SelectSubset<T, JobPositionDocumentRequirementUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one JobPositionDocumentRequirement.
+     * @param {JobPositionDocumentRequirementUpsertArgs} args - Arguments to update or create a JobPositionDocumentRequirement.
+     * @example
+     * // Update or create a JobPositionDocumentRequirement
+     * const jobPositionDocumentRequirement = await prisma.jobPositionDocumentRequirement.upsert({
+     *   create: {
+     *     // ... data to create a JobPositionDocumentRequirement
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the JobPositionDocumentRequirement we want to update
+     *   }
+     * })
+     */
+    upsert<T extends JobPositionDocumentRequirementUpsertArgs>(args: SelectSubset<T, JobPositionDocumentRequirementUpsertArgs<ExtArgs>>): Prisma__JobPositionDocumentRequirementClient<$Result.GetResult<Prisma.$JobPositionDocumentRequirementPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of JobPositionDocumentRequirements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionDocumentRequirementCountArgs} args - Arguments to filter JobPositionDocumentRequirements to count.
+     * @example
+     * // Count the number of JobPositionDocumentRequirements
+     * const count = await prisma.jobPositionDocumentRequirement.count({
+     *   where: {
+     *     // ... the filter for the JobPositionDocumentRequirements we want to count
+     *   }
+     * })
+    **/
+    count<T extends JobPositionDocumentRequirementCountArgs>(
+      args?: Subset<T, JobPositionDocumentRequirementCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], JobPositionDocumentRequirementCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a JobPositionDocumentRequirement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionDocumentRequirementAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends JobPositionDocumentRequirementAggregateArgs>(args: Subset<T, JobPositionDocumentRequirementAggregateArgs>): Prisma.PrismaPromise<GetJobPositionDocumentRequirementAggregateType<T>>
+
+    /**
+     * Group by JobPositionDocumentRequirement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {JobPositionDocumentRequirementGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends JobPositionDocumentRequirementGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: JobPositionDocumentRequirementGroupByArgs['orderBy'] }
+        : { orderBy?: JobPositionDocumentRequirementGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, JobPositionDocumentRequirementGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetJobPositionDocumentRequirementGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the JobPositionDocumentRequirement model
+   */
+  readonly fields: JobPositionDocumentRequirementFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for JobPositionDocumentRequirement.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__JobPositionDocumentRequirementClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    jobPosition<T extends JobPositionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, JobPositionDefaultArgs<ExtArgs>>): Prisma__JobPositionClient<$Result.GetResult<Prisma.$JobPositionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    documentType<T extends RequiredDocumentTypeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RequiredDocumentTypeDefaultArgs<ExtArgs>>): Prisma__RequiredDocumentTypeClient<$Result.GetResult<Prisma.$RequiredDocumentTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the JobPositionDocumentRequirement model
+   */
+  interface JobPositionDocumentRequirementFieldRefs {
+    readonly id: FieldRef<"JobPositionDocumentRequirement", 'String'>
+    readonly jobPositionId: FieldRef<"JobPositionDocumentRequirement", 'String'>
+    readonly documentTypeId: FieldRef<"JobPositionDocumentRequirement", 'String'>
+    readonly isMandatoryOverride: FieldRef<"JobPositionDocumentRequirement", 'Boolean'>
+    readonly createdAt: FieldRef<"JobPositionDocumentRequirement", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * JobPositionDocumentRequirement findUnique
+   */
+  export type JobPositionDocumentRequirementFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionDocumentRequirement
+     */
+    select?: JobPositionDocumentRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionDocumentRequirement
+     */
+    omit?: JobPositionDocumentRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionDocumentRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionDocumentRequirement to fetch.
+     */
+    where: JobPositionDocumentRequirementWhereUniqueInput
+  }
+
+  /**
+   * JobPositionDocumentRequirement findUniqueOrThrow
+   */
+  export type JobPositionDocumentRequirementFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionDocumentRequirement
+     */
+    select?: JobPositionDocumentRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionDocumentRequirement
+     */
+    omit?: JobPositionDocumentRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionDocumentRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionDocumentRequirement to fetch.
+     */
+    where: JobPositionDocumentRequirementWhereUniqueInput
+  }
+
+  /**
+   * JobPositionDocumentRequirement findFirst
+   */
+  export type JobPositionDocumentRequirementFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionDocumentRequirement
+     */
+    select?: JobPositionDocumentRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionDocumentRequirement
+     */
+    omit?: JobPositionDocumentRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionDocumentRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionDocumentRequirement to fetch.
+     */
+    where?: JobPositionDocumentRequirementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobPositionDocumentRequirements to fetch.
+     */
+    orderBy?: JobPositionDocumentRequirementOrderByWithRelationInput | JobPositionDocumentRequirementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for JobPositionDocumentRequirements.
+     */
+    cursor?: JobPositionDocumentRequirementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobPositionDocumentRequirements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobPositionDocumentRequirements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of JobPositionDocumentRequirements.
+     */
+    distinct?: JobPositionDocumentRequirementScalarFieldEnum | JobPositionDocumentRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * JobPositionDocumentRequirement findFirstOrThrow
+   */
+  export type JobPositionDocumentRequirementFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionDocumentRequirement
+     */
+    select?: JobPositionDocumentRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionDocumentRequirement
+     */
+    omit?: JobPositionDocumentRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionDocumentRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionDocumentRequirement to fetch.
+     */
+    where?: JobPositionDocumentRequirementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobPositionDocumentRequirements to fetch.
+     */
+    orderBy?: JobPositionDocumentRequirementOrderByWithRelationInput | JobPositionDocumentRequirementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for JobPositionDocumentRequirements.
+     */
+    cursor?: JobPositionDocumentRequirementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobPositionDocumentRequirements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobPositionDocumentRequirements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of JobPositionDocumentRequirements.
+     */
+    distinct?: JobPositionDocumentRequirementScalarFieldEnum | JobPositionDocumentRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * JobPositionDocumentRequirement findMany
+   */
+  export type JobPositionDocumentRequirementFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionDocumentRequirement
+     */
+    select?: JobPositionDocumentRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionDocumentRequirement
+     */
+    omit?: JobPositionDocumentRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionDocumentRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which JobPositionDocumentRequirements to fetch.
+     */
+    where?: JobPositionDocumentRequirementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of JobPositionDocumentRequirements to fetch.
+     */
+    orderBy?: JobPositionDocumentRequirementOrderByWithRelationInput | JobPositionDocumentRequirementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing JobPositionDocumentRequirements.
+     */
+    cursor?: JobPositionDocumentRequirementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` JobPositionDocumentRequirements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` JobPositionDocumentRequirements.
+     */
+    skip?: number
+    distinct?: JobPositionDocumentRequirementScalarFieldEnum | JobPositionDocumentRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * JobPositionDocumentRequirement create
+   */
+  export type JobPositionDocumentRequirementCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionDocumentRequirement
+     */
+    select?: JobPositionDocumentRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionDocumentRequirement
+     */
+    omit?: JobPositionDocumentRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionDocumentRequirementInclude<ExtArgs> | null
+    /**
+     * The data needed to create a JobPositionDocumentRequirement.
+     */
+    data: XOR<JobPositionDocumentRequirementCreateInput, JobPositionDocumentRequirementUncheckedCreateInput>
+  }
+
+  /**
+   * JobPositionDocumentRequirement createMany
+   */
+  export type JobPositionDocumentRequirementCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many JobPositionDocumentRequirements.
+     */
+    data: JobPositionDocumentRequirementCreateManyInput | JobPositionDocumentRequirementCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * JobPositionDocumentRequirement update
+   */
+  export type JobPositionDocumentRequirementUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionDocumentRequirement
+     */
+    select?: JobPositionDocumentRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionDocumentRequirement
+     */
+    omit?: JobPositionDocumentRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionDocumentRequirementInclude<ExtArgs> | null
+    /**
+     * The data needed to update a JobPositionDocumentRequirement.
+     */
+    data: XOR<JobPositionDocumentRequirementUpdateInput, JobPositionDocumentRequirementUncheckedUpdateInput>
+    /**
+     * Choose, which JobPositionDocumentRequirement to update.
+     */
+    where: JobPositionDocumentRequirementWhereUniqueInput
+  }
+
+  /**
+   * JobPositionDocumentRequirement updateMany
+   */
+  export type JobPositionDocumentRequirementUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update JobPositionDocumentRequirements.
+     */
+    data: XOR<JobPositionDocumentRequirementUpdateManyMutationInput, JobPositionDocumentRequirementUncheckedUpdateManyInput>
+    /**
+     * Filter which JobPositionDocumentRequirements to update
+     */
+    where?: JobPositionDocumentRequirementWhereInput
+    /**
+     * Limit how many JobPositionDocumentRequirements to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * JobPositionDocumentRequirement upsert
+   */
+  export type JobPositionDocumentRequirementUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionDocumentRequirement
+     */
+    select?: JobPositionDocumentRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionDocumentRequirement
+     */
+    omit?: JobPositionDocumentRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionDocumentRequirementInclude<ExtArgs> | null
+    /**
+     * The filter to search for the JobPositionDocumentRequirement to update in case it exists.
+     */
+    where: JobPositionDocumentRequirementWhereUniqueInput
+    /**
+     * In case the JobPositionDocumentRequirement found by the `where` argument doesn't exist, create a new JobPositionDocumentRequirement with this data.
+     */
+    create: XOR<JobPositionDocumentRequirementCreateInput, JobPositionDocumentRequirementUncheckedCreateInput>
+    /**
+     * In case the JobPositionDocumentRequirement was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<JobPositionDocumentRequirementUpdateInput, JobPositionDocumentRequirementUncheckedUpdateInput>
+  }
+
+  /**
+   * JobPositionDocumentRequirement delete
+   */
+  export type JobPositionDocumentRequirementDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionDocumentRequirement
+     */
+    select?: JobPositionDocumentRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionDocumentRequirement
+     */
+    omit?: JobPositionDocumentRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionDocumentRequirementInclude<ExtArgs> | null
+    /**
+     * Filter which JobPositionDocumentRequirement to delete.
+     */
+    where: JobPositionDocumentRequirementWhereUniqueInput
+  }
+
+  /**
+   * JobPositionDocumentRequirement deleteMany
+   */
+  export type JobPositionDocumentRequirementDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which JobPositionDocumentRequirements to delete
+     */
+    where?: JobPositionDocumentRequirementWhereInput
+    /**
+     * Limit how many JobPositionDocumentRequirements to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * JobPositionDocumentRequirement without action
+   */
+  export type JobPositionDocumentRequirementDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the JobPositionDocumentRequirement
+     */
+    select?: JobPositionDocumentRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the JobPositionDocumentRequirement
+     */
+    omit?: JobPositionDocumentRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: JobPositionDocumentRequirementInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EmployeeDocumentRecord
+   */
+
+  export type AggregateEmployeeDocumentRecord = {
+    _count: EmployeeDocumentRecordCountAggregateOutputType | null
+    _avg: EmployeeDocumentRecordAvgAggregateOutputType | null
+    _sum: EmployeeDocumentRecordSumAggregateOutputType | null
+    _min: EmployeeDocumentRecordMinAggregateOutputType | null
+    _max: EmployeeDocumentRecordMaxAggregateOutputType | null
+  }
+
+  export type EmployeeDocumentRecordAvgAggregateOutputType = {
+    sizeBytes: number | null
+  }
+
+  export type EmployeeDocumentRecordSumAggregateOutputType = {
+    sizeBytes: number | null
+  }
+
+  export type EmployeeDocumentRecordMinAggregateOutputType = {
+    id: string | null
+    employeeId: string | null
+    documentTypeId: string | null
+    issueDate: Date | null
+    expirationDate: Date | null
+    documentNumber: string | null
+    notes: string | null
+    originalFileName: string | null
+    storedPath: string | null
+    mimeType: string | null
+    sizeBytes: number | null
+    fileHashSha256: string | null
+    sourceSubmissionId: string | null
+    uploadedByUserId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type EmployeeDocumentRecordMaxAggregateOutputType = {
+    id: string | null
+    employeeId: string | null
+    documentTypeId: string | null
+    issueDate: Date | null
+    expirationDate: Date | null
+    documentNumber: string | null
+    notes: string | null
+    originalFileName: string | null
+    storedPath: string | null
+    mimeType: string | null
+    sizeBytes: number | null
+    fileHashSha256: string | null
+    sourceSubmissionId: string | null
+    uploadedByUserId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+    deletedAt: Date | null
+  }
+
+  export type EmployeeDocumentRecordCountAggregateOutputType = {
+    id: number
+    employeeId: number
+    documentTypeId: number
+    issueDate: number
+    expirationDate: number
+    documentNumber: number
+    notes: number
+    originalFileName: number
+    storedPath: number
+    mimeType: number
+    sizeBytes: number
+    fileHashSha256: number
+    sourceSubmissionId: number
+    uploadedByUserId: number
+    createdAt: number
+    updatedAt: number
+    deletedAt: number
+    _all: number
+  }
+
+
+  export type EmployeeDocumentRecordAvgAggregateInputType = {
+    sizeBytes?: true
+  }
+
+  export type EmployeeDocumentRecordSumAggregateInputType = {
+    sizeBytes?: true
+  }
+
+  export type EmployeeDocumentRecordMinAggregateInputType = {
+    id?: true
+    employeeId?: true
+    documentTypeId?: true
+    issueDate?: true
+    expirationDate?: true
+    documentNumber?: true
+    notes?: true
+    originalFileName?: true
+    storedPath?: true
+    mimeType?: true
+    sizeBytes?: true
+    fileHashSha256?: true
+    sourceSubmissionId?: true
+    uploadedByUserId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type EmployeeDocumentRecordMaxAggregateInputType = {
+    id?: true
+    employeeId?: true
+    documentTypeId?: true
+    issueDate?: true
+    expirationDate?: true
+    documentNumber?: true
+    notes?: true
+    originalFileName?: true
+    storedPath?: true
+    mimeType?: true
+    sizeBytes?: true
+    fileHashSha256?: true
+    sourceSubmissionId?: true
+    uploadedByUserId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+  }
+
+  export type EmployeeDocumentRecordCountAggregateInputType = {
+    id?: true
+    employeeId?: true
+    documentTypeId?: true
+    issueDate?: true
+    expirationDate?: true
+    documentNumber?: true
+    notes?: true
+    originalFileName?: true
+    storedPath?: true
+    mimeType?: true
+    sizeBytes?: true
+    fileHashSha256?: true
+    sourceSubmissionId?: true
+    uploadedByUserId?: true
+    createdAt?: true
+    updatedAt?: true
+    deletedAt?: true
+    _all?: true
+  }
+
+  export type EmployeeDocumentRecordAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmployeeDocumentRecord to aggregate.
+     */
+    where?: EmployeeDocumentRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmployeeDocumentRecords to fetch.
+     */
+    orderBy?: EmployeeDocumentRecordOrderByWithRelationInput | EmployeeDocumentRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EmployeeDocumentRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmployeeDocumentRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmployeeDocumentRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EmployeeDocumentRecords
+    **/
+    _count?: true | EmployeeDocumentRecordCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EmployeeDocumentRecordAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EmployeeDocumentRecordSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EmployeeDocumentRecordMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EmployeeDocumentRecordMaxAggregateInputType
+  }
+
+  export type GetEmployeeDocumentRecordAggregateType<T extends EmployeeDocumentRecordAggregateArgs> = {
+        [P in keyof T & keyof AggregateEmployeeDocumentRecord]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEmployeeDocumentRecord[P]>
+      : GetScalarType<T[P], AggregateEmployeeDocumentRecord[P]>
+  }
+
+
+
+
+  export type EmployeeDocumentRecordGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmployeeDocumentRecordWhereInput
+    orderBy?: EmployeeDocumentRecordOrderByWithAggregationInput | EmployeeDocumentRecordOrderByWithAggregationInput[]
+    by: EmployeeDocumentRecordScalarFieldEnum[] | EmployeeDocumentRecordScalarFieldEnum
+    having?: EmployeeDocumentRecordScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EmployeeDocumentRecordCountAggregateInputType | true
+    _avg?: EmployeeDocumentRecordAvgAggregateInputType
+    _sum?: EmployeeDocumentRecordSumAggregateInputType
+    _min?: EmployeeDocumentRecordMinAggregateInputType
+    _max?: EmployeeDocumentRecordMaxAggregateInputType
+  }
+
+  export type EmployeeDocumentRecordGroupByOutputType = {
+    id: string
+    employeeId: string
+    documentTypeId: string
+    issueDate: Date | null
+    expirationDate: Date | null
+    documentNumber: string | null
+    notes: string | null
+    originalFileName: string | null
+    storedPath: string | null
+    mimeType: string | null
+    sizeBytes: number | null
+    fileHashSha256: string | null
+    sourceSubmissionId: string | null
+    uploadedByUserId: string | null
+    createdAt: Date
+    updatedAt: Date
+    deletedAt: Date | null
+    _count: EmployeeDocumentRecordCountAggregateOutputType | null
+    _avg: EmployeeDocumentRecordAvgAggregateOutputType | null
+    _sum: EmployeeDocumentRecordSumAggregateOutputType | null
+    _min: EmployeeDocumentRecordMinAggregateOutputType | null
+    _max: EmployeeDocumentRecordMaxAggregateOutputType | null
+  }
+
+  type GetEmployeeDocumentRecordGroupByPayload<T extends EmployeeDocumentRecordGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EmployeeDocumentRecordGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EmployeeDocumentRecordGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EmployeeDocumentRecordGroupByOutputType[P]>
+            : GetScalarType<T[P], EmployeeDocumentRecordGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EmployeeDocumentRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    documentTypeId?: boolean
+    issueDate?: boolean
+    expirationDate?: boolean
+    documentNumber?: boolean
+    notes?: boolean
+    originalFileName?: boolean
+    storedPath?: boolean
+    mimeType?: boolean
+    sizeBytes?: boolean
+    fileHashSha256?: boolean
+    sourceSubmissionId?: boolean
+    uploadedByUserId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+    documentType?: boolean | RequiredDocumentTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["employeeDocumentRecord"]>
+
+
+
+  export type EmployeeDocumentRecordSelectScalar = {
+    id?: boolean
+    employeeId?: boolean
+    documentTypeId?: boolean
+    issueDate?: boolean
+    expirationDate?: boolean
+    documentNumber?: boolean
+    notes?: boolean
+    originalFileName?: boolean
+    storedPath?: boolean
+    mimeType?: boolean
+    sizeBytes?: boolean
+    fileHashSha256?: boolean
+    sourceSubmissionId?: boolean
+    uploadedByUserId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    deletedAt?: boolean
+  }
+
+  export type EmployeeDocumentRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "documentTypeId" | "issueDate" | "expirationDate" | "documentNumber" | "notes" | "originalFileName" | "storedPath" | "mimeType" | "sizeBytes" | "fileHashSha256" | "sourceSubmissionId" | "uploadedByUserId" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["employeeDocumentRecord"]>
+  export type EmployeeDocumentRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+    documentType?: boolean | RequiredDocumentTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $EmployeeDocumentRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EmployeeDocumentRecord"
+    objects: {
+      employee: Prisma.$EmployeePayload<ExtArgs>
+      documentType: Prisma.$RequiredDocumentTypePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      employeeId: string
+      documentTypeId: string
+      issueDate: Date | null
+      expirationDate: Date | null
+      documentNumber: string | null
+      notes: string | null
+      originalFileName: string | null
+      storedPath: string | null
+      mimeType: string | null
+      sizeBytes: number | null
+      fileHashSha256: string | null
+      sourceSubmissionId: string | null
+      uploadedByUserId: string | null
+      createdAt: Date
+      updatedAt: Date
+      deletedAt: Date | null
+    }, ExtArgs["result"]["employeeDocumentRecord"]>
+    composites: {}
+  }
+
+  type EmployeeDocumentRecordGetPayload<S extends boolean | null | undefined | EmployeeDocumentRecordDefaultArgs> = $Result.GetResult<Prisma.$EmployeeDocumentRecordPayload, S>
+
+  type EmployeeDocumentRecordCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EmployeeDocumentRecordFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EmployeeDocumentRecordCountAggregateInputType | true
+    }
+
+  export interface EmployeeDocumentRecordDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EmployeeDocumentRecord'], meta: { name: 'EmployeeDocumentRecord' } }
+    /**
+     * Find zero or one EmployeeDocumentRecord that matches the filter.
+     * @param {EmployeeDocumentRecordFindUniqueArgs} args - Arguments to find a EmployeeDocumentRecord
+     * @example
+     * // Get one EmployeeDocumentRecord
+     * const employeeDocumentRecord = await prisma.employeeDocumentRecord.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EmployeeDocumentRecordFindUniqueArgs>(args: SelectSubset<T, EmployeeDocumentRecordFindUniqueArgs<ExtArgs>>): Prisma__EmployeeDocumentRecordClient<$Result.GetResult<Prisma.$EmployeeDocumentRecordPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EmployeeDocumentRecord that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EmployeeDocumentRecordFindUniqueOrThrowArgs} args - Arguments to find a EmployeeDocumentRecord
+     * @example
+     * // Get one EmployeeDocumentRecord
+     * const employeeDocumentRecord = await prisma.employeeDocumentRecord.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EmployeeDocumentRecordFindUniqueOrThrowArgs>(args: SelectSubset<T, EmployeeDocumentRecordFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EmployeeDocumentRecordClient<$Result.GetResult<Prisma.$EmployeeDocumentRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmployeeDocumentRecord that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeDocumentRecordFindFirstArgs} args - Arguments to find a EmployeeDocumentRecord
+     * @example
+     * // Get one EmployeeDocumentRecord
+     * const employeeDocumentRecord = await prisma.employeeDocumentRecord.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EmployeeDocumentRecordFindFirstArgs>(args?: SelectSubset<T, EmployeeDocumentRecordFindFirstArgs<ExtArgs>>): Prisma__EmployeeDocumentRecordClient<$Result.GetResult<Prisma.$EmployeeDocumentRecordPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EmployeeDocumentRecord that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeDocumentRecordFindFirstOrThrowArgs} args - Arguments to find a EmployeeDocumentRecord
+     * @example
+     * // Get one EmployeeDocumentRecord
+     * const employeeDocumentRecord = await prisma.employeeDocumentRecord.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EmployeeDocumentRecordFindFirstOrThrowArgs>(args?: SelectSubset<T, EmployeeDocumentRecordFindFirstOrThrowArgs<ExtArgs>>): Prisma__EmployeeDocumentRecordClient<$Result.GetResult<Prisma.$EmployeeDocumentRecordPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EmployeeDocumentRecords that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeDocumentRecordFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EmployeeDocumentRecords
+     * const employeeDocumentRecords = await prisma.employeeDocumentRecord.findMany()
+     * 
+     * // Get first 10 EmployeeDocumentRecords
+     * const employeeDocumentRecords = await prisma.employeeDocumentRecord.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const employeeDocumentRecordWithIdOnly = await prisma.employeeDocumentRecord.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EmployeeDocumentRecordFindManyArgs>(args?: SelectSubset<T, EmployeeDocumentRecordFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeeDocumentRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EmployeeDocumentRecord.
+     * @param {EmployeeDocumentRecordCreateArgs} args - Arguments to create a EmployeeDocumentRecord.
+     * @example
+     * // Create one EmployeeDocumentRecord
+     * const EmployeeDocumentRecord = await prisma.employeeDocumentRecord.create({
+     *   data: {
+     *     // ... data to create a EmployeeDocumentRecord
+     *   }
+     * })
+     * 
+     */
+    create<T extends EmployeeDocumentRecordCreateArgs>(args: SelectSubset<T, EmployeeDocumentRecordCreateArgs<ExtArgs>>): Prisma__EmployeeDocumentRecordClient<$Result.GetResult<Prisma.$EmployeeDocumentRecordPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EmployeeDocumentRecords.
+     * @param {EmployeeDocumentRecordCreateManyArgs} args - Arguments to create many EmployeeDocumentRecords.
+     * @example
+     * // Create many EmployeeDocumentRecords
+     * const employeeDocumentRecord = await prisma.employeeDocumentRecord.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EmployeeDocumentRecordCreateManyArgs>(args?: SelectSubset<T, EmployeeDocumentRecordCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a EmployeeDocumentRecord.
+     * @param {EmployeeDocumentRecordDeleteArgs} args - Arguments to delete one EmployeeDocumentRecord.
+     * @example
+     * // Delete one EmployeeDocumentRecord
+     * const EmployeeDocumentRecord = await prisma.employeeDocumentRecord.delete({
+     *   where: {
+     *     // ... filter to delete one EmployeeDocumentRecord
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EmployeeDocumentRecordDeleteArgs>(args: SelectSubset<T, EmployeeDocumentRecordDeleteArgs<ExtArgs>>): Prisma__EmployeeDocumentRecordClient<$Result.GetResult<Prisma.$EmployeeDocumentRecordPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EmployeeDocumentRecord.
+     * @param {EmployeeDocumentRecordUpdateArgs} args - Arguments to update one EmployeeDocumentRecord.
+     * @example
+     * // Update one EmployeeDocumentRecord
+     * const employeeDocumentRecord = await prisma.employeeDocumentRecord.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EmployeeDocumentRecordUpdateArgs>(args: SelectSubset<T, EmployeeDocumentRecordUpdateArgs<ExtArgs>>): Prisma__EmployeeDocumentRecordClient<$Result.GetResult<Prisma.$EmployeeDocumentRecordPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EmployeeDocumentRecords.
+     * @param {EmployeeDocumentRecordDeleteManyArgs} args - Arguments to filter EmployeeDocumentRecords to delete.
+     * @example
+     * // Delete a few EmployeeDocumentRecords
+     * const { count } = await prisma.employeeDocumentRecord.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EmployeeDocumentRecordDeleteManyArgs>(args?: SelectSubset<T, EmployeeDocumentRecordDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EmployeeDocumentRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeDocumentRecordUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EmployeeDocumentRecords
+     * const employeeDocumentRecord = await prisma.employeeDocumentRecord.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EmployeeDocumentRecordUpdateManyArgs>(args: SelectSubset<T, EmployeeDocumentRecordUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one EmployeeDocumentRecord.
+     * @param {EmployeeDocumentRecordUpsertArgs} args - Arguments to update or create a EmployeeDocumentRecord.
+     * @example
+     * // Update or create a EmployeeDocumentRecord
+     * const employeeDocumentRecord = await prisma.employeeDocumentRecord.upsert({
+     *   create: {
+     *     // ... data to create a EmployeeDocumentRecord
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EmployeeDocumentRecord we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EmployeeDocumentRecordUpsertArgs>(args: SelectSubset<T, EmployeeDocumentRecordUpsertArgs<ExtArgs>>): Prisma__EmployeeDocumentRecordClient<$Result.GetResult<Prisma.$EmployeeDocumentRecordPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EmployeeDocumentRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeDocumentRecordCountArgs} args - Arguments to filter EmployeeDocumentRecords to count.
+     * @example
+     * // Count the number of EmployeeDocumentRecords
+     * const count = await prisma.employeeDocumentRecord.count({
+     *   where: {
+     *     // ... the filter for the EmployeeDocumentRecords we want to count
+     *   }
+     * })
+    **/
+    count<T extends EmployeeDocumentRecordCountArgs>(
+      args?: Subset<T, EmployeeDocumentRecordCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EmployeeDocumentRecordCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EmployeeDocumentRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeDocumentRecordAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EmployeeDocumentRecordAggregateArgs>(args: Subset<T, EmployeeDocumentRecordAggregateArgs>): Prisma.PrismaPromise<GetEmployeeDocumentRecordAggregateType<T>>
+
+    /**
+     * Group by EmployeeDocumentRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeDocumentRecordGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EmployeeDocumentRecordGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EmployeeDocumentRecordGroupByArgs['orderBy'] }
+        : { orderBy?: EmployeeDocumentRecordGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EmployeeDocumentRecordGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEmployeeDocumentRecordGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EmployeeDocumentRecord model
+   */
+  readonly fields: EmployeeDocumentRecordFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EmployeeDocumentRecord.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EmployeeDocumentRecordClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    documentType<T extends RequiredDocumentTypeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RequiredDocumentTypeDefaultArgs<ExtArgs>>): Prisma__RequiredDocumentTypeClient<$Result.GetResult<Prisma.$RequiredDocumentTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EmployeeDocumentRecord model
+   */
+  interface EmployeeDocumentRecordFieldRefs {
+    readonly id: FieldRef<"EmployeeDocumentRecord", 'String'>
+    readonly employeeId: FieldRef<"EmployeeDocumentRecord", 'String'>
+    readonly documentTypeId: FieldRef<"EmployeeDocumentRecord", 'String'>
+    readonly issueDate: FieldRef<"EmployeeDocumentRecord", 'DateTime'>
+    readonly expirationDate: FieldRef<"EmployeeDocumentRecord", 'DateTime'>
+    readonly documentNumber: FieldRef<"EmployeeDocumentRecord", 'String'>
+    readonly notes: FieldRef<"EmployeeDocumentRecord", 'String'>
+    readonly originalFileName: FieldRef<"EmployeeDocumentRecord", 'String'>
+    readonly storedPath: FieldRef<"EmployeeDocumentRecord", 'String'>
+    readonly mimeType: FieldRef<"EmployeeDocumentRecord", 'String'>
+    readonly sizeBytes: FieldRef<"EmployeeDocumentRecord", 'Int'>
+    readonly fileHashSha256: FieldRef<"EmployeeDocumentRecord", 'String'>
+    readonly sourceSubmissionId: FieldRef<"EmployeeDocumentRecord", 'String'>
+    readonly uploadedByUserId: FieldRef<"EmployeeDocumentRecord", 'String'>
+    readonly createdAt: FieldRef<"EmployeeDocumentRecord", 'DateTime'>
+    readonly updatedAt: FieldRef<"EmployeeDocumentRecord", 'DateTime'>
+    readonly deletedAt: FieldRef<"EmployeeDocumentRecord", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EmployeeDocumentRecord findUnique
+   */
+  export type EmployeeDocumentRecordFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeDocumentRecord
+     */
+    select?: EmployeeDocumentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeDocumentRecord
+     */
+    omit?: EmployeeDocumentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeDocumentRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployeeDocumentRecord to fetch.
+     */
+    where: EmployeeDocumentRecordWhereUniqueInput
+  }
+
+  /**
+   * EmployeeDocumentRecord findUniqueOrThrow
+   */
+  export type EmployeeDocumentRecordFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeDocumentRecord
+     */
+    select?: EmployeeDocumentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeDocumentRecord
+     */
+    omit?: EmployeeDocumentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeDocumentRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployeeDocumentRecord to fetch.
+     */
+    where: EmployeeDocumentRecordWhereUniqueInput
+  }
+
+  /**
+   * EmployeeDocumentRecord findFirst
+   */
+  export type EmployeeDocumentRecordFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeDocumentRecord
+     */
+    select?: EmployeeDocumentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeDocumentRecord
+     */
+    omit?: EmployeeDocumentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeDocumentRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployeeDocumentRecord to fetch.
+     */
+    where?: EmployeeDocumentRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmployeeDocumentRecords to fetch.
+     */
+    orderBy?: EmployeeDocumentRecordOrderByWithRelationInput | EmployeeDocumentRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmployeeDocumentRecords.
+     */
+    cursor?: EmployeeDocumentRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmployeeDocumentRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmployeeDocumentRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmployeeDocumentRecords.
+     */
+    distinct?: EmployeeDocumentRecordScalarFieldEnum | EmployeeDocumentRecordScalarFieldEnum[]
+  }
+
+  /**
+   * EmployeeDocumentRecord findFirstOrThrow
+   */
+  export type EmployeeDocumentRecordFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeDocumentRecord
+     */
+    select?: EmployeeDocumentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeDocumentRecord
+     */
+    omit?: EmployeeDocumentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeDocumentRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployeeDocumentRecord to fetch.
+     */
+    where?: EmployeeDocumentRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmployeeDocumentRecords to fetch.
+     */
+    orderBy?: EmployeeDocumentRecordOrderByWithRelationInput | EmployeeDocumentRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EmployeeDocumentRecords.
+     */
+    cursor?: EmployeeDocumentRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmployeeDocumentRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmployeeDocumentRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EmployeeDocumentRecords.
+     */
+    distinct?: EmployeeDocumentRecordScalarFieldEnum | EmployeeDocumentRecordScalarFieldEnum[]
+  }
+
+  /**
+   * EmployeeDocumentRecord findMany
+   */
+  export type EmployeeDocumentRecordFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeDocumentRecord
+     */
+    select?: EmployeeDocumentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeDocumentRecord
+     */
+    omit?: EmployeeDocumentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeDocumentRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which EmployeeDocumentRecords to fetch.
+     */
+    where?: EmployeeDocumentRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EmployeeDocumentRecords to fetch.
+     */
+    orderBy?: EmployeeDocumentRecordOrderByWithRelationInput | EmployeeDocumentRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EmployeeDocumentRecords.
+     */
+    cursor?: EmployeeDocumentRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EmployeeDocumentRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EmployeeDocumentRecords.
+     */
+    skip?: number
+    distinct?: EmployeeDocumentRecordScalarFieldEnum | EmployeeDocumentRecordScalarFieldEnum[]
+  }
+
+  /**
+   * EmployeeDocumentRecord create
+   */
+  export type EmployeeDocumentRecordCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeDocumentRecord
+     */
+    select?: EmployeeDocumentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeDocumentRecord
+     */
+    omit?: EmployeeDocumentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeDocumentRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EmployeeDocumentRecord.
+     */
+    data: XOR<EmployeeDocumentRecordCreateInput, EmployeeDocumentRecordUncheckedCreateInput>
+  }
+
+  /**
+   * EmployeeDocumentRecord createMany
+   */
+  export type EmployeeDocumentRecordCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EmployeeDocumentRecords.
+     */
+    data: EmployeeDocumentRecordCreateManyInput | EmployeeDocumentRecordCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EmployeeDocumentRecord update
+   */
+  export type EmployeeDocumentRecordUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeDocumentRecord
+     */
+    select?: EmployeeDocumentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeDocumentRecord
+     */
+    omit?: EmployeeDocumentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeDocumentRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EmployeeDocumentRecord.
+     */
+    data: XOR<EmployeeDocumentRecordUpdateInput, EmployeeDocumentRecordUncheckedUpdateInput>
+    /**
+     * Choose, which EmployeeDocumentRecord to update.
+     */
+    where: EmployeeDocumentRecordWhereUniqueInput
+  }
+
+  /**
+   * EmployeeDocumentRecord updateMany
+   */
+  export type EmployeeDocumentRecordUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EmployeeDocumentRecords.
+     */
+    data: XOR<EmployeeDocumentRecordUpdateManyMutationInput, EmployeeDocumentRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which EmployeeDocumentRecords to update
+     */
+    where?: EmployeeDocumentRecordWhereInput
+    /**
+     * Limit how many EmployeeDocumentRecords to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmployeeDocumentRecord upsert
+   */
+  export type EmployeeDocumentRecordUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeDocumentRecord
+     */
+    select?: EmployeeDocumentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeDocumentRecord
+     */
+    omit?: EmployeeDocumentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeDocumentRecordInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EmployeeDocumentRecord to update in case it exists.
+     */
+    where: EmployeeDocumentRecordWhereUniqueInput
+    /**
+     * In case the EmployeeDocumentRecord found by the `where` argument doesn't exist, create a new EmployeeDocumentRecord with this data.
+     */
+    create: XOR<EmployeeDocumentRecordCreateInput, EmployeeDocumentRecordUncheckedCreateInput>
+    /**
+     * In case the EmployeeDocumentRecord was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EmployeeDocumentRecordUpdateInput, EmployeeDocumentRecordUncheckedUpdateInput>
+  }
+
+  /**
+   * EmployeeDocumentRecord delete
+   */
+  export type EmployeeDocumentRecordDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeDocumentRecord
+     */
+    select?: EmployeeDocumentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeDocumentRecord
+     */
+    omit?: EmployeeDocumentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeDocumentRecordInclude<ExtArgs> | null
+    /**
+     * Filter which EmployeeDocumentRecord to delete.
+     */
+    where: EmployeeDocumentRecordWhereUniqueInput
+  }
+
+  /**
+   * EmployeeDocumentRecord deleteMany
+   */
+  export type EmployeeDocumentRecordDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EmployeeDocumentRecords to delete
+     */
+    where?: EmployeeDocumentRecordWhereInput
+    /**
+     * Limit how many EmployeeDocumentRecords to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EmployeeDocumentRecord without action
+   */
+  export type EmployeeDocumentRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeDocumentRecord
+     */
+    select?: EmployeeDocumentRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EmployeeDocumentRecord
+     */
+    omit?: EmployeeDocumentRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeDocumentRecordInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -74333,6 +77870,7 @@ export namespace Prisma {
   export const PortalDocumentSubmissionScalarFieldEnum: {
     id: 'id',
     trackingCode: 'trackingCode',
+    requiredDocumentTypeId: 'requiredDocumentTypeId',
     employeeId: 'employeeId',
     documentType: 'documentType',
     title: 'title',
@@ -74396,6 +77934,59 @@ export namespace Prisma {
   };
 
   export type PortalEmailLogScalarFieldEnum = (typeof PortalEmailLogScalarFieldEnum)[keyof typeof PortalEmailLogScalarFieldEnum]
+
+
+  export const RequiredDocumentTypeScalarFieldEnum: {
+    id: 'id',
+    code: 'code',
+    name: 'name',
+    description: 'description',
+    isMandatory: 'isMandatory',
+    appliesToAllPositions: 'appliesToAllPositions',
+    requiresIssueDate: 'requiresIssueDate',
+    hasExpiration: 'hasExpiration',
+    requiresDigitalCopy: 'requiresDigitalCopy',
+    isSensitiveHealthData: 'isSensitiveHealthData',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+  };
+
+  export type RequiredDocumentTypeScalarFieldEnum = (typeof RequiredDocumentTypeScalarFieldEnum)[keyof typeof RequiredDocumentTypeScalarFieldEnum]
+
+
+  export const JobPositionDocumentRequirementScalarFieldEnum: {
+    id: 'id',
+    jobPositionId: 'jobPositionId',
+    documentTypeId: 'documentTypeId',
+    isMandatoryOverride: 'isMandatoryOverride',
+    createdAt: 'createdAt'
+  };
+
+  export type JobPositionDocumentRequirementScalarFieldEnum = (typeof JobPositionDocumentRequirementScalarFieldEnum)[keyof typeof JobPositionDocumentRequirementScalarFieldEnum]
+
+
+  export const EmployeeDocumentRecordScalarFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    documentTypeId: 'documentTypeId',
+    issueDate: 'issueDate',
+    expirationDate: 'expirationDate',
+    documentNumber: 'documentNumber',
+    notes: 'notes',
+    originalFileName: 'originalFileName',
+    storedPath: 'storedPath',
+    mimeType: 'mimeType',
+    sizeBytes: 'sizeBytes',
+    fileHashSha256: 'fileHashSha256',
+    sourceSubmissionId: 'sourceSubmissionId',
+    uploadedByUserId: 'uploadedByUserId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt',
+    deletedAt: 'deletedAt'
+  };
+
+  export type EmployeeDocumentRecordScalarFieldEnum = (typeof EmployeeDocumentRecordScalarFieldEnum)[keyof typeof EmployeeDocumentRecordScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -75186,6 +78777,7 @@ export namespace Prisma {
   export const PortalDocumentSubmissionOrderByRelevanceFieldEnum: {
     id: 'id',
     trackingCode: 'trackingCode',
+    requiredDocumentTypeId: 'requiredDocumentTypeId',
     employeeId: 'employeeId',
     documentType: 'documentType',
     title: 'title',
@@ -75240,6 +78832,42 @@ export namespace Prisma {
   };
 
   export type PortalEmailLogOrderByRelevanceFieldEnum = (typeof PortalEmailLogOrderByRelevanceFieldEnum)[keyof typeof PortalEmailLogOrderByRelevanceFieldEnum]
+
+
+  export const RequiredDocumentTypeOrderByRelevanceFieldEnum: {
+    id: 'id',
+    code: 'code',
+    name: 'name',
+    description: 'description'
+  };
+
+  export type RequiredDocumentTypeOrderByRelevanceFieldEnum = (typeof RequiredDocumentTypeOrderByRelevanceFieldEnum)[keyof typeof RequiredDocumentTypeOrderByRelevanceFieldEnum]
+
+
+  export const JobPositionDocumentRequirementOrderByRelevanceFieldEnum: {
+    id: 'id',
+    jobPositionId: 'jobPositionId',
+    documentTypeId: 'documentTypeId'
+  };
+
+  export type JobPositionDocumentRequirementOrderByRelevanceFieldEnum = (typeof JobPositionDocumentRequirementOrderByRelevanceFieldEnum)[keyof typeof JobPositionDocumentRequirementOrderByRelevanceFieldEnum]
+
+
+  export const EmployeeDocumentRecordOrderByRelevanceFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    documentTypeId: 'documentTypeId',
+    documentNumber: 'documentNumber',
+    notes: 'notes',
+    originalFileName: 'originalFileName',
+    storedPath: 'storedPath',
+    mimeType: 'mimeType',
+    fileHashSha256: 'fileHashSha256',
+    sourceSubmissionId: 'sourceSubmissionId',
+    uploadedByUserId: 'uploadedByUserId'
+  };
+
+  export type EmployeeDocumentRecordOrderByRelevanceFieldEnum = (typeof EmployeeDocumentRecordOrderByRelevanceFieldEnum)[keyof typeof EmployeeDocumentRecordOrderByRelevanceFieldEnum]
 
 
   /**
@@ -75533,6 +79161,7 @@ export namespace Prisma {
     employees?: EmployeeListRelationFilter
     categories?: JobPositionCategoryListRelationFilter
     salaryScales?: JobPositionSalaryScaleListRelationFilter
+    requiredDocuments?: JobPositionDocumentRequirementListRelationFilter
   }
 
   export type JobPositionOrderByWithRelationInput = {
@@ -75550,6 +79179,7 @@ export namespace Prisma {
     employees?: EmployeeOrderByRelationAggregateInput
     categories?: JobPositionCategoryOrderByRelationAggregateInput
     salaryScales?: JobPositionSalaryScaleOrderByRelationAggregateInput
+    requiredDocuments?: JobPositionDocumentRequirementOrderByRelationAggregateInput
     _relevance?: JobPositionOrderByRelevanceInput
   }
 
@@ -75571,6 +79201,7 @@ export namespace Prisma {
     employees?: EmployeeListRelationFilter
     categories?: JobPositionCategoryListRelationFilter
     salaryScales?: JobPositionSalaryScaleListRelationFilter
+    requiredDocuments?: JobPositionDocumentRequirementListRelationFilter
   }, "id">
 
   export type JobPositionOrderByWithAggregationInput = {
@@ -76312,6 +79943,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientListRelationFilter
     portalDocumentSubmissions?: PortalDocumentSubmissionListRelationFilter
     portalEmailLogs?: PortalEmailLogListRelationFilter
+    documentRecords?: EmployeeDocumentRecordListRelationFilter
   }
 
   export type EmployeeOrderByWithRelationInput = {
@@ -76385,6 +80017,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientOrderByRelationAggregateInput
     portalDocumentSubmissions?: PortalDocumentSubmissionOrderByRelationAggregateInput
     portalEmailLogs?: PortalEmailLogOrderByRelationAggregateInput
+    documentRecords?: EmployeeDocumentRecordOrderByRelationAggregateInput
     _relevance?: EmployeeOrderByRelevanceInput
   }
 
@@ -76462,6 +80095,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientListRelationFilter
     portalDocumentSubmissions?: PortalDocumentSubmissionListRelationFilter
     portalEmailLogs?: PortalEmailLogListRelationFilter
+    documentRecords?: EmployeeDocumentRecordListRelationFilter
   }, "id" | "fileNumber" | "cuil">
 
   export type EmployeeOrderByWithAggregationInput = {
@@ -81521,6 +85155,7 @@ export namespace Prisma {
     NOT?: PortalDocumentSubmissionWhereInput | PortalDocumentSubmissionWhereInput[]
     id?: StringFilter<"PortalDocumentSubmission"> | string
     trackingCode?: StringFilter<"PortalDocumentSubmission"> | string
+    requiredDocumentTypeId?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
     employeeId?: StringFilter<"PortalDocumentSubmission"> | string
     documentType?: StringFilter<"PortalDocumentSubmission"> | string
     title?: StringFilter<"PortalDocumentSubmission"> | string
@@ -81538,6 +85173,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"PortalDocumentSubmission"> | Date | string
     updatedAt?: DateTimeFilter<"PortalDocumentSubmission"> | Date | string
     employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    requiredDocumentType?: XOR<RequiredDocumentTypeNullableScalarRelationFilter, RequiredDocumentTypeWhereInput> | null
     files?: PortalDocumentFileListRelationFilter
     events?: PortalDocumentEventListRelationFilter
   }
@@ -81545,6 +85181,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionOrderByWithRelationInput = {
     id?: SortOrder
     trackingCode?: SortOrder
+    requiredDocumentTypeId?: SortOrderInput | SortOrder
     employeeId?: SortOrder
     documentType?: SortOrder
     title?: SortOrder
@@ -81562,6 +85199,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     employee?: EmployeeOrderByWithRelationInput
+    requiredDocumentType?: RequiredDocumentTypeOrderByWithRelationInput
     files?: PortalDocumentFileOrderByRelationAggregateInput
     events?: PortalDocumentEventOrderByRelationAggregateInput
     _relevance?: PortalDocumentSubmissionOrderByRelevanceInput
@@ -81573,6 +85211,7 @@ export namespace Prisma {
     AND?: PortalDocumentSubmissionWhereInput | PortalDocumentSubmissionWhereInput[]
     OR?: PortalDocumentSubmissionWhereInput[]
     NOT?: PortalDocumentSubmissionWhereInput | PortalDocumentSubmissionWhereInput[]
+    requiredDocumentTypeId?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
     employeeId?: StringFilter<"PortalDocumentSubmission"> | string
     documentType?: StringFilter<"PortalDocumentSubmission"> | string
     title?: StringFilter<"PortalDocumentSubmission"> | string
@@ -81590,6 +85229,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"PortalDocumentSubmission"> | Date | string
     updatedAt?: DateTimeFilter<"PortalDocumentSubmission"> | Date | string
     employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    requiredDocumentType?: XOR<RequiredDocumentTypeNullableScalarRelationFilter, RequiredDocumentTypeWhereInput> | null
     files?: PortalDocumentFileListRelationFilter
     events?: PortalDocumentEventListRelationFilter
   }, "id" | "trackingCode">
@@ -81597,6 +85237,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionOrderByWithAggregationInput = {
     id?: SortOrder
     trackingCode?: SortOrder
+    requiredDocumentTypeId?: SortOrderInput | SortOrder
     employeeId?: SortOrder
     documentType?: SortOrder
     title?: SortOrder
@@ -81624,6 +85265,7 @@ export namespace Prisma {
     NOT?: PortalDocumentSubmissionScalarWhereWithAggregatesInput | PortalDocumentSubmissionScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"PortalDocumentSubmission"> | string
     trackingCode?: StringWithAggregatesFilter<"PortalDocumentSubmission"> | string
+    requiredDocumentTypeId?: StringNullableWithAggregatesFilter<"PortalDocumentSubmission"> | string | null
     employeeId?: StringWithAggregatesFilter<"PortalDocumentSubmission"> | string
     documentType?: StringWithAggregatesFilter<"PortalDocumentSubmission"> | string
     title?: StringWithAggregatesFilter<"PortalDocumentSubmission"> | string
@@ -81865,6 +85507,290 @@ export namespace Prisma {
     status?: StringWithAggregatesFilter<"PortalEmailLog"> | string
     errorMessage?: StringNullableWithAggregatesFilter<"PortalEmailLog"> | string | null
     sentAt?: DateTimeWithAggregatesFilter<"PortalEmailLog"> | Date | string
+  }
+
+  export type RequiredDocumentTypeWhereInput = {
+    AND?: RequiredDocumentTypeWhereInput | RequiredDocumentTypeWhereInput[]
+    OR?: RequiredDocumentTypeWhereInput[]
+    NOT?: RequiredDocumentTypeWhereInput | RequiredDocumentTypeWhereInput[]
+    id?: StringFilter<"RequiredDocumentType"> | string
+    code?: StringNullableFilter<"RequiredDocumentType"> | string | null
+    name?: StringFilter<"RequiredDocumentType"> | string
+    description?: StringNullableFilter<"RequiredDocumentType"> | string | null
+    isMandatory?: BoolFilter<"RequiredDocumentType"> | boolean
+    appliesToAllPositions?: BoolFilter<"RequiredDocumentType"> | boolean
+    requiresIssueDate?: BoolFilter<"RequiredDocumentType"> | boolean
+    hasExpiration?: BoolFilter<"RequiredDocumentType"> | boolean
+    requiresDigitalCopy?: BoolFilter<"RequiredDocumentType"> | boolean
+    isSensitiveHealthData?: BoolFilter<"RequiredDocumentType"> | boolean
+    createdAt?: DateTimeFilter<"RequiredDocumentType"> | Date | string
+    updatedAt?: DateTimeFilter<"RequiredDocumentType"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"RequiredDocumentType"> | Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementListRelationFilter
+    employeeRecords?: EmployeeDocumentRecordListRelationFilter
+    portalSubmissions?: PortalDocumentSubmissionListRelationFilter
+  }
+
+  export type RequiredDocumentTypeOrderByWithRelationInput = {
+    id?: SortOrder
+    code?: SortOrderInput | SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    isMandatory?: SortOrder
+    appliesToAllPositions?: SortOrder
+    requiresIssueDate?: SortOrder
+    hasExpiration?: SortOrder
+    requiresDigitalCopy?: SortOrder
+    isSensitiveHealthData?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    jobPositionRequirements?: JobPositionDocumentRequirementOrderByRelationAggregateInput
+    employeeRecords?: EmployeeDocumentRecordOrderByRelationAggregateInput
+    portalSubmissions?: PortalDocumentSubmissionOrderByRelationAggregateInput
+    _relevance?: RequiredDocumentTypeOrderByRelevanceInput
+  }
+
+  export type RequiredDocumentTypeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: RequiredDocumentTypeWhereInput | RequiredDocumentTypeWhereInput[]
+    OR?: RequiredDocumentTypeWhereInput[]
+    NOT?: RequiredDocumentTypeWhereInput | RequiredDocumentTypeWhereInput[]
+    code?: StringNullableFilter<"RequiredDocumentType"> | string | null
+    name?: StringFilter<"RequiredDocumentType"> | string
+    description?: StringNullableFilter<"RequiredDocumentType"> | string | null
+    isMandatory?: BoolFilter<"RequiredDocumentType"> | boolean
+    appliesToAllPositions?: BoolFilter<"RequiredDocumentType"> | boolean
+    requiresIssueDate?: BoolFilter<"RequiredDocumentType"> | boolean
+    hasExpiration?: BoolFilter<"RequiredDocumentType"> | boolean
+    requiresDigitalCopy?: BoolFilter<"RequiredDocumentType"> | boolean
+    isSensitiveHealthData?: BoolFilter<"RequiredDocumentType"> | boolean
+    createdAt?: DateTimeFilter<"RequiredDocumentType"> | Date | string
+    updatedAt?: DateTimeFilter<"RequiredDocumentType"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"RequiredDocumentType"> | Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementListRelationFilter
+    employeeRecords?: EmployeeDocumentRecordListRelationFilter
+    portalSubmissions?: PortalDocumentSubmissionListRelationFilter
+  }, "id">
+
+  export type RequiredDocumentTypeOrderByWithAggregationInput = {
+    id?: SortOrder
+    code?: SortOrderInput | SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    isMandatory?: SortOrder
+    appliesToAllPositions?: SortOrder
+    requiresIssueDate?: SortOrder
+    hasExpiration?: SortOrder
+    requiresDigitalCopy?: SortOrder
+    isSensitiveHealthData?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    _count?: RequiredDocumentTypeCountOrderByAggregateInput
+    _max?: RequiredDocumentTypeMaxOrderByAggregateInput
+    _min?: RequiredDocumentTypeMinOrderByAggregateInput
+  }
+
+  export type RequiredDocumentTypeScalarWhereWithAggregatesInput = {
+    AND?: RequiredDocumentTypeScalarWhereWithAggregatesInput | RequiredDocumentTypeScalarWhereWithAggregatesInput[]
+    OR?: RequiredDocumentTypeScalarWhereWithAggregatesInput[]
+    NOT?: RequiredDocumentTypeScalarWhereWithAggregatesInput | RequiredDocumentTypeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"RequiredDocumentType"> | string
+    code?: StringNullableWithAggregatesFilter<"RequiredDocumentType"> | string | null
+    name?: StringWithAggregatesFilter<"RequiredDocumentType"> | string
+    description?: StringNullableWithAggregatesFilter<"RequiredDocumentType"> | string | null
+    isMandatory?: BoolWithAggregatesFilter<"RequiredDocumentType"> | boolean
+    appliesToAllPositions?: BoolWithAggregatesFilter<"RequiredDocumentType"> | boolean
+    requiresIssueDate?: BoolWithAggregatesFilter<"RequiredDocumentType"> | boolean
+    hasExpiration?: BoolWithAggregatesFilter<"RequiredDocumentType"> | boolean
+    requiresDigitalCopy?: BoolWithAggregatesFilter<"RequiredDocumentType"> | boolean
+    isSensitiveHealthData?: BoolWithAggregatesFilter<"RequiredDocumentType"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"RequiredDocumentType"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"RequiredDocumentType"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"RequiredDocumentType"> | Date | string | null
+  }
+
+  export type JobPositionDocumentRequirementWhereInput = {
+    AND?: JobPositionDocumentRequirementWhereInput | JobPositionDocumentRequirementWhereInput[]
+    OR?: JobPositionDocumentRequirementWhereInput[]
+    NOT?: JobPositionDocumentRequirementWhereInput | JobPositionDocumentRequirementWhereInput[]
+    id?: StringFilter<"JobPositionDocumentRequirement"> | string
+    jobPositionId?: StringFilter<"JobPositionDocumentRequirement"> | string
+    documentTypeId?: StringFilter<"JobPositionDocumentRequirement"> | string
+    isMandatoryOverride?: BoolNullableFilter<"JobPositionDocumentRequirement"> | boolean | null
+    createdAt?: DateTimeFilter<"JobPositionDocumentRequirement"> | Date | string
+    jobPosition?: XOR<JobPositionScalarRelationFilter, JobPositionWhereInput>
+    documentType?: XOR<RequiredDocumentTypeScalarRelationFilter, RequiredDocumentTypeWhereInput>
+  }
+
+  export type JobPositionDocumentRequirementOrderByWithRelationInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    documentTypeId?: SortOrder
+    isMandatoryOverride?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    jobPosition?: JobPositionOrderByWithRelationInput
+    documentType?: RequiredDocumentTypeOrderByWithRelationInput
+    _relevance?: JobPositionDocumentRequirementOrderByRelevanceInput
+  }
+
+  export type JobPositionDocumentRequirementWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    jobPositionId_documentTypeId?: JobPositionDocumentRequirementJobPositionIdDocumentTypeIdCompoundUniqueInput
+    AND?: JobPositionDocumentRequirementWhereInput | JobPositionDocumentRequirementWhereInput[]
+    OR?: JobPositionDocumentRequirementWhereInput[]
+    NOT?: JobPositionDocumentRequirementWhereInput | JobPositionDocumentRequirementWhereInput[]
+    jobPositionId?: StringFilter<"JobPositionDocumentRequirement"> | string
+    documentTypeId?: StringFilter<"JobPositionDocumentRequirement"> | string
+    isMandatoryOverride?: BoolNullableFilter<"JobPositionDocumentRequirement"> | boolean | null
+    createdAt?: DateTimeFilter<"JobPositionDocumentRequirement"> | Date | string
+    jobPosition?: XOR<JobPositionScalarRelationFilter, JobPositionWhereInput>
+    documentType?: XOR<RequiredDocumentTypeScalarRelationFilter, RequiredDocumentTypeWhereInput>
+  }, "id" | "jobPositionId_documentTypeId">
+
+  export type JobPositionDocumentRequirementOrderByWithAggregationInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    documentTypeId?: SortOrder
+    isMandatoryOverride?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: JobPositionDocumentRequirementCountOrderByAggregateInput
+    _max?: JobPositionDocumentRequirementMaxOrderByAggregateInput
+    _min?: JobPositionDocumentRequirementMinOrderByAggregateInput
+  }
+
+  export type JobPositionDocumentRequirementScalarWhereWithAggregatesInput = {
+    AND?: JobPositionDocumentRequirementScalarWhereWithAggregatesInput | JobPositionDocumentRequirementScalarWhereWithAggregatesInput[]
+    OR?: JobPositionDocumentRequirementScalarWhereWithAggregatesInput[]
+    NOT?: JobPositionDocumentRequirementScalarWhereWithAggregatesInput | JobPositionDocumentRequirementScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"JobPositionDocumentRequirement"> | string
+    jobPositionId?: StringWithAggregatesFilter<"JobPositionDocumentRequirement"> | string
+    documentTypeId?: StringWithAggregatesFilter<"JobPositionDocumentRequirement"> | string
+    isMandatoryOverride?: BoolNullableWithAggregatesFilter<"JobPositionDocumentRequirement"> | boolean | null
+    createdAt?: DateTimeWithAggregatesFilter<"JobPositionDocumentRequirement"> | Date | string
+  }
+
+  export type EmployeeDocumentRecordWhereInput = {
+    AND?: EmployeeDocumentRecordWhereInput | EmployeeDocumentRecordWhereInput[]
+    OR?: EmployeeDocumentRecordWhereInput[]
+    NOT?: EmployeeDocumentRecordWhereInput | EmployeeDocumentRecordWhereInput[]
+    id?: StringFilter<"EmployeeDocumentRecord"> | string
+    employeeId?: StringFilter<"EmployeeDocumentRecord"> | string
+    documentTypeId?: StringFilter<"EmployeeDocumentRecord"> | string
+    issueDate?: DateTimeNullableFilter<"EmployeeDocumentRecord"> | Date | string | null
+    expirationDate?: DateTimeNullableFilter<"EmployeeDocumentRecord"> | Date | string | null
+    documentNumber?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    notes?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    originalFileName?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    storedPath?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    mimeType?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    sizeBytes?: IntNullableFilter<"EmployeeDocumentRecord"> | number | null
+    fileHashSha256?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    sourceSubmissionId?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    uploadedByUserId?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    createdAt?: DateTimeFilter<"EmployeeDocumentRecord"> | Date | string
+    updatedAt?: DateTimeFilter<"EmployeeDocumentRecord"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"EmployeeDocumentRecord"> | Date | string | null
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    documentType?: XOR<RequiredDocumentTypeScalarRelationFilter, RequiredDocumentTypeWhereInput>
+  }
+
+  export type EmployeeDocumentRecordOrderByWithRelationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    documentTypeId?: SortOrder
+    issueDate?: SortOrderInput | SortOrder
+    expirationDate?: SortOrderInput | SortOrder
+    documentNumber?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    originalFileName?: SortOrderInput | SortOrder
+    storedPath?: SortOrderInput | SortOrder
+    mimeType?: SortOrderInput | SortOrder
+    sizeBytes?: SortOrderInput | SortOrder
+    fileHashSha256?: SortOrderInput | SortOrder
+    sourceSubmissionId?: SortOrderInput | SortOrder
+    uploadedByUserId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    employee?: EmployeeOrderByWithRelationInput
+    documentType?: RequiredDocumentTypeOrderByWithRelationInput
+    _relevance?: EmployeeDocumentRecordOrderByRelevanceInput
+  }
+
+  export type EmployeeDocumentRecordWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    employeeId_documentTypeId?: EmployeeDocumentRecordEmployeeIdDocumentTypeIdCompoundUniqueInput
+    AND?: EmployeeDocumentRecordWhereInput | EmployeeDocumentRecordWhereInput[]
+    OR?: EmployeeDocumentRecordWhereInput[]
+    NOT?: EmployeeDocumentRecordWhereInput | EmployeeDocumentRecordWhereInput[]
+    employeeId?: StringFilter<"EmployeeDocumentRecord"> | string
+    documentTypeId?: StringFilter<"EmployeeDocumentRecord"> | string
+    issueDate?: DateTimeNullableFilter<"EmployeeDocumentRecord"> | Date | string | null
+    expirationDate?: DateTimeNullableFilter<"EmployeeDocumentRecord"> | Date | string | null
+    documentNumber?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    notes?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    originalFileName?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    storedPath?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    mimeType?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    sizeBytes?: IntNullableFilter<"EmployeeDocumentRecord"> | number | null
+    fileHashSha256?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    sourceSubmissionId?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    uploadedByUserId?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    createdAt?: DateTimeFilter<"EmployeeDocumentRecord"> | Date | string
+    updatedAt?: DateTimeFilter<"EmployeeDocumentRecord"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"EmployeeDocumentRecord"> | Date | string | null
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+    documentType?: XOR<RequiredDocumentTypeScalarRelationFilter, RequiredDocumentTypeWhereInput>
+  }, "id" | "employeeId_documentTypeId">
+
+  export type EmployeeDocumentRecordOrderByWithAggregationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    documentTypeId?: SortOrder
+    issueDate?: SortOrderInput | SortOrder
+    expirationDate?: SortOrderInput | SortOrder
+    documentNumber?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    originalFileName?: SortOrderInput | SortOrder
+    storedPath?: SortOrderInput | SortOrder
+    mimeType?: SortOrderInput | SortOrder
+    sizeBytes?: SortOrderInput | SortOrder
+    fileHashSha256?: SortOrderInput | SortOrder
+    sourceSubmissionId?: SortOrderInput | SortOrder
+    uploadedByUserId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrderInput | SortOrder
+    _count?: EmployeeDocumentRecordCountOrderByAggregateInput
+    _avg?: EmployeeDocumentRecordAvgOrderByAggregateInput
+    _max?: EmployeeDocumentRecordMaxOrderByAggregateInput
+    _min?: EmployeeDocumentRecordMinOrderByAggregateInput
+    _sum?: EmployeeDocumentRecordSumOrderByAggregateInput
+  }
+
+  export type EmployeeDocumentRecordScalarWhereWithAggregatesInput = {
+    AND?: EmployeeDocumentRecordScalarWhereWithAggregatesInput | EmployeeDocumentRecordScalarWhereWithAggregatesInput[]
+    OR?: EmployeeDocumentRecordScalarWhereWithAggregatesInput[]
+    NOT?: EmployeeDocumentRecordScalarWhereWithAggregatesInput | EmployeeDocumentRecordScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"EmployeeDocumentRecord"> | string
+    employeeId?: StringWithAggregatesFilter<"EmployeeDocumentRecord"> | string
+    documentTypeId?: StringWithAggregatesFilter<"EmployeeDocumentRecord"> | string
+    issueDate?: DateTimeNullableWithAggregatesFilter<"EmployeeDocumentRecord"> | Date | string | null
+    expirationDate?: DateTimeNullableWithAggregatesFilter<"EmployeeDocumentRecord"> | Date | string | null
+    documentNumber?: StringNullableWithAggregatesFilter<"EmployeeDocumentRecord"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"EmployeeDocumentRecord"> | string | null
+    originalFileName?: StringNullableWithAggregatesFilter<"EmployeeDocumentRecord"> | string | null
+    storedPath?: StringNullableWithAggregatesFilter<"EmployeeDocumentRecord"> | string | null
+    mimeType?: StringNullableWithAggregatesFilter<"EmployeeDocumentRecord"> | string | null
+    sizeBytes?: IntNullableWithAggregatesFilter<"EmployeeDocumentRecord"> | number | null
+    fileHashSha256?: StringNullableWithAggregatesFilter<"EmployeeDocumentRecord"> | string | null
+    sourceSubmissionId?: StringNullableWithAggregatesFilter<"EmployeeDocumentRecord"> | string | null
+    uploadedByUserId?: StringNullableWithAggregatesFilter<"EmployeeDocumentRecord"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"EmployeeDocumentRecord"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"EmployeeDocumentRecord"> | Date | string
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"EmployeeDocumentRecord"> | Date | string | null
   }
 
   export type CompanyProfileCreateInput = {
@@ -82138,6 +86064,7 @@ export namespace Prisma {
     employees?: EmployeeCreateNestedManyWithoutJobPositionInput
     categories?: JobPositionCategoryCreateNestedManyWithoutJobPositionInput
     salaryScales?: JobPositionSalaryScaleCreateNestedManyWithoutJobPositionInput
+    requiredDocuments?: JobPositionDocumentRequirementCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionUncheckedCreateInput = {
@@ -82155,6 +86082,7 @@ export namespace Prisma {
     employees?: EmployeeUncheckedCreateNestedManyWithoutJobPositionInput
     categories?: JobPositionCategoryUncheckedCreateNestedManyWithoutJobPositionInput
     salaryScales?: JobPositionSalaryScaleUncheckedCreateNestedManyWithoutJobPositionInput
+    requiredDocuments?: JobPositionDocumentRequirementUncheckedCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionUpdateInput = {
@@ -82172,6 +86100,7 @@ export namespace Prisma {
     employees?: EmployeeUpdateManyWithoutJobPositionNestedInput
     categories?: JobPositionCategoryUpdateManyWithoutJobPositionNestedInput
     salaryScales?: JobPositionSalaryScaleUpdateManyWithoutJobPositionNestedInput
+    requiredDocuments?: JobPositionDocumentRequirementUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionUncheckedUpdateInput = {
@@ -82189,6 +86118,7 @@ export namespace Prisma {
     employees?: EmployeeUncheckedUpdateManyWithoutJobPositionNestedInput
     categories?: JobPositionCategoryUncheckedUpdateManyWithoutJobPositionNestedInput
     salaryScales?: JobPositionSalaryScaleUncheckedUpdateManyWithoutJobPositionNestedInput
+    requiredDocuments?: JobPositionDocumentRequirementUncheckedUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionCreateManyInput = {
@@ -82951,6 +86881,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateInput = {
@@ -83016,6 +86947,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUpdateInput = {
@@ -83081,6 +87013,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateInput = {
@@ -83146,6 +87079,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateManyInput = {
@@ -89111,6 +93045,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     employee: EmployeeCreateNestedOneWithoutPortalDocumentSubmissionsInput
+    requiredDocumentType?: RequiredDocumentTypeCreateNestedOneWithoutPortalSubmissionsInput
     files?: PortalDocumentFileCreateNestedManyWithoutSubmissionInput
     events?: PortalDocumentEventCreateNestedManyWithoutSubmissionInput
   }
@@ -89118,6 +93053,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionUncheckedCreateInput = {
     id?: string
     trackingCode: string
+    requiredDocumentTypeId?: string | null
     employeeId: string
     documentType: string
     title: string
@@ -89157,6 +93093,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     employee?: EmployeeUpdateOneRequiredWithoutPortalDocumentSubmissionsNestedInput
+    requiredDocumentType?: RequiredDocumentTypeUpdateOneWithoutPortalSubmissionsNestedInput
     files?: PortalDocumentFileUpdateManyWithoutSubmissionNestedInput
     events?: PortalDocumentEventUpdateManyWithoutSubmissionNestedInput
   }
@@ -89164,6 +93101,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     trackingCode?: StringFieldUpdateOperationsInput | string
+    requiredDocumentTypeId?: NullableStringFieldUpdateOperationsInput | string | null
     employeeId?: StringFieldUpdateOperationsInput | string
     documentType?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
@@ -89187,6 +93125,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionCreateManyInput = {
     id?: string
     trackingCode: string
+    requiredDocumentTypeId?: string | null
     employeeId: string
     documentType: string
     title: string
@@ -89228,6 +93167,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     trackingCode?: StringFieldUpdateOperationsInput | string
+    requiredDocumentTypeId?: NullableStringFieldUpdateOperationsInput | string | null
     employeeId?: StringFieldUpdateOperationsInput | string
     documentType?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
@@ -89486,6 +93426,322 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RequiredDocumentTypeCreateInput = {
+    id?: string
+    code?: string | null
+    name: string
+    description?: string | null
+    isMandatory?: boolean
+    appliesToAllPositions?: boolean
+    requiresIssueDate?: boolean
+    hasExpiration?: boolean
+    requiresDigitalCopy?: boolean
+    isSensitiveHealthData?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementCreateNestedManyWithoutDocumentTypeInput
+    employeeRecords?: EmployeeDocumentRecordCreateNestedManyWithoutDocumentTypeInput
+    portalSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutRequiredDocumentTypeInput
+  }
+
+  export type RequiredDocumentTypeUncheckedCreateInput = {
+    id?: string
+    code?: string | null
+    name: string
+    description?: string | null
+    isMandatory?: boolean
+    appliesToAllPositions?: boolean
+    requiresIssueDate?: boolean
+    hasExpiration?: boolean
+    requiresDigitalCopy?: boolean
+    isSensitiveHealthData?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementUncheckedCreateNestedManyWithoutDocumentTypeInput
+    employeeRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutDocumentTypeInput
+    portalSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutRequiredDocumentTypeInput
+  }
+
+  export type RequiredDocumentTypeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    appliesToAllPositions?: BoolFieldUpdateOperationsInput | boolean
+    requiresIssueDate?: BoolFieldUpdateOperationsInput | boolean
+    hasExpiration?: BoolFieldUpdateOperationsInput | boolean
+    requiresDigitalCopy?: BoolFieldUpdateOperationsInput | boolean
+    isSensitiveHealthData?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementUpdateManyWithoutDocumentTypeNestedInput
+    employeeRecords?: EmployeeDocumentRecordUpdateManyWithoutDocumentTypeNestedInput
+    portalSubmissions?: PortalDocumentSubmissionUpdateManyWithoutRequiredDocumentTypeNestedInput
+  }
+
+  export type RequiredDocumentTypeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    appliesToAllPositions?: BoolFieldUpdateOperationsInput | boolean
+    requiresIssueDate?: BoolFieldUpdateOperationsInput | boolean
+    hasExpiration?: BoolFieldUpdateOperationsInput | boolean
+    requiresDigitalCopy?: BoolFieldUpdateOperationsInput | boolean
+    isSensitiveHealthData?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementUncheckedUpdateManyWithoutDocumentTypeNestedInput
+    employeeRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutDocumentTypeNestedInput
+    portalSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutRequiredDocumentTypeNestedInput
+  }
+
+  export type RequiredDocumentTypeCreateManyInput = {
+    id?: string
+    code?: string | null
+    name: string
+    description?: string | null
+    isMandatory?: boolean
+    appliesToAllPositions?: boolean
+    requiresIssueDate?: boolean
+    hasExpiration?: boolean
+    requiresDigitalCopy?: boolean
+    isSensitiveHealthData?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type RequiredDocumentTypeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    appliesToAllPositions?: BoolFieldUpdateOperationsInput | boolean
+    requiresIssueDate?: BoolFieldUpdateOperationsInput | boolean
+    hasExpiration?: BoolFieldUpdateOperationsInput | boolean
+    requiresDigitalCopy?: BoolFieldUpdateOperationsInput | boolean
+    isSensitiveHealthData?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type RequiredDocumentTypeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    appliesToAllPositions?: BoolFieldUpdateOperationsInput | boolean
+    requiresIssueDate?: BoolFieldUpdateOperationsInput | boolean
+    hasExpiration?: BoolFieldUpdateOperationsInput | boolean
+    requiresDigitalCopy?: BoolFieldUpdateOperationsInput | boolean
+    isSensitiveHealthData?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type JobPositionDocumentRequirementCreateInput = {
+    id?: string
+    isMandatoryOverride?: boolean | null
+    createdAt?: Date | string
+    jobPosition: JobPositionCreateNestedOneWithoutRequiredDocumentsInput
+    documentType: RequiredDocumentTypeCreateNestedOneWithoutJobPositionRequirementsInput
+  }
+
+  export type JobPositionDocumentRequirementUncheckedCreateInput = {
+    id?: string
+    jobPositionId: string
+    documentTypeId: string
+    isMandatoryOverride?: boolean | null
+    createdAt?: Date | string
+  }
+
+  export type JobPositionDocumentRequirementUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isMandatoryOverride?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    jobPosition?: JobPositionUpdateOneRequiredWithoutRequiredDocumentsNestedInput
+    documentType?: RequiredDocumentTypeUpdateOneRequiredWithoutJobPositionRequirementsNestedInput
+  }
+
+  export type JobPositionDocumentRequirementUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: StringFieldUpdateOperationsInput | string
+    documentTypeId?: StringFieldUpdateOperationsInput | string
+    isMandatoryOverride?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionDocumentRequirementCreateManyInput = {
+    id?: string
+    jobPositionId: string
+    documentTypeId: string
+    isMandatoryOverride?: boolean | null
+    createdAt?: Date | string
+  }
+
+  export type JobPositionDocumentRequirementUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isMandatoryOverride?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionDocumentRequirementUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: StringFieldUpdateOperationsInput | string
+    documentTypeId?: StringFieldUpdateOperationsInput | string
+    isMandatoryOverride?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmployeeDocumentRecordCreateInput = {
+    id?: string
+    issueDate?: Date | string | null
+    expirationDate?: Date | string | null
+    documentNumber?: string | null
+    notes?: string | null
+    originalFileName?: string | null
+    storedPath?: string | null
+    mimeType?: string | null
+    sizeBytes?: number | null
+    fileHashSha256?: string | null
+    sourceSubmissionId?: string | null
+    uploadedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employee: EmployeeCreateNestedOneWithoutDocumentRecordsInput
+    documentType: RequiredDocumentTypeCreateNestedOneWithoutEmployeeRecordsInput
+  }
+
+  export type EmployeeDocumentRecordUncheckedCreateInput = {
+    id?: string
+    employeeId: string
+    documentTypeId: string
+    issueDate?: Date | string | null
+    expirationDate?: Date | string | null
+    documentNumber?: string | null
+    notes?: string | null
+    originalFileName?: string | null
+    storedPath?: string | null
+    mimeType?: string | null
+    sizeBytes?: number | null
+    fileHashSha256?: string | null
+    sourceSubmissionId?: string | null
+    uploadedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type EmployeeDocumentRecordUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expirationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    originalFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    storedPath?: NullableStringFieldUpdateOperationsInput | string | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    sizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    fileHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceSubmissionId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employee?: EmployeeUpdateOneRequiredWithoutDocumentRecordsNestedInput
+    documentType?: RequiredDocumentTypeUpdateOneRequiredWithoutEmployeeRecordsNestedInput
+  }
+
+  export type EmployeeDocumentRecordUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    documentTypeId?: StringFieldUpdateOperationsInput | string
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expirationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    originalFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    storedPath?: NullableStringFieldUpdateOperationsInput | string | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    sizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    fileHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceSubmissionId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type EmployeeDocumentRecordCreateManyInput = {
+    id?: string
+    employeeId: string
+    documentTypeId: string
+    issueDate?: Date | string | null
+    expirationDate?: Date | string | null
+    documentNumber?: string | null
+    notes?: string | null
+    originalFileName?: string | null
+    storedPath?: string | null
+    mimeType?: string | null
+    sizeBytes?: number | null
+    fileHashSha256?: string | null
+    sourceSubmissionId?: string | null
+    uploadedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type EmployeeDocumentRecordUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expirationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    originalFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    storedPath?: NullableStringFieldUpdateOperationsInput | string | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    sizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    fileHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceSubmissionId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type EmployeeDocumentRecordUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    documentTypeId?: StringFieldUpdateOperationsInput | string
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expirationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    originalFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    storedPath?: NullableStringFieldUpdateOperationsInput | string | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    sizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    fileHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceSubmissionId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -89751,11 +94007,21 @@ export namespace Prisma {
     none?: JobPositionSalaryScaleWhereInput
   }
 
+  export type JobPositionDocumentRequirementListRelationFilter = {
+    every?: JobPositionDocumentRequirementWhereInput
+    some?: JobPositionDocumentRequirementWhereInput
+    none?: JobPositionDocumentRequirementWhereInput
+  }
+
   export type JobPositionCategoryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type JobPositionSalaryScaleOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type JobPositionDocumentRequirementOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -90485,6 +94751,12 @@ export namespace Prisma {
     none?: PortalEmailLogWhereInput
   }
 
+  export type EmployeeDocumentRecordListRelationFilter = {
+    every?: EmployeeDocumentRecordWhereInput
+    some?: EmployeeDocumentRecordWhereInput
+    none?: EmployeeDocumentRecordWhereInput
+  }
+
   export type PaySlipOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -90550,6 +94822,10 @@ export namespace Prisma {
   }
 
   export type PortalEmailLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EmployeeDocumentRecordOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -94362,6 +98638,11 @@ export namespace Prisma {
     ackUserAgent?: SortOrder
   }
 
+  export type RequiredDocumentTypeNullableScalarRelationFilter = {
+    is?: RequiredDocumentTypeWhereInput | null
+    isNot?: RequiredDocumentTypeWhereInput | null
+  }
+
   export type PortalDocumentFileListRelationFilter = {
     every?: PortalDocumentFileWhereInput
     some?: PortalDocumentFileWhereInput
@@ -94391,6 +98672,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionCountOrderByAggregateInput = {
     id?: SortOrder
     trackingCode?: SortOrder
+    requiredDocumentTypeId?: SortOrder
     employeeId?: SortOrder
     documentType?: SortOrder
     title?: SortOrder
@@ -94412,6 +98694,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionMaxOrderByAggregateInput = {
     id?: SortOrder
     trackingCode?: SortOrder
+    requiredDocumentTypeId?: SortOrder
     employeeId?: SortOrder
     documentType?: SortOrder
     title?: SortOrder
@@ -94432,6 +98715,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionMinOrderByAggregateInput = {
     id?: SortOrder
     trackingCode?: SortOrder
+    requiredDocumentTypeId?: SortOrder
     employeeId?: SortOrder
     documentType?: SortOrder
     title?: SortOrder
@@ -94590,6 +98874,179 @@ export namespace Prisma {
     sentAt?: SortOrder
   }
 
+  export type RequiredDocumentTypeOrderByRelevanceInput = {
+    fields: RequiredDocumentTypeOrderByRelevanceFieldEnum | RequiredDocumentTypeOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type RequiredDocumentTypeCountOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    isMandatory?: SortOrder
+    appliesToAllPositions?: SortOrder
+    requiresIssueDate?: SortOrder
+    hasExpiration?: SortOrder
+    requiresDigitalCopy?: SortOrder
+    isSensitiveHealthData?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type RequiredDocumentTypeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    isMandatory?: SortOrder
+    appliesToAllPositions?: SortOrder
+    requiresIssueDate?: SortOrder
+    hasExpiration?: SortOrder
+    requiresDigitalCopy?: SortOrder
+    isSensitiveHealthData?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type RequiredDocumentTypeMinOrderByAggregateInput = {
+    id?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    isMandatory?: SortOrder
+    appliesToAllPositions?: SortOrder
+    requiresIssueDate?: SortOrder
+    hasExpiration?: SortOrder
+    requiresDigitalCopy?: SortOrder
+    isSensitiveHealthData?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type RequiredDocumentTypeScalarRelationFilter = {
+    is?: RequiredDocumentTypeWhereInput
+    isNot?: RequiredDocumentTypeWhereInput
+  }
+
+  export type JobPositionDocumentRequirementOrderByRelevanceInput = {
+    fields: JobPositionDocumentRequirementOrderByRelevanceFieldEnum | JobPositionDocumentRequirementOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type JobPositionDocumentRequirementJobPositionIdDocumentTypeIdCompoundUniqueInput = {
+    jobPositionId: string
+    documentTypeId: string
+  }
+
+  export type JobPositionDocumentRequirementCountOrderByAggregateInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    documentTypeId?: SortOrder
+    isMandatoryOverride?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type JobPositionDocumentRequirementMaxOrderByAggregateInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    documentTypeId?: SortOrder
+    isMandatoryOverride?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type JobPositionDocumentRequirementMinOrderByAggregateInput = {
+    id?: SortOrder
+    jobPositionId?: SortOrder
+    documentTypeId?: SortOrder
+    isMandatoryOverride?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EmployeeDocumentRecordOrderByRelevanceInput = {
+    fields: EmployeeDocumentRecordOrderByRelevanceFieldEnum | EmployeeDocumentRecordOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type EmployeeDocumentRecordEmployeeIdDocumentTypeIdCompoundUniqueInput = {
+    employeeId: string
+    documentTypeId: string
+  }
+
+  export type EmployeeDocumentRecordCountOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    documentTypeId?: SortOrder
+    issueDate?: SortOrder
+    expirationDate?: SortOrder
+    documentNumber?: SortOrder
+    notes?: SortOrder
+    originalFileName?: SortOrder
+    storedPath?: SortOrder
+    mimeType?: SortOrder
+    sizeBytes?: SortOrder
+    fileHashSha256?: SortOrder
+    sourceSubmissionId?: SortOrder
+    uploadedByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type EmployeeDocumentRecordAvgOrderByAggregateInput = {
+    sizeBytes?: SortOrder
+  }
+
+  export type EmployeeDocumentRecordMaxOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    documentTypeId?: SortOrder
+    issueDate?: SortOrder
+    expirationDate?: SortOrder
+    documentNumber?: SortOrder
+    notes?: SortOrder
+    originalFileName?: SortOrder
+    storedPath?: SortOrder
+    mimeType?: SortOrder
+    sizeBytes?: SortOrder
+    fileHashSha256?: SortOrder
+    sourceSubmissionId?: SortOrder
+    uploadedByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type EmployeeDocumentRecordMinOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    documentTypeId?: SortOrder
+    issueDate?: SortOrder
+    expirationDate?: SortOrder
+    documentNumber?: SortOrder
+    notes?: SortOrder
+    originalFileName?: SortOrder
+    storedPath?: SortOrder
+    mimeType?: SortOrder
+    sizeBytes?: SortOrder
+    fileHashSha256?: SortOrder
+    sourceSubmissionId?: SortOrder
+    uploadedByUserId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    deletedAt?: SortOrder
+  }
+
+  export type EmployeeDocumentRecordSumOrderByAggregateInput = {
+    sizeBytes?: SortOrder
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -94669,6 +99126,13 @@ export namespace Prisma {
     connect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
   }
 
+  export type JobPositionDocumentRequirementCreateNestedManyWithoutJobPositionInput = {
+    create?: XOR<JobPositionDocumentRequirementCreateWithoutJobPositionInput, JobPositionDocumentRequirementUncheckedCreateWithoutJobPositionInput> | JobPositionDocumentRequirementCreateWithoutJobPositionInput[] | JobPositionDocumentRequirementUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: JobPositionDocumentRequirementCreateOrConnectWithoutJobPositionInput | JobPositionDocumentRequirementCreateOrConnectWithoutJobPositionInput[]
+    createMany?: JobPositionDocumentRequirementCreateManyJobPositionInputEnvelope
+    connect?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+  }
+
   export type EmployeeUncheckedCreateNestedManyWithoutJobPositionInput = {
     create?: XOR<EmployeeCreateWithoutJobPositionInput, EmployeeUncheckedCreateWithoutJobPositionInput> | EmployeeCreateWithoutJobPositionInput[] | EmployeeUncheckedCreateWithoutJobPositionInput[]
     connectOrCreate?: EmployeeCreateOrConnectWithoutJobPositionInput | EmployeeCreateOrConnectWithoutJobPositionInput[]
@@ -94688,6 +99152,13 @@ export namespace Prisma {
     connectOrCreate?: JobPositionSalaryScaleCreateOrConnectWithoutJobPositionInput | JobPositionSalaryScaleCreateOrConnectWithoutJobPositionInput[]
     createMany?: JobPositionSalaryScaleCreateManyJobPositionInputEnvelope
     connect?: JobPositionSalaryScaleWhereUniqueInput | JobPositionSalaryScaleWhereUniqueInput[]
+  }
+
+  export type JobPositionDocumentRequirementUncheckedCreateNestedManyWithoutJobPositionInput = {
+    create?: XOR<JobPositionDocumentRequirementCreateWithoutJobPositionInput, JobPositionDocumentRequirementUncheckedCreateWithoutJobPositionInput> | JobPositionDocumentRequirementCreateWithoutJobPositionInput[] | JobPositionDocumentRequirementUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: JobPositionDocumentRequirementCreateOrConnectWithoutJobPositionInput | JobPositionDocumentRequirementCreateOrConnectWithoutJobPositionInput[]
+    createMany?: JobPositionDocumentRequirementCreateManyJobPositionInputEnvelope
+    connect?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
   }
 
   export type EmployeeUpdateManyWithoutJobPositionNestedInput = {
@@ -94732,6 +99203,20 @@ export namespace Prisma {
     deleteMany?: JobPositionSalaryScaleScalarWhereInput | JobPositionSalaryScaleScalarWhereInput[]
   }
 
+  export type JobPositionDocumentRequirementUpdateManyWithoutJobPositionNestedInput = {
+    create?: XOR<JobPositionDocumentRequirementCreateWithoutJobPositionInput, JobPositionDocumentRequirementUncheckedCreateWithoutJobPositionInput> | JobPositionDocumentRequirementCreateWithoutJobPositionInput[] | JobPositionDocumentRequirementUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: JobPositionDocumentRequirementCreateOrConnectWithoutJobPositionInput | JobPositionDocumentRequirementCreateOrConnectWithoutJobPositionInput[]
+    upsert?: JobPositionDocumentRequirementUpsertWithWhereUniqueWithoutJobPositionInput | JobPositionDocumentRequirementUpsertWithWhereUniqueWithoutJobPositionInput[]
+    createMany?: JobPositionDocumentRequirementCreateManyJobPositionInputEnvelope
+    set?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    disconnect?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    delete?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    connect?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    update?: JobPositionDocumentRequirementUpdateWithWhereUniqueWithoutJobPositionInput | JobPositionDocumentRequirementUpdateWithWhereUniqueWithoutJobPositionInput[]
+    updateMany?: JobPositionDocumentRequirementUpdateManyWithWhereWithoutJobPositionInput | JobPositionDocumentRequirementUpdateManyWithWhereWithoutJobPositionInput[]
+    deleteMany?: JobPositionDocumentRequirementScalarWhereInput | JobPositionDocumentRequirementScalarWhereInput[]
+  }
+
   export type EmployeeUncheckedUpdateManyWithoutJobPositionNestedInput = {
     create?: XOR<EmployeeCreateWithoutJobPositionInput, EmployeeUncheckedCreateWithoutJobPositionInput> | EmployeeCreateWithoutJobPositionInput[] | EmployeeUncheckedCreateWithoutJobPositionInput[]
     connectOrCreate?: EmployeeCreateOrConnectWithoutJobPositionInput | EmployeeCreateOrConnectWithoutJobPositionInput[]
@@ -94772,6 +99257,20 @@ export namespace Prisma {
     update?: JobPositionSalaryScaleUpdateWithWhereUniqueWithoutJobPositionInput | JobPositionSalaryScaleUpdateWithWhereUniqueWithoutJobPositionInput[]
     updateMany?: JobPositionSalaryScaleUpdateManyWithWhereWithoutJobPositionInput | JobPositionSalaryScaleUpdateManyWithWhereWithoutJobPositionInput[]
     deleteMany?: JobPositionSalaryScaleScalarWhereInput | JobPositionSalaryScaleScalarWhereInput[]
+  }
+
+  export type JobPositionDocumentRequirementUncheckedUpdateManyWithoutJobPositionNestedInput = {
+    create?: XOR<JobPositionDocumentRequirementCreateWithoutJobPositionInput, JobPositionDocumentRequirementUncheckedCreateWithoutJobPositionInput> | JobPositionDocumentRequirementCreateWithoutJobPositionInput[] | JobPositionDocumentRequirementUncheckedCreateWithoutJobPositionInput[]
+    connectOrCreate?: JobPositionDocumentRequirementCreateOrConnectWithoutJobPositionInput | JobPositionDocumentRequirementCreateOrConnectWithoutJobPositionInput[]
+    upsert?: JobPositionDocumentRequirementUpsertWithWhereUniqueWithoutJobPositionInput | JobPositionDocumentRequirementUpsertWithWhereUniqueWithoutJobPositionInput[]
+    createMany?: JobPositionDocumentRequirementCreateManyJobPositionInputEnvelope
+    set?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    disconnect?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    delete?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    connect?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    update?: JobPositionDocumentRequirementUpdateWithWhereUniqueWithoutJobPositionInput | JobPositionDocumentRequirementUpdateWithWhereUniqueWithoutJobPositionInput[]
+    updateMany?: JobPositionDocumentRequirementUpdateManyWithWhereWithoutJobPositionInput | JobPositionDocumentRequirementUpdateManyWithWhereWithoutJobPositionInput[]
+    deleteMany?: JobPositionDocumentRequirementScalarWhereInput | JobPositionDocumentRequirementScalarWhereInput[]
   }
 
   export type JobPositionCreateNestedOneWithoutCategoriesInput = {
@@ -95407,6 +99906,13 @@ export namespace Prisma {
     connect?: PortalEmailLogWhereUniqueInput | PortalEmailLogWhereUniqueInput[]
   }
 
+  export type EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<EmployeeDocumentRecordCreateWithoutEmployeeInput, EmployeeDocumentRecordUncheckedCreateWithoutEmployeeInput> | EmployeeDocumentRecordCreateWithoutEmployeeInput[] | EmployeeDocumentRecordUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: EmployeeDocumentRecordCreateOrConnectWithoutEmployeeInput | EmployeeDocumentRecordCreateOrConnectWithoutEmployeeInput[]
+    createMany?: EmployeeDocumentRecordCreateManyEmployeeInputEnvelope
+    connect?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+  }
+
   export type PaySlipUncheckedCreateNestedManyWithoutEmployeeInput = {
     create?: XOR<PaySlipCreateWithoutEmployeeInput, PaySlipUncheckedCreateWithoutEmployeeInput> | PaySlipCreateWithoutEmployeeInput[] | PaySlipUncheckedCreateWithoutEmployeeInput[]
     connectOrCreate?: PaySlipCreateOrConnectWithoutEmployeeInput | PaySlipCreateOrConnectWithoutEmployeeInput[]
@@ -95524,6 +100030,13 @@ export namespace Prisma {
     connectOrCreate?: PortalEmailLogCreateOrConnectWithoutEmployeeInput | PortalEmailLogCreateOrConnectWithoutEmployeeInput[]
     createMany?: PortalEmailLogCreateManyEmployeeInputEnvelope
     connect?: PortalEmailLogWhereUniqueInput | PortalEmailLogWhereUniqueInput[]
+  }
+
+  export type EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<EmployeeDocumentRecordCreateWithoutEmployeeInput, EmployeeDocumentRecordUncheckedCreateWithoutEmployeeInput> | EmployeeDocumentRecordCreateWithoutEmployeeInput[] | EmployeeDocumentRecordUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: EmployeeDocumentRecordCreateOrConnectWithoutEmployeeInput | EmployeeDocumentRecordCreateOrConnectWithoutEmployeeInput[]
+    createMany?: EmployeeDocumentRecordCreateManyEmployeeInputEnvelope
+    connect?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
   }
 
   export type DepartmentUpdateOneWithoutEmployeesNestedInput = {
@@ -95844,6 +100357,20 @@ export namespace Prisma {
     deleteMany?: PortalEmailLogScalarWhereInput | PortalEmailLogScalarWhereInput[]
   }
 
+  export type EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<EmployeeDocumentRecordCreateWithoutEmployeeInput, EmployeeDocumentRecordUncheckedCreateWithoutEmployeeInput> | EmployeeDocumentRecordCreateWithoutEmployeeInput[] | EmployeeDocumentRecordUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: EmployeeDocumentRecordCreateOrConnectWithoutEmployeeInput | EmployeeDocumentRecordCreateOrConnectWithoutEmployeeInput[]
+    upsert?: EmployeeDocumentRecordUpsertWithWhereUniqueWithoutEmployeeInput | EmployeeDocumentRecordUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: EmployeeDocumentRecordCreateManyEmployeeInputEnvelope
+    set?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    disconnect?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    delete?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    connect?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    update?: EmployeeDocumentRecordUpdateWithWhereUniqueWithoutEmployeeInput | EmployeeDocumentRecordUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: EmployeeDocumentRecordUpdateManyWithWhereWithoutEmployeeInput | EmployeeDocumentRecordUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: EmployeeDocumentRecordScalarWhereInput | EmployeeDocumentRecordScalarWhereInput[]
+  }
+
   export type PaySlipUncheckedUpdateManyWithoutEmployeeNestedInput = {
     create?: XOR<PaySlipCreateWithoutEmployeeInput, PaySlipUncheckedCreateWithoutEmployeeInput> | PaySlipCreateWithoutEmployeeInput[] | PaySlipUncheckedCreateWithoutEmployeeInput[]
     connectOrCreate?: PaySlipCreateOrConnectWithoutEmployeeInput | PaySlipCreateOrConnectWithoutEmployeeInput[]
@@ -96080,6 +100607,20 @@ export namespace Prisma {
     update?: PortalEmailLogUpdateWithWhereUniqueWithoutEmployeeInput | PortalEmailLogUpdateWithWhereUniqueWithoutEmployeeInput[]
     updateMany?: PortalEmailLogUpdateManyWithWhereWithoutEmployeeInput | PortalEmailLogUpdateManyWithWhereWithoutEmployeeInput[]
     deleteMany?: PortalEmailLogScalarWhereInput | PortalEmailLogScalarWhereInput[]
+  }
+
+  export type EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<EmployeeDocumentRecordCreateWithoutEmployeeInput, EmployeeDocumentRecordUncheckedCreateWithoutEmployeeInput> | EmployeeDocumentRecordCreateWithoutEmployeeInput[] | EmployeeDocumentRecordUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: EmployeeDocumentRecordCreateOrConnectWithoutEmployeeInput | EmployeeDocumentRecordCreateOrConnectWithoutEmployeeInput[]
+    upsert?: EmployeeDocumentRecordUpsertWithWhereUniqueWithoutEmployeeInput | EmployeeDocumentRecordUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: EmployeeDocumentRecordCreateManyEmployeeInputEnvelope
+    set?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    disconnect?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    delete?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    connect?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    update?: EmployeeDocumentRecordUpdateWithWhereUniqueWithoutEmployeeInput | EmployeeDocumentRecordUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: EmployeeDocumentRecordUpdateManyWithWhereWithoutEmployeeInput | EmployeeDocumentRecordUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: EmployeeDocumentRecordScalarWhereInput | EmployeeDocumentRecordScalarWhereInput[]
   }
 
   export type EmployeeCreateNestedManyWithoutPaymentMethodInput = {
@@ -97878,6 +102419,12 @@ export namespace Prisma {
     connect?: EmployeeWhereUniqueInput
   }
 
+  export type RequiredDocumentTypeCreateNestedOneWithoutPortalSubmissionsInput = {
+    create?: XOR<RequiredDocumentTypeCreateWithoutPortalSubmissionsInput, RequiredDocumentTypeUncheckedCreateWithoutPortalSubmissionsInput>
+    connectOrCreate?: RequiredDocumentTypeCreateOrConnectWithoutPortalSubmissionsInput
+    connect?: RequiredDocumentTypeWhereUniqueInput
+  }
+
   export type PortalDocumentFileCreateNestedManyWithoutSubmissionInput = {
     create?: XOR<PortalDocumentFileCreateWithoutSubmissionInput, PortalDocumentFileUncheckedCreateWithoutSubmissionInput> | PortalDocumentFileCreateWithoutSubmissionInput[] | PortalDocumentFileUncheckedCreateWithoutSubmissionInput[]
     connectOrCreate?: PortalDocumentFileCreateOrConnectWithoutSubmissionInput | PortalDocumentFileCreateOrConnectWithoutSubmissionInput[]
@@ -97912,6 +102459,16 @@ export namespace Prisma {
     upsert?: EmployeeUpsertWithoutPortalDocumentSubmissionsInput
     connect?: EmployeeWhereUniqueInput
     update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutPortalDocumentSubmissionsInput, EmployeeUpdateWithoutPortalDocumentSubmissionsInput>, EmployeeUncheckedUpdateWithoutPortalDocumentSubmissionsInput>
+  }
+
+  export type RequiredDocumentTypeUpdateOneWithoutPortalSubmissionsNestedInput = {
+    create?: XOR<RequiredDocumentTypeCreateWithoutPortalSubmissionsInput, RequiredDocumentTypeUncheckedCreateWithoutPortalSubmissionsInput>
+    connectOrCreate?: RequiredDocumentTypeCreateOrConnectWithoutPortalSubmissionsInput
+    upsert?: RequiredDocumentTypeUpsertWithoutPortalSubmissionsInput
+    disconnect?: RequiredDocumentTypeWhereInput | boolean
+    delete?: RequiredDocumentTypeWhereInput | boolean
+    connect?: RequiredDocumentTypeWhereUniqueInput
+    update?: XOR<XOR<RequiredDocumentTypeUpdateToOneWithWhereWithoutPortalSubmissionsInput, RequiredDocumentTypeUpdateWithoutPortalSubmissionsInput>, RequiredDocumentTypeUncheckedUpdateWithoutPortalSubmissionsInput>
   }
 
   export type PortalDocumentFileUpdateManyWithoutSubmissionNestedInput = {
@@ -98012,6 +102569,188 @@ export namespace Prisma {
     delete?: EmployeeWhereInput | boolean
     connect?: EmployeeWhereUniqueInput
     update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutPortalEmailLogsInput, EmployeeUpdateWithoutPortalEmailLogsInput>, EmployeeUncheckedUpdateWithoutPortalEmailLogsInput>
+  }
+
+  export type JobPositionDocumentRequirementCreateNestedManyWithoutDocumentTypeInput = {
+    create?: XOR<JobPositionDocumentRequirementCreateWithoutDocumentTypeInput, JobPositionDocumentRequirementUncheckedCreateWithoutDocumentTypeInput> | JobPositionDocumentRequirementCreateWithoutDocumentTypeInput[] | JobPositionDocumentRequirementUncheckedCreateWithoutDocumentTypeInput[]
+    connectOrCreate?: JobPositionDocumentRequirementCreateOrConnectWithoutDocumentTypeInput | JobPositionDocumentRequirementCreateOrConnectWithoutDocumentTypeInput[]
+    createMany?: JobPositionDocumentRequirementCreateManyDocumentTypeInputEnvelope
+    connect?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+  }
+
+  export type EmployeeDocumentRecordCreateNestedManyWithoutDocumentTypeInput = {
+    create?: XOR<EmployeeDocumentRecordCreateWithoutDocumentTypeInput, EmployeeDocumentRecordUncheckedCreateWithoutDocumentTypeInput> | EmployeeDocumentRecordCreateWithoutDocumentTypeInput[] | EmployeeDocumentRecordUncheckedCreateWithoutDocumentTypeInput[]
+    connectOrCreate?: EmployeeDocumentRecordCreateOrConnectWithoutDocumentTypeInput | EmployeeDocumentRecordCreateOrConnectWithoutDocumentTypeInput[]
+    createMany?: EmployeeDocumentRecordCreateManyDocumentTypeInputEnvelope
+    connect?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+  }
+
+  export type PortalDocumentSubmissionCreateNestedManyWithoutRequiredDocumentTypeInput = {
+    create?: XOR<PortalDocumentSubmissionCreateWithoutRequiredDocumentTypeInput, PortalDocumentSubmissionUncheckedCreateWithoutRequiredDocumentTypeInput> | PortalDocumentSubmissionCreateWithoutRequiredDocumentTypeInput[] | PortalDocumentSubmissionUncheckedCreateWithoutRequiredDocumentTypeInput[]
+    connectOrCreate?: PortalDocumentSubmissionCreateOrConnectWithoutRequiredDocumentTypeInput | PortalDocumentSubmissionCreateOrConnectWithoutRequiredDocumentTypeInput[]
+    createMany?: PortalDocumentSubmissionCreateManyRequiredDocumentTypeInputEnvelope
+    connect?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+  }
+
+  export type JobPositionDocumentRequirementUncheckedCreateNestedManyWithoutDocumentTypeInput = {
+    create?: XOR<JobPositionDocumentRequirementCreateWithoutDocumentTypeInput, JobPositionDocumentRequirementUncheckedCreateWithoutDocumentTypeInput> | JobPositionDocumentRequirementCreateWithoutDocumentTypeInput[] | JobPositionDocumentRequirementUncheckedCreateWithoutDocumentTypeInput[]
+    connectOrCreate?: JobPositionDocumentRequirementCreateOrConnectWithoutDocumentTypeInput | JobPositionDocumentRequirementCreateOrConnectWithoutDocumentTypeInput[]
+    createMany?: JobPositionDocumentRequirementCreateManyDocumentTypeInputEnvelope
+    connect?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+  }
+
+  export type EmployeeDocumentRecordUncheckedCreateNestedManyWithoutDocumentTypeInput = {
+    create?: XOR<EmployeeDocumentRecordCreateWithoutDocumentTypeInput, EmployeeDocumentRecordUncheckedCreateWithoutDocumentTypeInput> | EmployeeDocumentRecordCreateWithoutDocumentTypeInput[] | EmployeeDocumentRecordUncheckedCreateWithoutDocumentTypeInput[]
+    connectOrCreate?: EmployeeDocumentRecordCreateOrConnectWithoutDocumentTypeInput | EmployeeDocumentRecordCreateOrConnectWithoutDocumentTypeInput[]
+    createMany?: EmployeeDocumentRecordCreateManyDocumentTypeInputEnvelope
+    connect?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+  }
+
+  export type PortalDocumentSubmissionUncheckedCreateNestedManyWithoutRequiredDocumentTypeInput = {
+    create?: XOR<PortalDocumentSubmissionCreateWithoutRequiredDocumentTypeInput, PortalDocumentSubmissionUncheckedCreateWithoutRequiredDocumentTypeInput> | PortalDocumentSubmissionCreateWithoutRequiredDocumentTypeInput[] | PortalDocumentSubmissionUncheckedCreateWithoutRequiredDocumentTypeInput[]
+    connectOrCreate?: PortalDocumentSubmissionCreateOrConnectWithoutRequiredDocumentTypeInput | PortalDocumentSubmissionCreateOrConnectWithoutRequiredDocumentTypeInput[]
+    createMany?: PortalDocumentSubmissionCreateManyRequiredDocumentTypeInputEnvelope
+    connect?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+  }
+
+  export type JobPositionDocumentRequirementUpdateManyWithoutDocumentTypeNestedInput = {
+    create?: XOR<JobPositionDocumentRequirementCreateWithoutDocumentTypeInput, JobPositionDocumentRequirementUncheckedCreateWithoutDocumentTypeInput> | JobPositionDocumentRequirementCreateWithoutDocumentTypeInput[] | JobPositionDocumentRequirementUncheckedCreateWithoutDocumentTypeInput[]
+    connectOrCreate?: JobPositionDocumentRequirementCreateOrConnectWithoutDocumentTypeInput | JobPositionDocumentRequirementCreateOrConnectWithoutDocumentTypeInput[]
+    upsert?: JobPositionDocumentRequirementUpsertWithWhereUniqueWithoutDocumentTypeInput | JobPositionDocumentRequirementUpsertWithWhereUniqueWithoutDocumentTypeInput[]
+    createMany?: JobPositionDocumentRequirementCreateManyDocumentTypeInputEnvelope
+    set?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    disconnect?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    delete?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    connect?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    update?: JobPositionDocumentRequirementUpdateWithWhereUniqueWithoutDocumentTypeInput | JobPositionDocumentRequirementUpdateWithWhereUniqueWithoutDocumentTypeInput[]
+    updateMany?: JobPositionDocumentRequirementUpdateManyWithWhereWithoutDocumentTypeInput | JobPositionDocumentRequirementUpdateManyWithWhereWithoutDocumentTypeInput[]
+    deleteMany?: JobPositionDocumentRequirementScalarWhereInput | JobPositionDocumentRequirementScalarWhereInput[]
+  }
+
+  export type EmployeeDocumentRecordUpdateManyWithoutDocumentTypeNestedInput = {
+    create?: XOR<EmployeeDocumentRecordCreateWithoutDocumentTypeInput, EmployeeDocumentRecordUncheckedCreateWithoutDocumentTypeInput> | EmployeeDocumentRecordCreateWithoutDocumentTypeInput[] | EmployeeDocumentRecordUncheckedCreateWithoutDocumentTypeInput[]
+    connectOrCreate?: EmployeeDocumentRecordCreateOrConnectWithoutDocumentTypeInput | EmployeeDocumentRecordCreateOrConnectWithoutDocumentTypeInput[]
+    upsert?: EmployeeDocumentRecordUpsertWithWhereUniqueWithoutDocumentTypeInput | EmployeeDocumentRecordUpsertWithWhereUniqueWithoutDocumentTypeInput[]
+    createMany?: EmployeeDocumentRecordCreateManyDocumentTypeInputEnvelope
+    set?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    disconnect?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    delete?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    connect?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    update?: EmployeeDocumentRecordUpdateWithWhereUniqueWithoutDocumentTypeInput | EmployeeDocumentRecordUpdateWithWhereUniqueWithoutDocumentTypeInput[]
+    updateMany?: EmployeeDocumentRecordUpdateManyWithWhereWithoutDocumentTypeInput | EmployeeDocumentRecordUpdateManyWithWhereWithoutDocumentTypeInput[]
+    deleteMany?: EmployeeDocumentRecordScalarWhereInput | EmployeeDocumentRecordScalarWhereInput[]
+  }
+
+  export type PortalDocumentSubmissionUpdateManyWithoutRequiredDocumentTypeNestedInput = {
+    create?: XOR<PortalDocumentSubmissionCreateWithoutRequiredDocumentTypeInput, PortalDocumentSubmissionUncheckedCreateWithoutRequiredDocumentTypeInput> | PortalDocumentSubmissionCreateWithoutRequiredDocumentTypeInput[] | PortalDocumentSubmissionUncheckedCreateWithoutRequiredDocumentTypeInput[]
+    connectOrCreate?: PortalDocumentSubmissionCreateOrConnectWithoutRequiredDocumentTypeInput | PortalDocumentSubmissionCreateOrConnectWithoutRequiredDocumentTypeInput[]
+    upsert?: PortalDocumentSubmissionUpsertWithWhereUniqueWithoutRequiredDocumentTypeInput | PortalDocumentSubmissionUpsertWithWhereUniqueWithoutRequiredDocumentTypeInput[]
+    createMany?: PortalDocumentSubmissionCreateManyRequiredDocumentTypeInputEnvelope
+    set?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    disconnect?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    delete?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    connect?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    update?: PortalDocumentSubmissionUpdateWithWhereUniqueWithoutRequiredDocumentTypeInput | PortalDocumentSubmissionUpdateWithWhereUniqueWithoutRequiredDocumentTypeInput[]
+    updateMany?: PortalDocumentSubmissionUpdateManyWithWhereWithoutRequiredDocumentTypeInput | PortalDocumentSubmissionUpdateManyWithWhereWithoutRequiredDocumentTypeInput[]
+    deleteMany?: PortalDocumentSubmissionScalarWhereInput | PortalDocumentSubmissionScalarWhereInput[]
+  }
+
+  export type JobPositionDocumentRequirementUncheckedUpdateManyWithoutDocumentTypeNestedInput = {
+    create?: XOR<JobPositionDocumentRequirementCreateWithoutDocumentTypeInput, JobPositionDocumentRequirementUncheckedCreateWithoutDocumentTypeInput> | JobPositionDocumentRequirementCreateWithoutDocumentTypeInput[] | JobPositionDocumentRequirementUncheckedCreateWithoutDocumentTypeInput[]
+    connectOrCreate?: JobPositionDocumentRequirementCreateOrConnectWithoutDocumentTypeInput | JobPositionDocumentRequirementCreateOrConnectWithoutDocumentTypeInput[]
+    upsert?: JobPositionDocumentRequirementUpsertWithWhereUniqueWithoutDocumentTypeInput | JobPositionDocumentRequirementUpsertWithWhereUniqueWithoutDocumentTypeInput[]
+    createMany?: JobPositionDocumentRequirementCreateManyDocumentTypeInputEnvelope
+    set?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    disconnect?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    delete?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    connect?: JobPositionDocumentRequirementWhereUniqueInput | JobPositionDocumentRequirementWhereUniqueInput[]
+    update?: JobPositionDocumentRequirementUpdateWithWhereUniqueWithoutDocumentTypeInput | JobPositionDocumentRequirementUpdateWithWhereUniqueWithoutDocumentTypeInput[]
+    updateMany?: JobPositionDocumentRequirementUpdateManyWithWhereWithoutDocumentTypeInput | JobPositionDocumentRequirementUpdateManyWithWhereWithoutDocumentTypeInput[]
+    deleteMany?: JobPositionDocumentRequirementScalarWhereInput | JobPositionDocumentRequirementScalarWhereInput[]
+  }
+
+  export type EmployeeDocumentRecordUncheckedUpdateManyWithoutDocumentTypeNestedInput = {
+    create?: XOR<EmployeeDocumentRecordCreateWithoutDocumentTypeInput, EmployeeDocumentRecordUncheckedCreateWithoutDocumentTypeInput> | EmployeeDocumentRecordCreateWithoutDocumentTypeInput[] | EmployeeDocumentRecordUncheckedCreateWithoutDocumentTypeInput[]
+    connectOrCreate?: EmployeeDocumentRecordCreateOrConnectWithoutDocumentTypeInput | EmployeeDocumentRecordCreateOrConnectWithoutDocumentTypeInput[]
+    upsert?: EmployeeDocumentRecordUpsertWithWhereUniqueWithoutDocumentTypeInput | EmployeeDocumentRecordUpsertWithWhereUniqueWithoutDocumentTypeInput[]
+    createMany?: EmployeeDocumentRecordCreateManyDocumentTypeInputEnvelope
+    set?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    disconnect?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    delete?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    connect?: EmployeeDocumentRecordWhereUniqueInput | EmployeeDocumentRecordWhereUniqueInput[]
+    update?: EmployeeDocumentRecordUpdateWithWhereUniqueWithoutDocumentTypeInput | EmployeeDocumentRecordUpdateWithWhereUniqueWithoutDocumentTypeInput[]
+    updateMany?: EmployeeDocumentRecordUpdateManyWithWhereWithoutDocumentTypeInput | EmployeeDocumentRecordUpdateManyWithWhereWithoutDocumentTypeInput[]
+    deleteMany?: EmployeeDocumentRecordScalarWhereInput | EmployeeDocumentRecordScalarWhereInput[]
+  }
+
+  export type PortalDocumentSubmissionUncheckedUpdateManyWithoutRequiredDocumentTypeNestedInput = {
+    create?: XOR<PortalDocumentSubmissionCreateWithoutRequiredDocumentTypeInput, PortalDocumentSubmissionUncheckedCreateWithoutRequiredDocumentTypeInput> | PortalDocumentSubmissionCreateWithoutRequiredDocumentTypeInput[] | PortalDocumentSubmissionUncheckedCreateWithoutRequiredDocumentTypeInput[]
+    connectOrCreate?: PortalDocumentSubmissionCreateOrConnectWithoutRequiredDocumentTypeInput | PortalDocumentSubmissionCreateOrConnectWithoutRequiredDocumentTypeInput[]
+    upsert?: PortalDocumentSubmissionUpsertWithWhereUniqueWithoutRequiredDocumentTypeInput | PortalDocumentSubmissionUpsertWithWhereUniqueWithoutRequiredDocumentTypeInput[]
+    createMany?: PortalDocumentSubmissionCreateManyRequiredDocumentTypeInputEnvelope
+    set?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    disconnect?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    delete?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    connect?: PortalDocumentSubmissionWhereUniqueInput | PortalDocumentSubmissionWhereUniqueInput[]
+    update?: PortalDocumentSubmissionUpdateWithWhereUniqueWithoutRequiredDocumentTypeInput | PortalDocumentSubmissionUpdateWithWhereUniqueWithoutRequiredDocumentTypeInput[]
+    updateMany?: PortalDocumentSubmissionUpdateManyWithWhereWithoutRequiredDocumentTypeInput | PortalDocumentSubmissionUpdateManyWithWhereWithoutRequiredDocumentTypeInput[]
+    deleteMany?: PortalDocumentSubmissionScalarWhereInput | PortalDocumentSubmissionScalarWhereInput[]
+  }
+
+  export type JobPositionCreateNestedOneWithoutRequiredDocumentsInput = {
+    create?: XOR<JobPositionCreateWithoutRequiredDocumentsInput, JobPositionUncheckedCreateWithoutRequiredDocumentsInput>
+    connectOrCreate?: JobPositionCreateOrConnectWithoutRequiredDocumentsInput
+    connect?: JobPositionWhereUniqueInput
+  }
+
+  export type RequiredDocumentTypeCreateNestedOneWithoutJobPositionRequirementsInput = {
+    create?: XOR<RequiredDocumentTypeCreateWithoutJobPositionRequirementsInput, RequiredDocumentTypeUncheckedCreateWithoutJobPositionRequirementsInput>
+    connectOrCreate?: RequiredDocumentTypeCreateOrConnectWithoutJobPositionRequirementsInput
+    connect?: RequiredDocumentTypeWhereUniqueInput
+  }
+
+  export type JobPositionUpdateOneRequiredWithoutRequiredDocumentsNestedInput = {
+    create?: XOR<JobPositionCreateWithoutRequiredDocumentsInput, JobPositionUncheckedCreateWithoutRequiredDocumentsInput>
+    connectOrCreate?: JobPositionCreateOrConnectWithoutRequiredDocumentsInput
+    upsert?: JobPositionUpsertWithoutRequiredDocumentsInput
+    connect?: JobPositionWhereUniqueInput
+    update?: XOR<XOR<JobPositionUpdateToOneWithWhereWithoutRequiredDocumentsInput, JobPositionUpdateWithoutRequiredDocumentsInput>, JobPositionUncheckedUpdateWithoutRequiredDocumentsInput>
+  }
+
+  export type RequiredDocumentTypeUpdateOneRequiredWithoutJobPositionRequirementsNestedInput = {
+    create?: XOR<RequiredDocumentTypeCreateWithoutJobPositionRequirementsInput, RequiredDocumentTypeUncheckedCreateWithoutJobPositionRequirementsInput>
+    connectOrCreate?: RequiredDocumentTypeCreateOrConnectWithoutJobPositionRequirementsInput
+    upsert?: RequiredDocumentTypeUpsertWithoutJobPositionRequirementsInput
+    connect?: RequiredDocumentTypeWhereUniqueInput
+    update?: XOR<XOR<RequiredDocumentTypeUpdateToOneWithWhereWithoutJobPositionRequirementsInput, RequiredDocumentTypeUpdateWithoutJobPositionRequirementsInput>, RequiredDocumentTypeUncheckedUpdateWithoutJobPositionRequirementsInput>
+  }
+
+  export type EmployeeCreateNestedOneWithoutDocumentRecordsInput = {
+    create?: XOR<EmployeeCreateWithoutDocumentRecordsInput, EmployeeUncheckedCreateWithoutDocumentRecordsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutDocumentRecordsInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type RequiredDocumentTypeCreateNestedOneWithoutEmployeeRecordsInput = {
+    create?: XOR<RequiredDocumentTypeCreateWithoutEmployeeRecordsInput, RequiredDocumentTypeUncheckedCreateWithoutEmployeeRecordsInput>
+    connectOrCreate?: RequiredDocumentTypeCreateOrConnectWithoutEmployeeRecordsInput
+    connect?: RequiredDocumentTypeWhereUniqueInput
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutDocumentRecordsNestedInput = {
+    create?: XOR<EmployeeCreateWithoutDocumentRecordsInput, EmployeeUncheckedCreateWithoutDocumentRecordsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutDocumentRecordsInput
+    upsert?: EmployeeUpsertWithoutDocumentRecordsInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutDocumentRecordsInput, EmployeeUpdateWithoutDocumentRecordsInput>, EmployeeUncheckedUpdateWithoutDocumentRecordsInput>
+  }
+
+  export type RequiredDocumentTypeUpdateOneRequiredWithoutEmployeeRecordsNestedInput = {
+    create?: XOR<RequiredDocumentTypeCreateWithoutEmployeeRecordsInput, RequiredDocumentTypeUncheckedCreateWithoutEmployeeRecordsInput>
+    connectOrCreate?: RequiredDocumentTypeCreateOrConnectWithoutEmployeeRecordsInput
+    upsert?: RequiredDocumentTypeUpsertWithoutEmployeeRecordsInput
+    connect?: RequiredDocumentTypeWhereUniqueInput
+    update?: XOR<XOR<RequiredDocumentTypeUpdateToOneWithWhereWithoutEmployeeRecordsInput, RequiredDocumentTypeUpdateWithoutEmployeeRecordsInput>, RequiredDocumentTypeUncheckedUpdateWithoutEmployeeRecordsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -98394,6 +103133,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutDepartmentInput = {
@@ -98458,6 +103198,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutDepartmentInput = {
@@ -98599,6 +103340,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutJobPositionInput = {
@@ -98663,6 +103405,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutJobPositionInput = {
@@ -98716,6 +103459,30 @@ export namespace Prisma {
 
   export type JobPositionSalaryScaleCreateManyJobPositionInputEnvelope = {
     data: JobPositionSalaryScaleCreateManyJobPositionInput | JobPositionSalaryScaleCreateManyJobPositionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type JobPositionDocumentRequirementCreateWithoutJobPositionInput = {
+    id?: string
+    isMandatoryOverride?: boolean | null
+    createdAt?: Date | string
+    documentType: RequiredDocumentTypeCreateNestedOneWithoutJobPositionRequirementsInput
+  }
+
+  export type JobPositionDocumentRequirementUncheckedCreateWithoutJobPositionInput = {
+    id?: string
+    documentTypeId: string
+    isMandatoryOverride?: boolean | null
+    createdAt?: Date | string
+  }
+
+  export type JobPositionDocumentRequirementCreateOrConnectWithoutJobPositionInput = {
+    where: JobPositionDocumentRequirementWhereUniqueInput
+    create: XOR<JobPositionDocumentRequirementCreateWithoutJobPositionInput, JobPositionDocumentRequirementUncheckedCreateWithoutJobPositionInput>
+  }
+
+  export type JobPositionDocumentRequirementCreateManyJobPositionInputEnvelope = {
+    data: JobPositionDocumentRequirementCreateManyJobPositionInput | JobPositionDocumentRequirementCreateManyJobPositionInput[]
     skipDuplicates?: boolean
   }
 
@@ -98787,6 +103554,33 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"JobPositionSalaryScale"> | Date | string
   }
 
+  export type JobPositionDocumentRequirementUpsertWithWhereUniqueWithoutJobPositionInput = {
+    where: JobPositionDocumentRequirementWhereUniqueInput
+    update: XOR<JobPositionDocumentRequirementUpdateWithoutJobPositionInput, JobPositionDocumentRequirementUncheckedUpdateWithoutJobPositionInput>
+    create: XOR<JobPositionDocumentRequirementCreateWithoutJobPositionInput, JobPositionDocumentRequirementUncheckedCreateWithoutJobPositionInput>
+  }
+
+  export type JobPositionDocumentRequirementUpdateWithWhereUniqueWithoutJobPositionInput = {
+    where: JobPositionDocumentRequirementWhereUniqueInput
+    data: XOR<JobPositionDocumentRequirementUpdateWithoutJobPositionInput, JobPositionDocumentRequirementUncheckedUpdateWithoutJobPositionInput>
+  }
+
+  export type JobPositionDocumentRequirementUpdateManyWithWhereWithoutJobPositionInput = {
+    where: JobPositionDocumentRequirementScalarWhereInput
+    data: XOR<JobPositionDocumentRequirementUpdateManyMutationInput, JobPositionDocumentRequirementUncheckedUpdateManyWithoutJobPositionInput>
+  }
+
+  export type JobPositionDocumentRequirementScalarWhereInput = {
+    AND?: JobPositionDocumentRequirementScalarWhereInput | JobPositionDocumentRequirementScalarWhereInput[]
+    OR?: JobPositionDocumentRequirementScalarWhereInput[]
+    NOT?: JobPositionDocumentRequirementScalarWhereInput | JobPositionDocumentRequirementScalarWhereInput[]
+    id?: StringFilter<"JobPositionDocumentRequirement"> | string
+    jobPositionId?: StringFilter<"JobPositionDocumentRequirement"> | string
+    documentTypeId?: StringFilter<"JobPositionDocumentRequirement"> | string
+    isMandatoryOverride?: BoolNullableFilter<"JobPositionDocumentRequirement"> | boolean | null
+    createdAt?: DateTimeFilter<"JobPositionDocumentRequirement"> | Date | string
+  }
+
   export type JobPositionCreateWithoutCategoriesInput = {
     id?: string
     name: string
@@ -98801,6 +103595,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     employees?: EmployeeCreateNestedManyWithoutJobPositionInput
     salaryScales?: JobPositionSalaryScaleCreateNestedManyWithoutJobPositionInput
+    requiredDocuments?: JobPositionDocumentRequirementCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionUncheckedCreateWithoutCategoriesInput = {
@@ -98817,6 +103612,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     employees?: EmployeeUncheckedCreateNestedManyWithoutJobPositionInput
     salaryScales?: JobPositionSalaryScaleUncheckedCreateNestedManyWithoutJobPositionInput
+    requiredDocuments?: JobPositionDocumentRequirementUncheckedCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionCreateOrConnectWithoutCategoriesInput = {
@@ -98849,6 +103645,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUpdateManyWithoutJobPositionNestedInput
     salaryScales?: JobPositionSalaryScaleUpdateManyWithoutJobPositionNestedInput
+    requiredDocuments?: JobPositionDocumentRequirementUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionUncheckedUpdateWithoutCategoriesInput = {
@@ -98865,6 +103662,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUncheckedUpdateManyWithoutJobPositionNestedInput
     salaryScales?: JobPositionSalaryScaleUncheckedUpdateManyWithoutJobPositionNestedInput
+    requiredDocuments?: JobPositionDocumentRequirementUncheckedUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionCreateWithoutSalaryScalesInput = {
@@ -98881,6 +103679,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     employees?: EmployeeCreateNestedManyWithoutJobPositionInput
     categories?: JobPositionCategoryCreateNestedManyWithoutJobPositionInput
+    requiredDocuments?: JobPositionDocumentRequirementCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionUncheckedCreateWithoutSalaryScalesInput = {
@@ -98897,6 +103696,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     employees?: EmployeeUncheckedCreateNestedManyWithoutJobPositionInput
     categories?: JobPositionCategoryUncheckedCreateNestedManyWithoutJobPositionInput
+    requiredDocuments?: JobPositionDocumentRequirementUncheckedCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionCreateOrConnectWithoutSalaryScalesInput = {
@@ -98966,6 +103766,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUpdateManyWithoutJobPositionNestedInput
     categories?: JobPositionCategoryUpdateManyWithoutJobPositionNestedInput
+    requiredDocuments?: JobPositionDocumentRequirementUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionUncheckedUpdateWithoutSalaryScalesInput = {
@@ -98982,6 +103783,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     employees?: EmployeeUncheckedUpdateManyWithoutJobPositionNestedInput
     categories?: JobPositionCategoryUncheckedUpdateManyWithoutJobPositionNestedInput
+    requiredDocuments?: JobPositionDocumentRequirementUncheckedUpdateManyWithoutJobPositionNestedInput
   }
 
   export type SalaryScaleUpsertWithoutJobPositionsInput = {
@@ -99131,6 +103933,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutWorkShiftInput = {
@@ -99195,6 +103998,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutWorkShiftInput = {
@@ -99409,6 +104213,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutHealthInsuranceInput = {
@@ -99473,6 +104278,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutHealthInsuranceInput = {
@@ -99686,6 +104492,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutUnionInput = {
@@ -99750,6 +104557,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutUnionInput = {
@@ -100364,6 +105172,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutMutualInput = {
@@ -100428,6 +105237,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutMutualInput = {
@@ -100894,6 +105704,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     categories?: JobPositionCategoryCreateNestedManyWithoutJobPositionInput
     salaryScales?: JobPositionSalaryScaleCreateNestedManyWithoutJobPositionInput
+    requiredDocuments?: JobPositionDocumentRequirementCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionUncheckedCreateWithoutEmployeesInput = {
@@ -100910,6 +105721,7 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     categories?: JobPositionCategoryUncheckedCreateNestedManyWithoutJobPositionInput
     salaryScales?: JobPositionSalaryScaleUncheckedCreateNestedManyWithoutJobPositionInput
+    requiredDocuments?: JobPositionDocumentRequirementUncheckedCreateNestedManyWithoutJobPositionInput
   }
 
   export type JobPositionCreateOrConnectWithoutEmployeesInput = {
@@ -101883,6 +106695,7 @@ export namespace Prisma {
     reviewNotes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    requiredDocumentType?: RequiredDocumentTypeCreateNestedOneWithoutPortalSubmissionsInput
     files?: PortalDocumentFileCreateNestedManyWithoutSubmissionInput
     events?: PortalDocumentEventCreateNestedManyWithoutSubmissionInput
   }
@@ -101890,6 +106703,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionUncheckedCreateWithoutEmployeeInput = {
     id?: string
     trackingCode: string
+    requiredDocumentTypeId?: string | null
     documentType: string
     title: string
     notes?: string | null
@@ -101949,6 +106763,54 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type EmployeeDocumentRecordCreateWithoutEmployeeInput = {
+    id?: string
+    issueDate?: Date | string | null
+    expirationDate?: Date | string | null
+    documentNumber?: string | null
+    notes?: string | null
+    originalFileName?: string | null
+    storedPath?: string | null
+    mimeType?: string | null
+    sizeBytes?: number | null
+    fileHashSha256?: string | null
+    sourceSubmissionId?: string | null
+    uploadedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    documentType: RequiredDocumentTypeCreateNestedOneWithoutEmployeeRecordsInput
+  }
+
+  export type EmployeeDocumentRecordUncheckedCreateWithoutEmployeeInput = {
+    id?: string
+    documentTypeId: string
+    issueDate?: Date | string | null
+    expirationDate?: Date | string | null
+    documentNumber?: string | null
+    notes?: string | null
+    originalFileName?: string | null
+    storedPath?: string | null
+    mimeType?: string | null
+    sizeBytes?: number | null
+    fileHashSha256?: string | null
+    sourceSubmissionId?: string | null
+    uploadedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type EmployeeDocumentRecordCreateOrConnectWithoutEmployeeInput = {
+    where: EmployeeDocumentRecordWhereUniqueInput
+    create: XOR<EmployeeDocumentRecordCreateWithoutEmployeeInput, EmployeeDocumentRecordUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type EmployeeDocumentRecordCreateManyEmployeeInputEnvelope = {
+    data: EmployeeDocumentRecordCreateManyEmployeeInput | EmployeeDocumentRecordCreateManyEmployeeInput[]
+    skipDuplicates?: boolean
+  }
+
   export type DepartmentUpsertWithoutEmployeesInput = {
     update: XOR<DepartmentUpdateWithoutEmployeesInput, DepartmentUncheckedUpdateWithoutEmployeesInput>
     create: XOR<DepartmentCreateWithoutEmployeesInput, DepartmentUncheckedCreateWithoutEmployeesInput>
@@ -102003,6 +106865,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     categories?: JobPositionCategoryUpdateManyWithoutJobPositionNestedInput
     salaryScales?: JobPositionSalaryScaleUpdateManyWithoutJobPositionNestedInput
+    requiredDocuments?: JobPositionDocumentRequirementUpdateManyWithoutJobPositionNestedInput
   }
 
   export type JobPositionUncheckedUpdateWithoutEmployeesInput = {
@@ -102019,6 +106882,7 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     categories?: JobPositionCategoryUncheckedUpdateManyWithoutJobPositionNestedInput
     salaryScales?: JobPositionSalaryScaleUncheckedUpdateManyWithoutJobPositionNestedInput
+    requiredDocuments?: JobPositionDocumentRequirementUncheckedUpdateManyWithoutJobPositionNestedInput
   }
 
   export type HealthInsuranceUpsertWithoutEmployeesInput = {
@@ -102861,6 +107725,7 @@ export namespace Prisma {
     NOT?: PortalDocumentSubmissionScalarWhereInput | PortalDocumentSubmissionScalarWhereInput[]
     id?: StringFilter<"PortalDocumentSubmission"> | string
     trackingCode?: StringFilter<"PortalDocumentSubmission"> | string
+    requiredDocumentTypeId?: StringNullableFilter<"PortalDocumentSubmission"> | string | null
     employeeId?: StringFilter<"PortalDocumentSubmission"> | string
     documentType?: StringFilter<"PortalDocumentSubmission"> | string
     title?: StringFilter<"PortalDocumentSubmission"> | string
@@ -102907,6 +107772,45 @@ export namespace Prisma {
     status?: StringFilter<"PortalEmailLog"> | string
     errorMessage?: StringNullableFilter<"PortalEmailLog"> | string | null
     sentAt?: DateTimeFilter<"PortalEmailLog"> | Date | string
+  }
+
+  export type EmployeeDocumentRecordUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: EmployeeDocumentRecordWhereUniqueInput
+    update: XOR<EmployeeDocumentRecordUpdateWithoutEmployeeInput, EmployeeDocumentRecordUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<EmployeeDocumentRecordCreateWithoutEmployeeInput, EmployeeDocumentRecordUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type EmployeeDocumentRecordUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: EmployeeDocumentRecordWhereUniqueInput
+    data: XOR<EmployeeDocumentRecordUpdateWithoutEmployeeInput, EmployeeDocumentRecordUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type EmployeeDocumentRecordUpdateManyWithWhereWithoutEmployeeInput = {
+    where: EmployeeDocumentRecordScalarWhereInput
+    data: XOR<EmployeeDocumentRecordUpdateManyMutationInput, EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type EmployeeDocumentRecordScalarWhereInput = {
+    AND?: EmployeeDocumentRecordScalarWhereInput | EmployeeDocumentRecordScalarWhereInput[]
+    OR?: EmployeeDocumentRecordScalarWhereInput[]
+    NOT?: EmployeeDocumentRecordScalarWhereInput | EmployeeDocumentRecordScalarWhereInput[]
+    id?: StringFilter<"EmployeeDocumentRecord"> | string
+    employeeId?: StringFilter<"EmployeeDocumentRecord"> | string
+    documentTypeId?: StringFilter<"EmployeeDocumentRecord"> | string
+    issueDate?: DateTimeNullableFilter<"EmployeeDocumentRecord"> | Date | string | null
+    expirationDate?: DateTimeNullableFilter<"EmployeeDocumentRecord"> | Date | string | null
+    documentNumber?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    notes?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    originalFileName?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    storedPath?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    mimeType?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    sizeBytes?: IntNullableFilter<"EmployeeDocumentRecord"> | number | null
+    fileHashSha256?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    sourceSubmissionId?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    uploadedByUserId?: StringNullableFilter<"EmployeeDocumentRecord"> | string | null
+    createdAt?: DateTimeFilter<"EmployeeDocumentRecord"> | Date | string
+    updatedAt?: DateTimeFilter<"EmployeeDocumentRecord"> | Date | string
+    deletedAt?: DateTimeNullableFilter<"EmployeeDocumentRecord"> | Date | string | null
   }
 
   export type EmployeeCreateWithoutPaymentMethodInput = {
@@ -102971,6 +107875,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPaymentMethodInput = {
@@ -103035,6 +107940,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPaymentMethodInput = {
@@ -103125,6 +108031,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutCareerHistoryInput = {
@@ -103189,6 +108096,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutCareerHistoryInput = {
@@ -103269,6 +108177,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutCareerHistoryInput = {
@@ -103333,6 +108242,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutSalaryScaleInput = {
@@ -103397,6 +108307,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutSalaryScaleInput = {
@@ -103461,6 +108372,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutSalaryScaleInput = {
@@ -103808,6 +108720,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutRelativesInput = {
@@ -103872,6 +108785,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutRelativesInput = {
@@ -103975,6 +108889,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutRelativesInput = {
@@ -104039,6 +108954,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type KinshipUpsertWithoutRelativesInput = {
@@ -104556,6 +109472,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutAssignedConceptsInput = {
@@ -104620,6 +109537,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutAssignedConceptsInput = {
@@ -104801,6 +109719,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutAssignedConceptsInput = {
@@ -104865,6 +109784,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ConceptUpsertWithoutAssignedEmployeesInput = {
@@ -105869,6 +110789,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPaySlipsInput = {
@@ -105933,6 +110854,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPaySlipsInput = {
@@ -106240,6 +111162,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPaySlipsInput = {
@@ -106304,6 +111227,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PaySlipItemUpsertWithWhereUniqueWithoutPaySlipInput = {
@@ -106976,6 +111900,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPeriodNoveltiesInput = {
@@ -107040,6 +111965,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPeriodNoveltiesInput = {
@@ -107290,6 +112216,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPeriodNoveltiesInput = {
@@ -107354,6 +112281,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type ConceptUpsertWithoutPeriodNoveltiesInput = {
@@ -107525,6 +112453,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutEmbargoesInput = {
@@ -107589,6 +112518,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutEmbargoesInput = {
@@ -107691,6 +112621,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutEmbargoesInput = {
@@ -107755,6 +112686,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeEmbargoConceptUpsertWithWhereUniqueWithoutEmbargoInput = {
@@ -108139,6 +113071,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutIncomeTaxDeductionsInput = {
@@ -108203,6 +113136,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutIncomeTaxDeductionsInput = {
@@ -108283,6 +113217,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutIncomeTaxDeductionsInput = {
@@ -108347,6 +113282,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutOtherIncomesInput = {
@@ -108411,6 +113347,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutOtherIncomesInput = {
@@ -108475,6 +113412,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutOtherIncomesInput = {
@@ -108555,6 +113493,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutOtherIncomesInput = {
@@ -108619,6 +113558,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutIncomeTaxPaymentsOnAccountInput = {
@@ -108683,6 +113623,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutIncomeTaxPaymentsOnAccountInput = {
@@ -108747,6 +113688,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutIncomeTaxPaymentsOnAccountInput = {
@@ -108827,6 +113769,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutIncomeTaxPaymentsOnAccountInput = {
@@ -108891,6 +113834,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type IncomeTaxSettlementDetailCreateWithoutSettlementInput = {
@@ -109084,6 +114028,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutIncomeTaxSettlementDetailsInput = {
@@ -109148,6 +114093,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutIncomeTaxSettlementDetailsInput = {
@@ -109277,6 +114223,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutIncomeTaxSettlementDetailsInput = {
@@ -109341,6 +114288,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeIncidentCreateWithoutIncidentTypeInput = {
@@ -109507,6 +114455,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutIncidentsInput = {
@@ -109571,6 +114520,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutIncidentsInput = {
@@ -109702,6 +114652,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutIncidentsInput = {
@@ -109766,6 +114717,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type IncidentTypeUpsertWithoutIncidentsInput = {
@@ -109891,6 +114843,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutSanctionsInput = {
@@ -109955,6 +114908,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutSanctionsInput = {
@@ -110086,6 +115040,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSanctionsInput = {
@@ -110150,6 +115105,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type SanctionTypeUpsertWithoutSanctionsInput = {
@@ -110460,6 +115416,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutFinalSettlementWorksheetsInput = {
@@ -110524,6 +115481,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutFinalSettlementWorksheetsInput = {
@@ -110673,6 +115631,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutFinalSettlementWorksheetsInput = {
@@ -110737,6 +115696,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PayrollPeriodCreateWithoutRetroactiveAdjustmentRunsInput = {
@@ -111089,6 +116049,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPortalPayslipPublicationsInput = {
@@ -111153,6 +116114,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPortalPayslipPublicationsInput = {
@@ -111401,6 +116363,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPortalPayslipPublicationsInput = {
@@ -111465,6 +116428,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type PortalNotificationRecipientCreateWithoutNotificationInput = {
@@ -111809,6 +116773,7 @@ export namespace Prisma {
     portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPortalNotificationRecipientsInput = {
@@ -111873,6 +116838,7 @@ export namespace Prisma {
     portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPortalNotificationRecipientsInput = {
@@ -112014,6 +116980,7 @@ export namespace Prisma {
     portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPortalNotificationRecipientsInput = {
@@ -112078,6 +117045,7 @@ export namespace Prisma {
     portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeCreateWithoutPortalDocumentSubmissionsInput = {
@@ -112142,6 +117110,7 @@ export namespace Prisma {
     portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPortalDocumentSubmissionsInput = {
@@ -112206,11 +117175,53 @@ export namespace Prisma {
     portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPortalDocumentSubmissionsInput = {
     where: EmployeeWhereUniqueInput
     create: XOR<EmployeeCreateWithoutPortalDocumentSubmissionsInput, EmployeeUncheckedCreateWithoutPortalDocumentSubmissionsInput>
+  }
+
+  export type RequiredDocumentTypeCreateWithoutPortalSubmissionsInput = {
+    id?: string
+    code?: string | null
+    name: string
+    description?: string | null
+    isMandatory?: boolean
+    appliesToAllPositions?: boolean
+    requiresIssueDate?: boolean
+    hasExpiration?: boolean
+    requiresDigitalCopy?: boolean
+    isSensitiveHealthData?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementCreateNestedManyWithoutDocumentTypeInput
+    employeeRecords?: EmployeeDocumentRecordCreateNestedManyWithoutDocumentTypeInput
+  }
+
+  export type RequiredDocumentTypeUncheckedCreateWithoutPortalSubmissionsInput = {
+    id?: string
+    code?: string | null
+    name: string
+    description?: string | null
+    isMandatory?: boolean
+    appliesToAllPositions?: boolean
+    requiresIssueDate?: boolean
+    hasExpiration?: boolean
+    requiresDigitalCopy?: boolean
+    isSensitiveHealthData?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementUncheckedCreateNestedManyWithoutDocumentTypeInput
+    employeeRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutDocumentTypeInput
+  }
+
+  export type RequiredDocumentTypeCreateOrConnectWithoutPortalSubmissionsInput = {
+    where: RequiredDocumentTypeWhereUniqueInput
+    create: XOR<RequiredDocumentTypeCreateWithoutPortalSubmissionsInput, RequiredDocumentTypeUncheckedCreateWithoutPortalSubmissionsInput>
   }
 
   export type PortalDocumentFileCreateWithoutSubmissionInput = {
@@ -112350,6 +117361,7 @@ export namespace Prisma {
     portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPortalDocumentSubmissionsInput = {
@@ -112414,6 +117426,54 @@ export namespace Prisma {
     portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type RequiredDocumentTypeUpsertWithoutPortalSubmissionsInput = {
+    update: XOR<RequiredDocumentTypeUpdateWithoutPortalSubmissionsInput, RequiredDocumentTypeUncheckedUpdateWithoutPortalSubmissionsInput>
+    create: XOR<RequiredDocumentTypeCreateWithoutPortalSubmissionsInput, RequiredDocumentTypeUncheckedCreateWithoutPortalSubmissionsInput>
+    where?: RequiredDocumentTypeWhereInput
+  }
+
+  export type RequiredDocumentTypeUpdateToOneWithWhereWithoutPortalSubmissionsInput = {
+    where?: RequiredDocumentTypeWhereInput
+    data: XOR<RequiredDocumentTypeUpdateWithoutPortalSubmissionsInput, RequiredDocumentTypeUncheckedUpdateWithoutPortalSubmissionsInput>
+  }
+
+  export type RequiredDocumentTypeUpdateWithoutPortalSubmissionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    appliesToAllPositions?: BoolFieldUpdateOperationsInput | boolean
+    requiresIssueDate?: BoolFieldUpdateOperationsInput | boolean
+    hasExpiration?: BoolFieldUpdateOperationsInput | boolean
+    requiresDigitalCopy?: BoolFieldUpdateOperationsInput | boolean
+    isSensitiveHealthData?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementUpdateManyWithoutDocumentTypeNestedInput
+    employeeRecords?: EmployeeDocumentRecordUpdateManyWithoutDocumentTypeNestedInput
+  }
+
+  export type RequiredDocumentTypeUncheckedUpdateWithoutPortalSubmissionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    appliesToAllPositions?: BoolFieldUpdateOperationsInput | boolean
+    requiresIssueDate?: BoolFieldUpdateOperationsInput | boolean
+    hasExpiration?: BoolFieldUpdateOperationsInput | boolean
+    requiresDigitalCopy?: BoolFieldUpdateOperationsInput | boolean
+    isSensitiveHealthData?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementUncheckedUpdateManyWithoutDocumentTypeNestedInput
+    employeeRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutDocumentTypeNestedInput
   }
 
   export type PortalDocumentFileUpsertWithWhereUniqueWithoutSubmissionInput = {
@@ -112497,12 +117557,14 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     employee: EmployeeCreateNestedOneWithoutPortalDocumentSubmissionsInput
+    requiredDocumentType?: RequiredDocumentTypeCreateNestedOneWithoutPortalSubmissionsInput
     events?: PortalDocumentEventCreateNestedManyWithoutSubmissionInput
   }
 
   export type PortalDocumentSubmissionUncheckedCreateWithoutFilesInput = {
     id?: string
     trackingCode: string
+    requiredDocumentTypeId?: string | null
     employeeId: string
     documentType: string
     title: string
@@ -112557,12 +117619,14 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     employee?: EmployeeUpdateOneRequiredWithoutPortalDocumentSubmissionsNestedInput
+    requiredDocumentType?: RequiredDocumentTypeUpdateOneWithoutPortalSubmissionsNestedInput
     events?: PortalDocumentEventUpdateManyWithoutSubmissionNestedInput
   }
 
   export type PortalDocumentSubmissionUncheckedUpdateWithoutFilesInput = {
     id?: StringFieldUpdateOperationsInput | string
     trackingCode?: StringFieldUpdateOperationsInput | string
+    requiredDocumentTypeId?: NullableStringFieldUpdateOperationsInput | string | null
     employeeId?: StringFieldUpdateOperationsInput | string
     documentType?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
@@ -112601,12 +117665,14 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     employee: EmployeeCreateNestedOneWithoutPortalDocumentSubmissionsInput
+    requiredDocumentType?: RequiredDocumentTypeCreateNestedOneWithoutPortalSubmissionsInput
     files?: PortalDocumentFileCreateNestedManyWithoutSubmissionInput
   }
 
   export type PortalDocumentSubmissionUncheckedCreateWithoutEventsInput = {
     id?: string
     trackingCode: string
+    requiredDocumentTypeId?: string | null
     employeeId: string
     documentType: string
     title: string
@@ -112661,12 +117727,14 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     employee?: EmployeeUpdateOneRequiredWithoutPortalDocumentSubmissionsNestedInput
+    requiredDocumentType?: RequiredDocumentTypeUpdateOneWithoutPortalSubmissionsNestedInput
     files?: PortalDocumentFileUpdateManyWithoutSubmissionNestedInput
   }
 
   export type PortalDocumentSubmissionUncheckedUpdateWithoutEventsInput = {
     id?: StringFieldUpdateOperationsInput | string
     trackingCode?: StringFieldUpdateOperationsInput | string
+    requiredDocumentTypeId?: NullableStringFieldUpdateOperationsInput | string | null
     employeeId?: StringFieldUpdateOperationsInput | string
     documentType?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
@@ -112748,6 +117816,7 @@ export namespace Prisma {
     portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
     portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeUncheckedCreateWithoutPortalEmailLogsInput = {
@@ -112812,6 +117881,7 @@ export namespace Prisma {
     portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    documentRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutEmployeeInput
   }
 
   export type EmployeeCreateOrConnectWithoutPortalEmailLogsInput = {
@@ -112892,6 +117962,7 @@ export namespace Prisma {
     portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPortalEmailLogsInput = {
@@ -112956,6 +118027,719 @@ export namespace Prisma {
     portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type JobPositionDocumentRequirementCreateWithoutDocumentTypeInput = {
+    id?: string
+    isMandatoryOverride?: boolean | null
+    createdAt?: Date | string
+    jobPosition: JobPositionCreateNestedOneWithoutRequiredDocumentsInput
+  }
+
+  export type JobPositionDocumentRequirementUncheckedCreateWithoutDocumentTypeInput = {
+    id?: string
+    jobPositionId: string
+    isMandatoryOverride?: boolean | null
+    createdAt?: Date | string
+  }
+
+  export type JobPositionDocumentRequirementCreateOrConnectWithoutDocumentTypeInput = {
+    where: JobPositionDocumentRequirementWhereUniqueInput
+    create: XOR<JobPositionDocumentRequirementCreateWithoutDocumentTypeInput, JobPositionDocumentRequirementUncheckedCreateWithoutDocumentTypeInput>
+  }
+
+  export type JobPositionDocumentRequirementCreateManyDocumentTypeInputEnvelope = {
+    data: JobPositionDocumentRequirementCreateManyDocumentTypeInput | JobPositionDocumentRequirementCreateManyDocumentTypeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EmployeeDocumentRecordCreateWithoutDocumentTypeInput = {
+    id?: string
+    issueDate?: Date | string | null
+    expirationDate?: Date | string | null
+    documentNumber?: string | null
+    notes?: string | null
+    originalFileName?: string | null
+    storedPath?: string | null
+    mimeType?: string | null
+    sizeBytes?: number | null
+    fileHashSha256?: string | null
+    sourceSubmissionId?: string | null
+    uploadedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employee: EmployeeCreateNestedOneWithoutDocumentRecordsInput
+  }
+
+  export type EmployeeDocumentRecordUncheckedCreateWithoutDocumentTypeInput = {
+    id?: string
+    employeeId: string
+    issueDate?: Date | string | null
+    expirationDate?: Date | string | null
+    documentNumber?: string | null
+    notes?: string | null
+    originalFileName?: string | null
+    storedPath?: string | null
+    mimeType?: string | null
+    sizeBytes?: number | null
+    fileHashSha256?: string | null
+    sourceSubmissionId?: string | null
+    uploadedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type EmployeeDocumentRecordCreateOrConnectWithoutDocumentTypeInput = {
+    where: EmployeeDocumentRecordWhereUniqueInput
+    create: XOR<EmployeeDocumentRecordCreateWithoutDocumentTypeInput, EmployeeDocumentRecordUncheckedCreateWithoutDocumentTypeInput>
+  }
+
+  export type EmployeeDocumentRecordCreateManyDocumentTypeInputEnvelope = {
+    data: EmployeeDocumentRecordCreateManyDocumentTypeInput | EmployeeDocumentRecordCreateManyDocumentTypeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PortalDocumentSubmissionCreateWithoutRequiredDocumentTypeInput = {
+    id?: string
+    trackingCode: string
+    documentType: string
+    title: string
+    notes?: string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    submissionHashSha256: string
+    submittedAt?: Date | string
+    submitterIp?: string | null
+    submitterUserAgent?: string | null
+    reviewedAt?: Date | string | null
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutPortalDocumentSubmissionsInput
+    files?: PortalDocumentFileCreateNestedManyWithoutSubmissionInput
+    events?: PortalDocumentEventCreateNestedManyWithoutSubmissionInput
+  }
+
+  export type PortalDocumentSubmissionUncheckedCreateWithoutRequiredDocumentTypeInput = {
+    id?: string
+    trackingCode: string
+    employeeId: string
+    documentType: string
+    title: string
+    notes?: string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    submissionHashSha256: string
+    submittedAt?: Date | string
+    submitterIp?: string | null
+    submitterUserAgent?: string | null
+    reviewedAt?: Date | string | null
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    files?: PortalDocumentFileUncheckedCreateNestedManyWithoutSubmissionInput
+    events?: PortalDocumentEventUncheckedCreateNestedManyWithoutSubmissionInput
+  }
+
+  export type PortalDocumentSubmissionCreateOrConnectWithoutRequiredDocumentTypeInput = {
+    where: PortalDocumentSubmissionWhereUniqueInput
+    create: XOR<PortalDocumentSubmissionCreateWithoutRequiredDocumentTypeInput, PortalDocumentSubmissionUncheckedCreateWithoutRequiredDocumentTypeInput>
+  }
+
+  export type PortalDocumentSubmissionCreateManyRequiredDocumentTypeInputEnvelope = {
+    data: PortalDocumentSubmissionCreateManyRequiredDocumentTypeInput | PortalDocumentSubmissionCreateManyRequiredDocumentTypeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type JobPositionDocumentRequirementUpsertWithWhereUniqueWithoutDocumentTypeInput = {
+    where: JobPositionDocumentRequirementWhereUniqueInput
+    update: XOR<JobPositionDocumentRequirementUpdateWithoutDocumentTypeInput, JobPositionDocumentRequirementUncheckedUpdateWithoutDocumentTypeInput>
+    create: XOR<JobPositionDocumentRequirementCreateWithoutDocumentTypeInput, JobPositionDocumentRequirementUncheckedCreateWithoutDocumentTypeInput>
+  }
+
+  export type JobPositionDocumentRequirementUpdateWithWhereUniqueWithoutDocumentTypeInput = {
+    where: JobPositionDocumentRequirementWhereUniqueInput
+    data: XOR<JobPositionDocumentRequirementUpdateWithoutDocumentTypeInput, JobPositionDocumentRequirementUncheckedUpdateWithoutDocumentTypeInput>
+  }
+
+  export type JobPositionDocumentRequirementUpdateManyWithWhereWithoutDocumentTypeInput = {
+    where: JobPositionDocumentRequirementScalarWhereInput
+    data: XOR<JobPositionDocumentRequirementUpdateManyMutationInput, JobPositionDocumentRequirementUncheckedUpdateManyWithoutDocumentTypeInput>
+  }
+
+  export type EmployeeDocumentRecordUpsertWithWhereUniqueWithoutDocumentTypeInput = {
+    where: EmployeeDocumentRecordWhereUniqueInput
+    update: XOR<EmployeeDocumentRecordUpdateWithoutDocumentTypeInput, EmployeeDocumentRecordUncheckedUpdateWithoutDocumentTypeInput>
+    create: XOR<EmployeeDocumentRecordCreateWithoutDocumentTypeInput, EmployeeDocumentRecordUncheckedCreateWithoutDocumentTypeInput>
+  }
+
+  export type EmployeeDocumentRecordUpdateWithWhereUniqueWithoutDocumentTypeInput = {
+    where: EmployeeDocumentRecordWhereUniqueInput
+    data: XOR<EmployeeDocumentRecordUpdateWithoutDocumentTypeInput, EmployeeDocumentRecordUncheckedUpdateWithoutDocumentTypeInput>
+  }
+
+  export type EmployeeDocumentRecordUpdateManyWithWhereWithoutDocumentTypeInput = {
+    where: EmployeeDocumentRecordScalarWhereInput
+    data: XOR<EmployeeDocumentRecordUpdateManyMutationInput, EmployeeDocumentRecordUncheckedUpdateManyWithoutDocumentTypeInput>
+  }
+
+  export type PortalDocumentSubmissionUpsertWithWhereUniqueWithoutRequiredDocumentTypeInput = {
+    where: PortalDocumentSubmissionWhereUniqueInput
+    update: XOR<PortalDocumentSubmissionUpdateWithoutRequiredDocumentTypeInput, PortalDocumentSubmissionUncheckedUpdateWithoutRequiredDocumentTypeInput>
+    create: XOR<PortalDocumentSubmissionCreateWithoutRequiredDocumentTypeInput, PortalDocumentSubmissionUncheckedCreateWithoutRequiredDocumentTypeInput>
+  }
+
+  export type PortalDocumentSubmissionUpdateWithWhereUniqueWithoutRequiredDocumentTypeInput = {
+    where: PortalDocumentSubmissionWhereUniqueInput
+    data: XOR<PortalDocumentSubmissionUpdateWithoutRequiredDocumentTypeInput, PortalDocumentSubmissionUncheckedUpdateWithoutRequiredDocumentTypeInput>
+  }
+
+  export type PortalDocumentSubmissionUpdateManyWithWhereWithoutRequiredDocumentTypeInput = {
+    where: PortalDocumentSubmissionScalarWhereInput
+    data: XOR<PortalDocumentSubmissionUpdateManyMutationInput, PortalDocumentSubmissionUncheckedUpdateManyWithoutRequiredDocumentTypeInput>
+  }
+
+  export type JobPositionCreateWithoutRequiredDocumentsInput = {
+    id?: string
+    name: string
+    code?: string | null
+    cctCode?: string | null
+    categoryCode?: string | null
+    positionCode?: string | null
+    serviceTypeCode?: string | null
+    activityCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employees?: EmployeeCreateNestedManyWithoutJobPositionInput
+    categories?: JobPositionCategoryCreateNestedManyWithoutJobPositionInput
+    salaryScales?: JobPositionSalaryScaleCreateNestedManyWithoutJobPositionInput
+  }
+
+  export type JobPositionUncheckedCreateWithoutRequiredDocumentsInput = {
+    id?: string
+    name: string
+    code?: string | null
+    cctCode?: string | null
+    categoryCode?: string | null
+    positionCode?: string | null
+    serviceTypeCode?: string | null
+    activityCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employees?: EmployeeUncheckedCreateNestedManyWithoutJobPositionInput
+    categories?: JobPositionCategoryUncheckedCreateNestedManyWithoutJobPositionInput
+    salaryScales?: JobPositionSalaryScaleUncheckedCreateNestedManyWithoutJobPositionInput
+  }
+
+  export type JobPositionCreateOrConnectWithoutRequiredDocumentsInput = {
+    where: JobPositionWhereUniqueInput
+    create: XOR<JobPositionCreateWithoutRequiredDocumentsInput, JobPositionUncheckedCreateWithoutRequiredDocumentsInput>
+  }
+
+  export type RequiredDocumentTypeCreateWithoutJobPositionRequirementsInput = {
+    id?: string
+    code?: string | null
+    name: string
+    description?: string | null
+    isMandatory?: boolean
+    appliesToAllPositions?: boolean
+    requiresIssueDate?: boolean
+    hasExpiration?: boolean
+    requiresDigitalCopy?: boolean
+    isSensitiveHealthData?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employeeRecords?: EmployeeDocumentRecordCreateNestedManyWithoutDocumentTypeInput
+    portalSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutRequiredDocumentTypeInput
+  }
+
+  export type RequiredDocumentTypeUncheckedCreateWithoutJobPositionRequirementsInput = {
+    id?: string
+    code?: string | null
+    name: string
+    description?: string | null
+    isMandatory?: boolean
+    appliesToAllPositions?: boolean
+    requiresIssueDate?: boolean
+    hasExpiration?: boolean
+    requiresDigitalCopy?: boolean
+    isSensitiveHealthData?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    employeeRecords?: EmployeeDocumentRecordUncheckedCreateNestedManyWithoutDocumentTypeInput
+    portalSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutRequiredDocumentTypeInput
+  }
+
+  export type RequiredDocumentTypeCreateOrConnectWithoutJobPositionRequirementsInput = {
+    where: RequiredDocumentTypeWhereUniqueInput
+    create: XOR<RequiredDocumentTypeCreateWithoutJobPositionRequirementsInput, RequiredDocumentTypeUncheckedCreateWithoutJobPositionRequirementsInput>
+  }
+
+  export type JobPositionUpsertWithoutRequiredDocumentsInput = {
+    update: XOR<JobPositionUpdateWithoutRequiredDocumentsInput, JobPositionUncheckedUpdateWithoutRequiredDocumentsInput>
+    create: XOR<JobPositionCreateWithoutRequiredDocumentsInput, JobPositionUncheckedCreateWithoutRequiredDocumentsInput>
+    where?: JobPositionWhereInput
+  }
+
+  export type JobPositionUpdateToOneWithWhereWithoutRequiredDocumentsInput = {
+    where?: JobPositionWhereInput
+    data: XOR<JobPositionUpdateWithoutRequiredDocumentsInput, JobPositionUncheckedUpdateWithoutRequiredDocumentsInput>
+  }
+
+  export type JobPositionUpdateWithoutRequiredDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    positionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceTypeCode?: NullableStringFieldUpdateOperationsInput | string | null
+    activityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: EmployeeUpdateManyWithoutJobPositionNestedInput
+    categories?: JobPositionCategoryUpdateManyWithoutJobPositionNestedInput
+    salaryScales?: JobPositionSalaryScaleUpdateManyWithoutJobPositionNestedInput
+  }
+
+  export type JobPositionUncheckedUpdateWithoutRequiredDocumentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    cctCode?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    positionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceTypeCode?: NullableStringFieldUpdateOperationsInput | string | null
+    activityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: EmployeeUncheckedUpdateManyWithoutJobPositionNestedInput
+    categories?: JobPositionCategoryUncheckedUpdateManyWithoutJobPositionNestedInput
+    salaryScales?: JobPositionSalaryScaleUncheckedUpdateManyWithoutJobPositionNestedInput
+  }
+
+  export type RequiredDocumentTypeUpsertWithoutJobPositionRequirementsInput = {
+    update: XOR<RequiredDocumentTypeUpdateWithoutJobPositionRequirementsInput, RequiredDocumentTypeUncheckedUpdateWithoutJobPositionRequirementsInput>
+    create: XOR<RequiredDocumentTypeCreateWithoutJobPositionRequirementsInput, RequiredDocumentTypeUncheckedCreateWithoutJobPositionRequirementsInput>
+    where?: RequiredDocumentTypeWhereInput
+  }
+
+  export type RequiredDocumentTypeUpdateToOneWithWhereWithoutJobPositionRequirementsInput = {
+    where?: RequiredDocumentTypeWhereInput
+    data: XOR<RequiredDocumentTypeUpdateWithoutJobPositionRequirementsInput, RequiredDocumentTypeUncheckedUpdateWithoutJobPositionRequirementsInput>
+  }
+
+  export type RequiredDocumentTypeUpdateWithoutJobPositionRequirementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    appliesToAllPositions?: BoolFieldUpdateOperationsInput | boolean
+    requiresIssueDate?: BoolFieldUpdateOperationsInput | boolean
+    hasExpiration?: BoolFieldUpdateOperationsInput | boolean
+    requiresDigitalCopy?: BoolFieldUpdateOperationsInput | boolean
+    isSensitiveHealthData?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employeeRecords?: EmployeeDocumentRecordUpdateManyWithoutDocumentTypeNestedInput
+    portalSubmissions?: PortalDocumentSubmissionUpdateManyWithoutRequiredDocumentTypeNestedInput
+  }
+
+  export type RequiredDocumentTypeUncheckedUpdateWithoutJobPositionRequirementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    appliesToAllPositions?: BoolFieldUpdateOperationsInput | boolean
+    requiresIssueDate?: BoolFieldUpdateOperationsInput | boolean
+    hasExpiration?: BoolFieldUpdateOperationsInput | boolean
+    requiresDigitalCopy?: BoolFieldUpdateOperationsInput | boolean
+    isSensitiveHealthData?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employeeRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutDocumentTypeNestedInput
+    portalSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutRequiredDocumentTypeNestedInput
+  }
+
+  export type EmployeeCreateWithoutDocumentRecordsInput = {
+    id?: string
+    fileNumber: string
+    lastName: string
+    firstName: string
+    photo?: string | null
+    hireDate: Date | string
+    birthDate: Date | string
+    documentType?: string
+    documentNumber: string
+    cuil: string
+    gender?: string
+    street?: string | null
+    streetNumber?: string | null
+    floor?: string | null
+    apartment?: string | null
+    city?: string | null
+    postalCode?: string | null
+    province?: string | null
+    email?: string | null
+    phone?: string | null
+    status?: string
+    terminationDate?: Date | string | null
+    terminationReason?: string | null
+    categoryCode?: string | null
+    contractModalityCode?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    payrollGroup?: string
+    isPartTime?: boolean
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string
+    partTimePercentage?: Decimal | DecimalJsLike | number | string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    hourlyRate?: Decimal | DecimalJsLike | number | string
+    cbu?: string | null
+    bankAccountType?: string | null
+    department?: DepartmentCreateNestedOneWithoutEmployeesInput
+    jobPosition?: JobPositionCreateNestedOneWithoutEmployeesInput
+    healthInsurance?: HealthInsuranceCreateNestedOneWithoutEmployeesInput
+    union?: UnionCreateNestedOneWithoutEmployeesInput
+    mutual?: MutualCreateNestedOneWithoutEmployeesInput
+    salaryScale?: SalaryScaleCreateNestedOneWithoutEmployeesInput
+    workShift?: WorkShiftCreateNestedOneWithoutEmployeesInput
+    paymentMethod?: PaymentMethodCreateNestedOneWithoutEmployeesInput
+    paySlips?: PaySlipCreateNestedManyWithoutEmployeeInput
+    relatives?: EmployeeRelativeCreateNestedManyWithoutEmployeeInput
+    assignedConcepts?: EmployeeConceptCreateNestedManyWithoutEmployeeInput
+    periodNovelties?: PeriodNoveltyCreateNestedManyWithoutEmployeeInput
+    embargoes?: EmployeeEmbargoCreateNestedManyWithoutEmployeeInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionCreateNestedManyWithoutEmployeeInput
+    otherIncomes?: EmployeeOtherIncomeCreateNestedManyWithoutEmployeeInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountCreateNestedManyWithoutEmployeeInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailCreateNestedManyWithoutEmployeeInput
+    incidents?: EmployeeIncidentCreateNestedManyWithoutEmployeeInput
+    sanctions?: EmployeeSanctionCreateNestedManyWithoutEmployeeInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateWithoutDocumentRecordsInput = {
+    id?: string
+    fileNumber: string
+    lastName: string
+    firstName: string
+    photo?: string | null
+    hireDate: Date | string
+    birthDate: Date | string
+    documentType?: string
+    documentNumber: string
+    cuil: string
+    gender?: string
+    street?: string | null
+    streetNumber?: string | null
+    floor?: string | null
+    apartment?: string | null
+    city?: string | null
+    postalCode?: string | null
+    province?: string | null
+    email?: string | null
+    phone?: string | null
+    status?: string
+    terminationDate?: Date | string | null
+    terminationReason?: string | null
+    departmentId?: string | null
+    jobPositionId?: string | null
+    categoryCode?: string | null
+    healthInsuranceId?: string | null
+    unionId?: string | null
+    mutualId?: string | null
+    contractModalityCode?: string | null
+    salaryScaleId?: string | null
+    workShiftId?: string | null
+    paymentMethodId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    payrollGroup?: string
+    isPartTime?: boolean
+    weeklyWorkingHours?: Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: Decimal | DecimalJsLike | number | string
+    partTimePercentage?: Decimal | DecimalJsLike | number | string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    hourlyRate?: Decimal | DecimalJsLike | number | string
+    cbu?: string | null
+    bankAccountType?: string | null
+    paySlips?: PaySlipUncheckedCreateNestedManyWithoutEmployeeInput
+    relatives?: EmployeeRelativeUncheckedCreateNestedManyWithoutEmployeeInput
+    assignedConcepts?: EmployeeConceptUncheckedCreateNestedManyWithoutEmployeeInput
+    periodNovelties?: PeriodNoveltyUncheckedCreateNestedManyWithoutEmployeeInput
+    embargoes?: EmployeeEmbargoUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUncheckedCreateNestedManyWithoutEmployeeInput
+    otherIncomes?: EmployeeOtherIncomeUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUncheckedCreateNestedManyWithoutEmployeeInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedCreateNestedManyWithoutEmployeeInput
+    incidents?: EmployeeIncidentUncheckedCreateNestedManyWithoutEmployeeInput
+    sanctions?: EmployeeSanctionUncheckedCreateNestedManyWithoutEmployeeInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedCreateNestedManyWithoutEmployeeInput
+    careerHistory?: EmployeeCareerHistoryUncheckedCreateNestedManyWithoutEmployeeInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedCreateNestedManyWithoutEmployeeInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedCreateNestedManyWithoutEmployeeInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutEmployeeInput
+    portalEmailLogs?: PortalEmailLogUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeCreateOrConnectWithoutDocumentRecordsInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutDocumentRecordsInput, EmployeeUncheckedCreateWithoutDocumentRecordsInput>
+  }
+
+  export type RequiredDocumentTypeCreateWithoutEmployeeRecordsInput = {
+    id?: string
+    code?: string | null
+    name: string
+    description?: string | null
+    isMandatory?: boolean
+    appliesToAllPositions?: boolean
+    requiresIssueDate?: boolean
+    hasExpiration?: boolean
+    requiresDigitalCopy?: boolean
+    isSensitiveHealthData?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementCreateNestedManyWithoutDocumentTypeInput
+    portalSubmissions?: PortalDocumentSubmissionCreateNestedManyWithoutRequiredDocumentTypeInput
+  }
+
+  export type RequiredDocumentTypeUncheckedCreateWithoutEmployeeRecordsInput = {
+    id?: string
+    code?: string | null
+    name: string
+    description?: string | null
+    isMandatory?: boolean
+    appliesToAllPositions?: boolean
+    requiresIssueDate?: boolean
+    hasExpiration?: boolean
+    requiresDigitalCopy?: boolean
+    isSensitiveHealthData?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementUncheckedCreateNestedManyWithoutDocumentTypeInput
+    portalSubmissions?: PortalDocumentSubmissionUncheckedCreateNestedManyWithoutRequiredDocumentTypeInput
+  }
+
+  export type RequiredDocumentTypeCreateOrConnectWithoutEmployeeRecordsInput = {
+    where: RequiredDocumentTypeWhereUniqueInput
+    create: XOR<RequiredDocumentTypeCreateWithoutEmployeeRecordsInput, RequiredDocumentTypeUncheckedCreateWithoutEmployeeRecordsInput>
+  }
+
+  export type EmployeeUpsertWithoutDocumentRecordsInput = {
+    update: XOR<EmployeeUpdateWithoutDocumentRecordsInput, EmployeeUncheckedUpdateWithoutDocumentRecordsInput>
+    create: XOR<EmployeeCreateWithoutDocumentRecordsInput, EmployeeUncheckedCreateWithoutDocumentRecordsInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutDocumentRecordsInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutDocumentRecordsInput, EmployeeUncheckedUpdateWithoutDocumentRecordsInput>
+  }
+
+  export type EmployeeUpdateWithoutDocumentRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileNumber?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    birthDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    documentNumber?: StringFieldUpdateOperationsInput | string
+    cuil?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    streetNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    floor?: NullableStringFieldUpdateOperationsInput | string | null
+    apartment?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payrollGroup?: StringFieldUpdateOperationsInput | string
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    weeklyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    partTimePercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hourlyRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    department?: DepartmentUpdateOneWithoutEmployeesNestedInput
+    jobPosition?: JobPositionUpdateOneWithoutEmployeesNestedInput
+    healthInsurance?: HealthInsuranceUpdateOneWithoutEmployeesNestedInput
+    union?: UnionUpdateOneWithoutEmployeesNestedInput
+    mutual?: MutualUpdateOneWithoutEmployeesNestedInput
+    salaryScale?: SalaryScaleUpdateOneWithoutEmployeesNestedInput
+    workShift?: WorkShiftUpdateOneWithoutEmployeesNestedInput
+    paymentMethod?: PaymentMethodUpdateOneWithoutEmployeesNestedInput
+    paySlips?: PaySlipUpdateManyWithoutEmployeeNestedInput
+    relatives?: EmployeeRelativeUpdateManyWithoutEmployeeNestedInput
+    assignedConcepts?: EmployeeConceptUpdateManyWithoutEmployeeNestedInput
+    periodNovelties?: PeriodNoveltyUpdateManyWithoutEmployeeNestedInput
+    embargoes?: EmployeeEmbargoUpdateManyWithoutEmployeeNestedInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUpdateManyWithoutEmployeeNestedInput
+    otherIncomes?: EmployeeOtherIncomeUpdateManyWithoutEmployeeNestedInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUpdateManyWithoutEmployeeNestedInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUpdateManyWithoutEmployeeNestedInput
+    incidents?: EmployeeIncidentUpdateManyWithoutEmployeeNestedInput
+    sanctions?: EmployeeSanctionUpdateManyWithoutEmployeeNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateWithoutDocumentRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileNumber?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    photo?: NullableStringFieldUpdateOperationsInput | string | null
+    hireDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    birthDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    documentNumber?: StringFieldUpdateOperationsInput | string
+    cuil?: StringFieldUpdateOperationsInput | string
+    gender?: StringFieldUpdateOperationsInput | string
+    street?: NullableStringFieldUpdateOperationsInput | string | null
+    streetNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    floor?: NullableStringFieldUpdateOperationsInput | string | null
+    apartment?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    terminationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terminationReason?: NullableStringFieldUpdateOperationsInput | string | null
+    departmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    jobPositionId?: NullableStringFieldUpdateOperationsInput | string | null
+    categoryCode?: NullableStringFieldUpdateOperationsInput | string | null
+    healthInsuranceId?: NullableStringFieldUpdateOperationsInput | string | null
+    unionId?: NullableStringFieldUpdateOperationsInput | string | null
+    mutualId?: NullableStringFieldUpdateOperationsInput | string | null
+    contractModalityCode?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryScaleId?: NullableStringFieldUpdateOperationsInput | string | null
+    workShiftId?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMethodId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payrollGroup?: StringFieldUpdateOperationsInput | string
+    isPartTime?: BoolFieldUpdateOperationsInput | boolean
+    weeklyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    monthlyWorkingHours?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    partTimePercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    hourlyRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cbu?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    paySlips?: PaySlipUncheckedUpdateManyWithoutEmployeeNestedInput
+    relatives?: EmployeeRelativeUncheckedUpdateManyWithoutEmployeeNestedInput
+    assignedConcepts?: EmployeeConceptUncheckedUpdateManyWithoutEmployeeNestedInput
+    periodNovelties?: PeriodNoveltyUncheckedUpdateManyWithoutEmployeeNestedInput
+    embargoes?: EmployeeEmbargoUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxDeductions?: EmployeeIncomeTaxDeductionUncheckedUpdateManyWithoutEmployeeNestedInput
+    otherIncomes?: EmployeeOtherIncomeUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxPaymentsOnAccount?: EmployeeIncomeTaxPaymentOnAccountUncheckedUpdateManyWithoutEmployeeNestedInput
+    incomeTaxSettlementDetails?: IncomeTaxSettlementDetailUncheckedUpdateManyWithoutEmployeeNestedInput
+    incidents?: EmployeeIncidentUncheckedUpdateManyWithoutEmployeeNestedInput
+    sanctions?: EmployeeSanctionUncheckedUpdateManyWithoutEmployeeNestedInput
+    finalSettlementWorksheets?: FinalSettlementWorksheetUncheckedUpdateManyWithoutEmployeeNestedInput
+    careerHistory?: EmployeeCareerHistoryUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalPayslipPublications?: PortalPayslipPublicationUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
+    portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type RequiredDocumentTypeUpsertWithoutEmployeeRecordsInput = {
+    update: XOR<RequiredDocumentTypeUpdateWithoutEmployeeRecordsInput, RequiredDocumentTypeUncheckedUpdateWithoutEmployeeRecordsInput>
+    create: XOR<RequiredDocumentTypeCreateWithoutEmployeeRecordsInput, RequiredDocumentTypeUncheckedCreateWithoutEmployeeRecordsInput>
+    where?: RequiredDocumentTypeWhereInput
+  }
+
+  export type RequiredDocumentTypeUpdateToOneWithWhereWithoutEmployeeRecordsInput = {
+    where?: RequiredDocumentTypeWhereInput
+    data: XOR<RequiredDocumentTypeUpdateWithoutEmployeeRecordsInput, RequiredDocumentTypeUncheckedUpdateWithoutEmployeeRecordsInput>
+  }
+
+  export type RequiredDocumentTypeUpdateWithoutEmployeeRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    appliesToAllPositions?: BoolFieldUpdateOperationsInput | boolean
+    requiresIssueDate?: BoolFieldUpdateOperationsInput | boolean
+    hasExpiration?: BoolFieldUpdateOperationsInput | boolean
+    requiresDigitalCopy?: BoolFieldUpdateOperationsInput | boolean
+    isSensitiveHealthData?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementUpdateManyWithoutDocumentTypeNestedInput
+    portalSubmissions?: PortalDocumentSubmissionUpdateManyWithoutRequiredDocumentTypeNestedInput
+  }
+
+  export type RequiredDocumentTypeUncheckedUpdateWithoutEmployeeRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    isMandatory?: BoolFieldUpdateOperationsInput | boolean
+    appliesToAllPositions?: BoolFieldUpdateOperationsInput | boolean
+    requiresIssueDate?: BoolFieldUpdateOperationsInput | boolean
+    hasExpiration?: BoolFieldUpdateOperationsInput | boolean
+    requiresDigitalCopy?: BoolFieldUpdateOperationsInput | boolean
+    isSensitiveHealthData?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    jobPositionRequirements?: JobPositionDocumentRequirementUncheckedUpdateManyWithoutDocumentTypeNestedInput
+    portalSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutRequiredDocumentTypeNestedInput
   }
 
   export type EmployeeCreateManyDepartmentInput = {
@@ -113067,6 +118851,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutDepartmentInput = {
@@ -113131,6 +118916,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutDepartmentInput = {
@@ -113239,6 +119025,13 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type JobPositionDocumentRequirementCreateManyJobPositionInput = {
+    id?: string
+    documentTypeId: string
+    isMandatoryOverride?: boolean | null
+    createdAt?: Date | string
+  }
+
   export type EmployeeUpdateWithoutJobPositionInput = {
     id?: StringFieldUpdateOperationsInput | string
     fileNumber?: StringFieldUpdateOperationsInput | string
@@ -113301,6 +119094,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutJobPositionInput = {
@@ -113365,6 +119159,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutJobPositionInput = {
@@ -113447,6 +119242,27 @@ export namespace Prisma {
   export type JobPositionSalaryScaleUncheckedUpdateManyWithoutJobPositionInput = {
     id?: StringFieldUpdateOperationsInput | string
     salaryScaleId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionDocumentRequirementUpdateWithoutJobPositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isMandatoryOverride?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentType?: RequiredDocumentTypeUpdateOneRequiredWithoutJobPositionRequirementsNestedInput
+  }
+
+  export type JobPositionDocumentRequirementUncheckedUpdateWithoutJobPositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    documentTypeId?: StringFieldUpdateOperationsInput | string
+    isMandatoryOverride?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionDocumentRequirementUncheckedUpdateManyWithoutJobPositionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    documentTypeId?: StringFieldUpdateOperationsInput | string
+    isMandatoryOverride?: NullableBoolFieldUpdateOperationsInput | boolean | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -113623,6 +119439,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutWorkShiftInput = {
@@ -113687,6 +119504,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutWorkShiftInput = {
@@ -113845,6 +119663,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutHealthInsuranceInput = {
@@ -113909,6 +119728,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutHealthInsuranceInput = {
@@ -114091,6 +119911,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutUnionInput = {
@@ -114155,6 +119976,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutUnionInput = {
@@ -114337,6 +120159,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutMutualInput = {
@@ -114401,6 +120224,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutMutualInput = {
@@ -114757,6 +120581,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionCreateManyEmployeeInput = {
     id?: string
     trackingCode: string
+    requiredDocumentTypeId?: string | null
     documentType: string
     title: string
     notes?: string | null
@@ -114782,6 +120607,25 @@ export namespace Prisma {
     status: string
     errorMessage?: string | null
     sentAt?: Date | string
+  }
+
+  export type EmployeeDocumentRecordCreateManyEmployeeInput = {
+    id?: string
+    documentTypeId: string
+    issueDate?: Date | string | null
+    expirationDate?: Date | string | null
+    documentNumber?: string | null
+    notes?: string | null
+    originalFileName?: string | null
+    storedPath?: string | null
+    mimeType?: string | null
+    sizeBytes?: number | null
+    fileHashSha256?: string | null
+    sourceSubmissionId?: string | null
+    uploadedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
   }
 
   export type PaySlipUpdateWithoutEmployeeInput = {
@@ -115726,6 +121570,7 @@ export namespace Prisma {
     reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    requiredDocumentType?: RequiredDocumentTypeUpdateOneWithoutPortalSubmissionsNestedInput
     files?: PortalDocumentFileUpdateManyWithoutSubmissionNestedInput
     events?: PortalDocumentEventUpdateManyWithoutSubmissionNestedInput
   }
@@ -115733,6 +121578,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionUncheckedUpdateWithoutEmployeeInput = {
     id?: StringFieldUpdateOperationsInput | string
     trackingCode?: StringFieldUpdateOperationsInput | string
+    requiredDocumentTypeId?: NullableStringFieldUpdateOperationsInput | string | null
     documentType?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -115755,6 +121601,7 @@ export namespace Prisma {
   export type PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeInput = {
     id?: StringFieldUpdateOperationsInput | string
     trackingCode?: StringFieldUpdateOperationsInput | string
+    requiredDocumentTypeId?: NullableStringFieldUpdateOperationsInput | string | null
     documentType?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -115800,6 +121647,63 @@ export namespace Prisma {
     status?: StringFieldUpdateOperationsInput | string
     errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
     sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmployeeDocumentRecordUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expirationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    originalFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    storedPath?: NullableStringFieldUpdateOperationsInput | string | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    sizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    fileHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceSubmissionId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    documentType?: RequiredDocumentTypeUpdateOneRequiredWithoutEmployeeRecordsNestedInput
+  }
+
+  export type EmployeeDocumentRecordUncheckedUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    documentTypeId?: StringFieldUpdateOperationsInput | string
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expirationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    originalFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    storedPath?: NullableStringFieldUpdateOperationsInput | string | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    sizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    fileHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceSubmissionId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    documentTypeId?: StringFieldUpdateOperationsInput | string
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expirationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    originalFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    storedPath?: NullableStringFieldUpdateOperationsInput | string | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    sizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    fileHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceSubmissionId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type EmployeeCreateManyPaymentMethodInput = {
@@ -115911,6 +121815,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutPaymentMethodInput = {
@@ -115975,6 +121880,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutPaymentMethodInput = {
@@ -116152,6 +122058,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateWithoutSalaryScaleInput = {
@@ -116216,6 +122123,7 @@ export namespace Prisma {
     portalNotificationRecipients?: PortalNotificationRecipientUncheckedUpdateManyWithoutEmployeeNestedInput
     portalDocumentSubmissions?: PortalDocumentSubmissionUncheckedUpdateManyWithoutEmployeeNestedInput
     portalEmailLogs?: PortalEmailLogUncheckedUpdateManyWithoutEmployeeNestedInput
+    documentRecords?: EmployeeDocumentRecordUncheckedUpdateManyWithoutEmployeeNestedInput
   }
 
   export type EmployeeUncheckedUpdateManyWithoutSalaryScaleInput = {
@@ -118006,6 +123914,198 @@ export namespace Prisma {
     actorName?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionDocumentRequirementCreateManyDocumentTypeInput = {
+    id?: string
+    jobPositionId: string
+    isMandatoryOverride?: boolean | null
+    createdAt?: Date | string
+  }
+
+  export type EmployeeDocumentRecordCreateManyDocumentTypeInput = {
+    id?: string
+    employeeId: string
+    issueDate?: Date | string | null
+    expirationDate?: Date | string | null
+    documentNumber?: string | null
+    notes?: string | null
+    originalFileName?: string | null
+    storedPath?: string | null
+    mimeType?: string | null
+    sizeBytes?: number | null
+    fileHashSha256?: string | null
+    sourceSubmissionId?: string | null
+    uploadedByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deletedAt?: Date | string | null
+  }
+
+  export type PortalDocumentSubmissionCreateManyRequiredDocumentTypeInput = {
+    id?: string
+    trackingCode: string
+    employeeId: string
+    documentType: string
+    title: string
+    notes?: string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: string
+    submissionHashSha256: string
+    submittedAt?: Date | string
+    submitterIp?: string | null
+    submitterUserAgent?: string | null
+    reviewedAt?: Date | string | null
+    reviewedByUserId?: string | null
+    reviewedByName?: string | null
+    reviewNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type JobPositionDocumentRequirementUpdateWithoutDocumentTypeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    isMandatoryOverride?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    jobPosition?: JobPositionUpdateOneRequiredWithoutRequiredDocumentsNestedInput
+  }
+
+  export type JobPositionDocumentRequirementUncheckedUpdateWithoutDocumentTypeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: StringFieldUpdateOperationsInput | string
+    isMandatoryOverride?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type JobPositionDocumentRequirementUncheckedUpdateManyWithoutDocumentTypeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    jobPositionId?: StringFieldUpdateOperationsInput | string
+    isMandatoryOverride?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmployeeDocumentRecordUpdateWithoutDocumentTypeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expirationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    originalFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    storedPath?: NullableStringFieldUpdateOperationsInput | string | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    sizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    fileHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceSubmissionId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employee?: EmployeeUpdateOneRequiredWithoutDocumentRecordsNestedInput
+  }
+
+  export type EmployeeDocumentRecordUncheckedUpdateWithoutDocumentTypeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expirationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    originalFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    storedPath?: NullableStringFieldUpdateOperationsInput | string | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    sizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    fileHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceSubmissionId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type EmployeeDocumentRecordUncheckedUpdateManyWithoutDocumentTypeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    issueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expirationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    documentNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    originalFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    storedPath?: NullableStringFieldUpdateOperationsInput | string | null
+    mimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    sizeBytes?: NullableIntFieldUpdateOperationsInput | number | null
+    fileHashSha256?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceSubmissionId?: NullableStringFieldUpdateOperationsInput | string | null
+    uploadedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PortalDocumentSubmissionUpdateWithoutRequiredDocumentTypeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutPortalDocumentSubmissionsNestedInput
+    files?: PortalDocumentFileUpdateManyWithoutSubmissionNestedInput
+    events?: PortalDocumentEventUpdateManyWithoutSubmissionNestedInput
+  }
+
+  export type PortalDocumentSubmissionUncheckedUpdateWithoutRequiredDocumentTypeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    files?: PortalDocumentFileUncheckedUpdateManyWithoutSubmissionNestedInput
+    events?: PortalDocumentEventUncheckedUpdateManyWithoutSubmissionNestedInput
+  }
+
+  export type PortalDocumentSubmissionUncheckedUpdateManyWithoutRequiredDocumentTypeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    trackingCode?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    documentType?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    metadataJson?: NullableJsonNullValueInput | InputJsonValue
+    status?: StringFieldUpdateOperationsInput | string
+    submissionHashSha256?: StringFieldUpdateOperationsInput | string
+    submittedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    submitterIp?: NullableStringFieldUpdateOperationsInput | string | null
+    submitterUserAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewedByName?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

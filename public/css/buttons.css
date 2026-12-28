@@ -131,6 +131,8 @@
 #modal-disc-incident,
 #modal-disc-sanction,
 #modal-disc-attachments,
+#modal-doc-type-form,
+#modal-employee-doc-form,
 [data-ui-module="personnel"] {
   --ui-accent-start: #059669;
   --ui-accent-end: #047857;

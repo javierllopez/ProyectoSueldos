@@ -66,6 +66,8 @@ export default withMermaid(
             { text: 'Tablas Disciplinarias', link: '/03-personal/tablas-disciplinarias' },
             { text: 'Incidentes y Sanciones', link: '/03-personal/incidentes-y-sanciones' },
             { text: 'Reportes Disciplinarios', link: '/03-personal/reportes-disciplinarios' },
+            { text: 'Documentación Requerida', link: '/03-personal/documentacion-requerida' },
+            { text: 'Informes y Vencimientos', link: '/03-personal/informe-documentacion' },
           ],
         },
         {

@@ -1,5 +1,6 @@
-import { apiRequest, apiRequestBlob, storage, showToast } from '../../api.js?v=2.2';
+import { apiRequest, apiRequestBlob, storage, showToast } from '../../api.js?v=2.3';
 import { escapeHtml, getBootstrapModal, formatCuit } from '../../utils/helpers.js?v=helpers-2.1';
+import { ensureXlsx } from '../../utils/lazyVendor.js?v=lazy-1.0';
 
 function fmtMoney(val) {
   const num = Number(val || 0);
@@ -561,19 +562,22 @@ class MixinMethods {
     }
   }
 
-  exportBankAccreditationExcel() {
+  async exportBankAccreditationExcel() {
     const data = this._bankAccData;
     if (!data) {
       showToast('No hay datos previsualizados para exportar.', 'warning');
       return;
     }
-    if (!window.XLSX) {
-      showToast('La librería SheetJS (XLSX) no está disponible.', 'warning');
+    let XLSX;
+    try {
+      XLSX = await ensureXlsx();
+    } catch (err) {
+      showToast(err.message || 'La librería SheetJS (XLSX) no está disponible.', 'warning');
       return;
     }
 
     const { meta, company, summary, readyRows = [], excludedRows = [], bankBreakdown = [] } = data;
-    const wb = window.XLSX.utils.book_new();
+    const wb = XLSX.utils.book_new();
     const lastBatchSha = this._bankAccLastDownloadedBatch?.sha256 || data.previousBatches?.[0]?.fileSha256 || 'Pendiente de descarga TXT';
 
     // Hoja 1: Resumen Tesorería
@@ -743,7 +747,6 @@ class MixinMethods {
         <div class="sig-box">Controló Contaduría / Auditoría<br><small>Firma y Aclaración</small></div>
         <div class="sig-box">Autorizó Tesorería / Gerencia<br><small>Firma y Aclaración</small></div>
       </div>
-      <script>window.onload=function(){window.focus();window.print();};</script>
     </body></html>`;
 
     const win = window.open('', '_blank', 'width=940,height=740');
@@ -754,6 +757,8 @@ class MixinMethods {
     win.document.open();
     win.document.write(html);
     win.document.close();
+    win.focus();
+    setTimeout(() => { try { win.print(); } catch {} }, 250);
   }
 }
 

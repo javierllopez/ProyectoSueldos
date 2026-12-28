@@ -33,7 +33,7 @@ Desde el ícono de verificación de cada fila podés consultar la fecha de entre
 
 Reúne los certificados médicos (Art. 209/210 LCT), constancias familiares, comprobantes de domicilio, constancias CBU, respaldos SiRADIG y otros documentos remitidos por el personal.
 
-> **Confidencialidad (Ley 25.326):** Los certificados médicos son datos sensibles de salud. Los archivos se almacenan fuera de las carpetas públicas con verificación de integridad SHA-256 y no se adjuntan en correos electrónicos.
+> **Confidencialidad (Ley 25.326):** Los certificados médicos y los tipos de documentación marcados como **datos sensibles de salud** están protegidos por restricción de roles. Los usuarios con rol **Lector** no pueden abrir el detalle, descargar los archivos adjuntos ni generar la constancia PDF de estos trámites; únicamente pueden acceder **Propietario**, **Administrador** y **Operador**. Los archivos se almacenan fuera de las carpetas públicas con verificación de integridad SHA-256 y no se adjuntan en correos electrónicos.
 
 ### Revisión de Documentación {#modal-portal-document-review}
 
@@ -41,4 +41,5 @@ Al abrir un trámite podés:
 
 - Consultar los datos declarados (incluyendo fechas de reposo y aviso de contingencia en soporte papel bajo Res. MSAL 1959/2024 cuando aplique).
 - Descargar de forma segura cada archivo adjunto y la **Constancia PDF** fehaciente.
-- Cambiar el estado a **En revisión**, **Aprobado**, **Observado** o **Rechazado**, dejando una devolución que queda registrada en la bitácora y notifica por correo al colaborador.
+- En trámites de **Documentación de Puesto**, revisar los datos actuales del legajo y verificar o corregir la **Fecha de emisión**, **Fecha de vencimiento** y **Número / Referencia** declarados por el colaborador antes de presionar **Aprobar e incorporar al legajo**. Al aprobar, el documento se actualiza automáticamente en el legajo y se registra el movimiento en el **Historial Laboral y Carrera**.
+- Cambiar el estado a **En revisión**, **Aprobado**, **Observado** o **Rechazar trámite completo** (para observaciones o rechazos es obligatorio redactar el motivo, mínimo 5 caracteres). Al rechazar, el legajo no se modifica y el colaborador vuelve a ver el motivo en su Portal con la opción de presentar nuevamente el documento corregido.

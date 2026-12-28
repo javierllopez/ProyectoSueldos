@@ -55,6 +55,12 @@ export async function authenticate(req, res, next) {
     return next(error);
   }
 
+  if ((payload.tv ?? 0) !== (user.tokenVersion ?? 0)) {
+    const error = new Error('Tu sesión fue invalidada. Iniciá sesión nuevamente.');
+    error.status = 401;
+    return next(error);
+  }
+
   if (!user.isActive) {
     const error = new Error('La cuenta de usuario se encuentra deshabilitada');
     error.status = 403;

@@ -81,3 +81,7 @@ En cabecera dispone de ayuda contextual directa ![Botón Ayuda Liquidación Fina
 
 Columnas editables/verificables: `Incluir`, `Concepto / Base Legal / Fórmula`, `Tratamiento SUSS y Ganancias`, `Cantidad / Unid.`, `Importe ($)`.
 Hacé clic en ![Botón Cancelar](/img/buttons/generic-cancel.png) **Cancelar** o ![Botón Aplicar al Recibo y Calcular](/img/buttons/settlement-apply-final.png) **Aplicar al Recibo y Calcular**.
+
+::: info Regla de Topes ANSES y Cuotas Fijas Mensuales
+Los topes mínimo y máximo de base imponible ANSES (Art. 9 Ley 24.241) rigen **exclusivamente** para aportes de Seguridad Social y Obra Social (SIPA, INSSJyP, Obra Social y FSR). Las deducciones porcentuales no legales —como **cuota sindical** o **mutuales**— se calculan siempre sobre la remuneración real sujeta al convenio o estatuto, sin aplicar pisos ni topes previsionales (respetando el límite global del Art. 133 LCT). Además, cuando emitís más de una liquidación en el mismo mes calendario (ej. primera y segunda quincena, mensual y SAC), las cuotas fijas de **ART** y **SCVO** se devengan una sola vez por trabajador y por mes.
+:::

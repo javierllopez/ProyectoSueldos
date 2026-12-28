@@ -197,6 +197,37 @@
                         </a>
                       </div>
                     </div>
+
+                    <!-- SECCIÓN 6: DOCUMENTACIÓN DE PERSONAL (ACORDEÓN) -->
+                    <div class="pers-nav-parent personnel-parent-item collapsed" id="parent-personnel-docs"
+                      data-bs-toggle="collapse" data-bs-target="#submenu-documents" role="button"
+                      aria-expanded="false" aria-label="Desplegar Documentación de Personal">
+                      <div class="pers-nav-icon">
+                        <i class="ti ti-folder-check"></i>
+                      </div>
+                      <div class="pers-nav-text-col">
+                        <span class="pers-nav-text">Documentación</span>
+                        <span class="pers-nav-subtext">Requisitos y vencimientos</span>
+                      </div>
+                      <i class="ti ti-chevron-right pers-chevron chevron-icon"></i>
+                    </div>
+                    <div class="collapse" id="submenu-documents" data-bs-parent="#personnel-sidebar-nav">
+                      <div class="pers-submenu-wrap">
+                        <a href="#pane-personnel-doc-types" class="pers-sub-link personnel-sub-item"
+                          id="side-personnel-doc-types" data-bs-toggle="tab"
+                          data-bs-target="#pane-personnel-doc-types" role="tab" aria-label="Tipos de Documentación">
+                          <i class="ti ti-files me-1"></i>
+                          <span class="pers-text-truncate">Tipos de Documentación</span>
+                          <span class="pers-nav-badge ms-auto" id="personnel-badge-doc-types-count">0</span>
+                        </a>
+                        <a href="#pane-personnel-doc-reports" class="pers-sub-link personnel-sub-item"
+                          id="side-personnel-doc-reports" data-bs-toggle="tab"
+                          data-bs-target="#pane-personnel-doc-reports" role="tab" aria-label="Informes de Documentación">
+                          <i class="ti ti-report-analytics me-1"></i>
+                          <span class="pers-text-truncate">Informes y Vencimientos</span>
+                        </a>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -210,15 +241,15 @@
                     <!-- Barra de Búsqueda y Filtros de Nómina -->
                     <div class="pers-filter-card">
                       <div class="row g-2 align-items-center">
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                           <div class="pers-input-icon-wrap">
                             <i class="ti ti-search pers-input-icon"></i>
                             <input type="text" id="employee-search-input" class="pers-form-control"
-                              placeholder="Buscar por Apellido, Nombre, Legajo, DNI o CUIL..."
+                              placeholder="Buscar Apellido, Legajo, CUIL..."
                               aria-label="Buscar colaborador" />
                           </div>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-2">
                           <select id="employee-filter-department" class="pers-form-select"
                             aria-label="Filtrar por sector">
                             <option value="ALL">Todos los Sectores</option>
@@ -226,10 +257,20 @@
                         </div>
                         <div class="col-md-2">
                           <select id="employee-filter-status" class="pers-form-select" aria-label="Filtrar por estado">
-                            <option value="ALL">Todos los Estados</option>
+                            <option value="ALL">Todos</option>
                             <option value="ACTIVE" selected>Solo Activos</option>
-                            <option value="INACTIVE">Inactivos / Bajas</option>
-                            <option value="ON_LEAVE">Con Licencia</option>
+                            <option value="INACTIVE">Inactivos</option>
+                            <option value="ON_LEAVE">Licencia</option>
+                          </select>
+                        </div>
+                        <div class="col-md-2">
+                          <select id="employee-filter-doc-alerts" class="pers-form-select" aria-label="Filtrar por alertas documentales">
+                            <option value="ALL">Docs: Todos</option>
+                            <option value="ANY_ALERT">Con alerta</option>
+                            <option value="EXPIRED">Doc. vencida</option>
+                            <option value="MISSING">Oblig. faltante</option>
+                            <option value="EXPIRING_SOON">Por vencer</option>
+                            <option value="PENDING_PORTAL">Pend. en Portal</option>
                           </select>
                         </div>
                         <div class="col-md-3 text-end d-flex gap-2 justify-content-end align-items-center ms-auto">
@@ -396,13 +437,13 @@
                     <!-- Tabla de Puestos de Trabajo -->
                     <div class="pers-table-card">
                       <div class="table-responsive">
-                        <table class="pers-table table-vcenter">
+                        <table class="pers-table table-vcenter table-job-positions-compact">
                           <thead>
                             <tr>
-                              <th style="width: 120px;">Código</th>
-                              <th>Nombre de Puesto</th>
-                              <th>Convenio, Categorías y Nóminas</th>
-                              <th class="text-end" style="width: 140px;">Acciones</th>
+                              <th style="width: 11%;">Código</th>
+                              <th style="width: 28%;">Nombre de Puesto</th>
+                              <th style="width: 50%;">Convenio, Categorías y Nóminas</th>
+                              <th class="text-end" style="width: 11%;">Acciones</th>
                             </tr>
                           </thead>
                           <tbody id="job-positions-table-body">
@@ -1120,6 +1161,183 @@
                             </div>
                             <div class="small">Podrá visualizar el informe interactivo en pantalla, imprimirlo en hoja
                               A4 o descargarlo en formato .PDF.</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PANE 11: DOCUMENTACIÓN -> ABM TIPOS DE DOCUMENTACIÓN EXIGIBLE -->
+                  <div class="tab-pane fade" id="pane-personnel-doc-types" role="tabpanel">
+                    <div class="pers-filter-card">
+                      <div class="row g-2 align-items-center">
+                        <div class="col-md-5">
+                          <div class="pers-input-icon-wrap">
+                            <i class="ti ti-search pers-input-icon"></i>
+                            <input type="text" id="doc-types-search-input" class="pers-form-control"
+                              placeholder="Buscar por código, denominación o descripción..."
+                              aria-label="Buscar tipo de documentación" />
+                          </div>
+                        </div>
+                        <div class="col-md-4">
+                          <select id="doc-types-filter-scope" class="pers-form-select" aria-label="Filtrar alcance">
+                            <option value="ALL">Todos los tipos</option>
+                            <option value="GLOBAL">Solo globales (todos los puestos)</option>
+                            <option value="MANDATORY">Solo obligatorios</option>
+                            <option value="EXPIRING">Solo con vencimiento</option>
+                          </select>
+                        </div>
+                        <div class="col-md-3 text-end d-flex justify-content-end">
+                          <button type="button" class="btn-pers-primary" id="btn-open-new-doc-type-modal"
+                            aria-label="Nuevo Tipo de Documentación">
+                            <i class="ti ti-plus"></i>
+                            <span>Nuevo Tipo</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="pers-table-card">
+                      <div class="card-body p-0">
+                        <div class="table-responsive">
+                          <table class="pers-table table-vcenter mb-0">
+                            <thead>
+                              <tr>
+                                <th style="width: 90px;">Código</th>
+                                <th>Denominación / Descripción</th>
+                                <th>Requisitos</th>
+                                <th class="text-center" style="width: 95px;">Puestos</th>
+                                <th class="text-center" style="width: 95px;">Legajos</th>
+                                <th class="text-end" style="width: 100px;">Acciones</th>
+                              </tr>
+                            </thead>
+                            <tbody id="doc-types-table-body">
+                              <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">Cargando tipos de documentación...</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PANE 12: DOCUMENTACIÓN -> INFORMES Y VENCIMIENTOS -->
+                  <div class="tab-pane fade" id="pane-personnel-doc-reports" role="tabpanel">
+                    <div class="pers-table-card mb-0">
+                      <div class="card-header bg-light-subtle py-1 px-3 border-bottom d-flex align-items-center justify-content-between flex-wrap flex-md-nowrap gap-2">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                          <div class="avatar avatar-xs bg-teal-lt text-teal rounded flex-shrink-0">
+                            <i class="ti ti-report-analytics fs-4"></i>
+                          </div>
+                          <h4 class="mb-0 fw-bold text-truncate" style="color: var(--pers-forest-900); font-size: 0.95rem;">Informes de Documentación Requerida y Vencimientos</h4>
+                        </div>
+                        <div class="d-flex flex-wrap flex-md-nowrap align-items-center gap-1 flex-shrink-0 d-print-none">
+                          <button type="button" id="btn-doc-report-notify" class="btn btn-sm ui-btn-outline d-none text-nowrap" title="Enviar notificación interna y email neutro a seleccionados">
+                            <i class="ti ti-bell-ringing me-1"></i> Notificar seleccionados
+                          </button>
+                          <button type="button" id="btn-doc-report-print" class="btn btn-sm ui-btn-secondary d-none text-nowrap">
+                            <i class="ti ti-printer me-1"></i> Imprimir A4
+                          </button>
+                          <button type="button" id="btn-doc-report-pdf" class="btn btn-sm ui-btn-secondary d-none text-nowrap">
+                            <i class="ti ti-file-type-pdf me-1"></i> Descargar PDF
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="card-body p-2">
+                        <div class="doc-report-filters-compact bg-light-subtle py-1 px-2 rounded border mb-1 d-print-none">
+                          <div class="row g-1 align-items-end">
+                            <div class="col-md-4">
+                              <label class="form-label fw-bold small mb-0" for="doc-report-type-select">Tipo de Documentación</label>
+                              <select id="doc-report-type-select" class="form-select form-select-sm">
+                                <option value="ALL">Todos los tipos</option>
+                              </select>
+                            </div>
+                            <div class="col-md-4">
+                              <label class="form-label fw-bold small mb-0" for="doc-report-status-select">Situación</label>
+                              <select id="doc-report-status-select" class="form-select form-select-sm">
+                                <option value="EXPIRED_OR_MISSING" selected>Vencida o No presentada</option>
+                                <option value="ACTION_REQUIRED">Vencida, Faltante o Por vencer</option>
+                                <option value="EXPIRED">Solo Vencida</option>
+                                <option value="MISSING">Solo No presentada</option>
+                                <option value="EXPIRING_SOON">Solo Próxima a vencer</option>
+                                <option value="VALID">Solo Vigente</option>
+                                <option value="ALL">Todas</option>
+                              </select>
+                            </div>
+                            <div class="col-md-4">
+                              <label class="form-label fw-bold small mb-0" for="doc-report-dept-select">Sector</label>
+                              <select id="doc-report-dept-select" class="form-select form-select-sm">
+                                <option value="ALL">Todos</option>
+                              </select>
+                            </div>
+                            <div class="col-md-4">
+                              <label class="form-label fw-bold small mb-0" for="doc-report-pos-select">Puesto</label>
+                              <select id="doc-report-pos-select" class="form-select form-select-sm">
+                                <option value="ALL">Todos</option>
+                              </select>
+                            </div>
+                            <div class="col-md-2">
+                              <label class="form-label fw-bold small mb-0" for="doc-report-exp-days" title="Días de anticipación para considerar próximo a vencer">Días aviso</label>
+                              <input type="number" id="doc-report-exp-days" class="form-control form-control-sm" min="1" max="365" value="30">
+                            </div>
+                            <div class="col-md-3">
+                              <label class="form-label fw-bold small mb-0" for="doc-report-emp-status">Colaboradores</label>
+                              <select id="doc-report-emp-status" class="form-select form-select-sm">
+                                <option value="ACTIVE" selected>Solo Activos</option>
+                                <option value="ON_LEAVE">Con Licencia</option>
+                                <option value="INACTIVE">Inactivos / Bajas</option>
+                                <option value="ALL">Todos</option>
+                              </select>
+                            </div>
+                            <div class="col-md-3 d-grid">
+                              <button type="button" id="btn-doc-report-execute" class="btn-pers-primary btn-sm w-100 justify-content-center" title="Emitir Informe">
+                                <i class="ti ti-player-play me-1"></i> Generar Informe
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Resumen KPIs compactos en una línea -->
+                        <div id="doc-report-summary-kpis" class="row g-1 mb-1 d-none">
+                          <div class="col-6 col-md">
+                            <div class="border rounded px-2 py-1 d-flex align-items-center justify-content-between bg-white">
+                              <span class="small text-muted">Evaluados</span>
+                              <span class="fw-bold" id="doc-kpi-evaluated">0</span>
+                            </div>
+                          </div>
+                          <div class="col-6 col-md">
+                            <div class="border rounded px-2 py-1 d-flex align-items-center justify-content-between bg-danger-lt">
+                              <span class="small text-danger fw-semibold">Vencidos</span>
+                              <span class="fw-bold text-danger" id="doc-kpi-expired">0</span>
+                            </div>
+                          </div>
+                          <div class="col-6 col-md">
+                            <div class="border rounded px-2 py-1 d-flex align-items-center justify-content-between bg-warning-lt">
+                              <span class="small text-warning fw-semibold">Faltantes</span>
+                              <span class="fw-bold text-warning" id="doc-kpi-missing">0</span>
+                            </div>
+                          </div>
+                          <div class="col-6 col-md">
+                            <div class="border rounded px-2 py-1 d-flex align-items-center justify-content-between bg-azure-lt">
+                              <span class="small text-azure fw-semibold">Por vencer</span>
+                              <span class="fw-bold text-azure" id="doc-kpi-expiring">0</span>
+                            </div>
+                          </div>
+                          <div class="col-6 col-md">
+                            <div class="border rounded px-2 py-1 d-flex align-items-center justify-content-between bg-success-lt">
+                              <span class="small text-success fw-semibold">Vigentes</span>
+                              <span class="fw-bold text-success" id="doc-kpi-valid">0</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div id="doc-report-results-container">
+                          <div class="text-center py-4 text-muted border rounded bg-light-subtle">
+                            <i class="ti ti-folder-search fs-1 d-block mb-2 text-teal"></i>
+                            <div class="fw-bold text-dark">Seleccioná los filtros y presioná Generar Informe</div>
+                            <div class="small">Podrás revisar el listado en pantalla, imprimirlo en A4, descargarlo en PDF o enviar recordatorios preventivos por el Portal y correo.</div>
                           </div>
                         </div>
                       </div>

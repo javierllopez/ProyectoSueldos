@@ -1,4 +1,4 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.2';
+import { apiRequest, storage, showToast } from '../../api.js?v=2.3';
 import {
   isValidCuit,
   formatCuit,
@@ -254,64 +254,64 @@ class MixinMethods {
           : `<span class="badge bg-secondary-lt text-muted font-monospace px-2 py-1">S/C</span>`;
 
         const actInfo = getArcaActivityInfo(p.activityCode || '049');
-        const actBadge = `<span class="badge bg-green-lt text-green font-monospace px-2 py-1 ms-1" title="Actividad ARCA T03: ${escapeHtml(actInfo.name)}">T03: ${escapeHtml(actInfo.code)}</span>`;
+        const actBadge = `<span class="badge bg-green-lt text-green font-monospace px-1 py-0" style="font-size: 0.68rem;" title="Actividad ARCA T03: ${escapeHtml(actInfo.name)}">T03: ${escapeHtml(actInfo.code)}</span>`;
 
         const cctBadge = p.cct
-          ? `<div class="d-flex align-items-center gap-2">
-               <span class="badge bg-indigo-lt text-indigo py-1 px-2 font-monospace"><i class="ti ti-file-certificate me-1"></i>${escapeHtml(p.cct.code)}</span>
-               <span class="small text-muted text-truncate" style="max-width: 360px;" title="${escapeHtml(p.cct.name)}">${escapeHtml(p.cct.name)}</span>
+          ? `<div class="d-flex align-items-center gap-1 min-w-0">
+               <span class="badge bg-indigo-lt text-indigo py-1 px-2 font-monospace flex-shrink-0"><i class="ti ti-file-certificate me-1"></i>${escapeHtml(p.cct.code)}</span>
+               <span class="small text-muted text-truncate flex-grow-1 min-w-0" title="${escapeHtml(p.cct.name)}">${escapeHtml(p.cct.name)}</span>
              </div>`
-          : `<span class="badge bg-light text-muted border font-monospace">S/CCT</span>`;
+          : `<span class="badge bg-light text-muted border font-monospace align-self-start">S/CCT</span>`;
 
         const posCats = Array.isArray(p.categories) && p.categories.length > 0
           ? p.categories
           : (p.category ? [p.category] : []);
         const catsTooltip = posCats.map((c) => `${c.code} - ${c.name || c.code}`).join('\n');
         const catSummaryBadge = posCats.length > 0
-          ? `<span class="badge bg-teal-lt text-teal" title="${escapeHtml(catsTooltip)}">
+          ? `<span class="badge bg-teal-lt text-teal jp-compact-badge" title="${escapeHtml(catsTooltip)}">
                <i class="ti ti-certificate me-1"></i>${escapeHtml(posCats[0].name || posCats[0].code)}${posCats.length > 1 ? ` +${posCats.length - 1}` : ''}
              </span>`
-          : `<span class="badge bg-light text-muted border">Sin categorías</span>`;
+          : `<span class="badge bg-light text-muted border jp-compact-badge">Sin categorías</span>`;
 
         const posScales = Array.isArray(p.salaryScales) ? p.salaryScales : [];
         const scalesTooltip = posScales.map((s) => `${s.name} ($ ${formatNumber(s.amount || 0)})`).join('\n');
         const scaleSummaryBadge = posScales.length > 0
-          ? `<span class="badge bg-azure-lt text-azure" title="${escapeHtml(scalesTooltip)}">
+          ? `<span class="badge bg-azure-lt text-azure jp-compact-badge" title="${escapeHtml(scalesTooltip)}">
                <i class="ti ti-cash-banknote me-1"></i>${escapeHtml(posScales[0].name)}${posScales.length > 1 ? ` +${posScales.length - 1}` : ''}
              </span>`
-          : `<span class="badge bg-light text-muted border" title="Sin nóminas específicas: aplica filtro por CCT">Por CCT (sin restricción)</span>`;
+          : `<span class="badge bg-light text-muted border jp-compact-badge" title="Sin nóminas específicas: aplica filtro por CCT">Por CCT</span>`;
 
         return `
           <tr>
             <td>
-              <div class="d-flex align-items-center">
+              <div class="d-flex flex-column align-items-start gap-1">
                 ${codeBadge}
                 ${actBadge}
               </div>
             </td>
             <td>
-              <div class="d-flex align-items-center">
-                <span class="avatar avatar-xs bg-teal-lt text-teal rounded me-2">
+              <div class="d-flex align-items-center min-w-0">
+                <span class="avatar avatar-xs bg-teal-lt text-teal rounded me-2 flex-shrink-0">
                   <i class="ti ti-briefcase"></i>
                 </span>
-                <span class="fw-bold text-dark">${escapeHtml(p.name)}</span>
+                <span class="fw-bold text-dark text-truncate" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span>
               </div>
             </td>
             <td>
-              <div class="d-flex flex-column gap-1">
+              <div class="d-flex flex-column gap-1 min-w-0">
                 ${cctBadge}
-                <div class="d-flex flex-wrap gap-1">
+                <div class="d-flex flex-wrap gap-1 min-w-0">
                   ${catSummaryBadge}
                   ${scaleSummaryBadge}
                 </div>
               </div>
             </td>
-            <td class="text-end">
+            <td class="text-end text-nowrap">
               <div class="ui-row-actions">
-                <button class="ui-row-btn ui-row-btn--label btn-edit-pos" data-id="${p.id}" title="Editar Puesto">
-                  <i class="ti ti-edit"></i>Editar
+                <button class="ui-row-btn btn-edit-pos" data-id="${p.id}" title="Editar Puesto" aria-label="Editar Puesto">
+                  <i class="ti ti-edit"></i>
                 </button>
-                <button class="ui-row-btn ui-row-btn--danger btn-delete-pos" data-id="${p.id}" data-name="${escapeHtml(p.name)}" data-count="${p.employeeCount || 0}" title="Eliminar Puesto">
+                <button class="ui-row-btn ui-row-btn--danger btn-delete-pos" data-id="${p.id}" data-name="${escapeHtml(p.name)}" data-count="${p.employeeCount || 0}" title="Eliminar Puesto" aria-label="Eliminar Puesto">
                   <i class="ti ti-trash"></i>
                 </button>
               </div>
@@ -1302,7 +1302,10 @@ class MixinMethods {
 
   // --- Puestos de Trabajo ---
   async openNewJobPositionModal() {
-    await this.ensureArcaReferenceCatalogsLoaded();
+    await Promise.all([
+      this.ensureArcaReferenceCatalogsLoaded(),
+      this.ensureDocumentTypesLoaded?.(),
+    ]);
     if (!Array.isArray(this.salaryScales) || this.salaryScales.length === 0) {
       const scRes = await apiRequest('/payroll/salary-scales').catch(() => ({ data: [] }));
       this.salaryScales = scRes?.data || [];
@@ -1315,6 +1318,7 @@ class MixinMethods {
     await this.clearJobPositionCctSelection();
     this.clearJobPositionCategorySelection();
     this.clearJobPositionScalesSelection();
+    this.preloadGlobalDocsForNewJobPosition?.();
     const arcaSelect = document.getElementById('job-position-input-arca-position');
     if (arcaSelect) arcaSelect.value = '';
     const servSelect = document.getElementById('job-position-input-service-type');
@@ -1329,7 +1333,10 @@ class MixinMethods {
   }
 
   async openEditJobPositionModal(pos) {
-    await this.ensureArcaReferenceCatalogsLoaded();
+    await Promise.all([
+      this.ensureArcaReferenceCatalogsLoaded(),
+      this.ensureDocumentTypesLoaded?.(),
+    ]);
     if (!Array.isArray(this.salaryScales) || this.salaryScales.length === 0) {
       const scRes = await apiRequest('/payroll/salary-scales').catch(() => ({ data: [] }));
       this.salaryScales = scRes?.data || [];
@@ -1366,6 +1373,7 @@ class MixinMethods {
     } else {
       this.clearJobPositionScalesSelection();
     }
+    this.setJobPositionReqDocsSelection?.(pos.requiredDocuments || pos.requiredDocumentTypeIds || []);
 
     const arcaSelect = document.getElementById('job-position-input-arca-position');
     if (arcaSelect) arcaSelect.value = pos.positionCode || '';

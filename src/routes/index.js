@@ -16,6 +16,10 @@ import portalAuthRoutes from '../modules/portal/portalAuth.routes.js';
 import portalMeRoutes from '../modules/portal/portalMe.routes.js';
 import portalAdminRoutes from '../modules/portal/portalAdmin.routes.js';
 import demoRequestRoutes from '../modules/public/demoRequest.routes.js';
+import {
+  documentTypesRouter,
+  documentReportsRouter,
+} from '../modules/employee-documents/employeeDocuments.routes.js';
 
 const router = Router();
 
@@ -44,6 +48,8 @@ router.use('/portal-admin', portalAdminRoutes);
 router.use('/portal/auth', portalAuthRoutes);
 router.use('/portal/me', portalMeRoutes);
 router.use('/public/demo-requests', demoRequestRoutes);
+router.use('/document-types', documentTypesRouter);
+router.use('/document-reports', documentReportsRouter);
 router.use('/', organizationRoutes);
 router.use('/', affiliationRoutes);
 router.use('/', kinshipRoutes);

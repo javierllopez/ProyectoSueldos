@@ -1083,4 +1083,187 @@
   overflow: hidden;
 }
 
+/* Tabla compacta de Puestos de Trabajo (sin scroll horizontal) */
+#view-employees .table-job-positions-compact {
+  width: 100%;
+  table-layout: fixed;
+}
+
+#view-employees .table-job-positions-compact th,
+#view-employees .table-job-positions-compact td {
+  padding: 8px 10px;
+}
+
+#view-employees .table-job-positions-compact td {
+  overflow: hidden;
+}
+
+#view-employees .jp-compact-badge {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Densidad compacta para Informes de Documentación Requerida */
+#view-employees #pane-personnel-doc-reports .doc-report-filters-compact .form-control,
+#view-employees #pane-personnel-doc-reports .doc-report-filters-compact .form-select,
+#view-employees #pane-personnel-doc-reports .doc-report-filters-compact .ts-control {
+  min-height: 30px !important;
+  height: 30px;
+  padding: 3px 8px;
+  font-size: 0.8125rem;
+}
+
+#view-employees #pane-personnel-doc-reports .doc-report-filters-compact .ts-wrapper {
+  min-height: 30px;
+}
+
+#view-employees #pane-personnel-doc-reports .doc-report-filters-compact .ts-wrapper.single .ts-control {
+  display: flex;
+  align-items: center;
+}
+
+#view-employees #pane-personnel-doc-reports .doc-report-filters-compact #btn-doc-report-execute {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 0.8125rem;
+}
+
+#view-employees #pane-personnel-doc-reports .doc-report-table {
+  font-size: 0.78rem;
+  line-height: 1.22;
+}
+
+#view-employees #pane-personnel-doc-reports .doc-report-table th {
+  padding: 5px 6px;
+  font-size: 0.7rem;
+}
+
+#view-employees #pane-personnel-doc-reports .doc-report-table td {
+  padding: 4px 6px;
+  font-size: 0.78rem;
+  line-height: 1.22;
+}
+
+#view-employees #pane-personnel-doc-reports .doc-report-table td small {
+  font-size: 0.69rem;
+  line-height: 1.15;
+}
+
+/* Alertas compactas de documentación en Nómina de Personal */
+.emp-doc-alert-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  cursor: help;
+}
+.emp-doc-alert-icon--expired {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.emp-doc-alert-icon--missing {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+.emp-doc-alert-icon--expiring {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+.emp-doc-alert-icon--portal {
+  background: #fff7ed;
+  color: #9a3412;
+  border: 1px solid #fdba74;
+}
+
+/* Impresión A4 limpia con contenedor dedicado para Informe de Documentación Requerida */
+#doc-report-print-container {
+  display: none;
+}
+
+@media print {
+  body.doc-report-printing > *:not(#doc-report-print-container),
+  body.doc-report-printing .page,
+  body.doc-report-printing .navbar,
+  body.doc-report-printing .modal,
+  body.doc-report-printing .modal-backdrop,
+  body.doc-report-printing #offcanvas-user-manual,
+  body.doc-report-printing #toast-container {
+    display: none !important;
+  }
+
+  body.doc-report-printing {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body.doc-report-printing #doc-report-print-container {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: 'Inter', Arial, sans-serif;
+  }
+
+  body.doc-report-printing #doc-report-print-container * {
+    visibility: visible !important;
+  }
+
+  body.doc-report-printing #doc-report-print-container table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+  }
+
+  body.doc-report-printing #doc-report-print-container thead {
+    display: table-header-group;
+  }
+
+  body.doc-report-printing #doc-report-print-container tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body.doc-report-printing #doc-report-print-container th {
+    background: #0F1E36 !important;
+    color: #ffffff !important;
+    padding: 6px 5px;
+    text-align: left;
+    border: 1px solid #0F1E36;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.doc-report-printing #doc-report-print-container td {
+    padding: 5px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+
+  body.doc-report-printing #doc-report-print-container tbody tr:nth-child(even) {
+    background: #f8fafc !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
 

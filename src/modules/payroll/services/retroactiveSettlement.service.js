@@ -528,6 +528,36 @@ function buildSlipIndicesFromPeriodCache(baseIndices, simConcepts, empScale, nom
 
   let processedSlipsCount = 0;
 
+  // ALT-15: precargar recibos históricos previos para que [PROM_6M:*], [ACUM_12M:*], [MEJOR_SEMESTRE:*] no den 0
+  const earliestClosed = closedPeriods[0];
+  let historicalSlipsByEmp = new Map();
+  if (earliestClosed && typeof tenantPrisma.paySlip?.findMany === 'function') {
+    const histMinYear = Number(earliestClosed.year) - 1;
+    const allHistSlips = await tenantPrisma.paySlip.findMany({
+      where: {
+        deletedAt: null,
+        payrollPeriod: {
+          status: 'CLOSED',
+          year: { gte: histMinYear },
+        },
+      },
+      include: {
+        payrollPeriod: { select: { id: true, year: true, month: true, periodType: true, settlementNumber: true } },
+        items: { select: { conceptCode: true, conceptName: true, type: true, amount: true } },
+      },
+      orderBy: [{ payrollPeriod: { year: 'asc' } }, { payrollPeriod: { month: 'asc' } }],
+    }).catch(() => []);
+    for (const hs of allHistSlips || []) {
+      if (!historicalSlipsByEmp.has(hs.employeeId)) historicalSlipsByEmp.set(hs.employeeId, []);
+      historicalSlipsByEmp.get(hs.employeeId).push(hs);
+    }
+  }
+  const getEmpHistoricalSlipsBefore = (employeeId, targetYear, targetMonth) => {
+    const targetYm = toYm(targetYear, targetMonth);
+    const list = historicalSlipsByEmp.get(employeeId) || [];
+    return list.filter((hs) => hs.payrollPeriod && toYm(hs.payrollPeriod.year, hs.payrollPeriod.month) < targetYm);
+  };
+
   // --- Loop por cada período cerrado en el rango ---
   for (const closedPeriod of closedPeriods) {
     const pSlips = slipsByPeriodId.get(closedPeriod.id) || [];
@@ -594,7 +624,7 @@ function buildSlipIndicesFromPeriodCache(baseIndices, simConcepts, empScale, nom
         allFixedValues,
         allSalaryScales: trialCtx.patchedScales,
         indices: trialIndices,
-        historicalData: { slips: [] },
+        historicalData: { slips: getEmpHistoricalSlipsBefore(emp.id, closedPeriod.year, closedPeriod.month) },
         activeEmbargoes: [],
         workedDaysOverride: slip.workedDays,
       });
@@ -673,7 +703,7 @@ function buildSlipIndicesFromPeriodCache(baseIndices, simConcepts, empScale, nom
         allFixedValues,
         allSalaryScales: baseCtx.patchedScales,
         indices: baseIndices,
-        historicalData: { slips: [] },
+        historicalData: { slips: getEmpHistoricalSlipsBefore(emp.id, closedPeriod.year, closedPeriod.month) },
         activeEmbargoes: [],
         workedDaysOverride: slip.workedDays,
       });
@@ -696,7 +726,7 @@ function buildSlipIndicesFromPeriodCache(baseIndices, simConcepts, empScale, nom
         allFixedValues,
         allSalaryScales: newCtx.patchedScales,
         indices: newIndices,
-        historicalData: { slips: [] },
+        historicalData: { slips: getEmpHistoricalSlipsBefore(emp.id, closedPeriod.year, closedPeriod.month) },
         activeEmbargoes: [],
         workedDaysOverride: slip.workedDays,
       });
@@ -1087,11 +1117,61 @@ export async function applyRetroactiveSettlement(tenantPrisma, params = {}, user
   const grandTotalApplied = round2(employeesToApply.reduce((s, e) => s + e.totalDelta, 0));
 
   await tenantPrisma.$transaction(async (tx) => {
+    // ALT-15: lock canónico padre→hijo (payroll_fiscal_periods -> payroll_periods) para impedir doble corrida concurrente
+    if (targetPeriod.fiscalPeriodId) {
+      const fpRows = await tx.$queryRaw`
+        SELECT id, status FROM payroll_fiscal_periods WHERE id = ${targetPeriod.fiscalPeriodId} FOR UPDATE
+      `;
+      if (fpRows?.[0]?.status === 'CLOSED') {
+        const err = new Error('El período fiscal destino fue cerrado concurrentemente.');
+        err.status = 409;
+        throw err;
+      }
+    }
+    const pRows = await tx.$queryRaw`
+      SELECT id, status FROM payroll_periods WHERE id = ${targetPeriod.id} FOR UPDATE
+    `;
+    if (!pRows?.[0] || pRows[0].status === 'CLOSED') {
+      const err = new Error('La liquidación destino fue cerrada concurrentemente.');
+      err.status = 409;
+      throw err;
+    }
+
+    // Releer novedades existentes bajo lock para evitar carrera ADD/REPLACE
+    const lockedExistingNovelties = await tx.periodNovelty.findMany({
+      where: {
+        payrollPeriodId: targetPeriod.id,
+        employeeId: { in: employeesToApply.map((e) => e.employeeId) },
+        conceptId: { in: mappedConceptIds },
+      },
+    });
+    const lockedNoveltyMap = new Map(lockedExistingNovelties.map((n) => [`${n.employeeId}::${n.conceptId}`, n]));
+
+    // Revalidar colisión contra corridas retroactivas previas dentro de la transacción
+    if (params.allowDuplicateOverride !== true && tx.retroactiveAdjustmentRun?.findMany) {
+      const freshPriorRuns = await tx.retroactiveAdjustmentRun.findMany({
+        select: { runPayload: true },
+        orderBy: { createdAt: 'desc' },
+        take: 100,
+      });
+      const freshKeys = new Set();
+      for (const r of freshPriorRuns || []) {
+        if (Array.isArray(r.runPayload?.coveredKeys)) {
+          for (const k of r.runPayload.coveredKeys) freshKeys.add(k);
+        }
+      }
+      if (coveredKeysApplied.some((k) => freshKeys.has(k))) {
+        const err = new Error('Ya se registró un ajuste retroactivo concurrente sobre los mismos períodos y escalas.');
+        err.status = 409;
+        throw err;
+      }
+    }
+
     const noveltiesToUpdate = [];
     const noveltiesToCreate = [];
 
     for (const entry of noveltiesMap.values()) {
-      const existingNov = existingNoveltyMap.get(`${entry.employeeId}::${entry.conceptId}`);
+      const existingNov = lockedNoveltyMap.get(`${entry.employeeId}::${entry.conceptId}`);
       const nextAmount =
         duplicateStrategy === 'ADD' && existingNov
           ? round2(Number(existingNov.amount || 0) + entry.amount)
@@ -1154,33 +1234,45 @@ export async function applyRetroactiveSettlement(tenantPrisma, params = {}, user
           where: { id: { in: targetScaleIds }, deletedAt: null },
           include: { periods: true },
         });
+        const normalizeNoonUtc = (d) => {
+          const dt = new Date(d);
+          return new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate(), 12, 0, 0, 0));
+        };
+        const toDateKey = (d) => {
+          const dt = new Date(d);
+          return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+        };
         const fromDate = new Date(Date.UTC(preview.params.fromYear, preview.params.fromMonth - 1, 1, 12, 0, 0, 0));
         const toDate = new Date(Date.UTC(preview.params.toYear, preview.params.toMonth, 0, 12, 0, 0, 0));
+        const fromKey = toDateKey(fromDate);
+        const toKey = toDateKey(toDate);
         const dayBeforeFrom = new Date(Date.UTC(fromDate.getUTCFullYear(), fromDate.getUTCMonth(), fromDate.getUTCDate() - 1, 12, 0, 0, 0));
         const dayAfterTo = new Date(Date.UTC(toDate.getUTCFullYear(), toDate.getUTCMonth(), toDate.getUTCDate() + 1, 12, 0, 0, 0));
 
         const idsToDelete = [];
         const periodsToCreate = [];
+        const periodsToUpdate = [];
 
         for (const sc of scales) {
-          const refAmt = resolveSalaryScaleAmountForPeriod(sc, preview.params.toYear, preview.params.toMonth);
-          const newAmt = computeIncreasedAmount(refAmt, params.increaseRule);
-
+          // ALT-15: recalcular cada sub-tramo sobre su propio valor original sin colapsar todo el rango a toYear/toMonth
+          const coveredPoints = [];
           for (const existingP of sc.periods || []) {
-            const pFrom = new Date(existingP.validFrom);
-            const pTo = new Date(existingP.validTo);
-            if (pFrom > toDate || pTo < fromDate) continue;
+            const pFrom = normalizeNoonUtc(existingP.validFrom);
+            const pTo = normalizeNoonUtc(existingP.validTo);
+            const pFromKey = toDateKey(pFrom);
+            const pToKey = toDateKey(pTo);
+            if (pFromKey > toKey || pToKey < fromKey) continue;
 
-            const startsBefore = pFrom < fromDate;
-            const endsAfter = pTo > toDate;
+            const startsBefore = pFromKey < fromKey;
+            const endsAfter = pToKey > toKey;
+            const overlapStart = startsBefore ? fromDate : pFrom;
+            const overlapEnd = endsAfter ? toDate : pTo;
+            coveredPoints.push({ from: overlapStart, to: overlapEnd, amount: Number(existingP.amount) });
 
             if (!startsBefore && !endsAfter) {
               idsToDelete.push(existingP.id);
             } else if (startsBefore && endsAfter) {
-              await tx.salaryScalePeriod.update({
-                where: { id: existingP.id },
-                data: { validTo: dayBeforeFrom },
-              });
+              periodsToUpdate.push({ id: existingP.id, data: { validTo: dayBeforeFrom } });
               periodsToCreate.push({
                 id: crypto.randomUUID(),
                 salaryScaleId: sc.id,
@@ -1193,31 +1285,62 @@ export async function applyRetroactiveSettlement(tenantPrisma, params = {}, user
                 batchId: existingP.batchId,
               });
             } else if (startsBefore) {
-              await tx.salaryScalePeriod.update({
-                where: { id: existingP.id },
-                data: { validTo: dayBeforeFrom },
-              });
+              periodsToUpdate.push({ id: existingP.id, data: { validTo: dayBeforeFrom } });
             } else {
-              await tx.salaryScalePeriod.update({
-                where: { id: existingP.id },
-                data: { validFrom: dayAfterTo },
-              });
+              periodsToUpdate.push({ id: existingP.id, data: { validFrom: dayAfterTo } });
             }
           }
 
-          periodsToCreate.push({
-            id: crypto.randomUUID(),
-            salaryScaleId: sc.id,
-            validFrom: fromDate,
-            validTo: toDate,
-            amount: newAmt,
-            increaseType: params.increaseRule?.increaseType || 'PERCENTAGE',
-            increaseValue: Number(params.increaseRule?.value || 0),
-            rounding: params.increaseRule?.rounding || 'DECIMAL_2',
-            batchId: runId,
-          });
+          if (coveredPoints.length > 0) {
+            coveredPoints.sort((a, b) => a.from.getTime() - b.from.getTime());
+            for (const sub of coveredPoints) {
+              const newSubAmt = computeIncreasedAmount(sub.amount, params.increaseRule);
+              periodsToCreate.push({
+                id: crypto.randomUUID(),
+                salaryScaleId: sc.id,
+                validFrom: sub.from,
+                validTo: sub.to,
+                amount: newSubAmt,
+                increaseType: params.increaseRule?.increaseType || 'PERCENTAGE',
+                increaseValue: Number(params.increaseRule?.value || 0),
+                rounding: params.increaseRule?.rounding || 'DECIMAL_2',
+                batchId: runId,
+              });
+            }
+            // Sincronizar monto nominal si el último sub-tramo coincide con el fin de rango actual
+            const refAmt = resolveSalaryScaleAmountForPeriod(sc, preview.params.toYear, preview.params.toMonth);
+            const activeFiscal = await tx.payrollFiscalPeriod.findFirst({ where: { status: 'OPEN' } });
+            if (activeFiscal) {
+              const activeYm = toYm(activeFiscal.year, activeFiscal.month);
+              if (activeYm >= toYm(preview.params.fromYear, preview.params.fromMonth) && activeYm <= toYm(preview.params.toYear, preview.params.toMonth)) {
+                const nominalNew = computeIncreasedAmount(refAmt, params.increaseRule);
+                await tx.salaryScale.update({ where: { id: sc.id }, data: { amount: nominalNew } });
+                await tx.employee.updateMany({
+                  where: { salaryScaleId: sc.id, deletedAt: null, status: { not: 'INACTIVE' } },
+                  data: { basicSalary: nominalNew },
+                });
+              }
+            }
+          } else {
+            const refAmt = resolveSalaryScaleAmountForPeriod(sc, preview.params.toYear, preview.params.toMonth);
+            const newAmt = computeIncreasedAmount(refAmt, params.increaseRule);
+            periodsToCreate.push({
+              id: crypto.randomUUID(),
+              salaryScaleId: sc.id,
+              validFrom: fromDate,
+              validTo: toDate,
+              amount: newAmt,
+              increaseType: params.increaseRule?.increaseType || 'PERCENTAGE',
+              increaseValue: Number(params.increaseRule?.value || 0),
+              rounding: params.increaseRule?.rounding || 'DECIMAL_2',
+              batchId: runId,
+            });
+          }
         }
 
+        for (const upd of periodsToUpdate) {
+          await tx.salaryScalePeriod.update({ where: { id: upd.id }, data: upd.data });
+        }
         if (idsToDelete.length > 0) {
           await tx.salaryScalePeriod.deleteMany({ where: { id: { in: idsToDelete } } });
         }
@@ -1267,7 +1390,7 @@ export async function applyRetroactiveSettlement(tenantPrisma, params = {}, user
         },
       });
     }
-  }, { maxWait: 10000, timeout: 30000 });
+  }, { maxWait: 15000, timeout: 60000 });
 
   return {
     runId,

@@ -45,11 +45,24 @@ const brandingPublicLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+const portalRefreshLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error: {
+      message: 'Demasiadas solicitudes de sesión. Esperá unos minutos antes de reintentar.',
+      status: 429,
+    },
+  },
+});
+
 router.get('/branding', brandingPublicLimiter, controller.getPublicBranding);
 router.get('/branding/logo', brandingPublicLimiter, controller.getPublicBrandingLogo);
 router.post('/login', authStrictLimiter, validate(portalLoginSchema), controller.login);
-router.post('/refresh', controller.refresh);
-router.post('/logout', controller.logout);
+router.post('/refresh', portalRefreshLimiter, controller.refresh);
+router.post('/logout', portalRefreshLimiter, controller.logout);
 router.get('/validate-token', authStrictLimiter, validate(portalValidateTokenSchema), controller.validateToken);
 router.post('/activate', authStrictLimiter, validate(portalActivateSchema), controller.activate);
 router.post('/forgot-password', forgotLimiter, validate(portalForgotPasswordSchema), controller.forgotPassword);

@@ -1,4 +1,5 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.2';
+import { apiRequest, apiRequestBlob, storage, showToast } from '../../api.js?v=2.3';
+import { ensureXlsx } from '../../utils/lazyVendor.js?v=lazy-1.0';
 import {
   isValidCuit,
   formatCuit,
@@ -374,15 +375,18 @@ class MixinMethods {
       .join('');
   }
 
-  exportLsdErrorsToExcel() {
-    if (!window.XLSX) {
-      showToast('La librería SheetJS (XLSX) no está disponible en este momento', 'warning');
-      return;
-    }
-
+  async exportLsdErrorsToExcel() {
     const errors = this.currentLsdAuditErrors || [];
     if (errors.length === 0) {
       showToast('No hay inconsistencias para exportar a Excel', 'warning');
+      return;
+    }
+
+    let XLSX;
+    try {
+      XLSX = await ensureXlsx();
+    } catch (err) {
+      showToast(err.message || 'La librería SheetJS (XLSX) no está disponible en este momento', 'warning');
       return;
     }
 
@@ -398,7 +402,7 @@ class MixinMethods {
       };
     });
 
-    const wb = window.XLSX.utils.book_new();
+    const wb = XLSX.utils.book_new();
     const ws = window.XLSX.utils.json_to_sheet(rows);
 
     // Configurar anchos automáticos de columna
@@ -423,22 +427,12 @@ class MixinMethods {
   async downloadLsdConceptsFile() {
     try {
       showToast('Generando archivo de conceptos ARCA (195 chars)...');
-      const token = storage.getToken();
-      const companyId = storage.getActiveCompanyId();
+      const { blob, filename } = await apiRequestBlob('/payroll/lsd/concepts', { method: 'GET' });
 
-      const response = await fetch('/api/v1/payroll/lsd/concepts', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'x-company-id': companyId,
-        },
-      });
-      if (!response.ok) throw new Error('Error al descargar conceptos ARCA');
-
-      const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'LSD_Conceptos_ARCA.txt';
+      a.download = filename || 'LSD_Conceptos_ARCA.txt';
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -461,25 +455,14 @@ class MixinMethods {
 
     try {
       showToast('Generando archivo Libro de Sueldos Digital (ARCA)...');
-      const token = storage.getToken();
-      const companyId = storage.getActiveCompanyId();
-
-      const response = await fetch(`/api/v1/payroll/lsd/monthly/${year}/${month}/export`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'x-company-id': companyId,
-        },
+      const { blob, filename } = await apiRequestBlob(`/payroll/lsd/monthly/${year}/${month}/export`, {
+        method: 'GET',
       });
-      if (!response.ok) {
-        const errJson = await response.json().catch(() => ({}));
-        throw new Error(errJson.error?.message || errJson.message || 'Error al descargar liquidación ARCA');
-      }
 
-      const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `LSD_Mensual_${year}${String(month).padStart(2, '0')}.txt`;
+      a.download = filename || `LSD_Mensual_${year}${String(month).padStart(2, '0')}.txt`;
       document.body.appendChild(a);
       a.click();
       a.remove();

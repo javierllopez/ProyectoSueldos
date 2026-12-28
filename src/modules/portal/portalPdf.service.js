@@ -59,7 +59,6 @@ function renderPdfBuffer(buildFn) {
     const doc = new PDFDocument({
       size: 'A4',
       margin: 28,
-      bufferPages: true,
       info: { Creator: 'Nómina Activa — Recibo Oficial de Haberes' },
     });
     const chunks = [];
@@ -515,6 +514,7 @@ const DOC_TYPE_LABELS = {
   BANK_CBU: 'Constancia de CBU / Cuenta Bancaria',
   SIRADIG_SUPPORT: 'Respaldo Impositivo / SiRADIG',
   UNION_AFFILIATION: 'Afiliación / Baja Sindical',
+  JOB_REQUIRED_DOCUMENT: 'Documentación Requerida por Puesto',
   OTHER: 'Otra Documentación Laboral',
 };
 

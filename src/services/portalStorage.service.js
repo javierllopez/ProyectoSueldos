@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import fsSync from 'fs';
 import fs from 'fs/promises';
 import path from 'path';
 import env from '../config/env.js';
@@ -167,6 +168,31 @@ export async function removePersistedPortalFiles(persistedFiles) {
   );
 }
 
+export async function openPortalStoredFileStream(storedPath) {
+  const root = getPortalStorageRoot();
+  const absPath = assertInsideRoot(root, path.join(root, String(storedPath || '')));
+  try {
+    const stat = await fs.stat(absPath);
+    if (!stat.isFile()) {
+      const notFound = new Error('El archivo solicitado no se encuentra disponible en el almacenamiento.');
+      notFound.status = 404;
+      throw notFound;
+    }
+    return {
+      stream: fsSync.createReadStream(absPath),
+      sizeBytes: stat.size,
+      absPath,
+    };
+  } catch (err) {
+    if (err.code === 'ENOENT') {
+      const notFound = new Error('El archivo solicitado no se encuentra disponible en el almacenamiento.');
+      notFound.status = 404;
+      throw notFound;
+    }
+    throw err;
+  }
+}
+
 export async function readPortalStoredFile(storedPath) {
   const root = getPortalStorageRoot();
   const absPath = assertInsideRoot(root, path.join(root, String(storedPath || '')));
@@ -279,4 +305,50 @@ export async function removeStoredPortalFile(storedPath) {
       console.warn('No se pudo eliminar archivo previo del portal:', err.message);
     }
   }
+}
+
+/**
+ * Valida magic bytes (PDF/PNG/JPG/WebP, prohibido SVG/HTML) y persiste una copia digital
+ * de documentación requerida por puesto bajo storage/portal/<dbName>/employee-docs/<employeeId>/.
+ */
+export async function persistEmployeeDocumentFile({ dbName, employeeId, file }) {
+  if (!file || !Buffer.isBuffer(file.buffer)) {
+    const err = new Error('No se recibió ningún archivo válido.');
+    err.status = 400;
+    throw err;
+  }
+  if (file.size > MAX_PORTAL_FILE_SIZE_BYTES || file.buffer.length > MAX_PORTAL_FILE_SIZE_BYTES) {
+    const err = new Error(
+      `El archivo "${sanitizeDisplayFileName(file.originalname)}" supera el máximo de 10 MB.`
+    );
+    err.status = 413;
+    throw err;
+  }
+  const detected = detectAllowedFileSignature(file.buffer);
+  if (!detected) {
+    const err = new Error(
+      `El archivo "${sanitizeDisplayFileName(file.originalname)}" no tiene un formato válido. Solo se permiten PDF reales o imágenes PNG/JPG/WebP.`
+    );
+    err.status = 400;
+    throw err;
+  }
+
+  const root = getPortalStorageRoot();
+  const safeDb = sanitizeSegment(dbName, 'tenant');
+  const safeEmp = sanitizeSegment(employeeId, 'emp');
+  const targetDir = assertInsideRoot(root, path.join(root, safeDb, 'employee-docs', safeEmp));
+  await fs.mkdir(targetDir, { recursive: true });
+
+  const fileName = `${crypto.randomUUID()}.${detected.ext}`;
+  const absPath = assertInsideRoot(targetDir, path.join(targetDir, fileName));
+  await fs.writeFile(absPath, file.buffer);
+  const relPath = path.relative(root, absPath).split(path.sep).join('/');
+
+  return {
+    originalFileName: sanitizeDisplayFileName(file.originalname),
+    storedPath: relPath,
+    mimeType: detected.mimeType,
+    sizeBytes: file.buffer.length,
+    fileHashSha256: crypto.createHash('sha256').update(file.buffer).digest('hex'),
+  };
 }

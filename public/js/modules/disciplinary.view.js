@@ -1,5 +1,6 @@
-import { apiRequest, storage, showToast } from '../api.js?v=2.2';
+import { apiRequest, apiRequestBlob, storage, showToast } from '../api.js?v=2.3';
 import { formatCuit, escapeHtml, getBootstrapModal } from '../utils/helpers.js?v=helpers-2.1';
+import { ensureApexCharts } from '../utils/lazyVendor.js?v=lazy-1.0';
 
 const CHART_PALETTE = [
   '#0d9488',
@@ -13,6 +14,17 @@ const CHART_PALETTE = [
   '#ea580c',
   '#0284c7',
 ];
+
+const SAFE_IMG_DATA_RE = /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i;
+const SAFE_PDF_DATA_RE = /^data:application\/pdf;base64,[A-Za-z0-9+/=\s]+$/i;
+
+function sanitizeAttachmentDataUrl(dataUrl) {
+  if (typeof dataUrl !== 'string') return { safeUrl: null, kind: 'BLOCKED' };
+  const trimmed = dataUrl.trim();
+  if (SAFE_IMG_DATA_RE.test(trimmed)) return { safeUrl: trimmed, kind: 'IMAGE' };
+  if (SAFE_PDF_DATA_RE.test(trimmed)) return { safeUrl: trimmed, kind: 'PDF' };
+  return { safeUrl: null, kind: 'BLOCKED' };
+}
 
 function formatDateAr(val) {
   if (!val) return '-';
@@ -655,10 +667,20 @@ class DisciplinaryMethods {
         const emp = inc.employee || {};
         const deptName = emp.department?.name || '-';
         const type = inc.incidentType || {};
-        const attCount = Array.isArray(inc.attachments) ? inc.attachments.length : 0;
+        const attCount = Number.isFinite(inc.attachmentsCount)
+          ? inc.attachmentsCount
+          : (Array.isArray(inc.attachments) ? inc.attachments.length : 0);
 
+        const sanctionsSummaryText = inc.isSanctioned
+          ? inc.sanctions
+              .map((s) => `${formatDateAr(s.sanctionDate)} · ${s.sanctionTypeName}`)
+              .join(', ')
+          : '';
         const sanctionsBadge = inc.isSanctioned
-          ? `<span class="badge bg-danger-lt text-danger" title="${escapeHtml(inc.sanctions.map((s) => `${s.sanctionTypeName} (${formatDateAr(s.sanctionDate)})`).join(', '))}"><i class="ti ti-gavel me-1"></i>Sancionado (${inc.sanctions.length})</span>`
+          ? `<div class="d-flex flex-column align-items-start gap-1">
+               <span class="badge bg-danger-lt text-danger" title="${escapeHtml(sanctionsSummaryText)}"><i class="ti ti-gavel me-1"></i>Sancionado (${inc.sanctions.length})</span>
+               <small class="text-muted text-truncate" style="max-width: 190px; font-size: 0.7rem;" title="${escapeHtml(sanctionsSummaryText)}">${escapeHtml(sanctionsSummaryText)}</small>
+             </div>`
           : `<span class="badge bg-amber-lt text-amber">Sin sanción</span>`;
 
         const attBtn = attCount > 0
@@ -698,13 +720,19 @@ class DisciplinaryMethods {
       .join('');
 
     tbody.querySelectorAll('.btn-view-disc-inc-att').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const inc = this.discIncidents.find((x) => x.id === btn.dataset.id);
-        if (inc) {
-          this.openDisciplinaryAttachmentsViewer(
-            `Incidente del ${formatDateAr(inc.incidentDate)} — ${inc.employee?.lastName}, ${inc.employee?.firstName}`,
-            inc.attachments || []
-          );
+        if (!inc) return;
+        const subtitle = `Incidente del ${formatDateAr(inc.incidentDate)} — ${inc.employee?.lastName}, ${inc.employee?.firstName}`;
+        if (Array.isArray(inc.attachments)) {
+          this.openDisciplinaryAttachmentsViewer(subtitle, inc.attachments);
+          return;
+        }
+        try {
+          const res = await apiRequest(`/disciplinary/incidents/${encodeURIComponent(inc.id)}`);
+          this.openDisciplinaryAttachmentsViewer(subtitle, res?.data?.attachments || []);
+        } catch (err) {
+          showToast(err.message || 'No se pudieron cargar los adjuntos del incidente', 'danger');
         }
       });
     });
@@ -732,11 +760,14 @@ class DisciplinaryMethods {
     document.getElementById('disc-incident-alert')?.classList.add('d-none');
     document.getElementById('disc-incident-date').value = new Date().toISOString().slice(0, 10);
     this.currentIncidentAttachments = [];
+    this._incidentAttachmentsLoaded = true;
+    const submitBtn = document.getElementById('btn-save-disc-incident');
+    if (submitBtn) submitBtn.disabled = false;
     this.renderDisciplinaryAttachmentsEditList('INCIDENT');
     getBootstrapModal(document.getElementById('modal-disc-incident'))?.show();
   }
 
-  openEditDiscIncidentModal(inc) {
+  async openEditDiscIncidentModal(inc) {
     this.populateDisciplinarySelectors();
     document.getElementById('disc-incident-id').value = inc.id;
     document.getElementById('modal-disc-incident-title').textContent = `Modificar Incidente (${formatDateAr(inc.incidentDate)})`;
@@ -745,9 +776,37 @@ class DisciplinaryMethods {
     document.getElementById('disc-incident-employee').value = inc.employeeId;
     document.getElementById('disc-incident-type').value = inc.incidentTypeId;
     document.getElementById('disc-incident-observations').value = inc.observations || '';
-    this.currentIncidentAttachments = Array.isArray(inc.attachments) ? [...inc.attachments] : [];
-    this.renderDisciplinaryAttachmentsEditList('INCIDENT');
+    const hasInlineAtt = Array.isArray(inc.attachments);
+    this.currentIncidentAttachments = hasInlineAtt ? [...inc.attachments] : [];
+    this._incidentAttachmentsLoaded = hasInlineAtt;
+    const submitBtn = document.getElementById('btn-save-disc-incident');
+    const attContainer = document.getElementById('disc-incident-attachments-list');
+    if (hasInlineAtt) {
+      if (submitBtn) submitBtn.disabled = false;
+      this.renderDisciplinaryAttachmentsEditList('INCIDENT');
+    } else {
+      if (submitBtn) submitBtn.disabled = true;
+      if (attContainer) attContainer.innerHTML = `<div class="col-12 text-muted small"><span class="spinner-border spinner-border-sm me-1"></span>Cargando adjuntos...</div>`;
+    }
     getBootstrapModal(document.getElementById('modal-disc-incident'))?.show();
+
+    if (!hasInlineAtt) {
+      try {
+        const res = await apiRequest(`/disciplinary/incidents/${encodeURIComponent(inc.id)}`);
+        if (document.getElementById('disc-incident-id')?.value !== inc.id) return;
+        this.currentIncidentAttachments = Array.isArray(res?.data?.attachments) ? [...res.data.attachments] : [];
+        this._incidentAttachmentsLoaded = true;
+        this.renderDisciplinaryAttachmentsEditList('INCIDENT');
+      } catch (err) {
+        if (document.getElementById('disc-incident-id')?.value !== inc.id) return;
+        if (attContainer) {
+          attContainer.innerHTML = `<div class="col-12 text-warning small">No se pudieron cargar los adjuntos existentes; se preservarán intactos al guardar.</div>`;
+        }
+        showToast(err.message || 'No se pudieron cargar los adjuntos existentes', 'warning');
+      } finally {
+        if (submitBtn && document.getElementById('disc-incident-id')?.value === inc.id) submitBtn.disabled = false;
+      }
+    }
   }
 
   async saveDiscIncident(e) {
@@ -762,8 +821,10 @@ class DisciplinaryMethods {
       incidentTypeId: document.getElementById('disc-incident-type').value,
       incidentDate: document.getElementById('disc-incident-date').value,
       observations: document.getElementById('disc-incident-observations').value.trim() || null,
-      attachments: this.currentIncidentAttachments || [],
     };
+    if (!id || this._incidentAttachmentsLoaded) {
+      payload.attachments = this.currentIncidentAttachments || [];
+    }
 
     if (submitBtn) submitBtn.disabled = true;
     try {
@@ -842,7 +903,9 @@ class DisciplinaryMethods {
         const emp = sanc.employee || {};
         const deptName = emp.department?.name || '-';
         const type = sanc.sanctionType || {};
-        const attCount = Array.isArray(sanc.attachments) ? sanc.attachments.length : 0;
+        const attCount = Number.isFinite(sanc.attachmentsCount)
+          ? sanc.attachmentsCount
+          : (Array.isArray(sanc.attachments) ? sanc.attachments.length : 0);
         const linked = sanc.linkedIncidents || [];
 
         const linkedHtml = linked.length > 0
@@ -898,13 +961,19 @@ class DisciplinaryMethods {
       .join('');
 
     tbody.querySelectorAll('.btn-view-disc-sanc-att').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const sanc = this.discSanctions.find((x) => x.id === btn.dataset.id);
-        if (sanc) {
-          this.openDisciplinaryAttachmentsViewer(
-            `Sanción del ${formatDateAr(sanc.sanctionDate)} — ${sanc.employee?.lastName}, ${sanc.employee?.firstName}`,
-            sanc.attachments || []
-          );
+        if (!sanc) return;
+        const subtitle = `Sanción del ${formatDateAr(sanc.sanctionDate)} — ${sanc.employee?.lastName}, ${sanc.employee?.firstName}`;
+        if (Array.isArray(sanc.attachments)) {
+          this.openDisciplinaryAttachmentsViewer(subtitle, sanc.attachments);
+          return;
+        }
+        try {
+          const res = await apiRequest(`/disciplinary/sanctions/${encodeURIComponent(sanc.id)}`);
+          this.openDisciplinaryAttachmentsViewer(subtitle, res?.data?.attachments || []);
+        } catch (err) {
+          showToast(err.message || 'No se pudieron cargar los adjuntos de la sanción', 'danger');
         }
       });
     });
@@ -996,6 +1065,9 @@ class DisciplinaryMethods {
     document.getElementById('disc-sanction-date').value = new Date().toISOString().slice(0, 10);
     document.getElementById('disc-sanction-susp-days').value = '0';
     this.currentSanctionAttachments = [];
+    this._sanctionAttachmentsLoaded = true;
+    const submitBtn = document.getElementById('btn-save-disc-sanction');
+    if (submitBtn) submitBtn.disabled = false;
     this.renderDisciplinaryAttachmentsEditList('SANCTION');
     this.loadCandidateIncidentsForSanction('', []);
     getBootstrapModal(document.getElementById('modal-disc-sanction'))?.show();
@@ -1011,12 +1083,43 @@ class DisciplinaryMethods {
     document.getElementById('disc-sanction-type').value = sanc.sanctionTypeId;
     document.getElementById('disc-sanction-susp-days').value = sanc.suspensionDays || 0;
     document.getElementById('disc-sanction-observations').value = sanc.observations || '';
-    this.currentSanctionAttachments = Array.isArray(sanc.attachments) ? [...sanc.attachments] : [];
-    this.renderDisciplinaryAttachmentsEditList('SANCTION');
+    const hasInlineAtt = Array.isArray(sanc.attachments);
+    this.currentSanctionAttachments = hasInlineAtt ? [...sanc.attachments] : [];
+    this._sanctionAttachmentsLoaded = hasInlineAtt;
+    const submitBtn = document.getElementById('btn-save-disc-sanction');
+    const attContainer = document.getElementById('disc-sanction-attachments-list');
+    if (hasInlineAtt) {
+      if (submitBtn) submitBtn.disabled = false;
+      this.renderDisciplinaryAttachmentsEditList('SANCTION');
+    } else {
+      if (submitBtn) submitBtn.disabled = true;
+      if (attContainer) attContainer.innerHTML = `<div class="col-12 text-muted small"><span class="spinner-border spinner-border-sm me-1"></span>Cargando adjuntos...</div>`;
+    }
 
     const linkedIds = (sanc.linkedIncidents || []).map((i) => i.id);
+    const loadDetailPromise = !hasInlineAtt
+      ? apiRequest(`/disciplinary/sanctions/${encodeURIComponent(sanc.id)}`)
+      : null;
     await this.loadCandidateIncidentsForSanction(sanc.employeeId, linkedIds);
     getBootstrapModal(document.getElementById('modal-disc-sanction'))?.show();
+
+    if (loadDetailPromise) {
+      try {
+        const res = await loadDetailPromise;
+        if (document.getElementById('disc-sanction-id')?.value !== sanc.id) return;
+        this.currentSanctionAttachments = Array.isArray(res?.data?.attachments) ? [...res.data.attachments] : [];
+        this._sanctionAttachmentsLoaded = true;
+        this.renderDisciplinaryAttachmentsEditList('SANCTION');
+      } catch (err) {
+        if (document.getElementById('disc-sanction-id')?.value !== sanc.id) return;
+        if (attContainer) {
+          attContainer.innerHTML = `<div class="col-12 text-warning small">No se pudieron cargar los adjuntos existentes; se preservarán intactos al guardar.</div>`;
+        }
+        showToast(err.message || 'No se pudieron cargar los adjuntos existentes', 'warning');
+      } finally {
+        if (submitBtn && document.getElementById('disc-sanction-id')?.value === sanc.id) submitBtn.disabled = false;
+      }
+    }
   }
 
   async saveDiscSanction(e) {
@@ -1039,8 +1142,10 @@ class DisciplinaryMethods {
       suspensionDays: suspDaysVal > 0 ? suspDaysVal : null,
       observations: document.getElementById('disc-sanction-observations').value.trim() || null,
       incidentIds: checkedIncidentIds,
-      attachments: this.currentSanctionAttachments || [],
     };
+    if (!id || this._sanctionAttachmentsLoaded) {
+      payload.attachments = this.currentSanctionAttachments || [];
+    }
 
     if (submitBtn) submitBtn.disabled = true;
     try {
@@ -1166,10 +1271,20 @@ class DisciplinaryMethods {
 
     container.innerHTML = listRef
       .map((att, idx) => {
-        const isImg = (att.mimeType || '').startsWith('image/');
-        const preview = isImg
-          ? `<img src="${att.dataUrl}" alt="${escapeHtml(att.name)}" class="rounded border" style="width: 44px; height: 44px; object-fit: cover;">`
-          : `<div class="avatar avatar-sm bg-danger-lt text-danger rounded"><i class="ti ti-file-type-pdf fs-2"></i></div>`;
+        const { safeUrl, kind } = sanitizeAttachmentDataUrl(att?.dataUrl);
+        const safeName = escapeHtml(att?.name || 'adjunto');
+        const preview =
+          kind === 'IMAGE'
+            ? `<img src="${safeUrl}" alt="${safeName}" class="rounded border" style="width: 44px; height: 44px; object-fit: cover;">`
+            : kind === 'PDF'
+              ? `<div class="avatar avatar-sm bg-danger-lt text-danger rounded"><i class="ti ti-file-type-pdf fs-2"></i></div>`
+              : `<div class="avatar avatar-sm bg-warning-lt text-warning rounded"><i class="ti ti-shield-x fs-2"></i></div>`;
+        const typeLabel =
+          kind === 'IMAGE'
+            ? 'Fotografía'
+            : kind === 'PDF'
+              ? 'Documento PDF'
+              : 'Formato bloqueado por seguridad';
 
         return `
           <div class="col-md-6">
@@ -1177,8 +1292,8 @@ class DisciplinaryMethods {
               <div class="d-flex align-items-center gap-2 text-truncate">
                 ${preview}
                 <div class="text-truncate">
-                  <div class="fw-semibold small text-truncate" title="${escapeHtml(att.name)}">${escapeHtml(att.name)}</div>
-                  <div class="text-muted" style="font-size: 0.7rem;">${isImg ? 'Fotografía' : 'Documento PDF'}</div>
+                  <div class="fw-semibold small text-truncate" title="${safeName}">${safeName}</div>
+                  <div class="${kind === 'BLOCKED' ? 'text-danger fw-medium' : 'text-muted'}" style="font-size: 0.7rem;">${typeLabel}</div>
                 </div>
               </div>
               <button type="button" class="btn btn-xs btn-icon btn-outline-danger btn-remove-disc-att ms-2" data-idx="${idx}">
@@ -1212,25 +1327,40 @@ class DisciplinaryMethods {
         <div class="row g-3">
           ${attachments
             .map((att) => {
-              const isImg = (att.mimeType || '').startsWith('image/');
+              const { safeUrl, kind } = sanitizeAttachmentDataUrl(att?.dataUrl);
+              const safeName = escapeHtml(att?.name || 'adjunto');
+              const iconClass =
+                kind === 'IMAGE'
+                  ? 'ti-photo text-teal'
+                  : kind === 'PDF'
+                    ? 'ti-file-type-pdf text-danger'
+                    : 'ti-shield-x text-warning';
+
+              const downloadBtn = safeUrl
+                ? `<a href="${safeUrl}" download="${safeName}" class="btn btn-xs btn-outline-primary">
+                     <i class="ti ti-download me-1"></i> Descargar
+                   </a>`
+                : `<span class="badge bg-danger-lt text-danger">Bloqueado</span>`;
+
+              const previewBody =
+                kind === 'IMAGE'
+                  ? `<div class="text-center bg-light rounded p-1"><img src="${safeUrl}" alt="${safeName}" class="img-fluid rounded" style="max-height: 260px; object-fit: contain;"></div>`
+                  : kind === 'PDF'
+                    ? `<iframe src="${safeUrl}" sandbox="" title="${safeName}" class="w-100 rounded border" style="height: 260px;"></iframe>`
+                    : `<div class="alert alert-warning mb-0 py-3 small"><i class="ti ti-shield-exclamation me-1"></i>Formato de adjunto bloqueado por seguridad. Solo se permiten imágenes (PNG/JPG/WebP/GIF) y documentos PDF válidos.</div>`;
+
               return `
                 <div class="col-md-6">
                   <div class="card border shadow-2xs h-100">
                     <div class="card-body p-2 d-flex flex-column">
-                      <div class="d-flex align-items-center justify-content-between mb-2">
-                        <span class="fw-bold small text-truncate" title="${escapeHtml(att.name)}">
-                          <i class="ti ${isImg ? 'ti-photo text-teal' : 'ti-file-type-pdf text-danger'} me-1"></i>
-                          ${escapeHtml(att.name)}
+                      <div class="d-flex align-items-center justify-content-between mb-2 gap-2">
+                        <span class="fw-bold small text-truncate" title="${safeName}">
+                          <i class="ti ${iconClass} me-1"></i>
+                          ${safeName}
                         </span>
-                        <a href="${att.dataUrl}" download="${escapeHtml(att.name || 'adjunto')}" class="btn btn-xs btn-outline-primary">
-                          <i class="ti ti-download me-1"></i> Descargar
-                        </a>
+                        ${downloadBtn}
                       </div>
-                      ${
-                        isImg
-                          ? `<div class="text-center bg-light rounded p-1"><img src="${att.dataUrl}" alt="${escapeHtml(att.name)}" class="img-fluid rounded" style="max-height: 260px; object-fit: contain;"></div>`
-                          : `<iframe src="${att.dataUrl}" class="w-100 rounded border" style="height: 260px;"></iframe>`
-                      }
+                      ${previewBody}
                     </div>
                   </div>
                 </div>
@@ -1589,8 +1719,14 @@ class DisciplinaryMethods {
     }
   }
 
-  mountDisciplinaryApexCharts(report) {
-    if (!window.ApexCharts) return;
+  async mountDisciplinaryApexCharts(report) {
+    let ApexCharts;
+    try {
+      ApexCharts = await ensureApexCharts();
+    } catch (err) {
+      console.warn('No se pudo cargar ApexCharts:', err?.message || err);
+      return;
+    }
 
     const totals = report.totalsByType || [];
     const evolution = report.evolution || { months: [], series: [] };
@@ -1598,7 +1734,7 @@ class DisciplinaryMethods {
     if (report.reportType === 'INCIDENTS_STATS') {
       const pieEl = document.getElementById('disc-chart-inc-pie');
       if (pieEl && totals.length > 0) {
-        const pieChart = new window.ApexCharts(pieEl, {
+        const pieChart = new ApexCharts(pieEl, {
           chart: { type: 'donut', height: 240, fontFamily: 'inherit' },
           labels: totals.map((t) => t.name),
           series: totals.map((t) => t.count),
@@ -1613,7 +1749,7 @@ class DisciplinaryMethods {
       const sancPieEl = document.getElementById('disc-chart-inc-sanctioned-pie');
       const dist = report.sanctionedDistribution || { sanctioned: 0, unsanctioned: 0 };
       if (sancPieEl && dist.sanctioned + dist.unsanctioned > 0) {
-        const sancChart = new window.ApexCharts(sancPieEl, {
+        const sancChart = new ApexCharts(sancPieEl, {
           chart: { type: 'pie', height: 215, fontFamily: 'inherit' },
           labels: ['Sancionados', 'No Sancionados'],
           series: [dist.sanctioned, dist.unsanctioned],
@@ -1626,7 +1762,7 @@ class DisciplinaryMethods {
 
       const lineEl = document.getElementById('disc-chart-inc-evolution');
       if (lineEl && evolution.months.length > 0 && evolution.series.length > 0) {
-        const lineChart = new window.ApexCharts(lineEl, {
+        const lineChart = new ApexCharts(lineEl, {
           chart: { type: 'line', height: 290, toolbar: { show: false }, fontFamily: 'inherit' },
           series: evolution.series.map((s) => ({ name: s.name, data: s.data })),
           xaxis: { categories: evolution.months },
@@ -1641,7 +1777,7 @@ class DisciplinaryMethods {
     } else if (report.reportType === 'SANCTIONS_STATS') {
       const pieEl = document.getElementById('disc-chart-sanc-pie');
       if (pieEl && totals.length > 0) {
-        const pieChart = new window.ApexCharts(pieEl, {
+        const pieChart = new ApexCharts(pieEl, {
           chart: { type: 'donut', height: 250, fontFamily: 'inherit' },
           labels: totals.map((t) => t.name),
           series: totals.map((t) => t.count),
@@ -1655,7 +1791,7 @@ class DisciplinaryMethods {
 
       const lineEl = document.getElementById('disc-chart-sanc-evolution');
       if (lineEl && evolution.months.length > 0 && evolution.series.length > 0) {
-        const lineChart = new window.ApexCharts(lineEl, {
+        const lineChart = new ApexCharts(lineEl, {
           chart: { type: 'line', height: 290, toolbar: { show: false }, fontFamily: 'inherit' },
           series: evolution.series.map((s) => ({ name: s.name, data: s.data })),
           xaxis: { categories: evolution.months },
@@ -1679,27 +1815,15 @@ class DisciplinaryMethods {
 
     try {
       showToast('Generando archivo PDF A4...', 'info');
-      const token = storage.getToken();
-      const companyId = storage.getActiveCompanyId();
-      const res = await fetch('/api/v1/disciplinary/reports/export/pdf', {
+      const { blob, filename } = await apiRequestBlob('/disciplinary/reports/export/pdf', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-          'x-company-id': companyId,
-        },
-        body: JSON.stringify(params),
+        body: params,
       });
 
-      if (!res.ok) {
-        throw new Error('No se pudo generar el archivo PDF del informe.');
-      }
-
-      const blob = await res.blob();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `informe_disciplinario_${params.reportType.toLowerCase()}.pdf`;
+      a.download = filename || `informe_disciplinario_${params.reportType.toLowerCase()}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -2165,7 +2289,9 @@ class DisciplinaryMethods {
               : `<div class="small text-muted mt-1">Sin sanción aplicada</div>`;
           }
 
-          const attCount = Array.isArray(item.attachments) ? item.attachments.length : 0;
+          const attCount = Number.isFinite(item.attachmentsCount)
+            ? item.attachmentsCount
+            : (Array.isArray(item.attachments) ? item.attachments.length : 0);
           const attBtn =
             attCount > 0
               ? `<button type="button" class="btn btn-xs btn-outline-teal btn-emp-hist-att" data-idx="${idx}">
@@ -2192,13 +2318,22 @@ class DisciplinaryMethods {
         .join('');
 
       tbody.querySelectorAll('.btn-emp-hist-att').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const item = data.history[parseInt(btn.dataset.idx, 10)];
-          if (item) {
-            this.openDisciplinaryAttachmentsViewer(
-              `${item.kind === 'SANCTION' ? 'Sanción' : 'Incidente'} del ${formatDateAr(item.eventDate)} — ${item.typeName}`,
-              item.attachments || []
-            );
+          if (!item) return;
+          const subtitle = `${item.kind === 'SANCTION' ? 'Sanción' : 'Incidente'} del ${formatDateAr(item.eventDate)} — ${item.typeName}`;
+          if (Array.isArray(item.attachments)) {
+            this.openDisciplinaryAttachmentsViewer(subtitle, item.attachments);
+            return;
+          }
+          try {
+            const endpoint = item.kind === 'SANCTION'
+              ? `/disciplinary/sanctions/${encodeURIComponent(item.id)}`
+              : `/disciplinary/incidents/${encodeURIComponent(item.id)}`;
+            const res = await apiRequest(endpoint);
+            this.openDisciplinaryAttachmentsViewer(subtitle, res?.data?.attachments || []);
+          } catch (err) {
+            showToast(err.message || 'No se pudieron cargar los adjuntos', 'danger');
           }
         });
       });
@@ -2218,25 +2353,15 @@ class DisciplinaryMethods {
 
     try {
       showToast('Generando historial disciplinario en PDF A4...', 'info');
-      const token = storage.getToken();
-      const companyId = storage.getActiveCompanyId();
-      const res = await fetch(`/api/v1/disciplinary/employees/${encodeURIComponent(empId)}/history/pdf`, {
-        method: 'GET',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'x-company-id': companyId,
-        },
-      });
+      const { blob, filename } = await apiRequestBlob(
+        `/disciplinary/employees/${encodeURIComponent(empId)}/history/pdf`,
+        { method: 'GET' }
+      );
 
-      if (!res.ok) {
-        throw new Error('Error al generar el PDF del historial disciplinario.');
-      }
-
-      const blob = await res.blob();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `historial_disciplinario_legajo_${empId.slice(0, 6)}.pdf`;
+      a.download = filename || `historial_disciplinario_legajo_${empId.slice(0, 6)}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();

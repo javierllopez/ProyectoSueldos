@@ -396,7 +396,7 @@ export async function assignConceptByCct(tenantPrisma, conceptId, data) {
   const concept = await tenantPrisma.concept.findUnique({ where: { id: conceptId } });
   assertAssignablePersistentIndividualConcept(concept, { notFoundStatus: 400 });
 
-  const cctOption = String(data.cctOption || '').trim();
+  const cctOption = String(data.cctOption || data.cctCode || '').trim();
   if (!cctOption) {
     const error = new Error('Debe seleccionar un convenio colectivo o categoría de convenio');
     error.status = 400;

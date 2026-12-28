@@ -10,14 +10,18 @@ import {
   sendMail,
 } from '../../services/mailer.service.js';
 import {
+  openPortalStoredFileStream,
   persistPortalSubmissionFiles,
-  readPortalStoredFile,
   removePersistedPortalFiles,
   validatePortalUploadBatch,
 } from '../../services/portalStorage.service.js';
 import { generateDocumentReceiptPdf, generatePortalPayslipPdf } from './portalPdf.service.js';
 import { formatBrandingResponse } from './portalBranding.utils.js';
 import { PORTAL_DOC_TYPES } from './portal.validation.js';
+import {
+  listEmployeeDocuments,
+  validateDocumentFieldsByType,
+} from '../employee-documents/employeeDocuments.service.js';
 
 const DOC_TYPE_LABELS = {
   MEDICAL_CERTIFICATE: 'Certificado Médico (Art. 209/210 LCT)',
@@ -26,6 +30,7 @@ const DOC_TYPE_LABELS = {
   BANK_CBU: 'Constancia de CBU / Cuenta Bancaria',
   SIRADIG_SUPPORT: 'Respaldo Impositivo / SiRADIG',
   UNION_AFFILIATION: 'Afiliación / Baja Sindical',
+  JOB_REQUIRED_DOCUMENT: 'Documentación Requerida por Puesto',
   OTHER: 'Otra Documentación Laboral',
 };
 
@@ -36,7 +41,9 @@ export async function getPortalProfile(tenantPrisma, portalUser) {
     tenantPrisma.portalConfig.findFirst(),
     prismaMaster.employeePortalAccount.findMany({
       where: {
+        accountId: portalUser.accountId,
         cuil: portalUser.cuil,
+        email: portalUser.email,
         status: 'ACTIVE',
       },
       select: { id: true, companyId: true },
@@ -48,7 +55,10 @@ export async function getPortalProfile(tenantPrisma, portalUser) {
       where: {
         employeeId: portalUser.employeeId,
         readAt: null,
-        notification: { deletedAt: null },
+        notification: {
+          deletedAt: null,
+          OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+        },
       },
     }),
   ]);
@@ -56,7 +66,12 @@ export async function getPortalProfile(tenantPrisma, portalUser) {
   const companyIds = [...new Set(siblingAccounts.map((a) => a.companyId))];
   const companies = companyIds.length > 0
     ? await prismaMaster.companyRegistry.findMany({
-        where: { id: { in: companyIds }, deletedAt: null, status: 'ACTIVE' },
+        where: {
+          id: { in: companyIds },
+          accountId: portalUser.accountId,
+          deletedAt: null,
+          status: 'ACTIVE',
+        },
         select: { id: true, name: true, cuit: true },
       })
     : [];
@@ -92,7 +107,9 @@ export async function switchPortalCompany(portalUser, targetPortalAccountId, { i
   const target = await prismaMaster.employeePortalAccount.findFirst({
     where: {
       id: targetPortalAccountId,
+      accountId: portalUser.accountId,
       cuil: portalUser.cuil,
+      email: portalUser.email,
       status: 'ACTIVE',
     },
   });
@@ -101,6 +118,34 @@ export async function switchPortalCompany(portalUser, targetPortalAccountId, { i
     err.status = 403;
     throw err;
   }
+
+  const targetCompany = await prismaMaster.companyRegistry.findFirst({
+    where: {
+      id: target.companyId,
+      accountId: portalUser.accountId,
+      status: 'ACTIVE',
+      deletedAt: null,
+    },
+    select: { id: true },
+  });
+  if (!targetCompany) {
+    const err = new Error('La empresa seleccionada no se encuentra habilitada.');
+    err.status = 403;
+    throw err;
+  }
+
+  if (target.postTerminationAccessUntil && new Date(target.postTerminationAccessUntil).getTime() < Date.now()) {
+    const err = new Error('Finalizó la ventana de consulta histórica posterior al egreso en la empresa seleccionada.');
+    err.status = 403;
+    throw err;
+  }
+
+  // Revocar refresh token saliente antes de emitir la nueva sesión (previene replay de la sesión previa)
+  await prismaMaster.employeePortalRefreshToken.updateMany({
+    where: { portalAccountId: portalUser.portalAccountId, revokedAt: null },
+    data: { revokedAt: new Date() },
+  });
+
   return issuePortalSessionForAccount(target, { ipAddress, userAgent });
 }
 
@@ -123,7 +168,12 @@ export async function changePortalPassword(portalUser, { currentPassword, newPas
   await prismaMaster.$transaction([
     prismaMaster.employeePortalAccount.update({
       where: { id: acc.id },
-      data: { passwordHash, failedLoginAttempts: 0, lockedUntil: null },
+      data: {
+        passwordHash,
+        failedLoginAttempts: 0,
+        lockedUntil: null,
+        tokenVersion: { increment: 1 },
+      },
     }),
     prismaMaster.employeePortalRefreshToken.updateMany({
       where: { portalAccountId: acc.id, revokedAt: null },
@@ -291,14 +341,18 @@ export async function signMyPayslip(tenantPrisma, portalUser, publicationId, { c
 
 export async function listMyNotifications(tenantPrisma, portalUser, { filter = 'ALL', page = 1, limit = 20 } = {}) {
   await ensureTenantPortalSchema(tenantPrisma);
+  const activeNotifFilter = {
+    deletedAt: null,
+    OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+  };
   const where = {
     employeeId: portalUser.employeeId,
-    notification: { deletedAt: null },
+    notification: activeNotifFilter,
   };
   if (filter === 'UNREAD') where.readAt = null;
   if (filter === 'PENDING_ACK') {
     where.acknowledgedAt = null;
-    where.notification = { deletedAt: null, requiresAcknowledgement: true };
+    where.notification = { ...activeNotifFilter, requiresAcknowledgement: true };
   }
 
   const safeLimit = Math.max(1, Math.min(Number(limit) || 20, 50));
@@ -458,6 +512,13 @@ export async function createMyDocumentSubmission(tenantPrisma, company, portalUs
   await ensureTenantPortalSchema(tenantPrisma);
 
   const documentType = String(body?.documentType || '').trim();
+  if (documentType === 'JOB_REQUIRED_DOCUMENT') {
+    const err = new Error(
+      'Para cargar documentación requerida de tu puesto utilizá la sección de Documentación Requerida.'
+    );
+    err.status = 400;
+    throw err;
+  }
   if (!PORTAL_DOC_TYPES.includes(documentType)) {
     const err = new Error('Tipo de documentación inválido.');
     err.status = 400;
@@ -471,9 +532,31 @@ export async function createMyDocumentSubmission(tenantPrisma, company, portalUs
   }
   const notes = body?.notes ? String(body.notes).trim().slice(0, 2000) : null;
 
+  const isValidIsoDate = (val) => {
+    const s = String(val || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    const d = new Date(`${s}T00:00:00.000Z`);
+    return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+  };
   const metadataJson = {};
-  if (body?.absenceFrom) metadataJson.absenceFrom = String(body.absenceFrom).trim().slice(0, 10);
-  if (body?.absenceTo) metadataJson.absenceTo = String(body.absenceTo).trim().slice(0, 10);
+  if (body?.absenceFrom) {
+    const af = String(body.absenceFrom).trim();
+    if (!isValidIsoDate(af)) {
+      const err = new Error('La fecha de inicio de ausencia debe tener formato válido (YYYY-MM-DD).');
+      err.status = 400;
+      throw err;
+    }
+    metadataJson.absenceFrom = af;
+  }
+  if (body?.absenceTo) {
+    const at = String(body.absenceTo).trim();
+    if (!isValidIsoDate(at)) {
+      const err = new Error('La fecha de fin de ausencia debe tener formato válido (YYYY-MM-DD).');
+      err.status = 400;
+      throw err;
+    }
+    metadataJson.absenceTo = at;
+  }
   if (body?.isPaperContingency === 'true' || body?.isPaperContingency === true) {
     metadataJson.isPaperContingency = true;
   }
@@ -554,31 +637,35 @@ export async function createMyDocumentSubmission(tenantPrisma, company, portalUs
     throw err;
   }
 
-  // Envío de correo de confirmación (sin diagnósticos ni adjuntos — Ley 25.326)
+  // Envío de correo de confirmación best-effort (nunca revierte ni responde 500 tras persistir)
   if (portalUser.email) {
-    const cfg = await tenantPrisma.portalConfig.findFirst();
-    const mail = buildDocumentReceiptEmail({
-      companyName: company.name,
-      employeeName: `${portalUser.firstName} ${portalUser.lastName}`,
-      trackingCode,
-      documentTypeLabel: DOC_TYPE_LABELS[documentType] || documentType,
-      portalUrl: `${resolvePublicBaseUrl(req)}/portal.html?c=${encodeURIComponent(company.id)}`,
-    });
-    const res = await sendMail({
-      to: portalUser.email,
-      subject: mail.subject,
-      html: mail.html,
-      text: mail.text,
-      replyTo: cfg?.replyToEmail || null,
-    });
-    await recordPortalEmailLog(tenantPrisma, {
-      employeeId: portalUser.employeeId,
-      recipientEmail: portalUser.email,
-      template: 'DOCUMENT_RECEIPT',
-      subject: mail.subject,
-      status: res.status,
-      errorMessage: res.errorMessage,
-    });
+    try {
+      const cfg = await tenantPrisma.portalConfig.findFirst();
+      const mail = buildDocumentReceiptEmail({
+        companyName: company.name,
+        employeeName: `${portalUser.firstName} ${portalUser.lastName}`,
+        trackingCode,
+        documentTypeLabel: DOC_TYPE_LABELS[documentType] || documentType,
+        portalUrl: `${resolvePublicBaseUrl(req)}/portal.html?c=${encodeURIComponent(company.id)}`,
+      });
+      const res = await sendMail({
+        to: portalUser.email,
+        subject: mail.subject,
+        html: mail.html,
+        text: mail.text,
+        replyTo: cfg?.replyToEmail || null,
+      });
+      await recordPortalEmailLog(tenantPrisma, {
+        employeeId: portalUser.employeeId,
+        recipientEmail: portalUser.email,
+        template: 'DOCUMENT_RECEIPT',
+        subject: mail.subject,
+        status: res.status,
+        errorMessage: res.errorMessage,
+      });
+    } catch (mailErr) {
+      console.warn('Error post-commit enviando acuse documental:', mailErr?.message || mailErr);
+    }
   }
 
   return created;
@@ -640,6 +727,252 @@ export async function downloadMyDocumentFile(tenantPrisma, portalUser, submissio
     err.status = 404;
     throw err;
   }
-  const buffer = await readPortalStoredFile(file.storedPath);
-  return { buffer, fileName: file.originalFileName, mimeType: file.mimeType };
+  const { stream, sizeBytes } = await openPortalStoredFileStream(file.storedPath);
+  return { stream, sizeBytes, fileName: file.originalFileName, mimeType: file.mimeType };
+}
+
+/**
+ * Lista los documentos exigidos por el puesto actual del empleado autenticado en el Portal,
+ * con semáforo, estado del último trámite y contadores para el banner/badge de alerta.
+ */
+export async function listMyRequiredDocuments(tenantPrisma, portalUser) {
+  await ensureTenantPortalSchema(tenantPrisma);
+  const result = await listEmployeeDocuments(tenantPrisma, portalUser.employeeId);
+  const canSubmit = !portalUser.readOnlyMode;
+
+  const items = result.items.map((item) => {
+    const isPending = Boolean(item.pendingSubmission);
+    // Para el colaborador: si ya hay un envío en revisión, mostramos estado PENDING_REVIEW para evitar doble carga
+    const portalStatus = isPending ? 'PENDING_REVIEW' : item.status;
+    return {
+      ...item,
+      portalStatus,
+      canSubmit: canSubmit && !isPending,
+      needsAction: canSubmit && !isPending && (item.status === 'EXPIRED' || (item.status === 'MISSING' && item.isMandatory) || item.status === 'EXPIRING_SOON'),
+    };
+  });
+
+  const actionExpired = canSubmit ? items.filter((i) => !i.pendingSubmission && i.status === 'EXPIRED').length : 0;
+  const actionMissing = canSubmit ? items.filter((i) => !i.pendingSubmission && i.status === 'MISSING' && i.isMandatory).length : 0;
+  const actionExpiring = canSubmit ? items.filter((i) => !i.pendingSubmission && i.status === 'EXPIRING_SOON').length : 0;
+
+  return {
+    canSubmit,
+    jobPositionName: result.employee.jobPositionName,
+    summary: {
+      totalRequired: items.length,
+      expiredCount: actionExpired,
+      missingMandatoryCount: actionMissing,
+      expiringSoonCount: actionExpiring,
+      pendingReviewCount: items.filter((i) => Boolean(i.pendingSubmission)).length,
+      alertCount: canSubmit ? actionExpired + actionMissing + actionExpiring : 0,
+    },
+    items,
+  };
+}
+
+/**
+ * Permite al colaborador presentar o renovar un documento requerido de su puesto.
+ * Genera un PortalDocumentSubmission fehaciente (trackingCode + SHA-256 + constancia PDF).
+ * Bloquea con HTTP 409 si ya existe un envío en SUBMITTED o IN_REVIEW para ese documento.
+ */
+export async function submitMyRequiredDocument(
+  tenantPrisma,
+  company,
+  portalUser,
+  { docTypeId, body, file, ipAddress = null, userAgent = null, req = null }
+) {
+  await ensureTenantPortalSchema(tenantPrisma);
+
+  const reqResult = await listEmployeeDocuments(tenantPrisma, portalUser.employeeId);
+  const reqItem = reqResult.items.find((i) => i.documentTypeId === docTypeId);
+  if (!reqItem) {
+    const err = new Error('El tipo de documentación indicado no corresponde a los requisitos de tu puesto actual.');
+    err.status = 404;
+    throw err;
+  }
+
+  // Bloqueo anti-duplicado si ya existe presentación pendiente de validación
+  const existingPending = await tenantPrisma.portalDocumentSubmission.findFirst({
+    where: {
+      employeeId: portalUser.employeeId,
+      requiredDocumentTypeId: docTypeId,
+      status: { in: ['SUBMITTED', 'IN_REVIEW'] },
+    },
+    select: { id: true, trackingCode: true },
+  });
+  if (existingPending) {
+    const err = new Error(
+      `Ya tenés una presentación en revisión para "${reqItem.name}" (código ${existingPending.trackingCode}). Aguardá la respuesta de RR.HH.`
+    );
+    err.status = 409;
+    throw err;
+  }
+
+  const issueDate = body?.issueDate ? String(body.issueDate).trim() : null;
+  const expirationDate = body?.expirationDate ? String(body.expirationDate).trim() : null;
+  const documentNumber = body?.documentNumber ? String(body.documentNumber).trim().slice(0, 100) : null;
+  const notes = body?.notes ? String(body.notes).trim().slice(0, 2000) : null;
+
+  const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+  if (issueDate && !dateRegex.test(issueDate)) {
+    const err = new Error('Formato de fecha de emisión inválido (usar AAAA-MM-DD).');
+    err.status = 400;
+    throw err;
+  }
+  if (expirationDate && !dateRegex.test(expirationDate)) {
+    const err = new Error('Formato de fecha de vencimiento inválido (usar AAAA-MM-DD).');
+    err.status = 400;
+    throw err;
+  }
+
+  validateDocumentFieldsByType({
+    docType: reqItem,
+    issueDate,
+    expirationDate,
+    hasFile: Boolean(file),
+  });
+
+  const validatedFiles = file ? validatePortalUploadBatch([file]) : [];
+  const submissionId = crypto.randomUUID();
+  const trackingCode = await generateTrackingCode(tenantPrisma);
+  const persistedFiles = validatedFiles.length
+    ? await persistPortalSubmissionFiles({
+        dbName: company.dbName,
+        submissionId,
+        validatedFiles,
+      })
+    : [];
+
+  const title = `${reqItem.name}${reqItem.record ? ' (Renovación)' : ' (Presentación)'}`.slice(0, 200);
+  const metadataJson = {
+    requiredDocumentTypeId: reqItem.documentTypeId,
+    requiredDocumentName: reqItem.name,
+    requiredDocumentCode: reqItem.code || null,
+    issueDate: issueDate || null,
+    expirationDate: expirationDate || null,
+    documentNumber: documentNumber || null,
+  };
+
+  const now = new Date();
+  const hashSource = [
+    trackingCode,
+    portalUser.employeeId,
+    'JOB_REQUIRED_DOCUMENT',
+    reqItem.documentTypeId,
+    issueDate || '',
+    expirationDate || '',
+    now.toISOString(),
+    ...persistedFiles.map((f) => f.fileHashSha256),
+  ].join('|');
+  const submissionHashSha256 = crypto.createHash('sha256').update(hashSource).digest('hex');
+
+  let created;
+  try {
+    created = await tenantPrisma.$transaction(async (tx) => {
+      // Serializar por empleado (fila existente → sin gap-lock deadlock) para evitar envíos duplicados concurrentes
+      await tx.$queryRaw`SELECT id FROM employees WHERE id = ${portalUser.employeeId} FOR UPDATE`;
+      const dupPending = await tx.portalDocumentSubmission.findFirst({
+        where: {
+          employeeId: portalUser.employeeId,
+          requiredDocumentTypeId: reqItem.documentTypeId,
+          status: { in: ['SUBMITTED', 'IN_REVIEW'] },
+        },
+        select: { id: true, trackingCode: true },
+      });
+      if (dupPending) {
+        const dupErr = new Error(
+          `Ya existe un envío pendiente de revisión para "${reqItem.name}" (trámite ${dupPending.trackingCode}).`
+        );
+        dupErr.status = 409;
+        throw dupErr;
+      }
+
+      const sub = await tx.portalDocumentSubmission.create({
+        data: {
+          id: submissionId,
+          trackingCode,
+          employeeId: portalUser.employeeId,
+          requiredDocumentTypeId: reqItem.documentTypeId,
+          documentType: 'JOB_REQUIRED_DOCUMENT',
+          title,
+          notes,
+          metadataJson,
+          status: 'SUBMITTED',
+          submissionHashSha256,
+          submittedAt: now,
+          submitterIp: ipAddress ? String(ipAddress).slice(0, 64) : null,
+          submitterUserAgent: userAgent ? String(userAgent).slice(0, 500) : null,
+        },
+      });
+
+      if (persistedFiles.length > 0) {
+        await tx.portalDocumentFile.createMany({
+          data: persistedFiles.map((f) => ({
+            id: crypto.randomUUID(),
+            submissionId: sub.id,
+            originalFileName: f.originalFileName,
+            storedPath: f.storedPath,
+            mimeType: f.mimeType,
+            sizeBytes: f.sizeBytes,
+            fileHashSha256: f.fileHashSha256,
+          })),
+        });
+      }
+
+      await tx.portalDocumentEvent.create({
+        data: {
+          id: crypto.randomUUID(),
+          submissionId: sub.id,
+          eventType: 'SUBMITTED',
+          fromStatus: null,
+          toStatus: 'SUBMITTED',
+          actorType: 'EMPLOYEE',
+          actorId: portalUser.employeeId,
+          actorName: `${portalUser.lastName}, ${portalUser.firstName}`,
+          notes: `Presentación de documentación requerida (${reqItem.name}) — ${persistedFiles.length} archivo/s.`,
+        },
+      });
+
+      return tx.portalDocumentSubmission.findUnique({
+        where: { id: sub.id },
+        include: { files: { select: { id: true, originalFileName: true, mimeType: true, sizeBytes: true, fileHashSha256: true } } },
+      });
+    });
+  } catch (err) {
+    if (persistedFiles.length > 0) await removePersistedPortalFiles(persistedFiles);
+    throw err;
+  }
+
+  if (portalUser.email) {
+    try {
+      const cfg = await tenantPrisma.portalConfig.findFirst();
+      const mail = buildDocumentReceiptEmail({
+        companyName: company.name,
+        employeeName: `${portalUser.firstName} ${portalUser.lastName}`,
+        trackingCode,
+        documentTypeLabel: reqItem.name,
+        portalUrl: `${resolvePublicBaseUrl(req)}/portal.html?c=${encodeURIComponent(company.id)}`,
+      });
+      const res = await sendMail({
+        to: portalUser.email,
+        subject: mail.subject,
+        html: mail.html,
+        text: mail.text,
+        replyTo: cfg?.replyToEmail || null,
+      });
+      await recordPortalEmailLog(tenantPrisma, {
+        employeeId: portalUser.employeeId,
+        recipientEmail: portalUser.email,
+        template: 'DOCUMENT_RECEIPT',
+        subject: mail.subject,
+        status: res.status,
+        errorMessage: res.errorMessage,
+      });
+    } catch (mailErr) {
+      console.warn('Error post-commit enviando acuse doc requerida:', mailErr?.message || mailErr);
+    }
+  }
+
+  return created;
 }

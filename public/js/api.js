@@ -80,11 +80,30 @@ function buildApiHeaders(options = {}) {
   return headers;
 }
 
+let _defaultTenantSignalProvider = null;
+
+export function setDefaultTenantSignalProvider(fn) {
+  _defaultTenantSignalProvider = typeof fn === 'function' ? fn : null;
+}
+
 async function fetchWithAuthRetry(endpoint, options = {}) {
   const url = `${API_BASE}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
   const headers = buildApiHeaders(options);
+  const originalCompanyId = headers['x-company-id'] || null;
 
   const fetchOptions = { ...options };
+  const methodUpper = String(fetchOptions.method || 'GET').toUpperCase();
+  if (
+    !fetchOptions.signal &&
+    methodUpper === 'GET' &&
+    !endpoint.startsWith('/auth') &&
+    !endpoint.startsWith('/companies') &&
+    _defaultTenantSignalProvider
+  ) {
+    const defaultSignal = _defaultTenantSignalProvider();
+    if (defaultSignal) fetchOptions.signal = defaultSignal;
+  }
+
   let body = fetchOptions.body;
   if (body && typeof body === 'object' && !(body instanceof FormData) && !(body instanceof Blob)) {
     body = JSON.stringify(body);
@@ -100,6 +119,13 @@ async function fetchWithAuthRetry(endpoint, options = {}) {
   if (response.status === 401 && !endpoint.includes('/auth/')) {
     const refreshed = await attemptTokenRefresh();
     if (refreshed) {
+      if (fetchOptions.signal?.aborted) {
+        throw new DOMException('Aborted', 'AbortError');
+      }
+      const currentCompanyId = storage.getActiveCompanyId();
+      if (originalCompanyId && currentCompanyId && originalCompanyId !== currentCompanyId) {
+        throw new DOMException('Tenant switched during auth refresh', 'AbortError');
+      }
       const retryHeaders = {
         ...headers,
         Authorization: `Bearer ${storage.getToken()}`,
@@ -110,7 +136,8 @@ async function fetchWithAuthRetry(endpoint, options = {}) {
         headers: retryHeaders,
         body,
       });
-    } else {
+    }
+    if (!refreshed || response.status === 401) {
       storage.clearSession();
       if (!redirectingToLogin) {
         redirectingToLogin = true;
@@ -169,9 +196,23 @@ export async function apiRequestBlob(endpoint, options = {}) {
     error.status = response.status;
     throw error;
   }
+  const disp = response.headers.get('content-disposition') || '';
+  const utf8Match = disp.match(/filename\*=UTF-8''([^;]+)/i);
+  const asciiMatch = disp.match(/filename="?([^";]+)"?/i);
+  let filename = null;
+  if (utf8Match) {
+    try {
+      filename = decodeURIComponent(utf8Match[1]);
+    } catch {
+      filename = utf8Match[1];
+    }
+  } else if (asciiMatch) {
+    filename = asciiMatch[1];
+  }
   return {
     blob: await response.blob(),
     headers: response.headers,
+    filename,
   };
 }
 

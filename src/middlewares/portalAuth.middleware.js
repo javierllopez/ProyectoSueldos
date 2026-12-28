@@ -46,6 +46,12 @@ export async function authenticatePortal(req, res, next) {
     return next(err);
   }
 
+  if ((payload.tv ?? 0) !== (portalAccount.tokenVersion ?? 0)) {
+    const err = new Error('Tu sesión fue invalidada. Iniciá sesión nuevamente.');
+    err.status = 401;
+    return next(err);
+  }
+
   const company = await prismaMaster.companyRegistry.findUnique({
     where: { id: portalAccount.companyId },
     include: {
@@ -77,7 +83,7 @@ export async function authenticatePortal(req, res, next) {
   const releaseLease = () => {
     if (!released) {
       released = true;
-      tenantConnectionManager.releaseClient(company.dbName);
+      tenantConnectionManager.releaseClient(company.dbName, tenantPrisma);
     }
   };
   res.once('finish', releaseLease);

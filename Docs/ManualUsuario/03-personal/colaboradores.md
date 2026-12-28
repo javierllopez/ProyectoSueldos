@@ -13,6 +13,7 @@ Es el padrón maestro de colaboradores de la empresa activa. Concentra las altas
 | **Buscador de colaborador** | Filtra en tiempo real por Apellido, Nombre, N.º de Legajo, DNI o CUIL. |
 | **Filtro por sector** | Desplegable (`Todos los Sectores` o un sector específico). También se preselecciona automáticamente al hacer clic en el contador de empleados desde [Departamentos](/03-personal/departamentos) u otras tablas auxiliares. |
 | **Filtro por estado laboral** | Opciones: `Todos los Estados`, `Solo Activos` (predeterminado), `Inactivos / Bajas` y `Con Licencia`. |
+| **Filtro por alertas documentales** | Permite filtrar rápidamente colaboradores con **Cualquier alerta**, **Documentación vencida**, **Obligatoria faltante**, **Por vencer (30 días)** o **Pendiente de validar en Portal**. |
 | ![Botón Importar Excel](/img/buttons/pers-import-employees-icon.png) **Importar Excel** | Abre [ventana de Importación Masiva de Legajos](#modal-import-employees) para cargar o actualizar legajos masivamente desde `.xlsx`, `.xls` o `.csv`. |
 | ![Botón Nuevo Legajo](/img/buttons/pers-new-employee.png) **Nuevo Legajo** | Abre [Ficha de Personal / Legajo](#modal-employee-form) para dar de alta un nuevo colaborador. |
 
@@ -21,7 +22,7 @@ Es el padrón maestro de colaboradores de la empresa activa. Concentra las altas
 | Columna | Detalle |
 |:--- |:--- |
 | **Legajo** | Código o número interno del colaborador. |
-| **Colaborador / Foto** | Iniciales o foto del legajo (con zoom flotante al pasar el cursor), Apellido y Nombre, y email. |
+| **Colaborador / Foto** | Iniciales o foto del legajo (con zoom flotante al pasar el cursor), Apellido y Nombre, íconos de alerta documental cuando corresponda y email. Los íconos indican documentación vencida (rojo), obligatoria faltante (ámbar), próxima a vencer (celeste) o trámite pendiente en el Portal (naranja); al posar el cursor muestran únicamente el nombre del documento sin exponer diagnósticos clínicos (Ley 25.326). |
 | **Doc / CUIL** | Tipo y número de documento y CUIL formateado. |
 | **Sector / Puesto** | Departamento asignado y puesto de trabajo / categoría. |
 | **Ingreso** | Fecha de alta laboral (`F. Ingreso`). |
@@ -31,7 +32,7 @@ Es el padrón maestro de colaboradores de la empresa activa. Concentra las altas
 - **Paginación inferior:** Selector de cantidad por página (`5`, `8`, `12`, `20`), contador y controles de página anterior/siguiente.
 - **Acciones por fila:**
  - ![Botón Modificar Ficha](/img/buttons/pers-edit-employee.png) **Modificar Ficha**: Abre [Ficha de Personal / Legajo](#modal-employee-form) con los datos y pestañas completas del colaborador.
- - ![Botón Dar de Baja](/img/buttons/pers-delete-employee.png) **Dar de Baja**: Abre ventana de confirmación de eliminación para registrar baja o eliminación del legajo según historial existente.
+ - ![Botón Dar de Baja](/img/buttons/pers-delete-employee.png) **Dar de Baja**: Abre ventana de confirmación de eliminación para dar de baja lógica el legajo. Cuando se elimina un legajo desde esta acción, su cuenta del **Portal del Personal** y sus sesiones activas se **revocan de inmediato** (a diferencia de un egreso laboral real marcado como estado Inactivo, que conserva la ventana post-egreso de solo lectura). Asimismo, si se actualiza el correo electrónico o CUIL del colaborador, el cambio se sincroniza automáticamente con su acceso al Portal.
 
 ---
 
@@ -49,6 +50,8 @@ Cuenta con cabecera de carga rápida de fotografía — ![Botón Subir Foto](/im
 | **Tipo Doc.** / **Número de Documento** | Sí | DNI, LE, LC o Pasaporte y su número sin puntos. |
 | **CUIL** | Sí | 11 dígitos con validación módulo 11. Incluye el asistente ![Botón Sugerir CUIL](/img/buttons/pers-suggest-cuil.png) **Sugerir por DNI** que calcula el prefijo y dígito verificador automáticamente según DNI y Género. |
 | **Género** / **F. Nacimiento** | No | Datos demográficos del trabajador. |
+
+Debajo de los datos personales se ubica el bloque **Documentación Requerida por Puesto** (visible una vez guardado el legajo): lista los documentos globales y específicos exigidos por el puesto actual, su estado (`Vigente`, `Por vencer`, `Vencida` o `No presentada`), si existe un envío **En Portal** pendiente de validación y las acciones **Cargar / Renovar**, **Descargar copia escaneada** y **Dar de baja**. Ver detalle completo en [Documentación Requerida](/03-personal/documentacion-requerida#modal-employee-doc-form).
 
 ### Pestaña 2 — Laboral y Encuadre {#tab-pane-emp-job}
 
@@ -95,7 +98,7 @@ Muestra la línea histórica de incidentes y sanciones del colaborador (ver [Inc
 Trazabilidad cronológica inalterable de ingresos, cambios de puesto/básico, aumentos paritarios, suspensiones y egresos:
 - Filtro **Tipo de Evento** y switch **Incluir Sindicato/Mutual en A4**.
 - ![Botón Hito Histórico](/img/buttons/pers-career-add-hito.png) **Hito Histórico** → despliega formulario para registrar hitos manuales (`Fecha Vigencia *`, `Tipo de Registro`, `Sub-naturaleza Histórica`, `Puesto / Categoría Ref.`, `Básico Ref.`, `Sector / Entidad Ref.`, `Motivo / Referencia Documental *`) y confirmar con **Guardar Hito**. Los hitos manuales pueden anularse con ![Botón Anular Hito](/img/buttons/pers-career-void-hito.png).
-- ![Botón Imprimir A4](/img/buttons/generic-print-a4.png) **Imprimir A4** y ![Botón PDF A4 Art. 80](/img/buttons/pers-career-pdf-art80.png) **PDF A4 (Art. 80)** para emitir constancia laboral de respaldo Art. 80 LCT.
+- ![Botón Imprimir A4](/img/buttons/generic-print-a4.png) **Imprimir A4** y ![Botón PDF A4 Art. 80](/img/buttons/pers-career-pdf-art80.png) **PDF A4 (Art. 80)** para emitir constancia laboral de respaldo Art. 80 LCT. Los movimientos de documentación sensible de salud (Ley 25.326) quedan asentados en la trazabilidad interna pero **siempre se excluyen del Certificado Art. 80 PDF**.
 
 ### Botones de Pie de la Ficha de Personal / Legajo
 

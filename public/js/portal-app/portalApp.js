@@ -1,7 +1,8 @@
-import { escapeHtml } from '../utils/sanitize.js?v=sanitize-1.0';
+import { escapeHtml, sanitizeRichHtml } from '../utils/sanitize.js?v=sanitize-1.1';
 import { bootstrapPortalSession, portalRequest, portalRequestBlob, setPortalToken } from './portalApi.js?v=ep-1.0';
 
 const DOC_TYPE_LABELS = {
+  JOB_REQUIRED_DOCUMENT: 'Documentación de Puesto',
   MEDICAL_CERTIFICATE: 'Certificado Médico',
   FAMILY_CERTIFICATE: 'Carga de Familia',
   ADDRESS_PROOF: 'Domicilio',
@@ -10,6 +11,16 @@ const DOC_TYPE_LABELS = {
   UNION_AFFILIATION: 'Afiliación Sindical',
   OTHER: 'Otro',
 };
+
+const REQ_DOC_STATUS_BADGES = {
+  VALID: '<span class="badge bg-success-lt text-success"><i class="ti ti-circle-check me-1"></i>Vigente</span>',
+  EXPIRING_SOON: '<span class="badge bg-azure-lt text-azure"><i class="ti ti-clock-exclamation me-1"></i>Por vencer</span>',
+  EXPIRED: '<span class="badge bg-danger-lt text-danger"><i class="ti ti-alert-triangle me-1"></i>Vencida</span>',
+  MISSING: '<span class="badge bg-warning-lt text-warning"><i class="ti ti-file-alert me-1"></i>No presentada</span>',
+  PENDING_REVIEW: '<span class="badge bg-orange-lt text-orange"><i class="ti ti-clock me-1"></i>En revisión por RR.HH.</span>',
+};
+
+let _requiredDocsCache = [];
 
 const DOC_STATUS_BADGES = {
   SUBMITTED: '<span class="badge bg-info-lt text-info">Recibido</span>',
@@ -331,36 +342,29 @@ function fmtDateIsoShort(val) {
   return s.includes('T') ? s.split('T')[0] : s;
 }
 
-function sanitizeRichHtmlDefenseInDepth(rawHtml) {
-  const tmpl = document.createElement('template');
-  tmpl.innerHTML = String(rawHtml || '');
-  tmpl.content.querySelectorAll('script,iframe,object,embed,svg,style,link,meta,form').forEach((el) => el.remove());
-  tmpl.content.querySelectorAll('*').forEach((el) => {
-    for (const attr of Array.from(el.attributes)) {
-      const name = attr.name.toLowerCase();
-      if (name.startsWith('on')) el.removeAttribute(attr.name);
-      if (name === 'href' && !/^(https?:|mailto:)/i.test(attr.value)) el.removeAttribute(attr.name);
-      if (name === 'src' && !el.hasAttribute('data-media-id') && !/^blob:/i.test(attr.value)) {
-        el.removeAttribute(attr.name);
-      }
-    }
-    if (el.tagName === 'A') {
-      el.setAttribute('target', '_blank');
-      el.setAttribute('rel', 'noopener noreferrer');
-    }
-  });
-  return tmpl.innerHTML;
-}
-
 let activeProfile = null;
 let currentActionToken = null;
 let currentDetailPubId = null;
+let _notifHydrateGen = 0;
 const _activeNotifBlobUrls = [];
 
 function revokeNotificationBlobUrls() {
   while (_activeNotifBlobUrls.length > 0) {
     try { URL.revokeObjectURL(_activeNotifBlobUrls.pop()); } catch {}
   }
+}
+
+function resetPortalSessionState() {
+  _notifHydrateGen += 1;
+  revokeNotificationBlobUrls();
+  _requiredDocsCache = [];
+  activeProfile = null;
+  currentDetailPubId = null;
+  const lbImg = document.getElementById('ep-lightbox-img');
+  if (lbImg) lbImg.removeAttribute('src');
+  document.querySelectorAll('.modal.show').forEach((m) => {
+    try { window.bootstrap?.Modal?.getInstance(m)?.hide(); } catch {}
+  });
 }
 
 async function withLock(btn, fn) {
@@ -381,7 +385,7 @@ async function enterWorkspace() {
   document.getElementById('ep-auth-screen')?.classList.add('d-none');
   document.getElementById('ep-workspace')?.classList.remove('d-none');
   await loadProfile();
-  await Promise.all([loadPayslips(), loadNotifications(), loadDocuments()]);
+  await Promise.all([loadPayslips(), loadNotifications(), loadRequiredDocuments(), loadDocuments()]);
 }
 
 async function loadProfile() {
@@ -700,6 +704,7 @@ function openBannerLightbox(src, title, caption) {
 
 async function hydrateNotificationMedia(container) {
   if (!container) return;
+  const myGen = ++_notifHydrateGen;
 
   // Hidratar banners principales
   const bannerImgs = Array.from(container.querySelectorAll('img[data-banner-media-id]'));
@@ -711,12 +716,14 @@ async function hydrateNotificationMedia(container) {
       const placeholder = btn?.querySelector('.ep-media-placeholder');
       try {
         const { blob } = await portalRequestBlob(`/me/notifications/media/${encodeURIComponent(mediaId)}`);
+        if (myGen !== _notifHydrateGen) return;
         const objUrl = URL.createObjectURL(blob);
         _activeNotifBlobUrls.push(objUrl);
         img.src = objUrl;
         img.classList.remove('d-none');
         placeholder?.remove();
       } catch {
+        if (myGen !== _notifHydrateGen) return;
         if (placeholder) placeholder.textContent = 'No se pudo cargar la imagen del comunicado.';
       }
     })
@@ -730,10 +737,12 @@ async function hydrateNotificationMedia(container) {
       if (!mediaId) return;
       try {
         const { blob } = await portalRequestBlob(`/me/notifications/media/${encodeURIComponent(mediaId)}`);
+        if (myGen !== _notifHydrateGen) return;
         const objUrl = URL.createObjectURL(blob);
         _activeNotifBlobUrls.push(objUrl);
         img.src = objUrl;
       } catch {
+        if (myGen !== _notifHydrateGen) return;
         img.alt = img.alt || 'Imagen no disponible';
         img.classList.add('opacity-50');
       }
@@ -776,7 +785,7 @@ async function loadNotifications() {
               ${showExtraBody ? `<div class="small mt-2 text-muted" style="white-space: pre-wrap;">${escapeHtml(cleanBody)}</div>` : ''}
             </div>`;
         } else if (mode === 'RICH_TEXT' && n.bodyHtml) {
-          contentHtml = `<div class="ep-notif-rich-body mb-3">${sanitizeRichHtmlDefenseInDepth(n.bodyHtml)}</div>`;
+          contentHtml = `<div class="ep-notif-rich-body mb-3">${sanitizeRichHtml(n.bodyHtml)}</div>`;
         } else {
           contentHtml = `<div class="small mb-3" style="white-space: pre-wrap;">${escapeHtml(n.body)}</div>`;
         }
@@ -841,6 +850,221 @@ async function loadNotifications() {
   } catch (err) {
     container.innerHTML = `<div class="alert alert-danger">${escapeHtml(err.message)}</div>`;
   }
+}
+
+function fmtDateArShort(val) {
+  if (!val) return '—';
+  const s = String(val).slice(0, 10);
+  const parts = s.split('-');
+  if (parts.length !== 3) return s;
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+async function loadRequiredDocuments() {
+  const card = document.getElementById('ep-required-docs-card');
+  const posEl = document.getElementById('ep-req-docs-position-name');
+  const listEl = document.getElementById('ep-required-docs-list');
+  const sumBadge = document.getElementById('ep-req-docs-summary-badge');
+  const banner = document.getElementById('ep-docs-alert-banner');
+  const bannerTitle = document.getElementById('ep-docs-alert-title');
+  const bannerText = document.getElementById('ep-docs-alert-text');
+  const tabBadge = document.getElementById('ep-badge-docs-alert');
+  if (!listEl) return;
+
+  try {
+    const res = await portalRequest('/me/required-documents');
+    const data = res?.data || {};
+    const items = Array.isArray(data.items) ? data.items : [];
+    const summary = data.summary || {};
+    const canSubmit = Boolean(data.canSubmit);
+    _requiredDocsCache = items;
+
+    if (posEl) {
+      posEl.textContent = data.jobPositionName
+        ? `Puesto asignado: ${data.jobPositionName}`
+        : 'Sin puesto asignado actualmente';
+    }
+
+    const alertCount = Number(summary.alertCount || 0);
+    const expiredCount = Number(summary.expiredCount || 0);
+    const missingCount = Number(summary.missingMandatoryCount || 0);
+    const expiringCount = Number(summary.expiringSoonCount || 0);
+    const pendingCount = Number(summary.pendingReviewCount || 0);
+
+    if (tabBadge) {
+      tabBadge.textContent = String(alertCount);
+      tabBadge.classList.toggle('d-none', !canSubmit || alertCount <= 0);
+    }
+
+    if (banner) {
+      if (!canSubmit || alertCount <= 0) {
+        banner.classList.add('d-none');
+      } else {
+        const isCritical = expiredCount > 0 || missingCount > 0;
+        banner.classList.toggle('ep-docs-alert-banner--critical', isCritical);
+        banner.classList.remove('d-none');
+        if (bannerTitle) {
+          bannerTitle.textContent = isCritical
+            ? 'Acción requerida: tenés documentación vencida o faltante'
+            : 'Aviso preventivo: tenés documentación próxima a vencer';
+        }
+        const parts = [];
+        if (expiredCount > 0) parts.push(`${expiredCount} vencida${expiredCount === 1 ? '' : 's'}`);
+        if (missingCount > 0) parts.push(`${missingCount} obligatoria${missingCount === 1 ? '' : 's'} faltante${missingCount === 1 ? '' : 's'}`);
+        if (expiringCount > 0) parts.push(`${expiringCount} por vencer`);
+        if (pendingCount > 0) parts.push(`${pendingCount} en revisión por RR.HH.`);
+        if (bannerText) {
+          bannerText.textContent = `${parts.join(' · ')}. Podés presentarla o renovarla desde la pestaña Documentación.`;
+        }
+      }
+    }
+
+    if (sumBadge) {
+      if (items.length === 0) {
+        sumBadge.className = 'badge bg-secondary-lt text-secondary';
+        sumBadge.textContent = 'Sin requisitos';
+      } else if (alertCount > 0 && canSubmit) {
+        sumBadge.className = expiredCount > 0 || missingCount > 0
+          ? 'badge bg-danger-lt text-danger'
+          : 'badge bg-azure-lt text-azure';
+        sumBadge.textContent = `${alertCount} pendiente${alertCount === 1 ? '' : 's'}`;
+      } else if (pendingCount > 0) {
+        sumBadge.className = 'badge bg-orange-lt text-orange';
+        sumBadge.textContent = `${pendingCount} en revisión`;
+      } else {
+        sumBadge.className = 'badge bg-success-lt text-success';
+        sumBadge.textContent = 'Al día';
+      }
+    }
+
+    if (card) card.classList.remove('d-none');
+    if (items.length === 0) {
+      listEl.innerHTML = '<div class="text-muted small py-2">Tu puesto no tiene documentación específica ni global exigida en este momento.</div>';
+      return;
+    }
+
+    listEl.innerHTML = items
+      .map((it) => {
+        const pStatus = it.portalStatus || it.status;
+        const modClass = pStatus === 'PENDING_REVIEW'
+          ? 'ep-reqdoc-item--pending'
+          : pStatus === 'EXPIRED'
+            ? 'ep-reqdoc-item--expired'
+            : pStatus === 'MISSING' && it.isMandatory
+              ? 'ep-reqdoc-item--missing'
+              : pStatus === 'EXPIRING_SOON'
+                ? 'ep-reqdoc-item--expiring'
+                : 'ep-reqdoc-item--valid';
+
+        const metaBits = [];
+        if (it.record?.issueDate) metaBits.push(`Emisión: ${fmtDateArShort(it.record.issueDate)}`);
+        if (it.record?.expirationDate) metaBits.push(`Vencimiento: ${fmtDateArShort(it.record.expirationDate)}`);
+        if (it.record?.documentNumber) metaBits.push(`Ref.: ${it.record.documentNumber}`);
+        if (it.requiresDigitalCopy) metaBits.push('Requiere adjunto digital');
+
+        const latest = it.latestSubmission;
+        const isRejectedOrObserved = latest && (latest.status === 'REJECTED' || latest.status === 'OBSERVED') && !it.pendingSubmission;
+        const rejectedHtml = isRejectedOrObserved
+          ? `<div class="ep-reqdoc-feedback">
+               <strong>${latest.status === 'REJECTED' ? 'Trámite rechazado por RR.HH.' : 'Trámite observado por RR.HH.'}</strong> (${escapeHtml(latest.trackingCode)}):
+               ${escapeHtml(latest.reviewNotes || 'Revisá los requisitos y volvé a presentarlo.')}
+               <div class="mt-1">Podés volver a presentar la documentación corregida.</div>
+             </div>`
+          : '';
+
+        const pendingHtml = it.pendingSubmission
+          ? `<div class="small" style="color: #9a3412;">
+               <i class="ti ti-clock me-1"></i>Presentado el ${escapeHtml(fmtDateTime(it.pendingSubmission.submittedAt))} (cód. <strong>${escapeHtml(it.pendingSubmission.trackingCode)}</strong>). Aguardando validación de RR.HH.
+             </div>`
+          : '';
+
+        let actionHtml = '';
+        if (it.canSubmit) {
+          const btnLabel = isRejectedOrObserved
+            ? 'Volver a presentar'
+            : it.record
+              ? 'Renovar'
+              : 'Presentar';
+          const btnIcon = isRejectedOrObserved ? 'ti-refresh' : it.record ? 'ti-upload' : 'ti-file-plus';
+          const btnCls = it.needsAction || isRejectedOrObserved ? 'ep-btn-primary' : 'ep-btn-outline';
+          actionHtml = `
+            <button type="button" class="btn btn-sm ${btnCls} btn-ep-submit-reqdoc" data-doc-type-id="${escapeHtml(it.documentTypeId)}">
+              <i class="ti ${btnIcon} me-1"></i> ${escapeHtml(btnLabel)}
+            </button>`;
+        } else if (!canSubmit) {
+          actionHtml = '<span class="badge bg-secondary-lt text-secondary">Solo lectura</span>';
+        }
+
+        return `
+          <div class="ep-reqdoc-item ${modClass}">
+            <div class="d-flex flex-wrap align-items-start justify-content-between gap-2">
+              <div class="min-w-0">
+                <div class="fw-bold">
+                  ${escapeHtml(it.name)}
+                  ${it.isMandatory ? '<span class="text-danger" title="Obligatorio">*</span>' : '<span class="badge bg-secondary-lt text-secondary ms-1">Opcional</span>'}
+                </div>
+                ${it.description ? `<div class="small text-muted">${escapeHtml(it.description)}</div>` : ''}
+                ${metaBits.length ? `<div class="small text-muted mt-1">${escapeHtml(metaBits.join(' · '))}</div>` : ''}
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2 flex-shrink-0">
+                ${REQ_DOC_STATUS_BADGES[pStatus] || escapeHtml(pStatus)}
+                ${actionHtml}
+              </div>
+            </div>
+            ${pendingHtml}
+            ${rejectedHtml}
+          </div>`;
+      })
+      .join('');
+
+    listEl.querySelectorAll('.btn-ep-submit-reqdoc').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = _requiredDocsCache.find((x) => x.documentTypeId === btn.dataset.docTypeId);
+        if (item) openRequiredDocModal(item);
+      });
+    });
+  } catch (err) {
+    listEl.innerHTML = `<div class="alert alert-danger mb-0">${escapeHtml(err.message)}</div>`;
+  }
+}
+
+function openRequiredDocModal(item) {
+  document.getElementById('ep-form-required-doc')?.reset();
+  document.getElementById('ep-reqdoc-type-id').value = item.documentTypeId;
+  const alertEl = document.getElementById('ep-reqdoc-form-alert');
+  if (alertEl) {
+    alertEl.classList.add('d-none');
+    alertEl.textContent = '';
+  }
+
+  document.getElementById('ep-reqdoc-modal-title').textContent = `${item.record ? 'Renovar' : 'Presentar'}: ${item.name}`;
+  const descEl = document.getElementById('ep-reqdoc-modal-desc');
+  if (descEl) {
+    descEl.textContent = item.description
+      || 'Completá los datos solicitados y adjuntá el comprobante correspondiente. RR.HH. revisará y aprobará la incorporación a tu legajo.';
+  }
+
+  const issueWrap = document.getElementById('ep-reqdoc-issue-wrap');
+  const expWrap = document.getElementById('ep-reqdoc-exp-wrap');
+  const issueLabel = document.getElementById('ep-reqdoc-issue-label');
+  const expLabel = document.getElementById('ep-reqdoc-exp-label');
+  const fileLabel = document.getElementById('ep-reqdoc-file-label');
+  const fileInput = document.getElementById('ep-reqdoc-file');
+
+  if (issueWrap) issueWrap.classList.toggle('d-none', !item.requiresIssueDate);
+  if (issueLabel) issueLabel.classList.toggle('required', Boolean(item.requiresIssueDate));
+  const issueInput = document.getElementById('ep-reqdoc-issue-date');
+  if (issueInput) issueInput.required = Boolean(item.requiresIssueDate);
+
+  if (expWrap) expWrap.classList.toggle('d-none', !item.hasExpiration);
+  if (expLabel) expLabel.classList.toggle('required', Boolean(item.hasExpiration));
+  const expInput = document.getElementById('ep-reqdoc-exp-date');
+  if (expInput) expInput.required = Boolean(item.hasExpiration);
+
+  if (fileLabel) fileLabel.classList.toggle('required', Boolean(item.requiresDigitalCopy));
+  if (fileInput) fileInput.required = Boolean(item.requiresDigitalCopy);
+
+  window.bootstrap.Modal.getOrCreateInstance(document.getElementById('ep-modal-required-doc-submit')).show();
 }
 
 async function loadDocuments() {
@@ -999,11 +1223,21 @@ function bindEvents() {
     });
   });
 
+  document.getElementById('ep-modal-banner-lightbox')?.addEventListener('hidden.bs.modal', () => {
+    const lbImg = document.getElementById('ep-lightbox-img');
+    if (lbImg) lbImg.removeAttribute('src');
+  });
+
+  window.addEventListener('beforeunload', () => {
+    revokeNotificationBlobUrls();
+    revokeBrandingLogoUrl();
+  });
+
   document.getElementById('ep-btn-logout')?.addEventListener('click', async () => {
     try {
       await portalRequest('/auth/logout', { method: 'POST' });
     } catch {}
-    revokeNotificationBlobUrls();
+    resetPortalSessionState();
     setPortalToken(null);
     localStorage.removeItem('ps_portal_hint');
     document.getElementById('ep-workspace')?.classList.add('d-none');
@@ -1019,6 +1253,7 @@ function bindEvents() {
 
   document.getElementById('ep-company-switcher')?.addEventListener('change', async (e) => {
     try {
+      resetPortalSessionState();
       const res = await portalRequest('/me/switch-company', {
         method: 'POST',
         body: JSON.stringify({ portalAccountId: e.target.value }),
@@ -1060,6 +1295,58 @@ function bindEvents() {
     } catch (err) {
       showWorkspaceNotice(err.message, 'danger');
     }
+  });
+
+  document.getElementById('ep-btn-go-required-docs')?.addEventListener('click', () => {
+    const docsTab = document.getElementById('ep-tab-docs');
+    if (docsTab) {
+      window.bootstrap.Tab.getOrCreateInstance(docsTab).show();
+      setTimeout(() => {
+        document.getElementById('ep-required-docs-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+    }
+  });
+
+  document.getElementById('ep-form-required-doc')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const docTypeId = document.getElementById('ep-reqdoc-type-id').value;
+    const alertEl = document.getElementById('ep-reqdoc-form-alert');
+    if (alertEl) alertEl.classList.add('d-none');
+
+    const fd = new FormData();
+    const issueDate = document.getElementById('ep-reqdoc-issue-date')?.value || '';
+    const expirationDate = document.getElementById('ep-reqdoc-exp-date')?.value || '';
+    const documentNumber = document.getElementById('ep-reqdoc-number')?.value?.trim() || '';
+    const notes = document.getElementById('ep-reqdoc-notes')?.value?.trim() || '';
+    const fileInput = document.getElementById('ep-reqdoc-file');
+
+    if (issueDate) fd.append('issueDate', issueDate);
+    if (expirationDate) fd.append('expirationDate', expirationDate);
+    if (documentNumber) fd.append('documentNumber', documentNumber);
+    if (notes) fd.append('notes', notes);
+    if (fileInput?.files?.[0]) fd.append('file', fileInput.files[0]);
+
+    await withLock(document.getElementById('ep-btn-confirm-reqdoc'), async () => {
+      try {
+        const res = await portalRequest(`/me/required-documents/${encodeURIComponent(docTypeId)}/submit`, {
+          method: 'POST',
+          body: fd,
+        });
+        window.bootstrap.Modal.getInstance(document.getElementById('ep-modal-required-doc-submit'))?.hide();
+        showWorkspaceNotice(
+          res.message || `Documentación enviada para validación (cód. ${res.data?.trackingCode || 'OK'}).`
+        );
+        await Promise.all([loadRequiredDocuments(), loadDocuments()]);
+      } catch (err) {
+        if (alertEl) {
+          alertEl.textContent = err.message || 'No se pudo enviar la documentación.';
+          alertEl.classList.remove('d-none');
+        }
+        if (err.status === 409) {
+          await loadRequiredDocuments();
+        }
+      }
+    });
   });
 
   document.getElementById('ep-doc-type')?.addEventListener('change', (e) => {
@@ -1112,6 +1399,7 @@ function bindEvents() {
             newPassword: document.getElementById('ep-new-pwd').value,
           }),
         });
+        resetPortalSessionState();
         setPortalToken(null);
         document.getElementById('ep-workspace')?.classList.add('d-none');
         document.getElementById('ep-auth-screen')?.classList.remove('d-none');

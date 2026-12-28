@@ -260,7 +260,7 @@ export async function getPeriodById(tenantPrisma, periodId) {
     include: {
       fiscalPeriod: true,
       _count: {
-        select: { paySlips: true },
+        select: { paySlips: { where: { deletedAt: null } } },
       },
     },
   });
@@ -323,21 +323,6 @@ export async function createPeriod(tenantPrisma, data) {
   }
   const periodType = settlementTypeConfig.code;
 
-  // Obtener el siguiente número correlativo de liquidación para el período fiscal (usando MAX + 1 para evitar colisiones tras bajas)
-  const getNextSettlementNumber = async () => {
-    const agg = await tenantPrisma.payrollPeriod.aggregate({
-      _max: { settlementNumber: true },
-      where: { year, month },
-    });
-    return (Number(agg?._max?.settlementNumber) || 0) + 1;
-  };
-
-  let settlementNumber = await getNextSettlementNumber();
-
-  const monthNames = [
-    'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-    'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
-  ];
   const customSettlementName = data.settlementName || data.name || null;
   const buildSettlementName = (num) =>
     customSettlementName || `${settlementTypeConfig.name} - ${monthNames[month - 1]} ${year} (Liq. #${num})`;
@@ -351,36 +336,61 @@ export async function createPeriod(tenantPrisma, data) {
     }
   }
 
-  const buildCreatePayload = (num) => ({
-    data: {
-      fiscalPeriodId,
-      year,
-      month,
-      periodType,
-      settlementNumber: num,
-      settlementName: buildSettlementName(num),
-      settlementType: data.settlementType || settlementTypeConfig.arcaLsdType || (periodType.startsWith('QUINCE') ? 'Q' : 'M'),
-      liquidationDate,
-      paymentDate: data.paymentDate ? new Date(data.paymentDate) : null,
-      paymentPlace: data.paymentPlace || 'Casa Central',
-      rubricDate: data.rubricDate ? new Date(data.rubricDate) : null,
-      depositDate: data.depositDate ? new Date(data.depositDate) : null,
-      depositBank: data.depositBank || null,
-      status: 'DRAFT',
-    },
-    include: {
-      fiscalPeriod: true,
-    },
-  });
+  const runCreateInTx = async () =>
+    tenantPrisma.$transaction(async (tx) => {
+      // Lock canónico padre (payroll_fiscal_periods) antes de calcular correlativo e insertar liquidación (ALT-13 / CRIT-06)
+      const lockedRows = await tx.$queryRaw`
+        SELECT id, status FROM payroll_fiscal_periods WHERE id = ${fiscalPeriodId} FOR UPDATE
+      `;
+      const lockedFiscal = Array.isArray(lockedRows) ? lockedRows[0] : null;
+      if (!lockedFiscal) {
+        const err = new Error('El período fiscal especificado no existe.');
+        err.status = 404;
+        throw err;
+      }
+      if (String(lockedFiscal.status).toUpperCase() === 'CLOSED') {
+        const err = new Error('No se pueden dar de alta liquidaciones en un período fiscal cerrado.');
+        err.status = 409;
+        throw err;
+      }
+
+      const agg = await tx.payrollPeriod.aggregate({
+        _max: { settlementNumber: true },
+        where: { year, month },
+      });
+      const nextNum = (Number(agg?._max?.settlementNumber) || 0) + 1;
+
+      return tx.payrollPeriod.create({
+        data: {
+          fiscalPeriodId,
+          year,
+          month,
+          periodType,
+          settlementNumber: nextNum,
+          settlementName: buildSettlementName(nextNum),
+          settlementType:
+            data.settlementType || settlementTypeConfig.arcaLsdType || (periodType.startsWith('QUINCE') ? 'Q' : 'M'),
+          liquidationDate,
+          paymentDate: data.paymentDate ? new Date(data.paymentDate) : null,
+          paymentPlace: data.paymentPlace || 'Casa Central',
+          rubricDate: data.rubricDate ? new Date(data.rubricDate) : null,
+          depositDate: data.depositDate ? new Date(data.depositDate) : null,
+          depositBank: data.depositBank || null,
+          status: 'DRAFT',
+        },
+        include: {
+          fiscalPeriod: true,
+        },
+      });
+    });
 
   try {
-    return await tenantPrisma.payrollPeriod.create(buildCreatePayload(settlementNumber));
+    return await runCreateInTx();
   } catch (err) {
     if (err.code === 'P2002') {
-      // Autocuración en caliente: eliminar índices heredados y recalcular correlativo
-      await ensureTenantPayrollSchema(tenantPrisma, { force: true });
-      settlementNumber = await getNextSettlementNumber();
-      return await tenantPrisma.payrollPeriod.create(buildCreatePayload(settlementNumber));
+      const conflictErr = new Error('Conflicto de concurrencia al asignar número de liquidación. Reintentá.');
+      conflictErr.status = 409;
+      throw conflictErr;
     }
     throw err;
   }
@@ -859,23 +869,39 @@ export async function calculatePeriod(tenantPrisma, periodId, { employeeIds = []
 
   // 5. Guardar en transacción atómica optimizada
   await tenantPrisma.$transaction(async (tx) => {
-    // 5.0. Lock pesimista sobre la liquidación y validación de estado vigente (TOCTOU cierre concurrente)
+    // 5.0. Lock pesimista en orden canónico (padre payroll_fiscal_periods -> hijo payroll_periods) contra deadlock AB-BA
     if (typeof tx.$queryRaw === 'function') {
-      const lockedRows = await tx.$queryRaw`
-        SELECT p.status AS periodStatus, fp.status AS fiscalStatus
-        FROM payroll_periods p
-        LEFT JOIN payroll_fiscal_periods fp ON fp.id = p.fiscal_period_id
-        WHERE p.id = ${periodId}
-        FOR UPDATE
-      `;
-      const locked = Array.isArray(lockedRows) ? lockedRows[0] : null;
-      if (!locked) {
+      const periodMeta = await tx.payrollPeriod.findUnique({
+        where: { id: periodId },
+        select: { id: true, fiscalPeriodId: true, status: true },
+      });
+      if (!periodMeta) {
         const err = new Error('Liquidación no encontrada durante el guardado.');
         err.status = 404;
         throw err;
       }
-      if (locked.periodStatus === 'CLOSED' || locked.fiscalStatus === 'CLOSED') {
-        const err = new Error('La liquidación o período fiscal fue cerrado concurrentemente. No es posible guardar el cálculo.');
+      if (periodMeta.fiscalPeriodId) {
+        const fpRows = await tx.$queryRaw`
+          SELECT status FROM payroll_fiscal_periods WHERE id = ${periodMeta.fiscalPeriodId} FOR UPDATE
+        `;
+        const fpLocked = Array.isArray(fpRows) ? fpRows[0] : null;
+        if (fpLocked?.status === 'CLOSED') {
+          const err = new Error('El período fiscal fue cerrado concurrentemente. No es posible guardar el cálculo.');
+          err.status = 409;
+          throw err;
+        }
+      }
+      const pRows = await tx.$queryRaw`
+        SELECT status FROM payroll_periods WHERE id = ${periodId} FOR UPDATE
+      `;
+      const pLocked = Array.isArray(pRows) ? pRows[0] : null;
+      if (!pLocked) {
+        const err = new Error('Liquidación no encontrada durante el guardado.');
+        err.status = 404;
+        throw err;
+      }
+      if (pLocked.status === 'CLOSED') {
+        const err = new Error('La liquidación fue cerrada concurrentemente. No es posible guardar el cálculo.');
         err.status = 409;
         throw err;
       }
@@ -957,6 +983,7 @@ export async function calculatePeriod(tenantPrisma, periodId, { employeeIds = []
       pctUnionAndChambers: calculation.percentages.pctUnionAndChambers,
       signatureHash: calculation.signatureHash,
       status: 'ISSUED',
+      deletedAt: null,
     });
 
     const slipsToCreate = [];
@@ -1039,48 +1066,8 @@ export async function calculatePeriod(tenantPrisma, periodId, { employeeIds = []
       await tx.paySlipBasis.createMany({ data: allBasesToInsert.slice(i, i + 500) });
     }
 
-    // 5.5. Actualizar estado de embargos judiciales que hayan alcanzado su tope de deuda
-    const completedEmbargoIds = [];
-    const conceptsByEmployee = new Map();
-
-    for (const res of activeResults) {
-      const { calculation } = res;
-      if (Array.isArray(calculation.activeEmbargoes)) {
-        for (const emb of calculation.activeEmbargoes) {
-          if (emb.hasCap && emb.remainingBalance !== null && emb.remainingBalance <= 0.01) {
-            completedEmbargoIds.push(emb.id);
-            const conceptIdList = Array.from(emb.conceptIds || []);
-            if (conceptIdList.length > 0) {
-              if (!conceptsByEmployee.has(emb.employeeId)) {
-                conceptsByEmployee.set(emb.employeeId, new Set());
-              }
-              const targetSet = conceptsByEmployee.get(emb.employeeId);
-              for (const cid of conceptIdList) targetSet.add(cid);
-            }
-          }
-        }
-      }
-    }
-
-    if (completedEmbargoIds.length > 0) {
-      await tx.employeeEmbargo.updateMany({
-        where: { id: { in: completedEmbargoIds } },
-        data: {
-          status: 'COMPLETED',
-          endDate: period.paymentDate || new Date(),
-        },
-      });
-    }
-
-    for (const [employeeId, conceptIdSet] of conceptsByEmployee.entries()) {
-      await tx.employeeConcept.updateMany({
-        where: {
-          employeeId,
-          conceptId: { in: Array.from(conceptIdSet) },
-        },
-        data: { isActive: false },
-      });
-    }
+    // 5.5. Los embargos judiciales con tope NO se marcan COMPLETED durante cálculos de períodos abiertos (CRIT-07).
+    //      Su consolidación definitiva ocurre exclusivamente en periodClosing.service.js al cerrar la liquidación.
 
     // Actualizar totales generales de la liquidación con la suma de todos los recibos vigentes del período
     const periodTotals = await tx.paySlip.aggregate({

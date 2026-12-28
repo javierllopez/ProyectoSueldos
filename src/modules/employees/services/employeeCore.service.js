@@ -18,16 +18,20 @@ import { batchSyncEmployeeAffiliationConcepts } from '../../affiliations/affilia
 import {
   triggerOnboardingOnEmployeeHire,
   syncPortalAccessOnEmployeeStatusChange,
+  revokePortalAccountOnEmployeeDelete,
+  syncPortalAccountIdentity,
 } from '../../portal/portalAuth.service.js';
+import { computeEmployeeDocumentAlertMap } from '../../employee-documents/employeeDocuments.utils.js';
 
 /**
  * Lista empleados de la base de datos de la empresa activa con filtros y paginación.
  */
-export async function listEmployees(tenantPrisma, { page = 1, limit = 50, search, departmentId, status, includePhoto = false } = {}) {
+export async function listEmployees(tenantPrisma, { page = 1, limit = 50, search, departmentId, status, includePhoto = false, docAlertFilter = 'ALL' } = {}) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
   const safePage = Math.max(Number(page) || 1, 1);
-  const safeLimit = Math.min(Math.max(Number(limit) || 50, 1), 200);
+  const baseLimit = Math.min(Math.max(Number(limit) || 50, 1), 200);
+  const safeLimit = includePhoto ? Math.min(baseLimit, 50) : baseLimit;
   const skip = (safePage - 1) * safeLimit;
   const where = {
     deletedAt: null,
@@ -50,6 +54,29 @@ export async function listEmployees(tenantPrisma, { page = 1, limit = 50, search
       { fileNumber: { contains: q } },
       { documentNumber: { contains: q } },
     ];
+  }
+
+  // Si hay filtro de alerta documental, pre-evaluamos en bloque (anti-N+1) para paginar con exactitud
+  let alertMapPrecomputed = null;
+  if (docAlertFilter && docAlertFilter !== 'ALL') {
+    const candidates = await tenantPrisma.employee.findMany({
+      where,
+      select: { id: true, status: true, jobPositionId: true },
+    });
+    alertMapPrecomputed = await computeEmployeeDocumentAlertMap(tenantPrisma, candidates);
+    const matchingIds = candidates
+      .filter((c) => {
+        const a = alertMapPrecomputed.get(c.id);
+        if (!a) return false;
+        if (docAlertFilter === 'ANY_ALERT') return a.expiredCount > 0 || a.missingMandatoryCount > 0 || a.expiringSoonCount > 0;
+        if (docAlertFilter === 'EXPIRED') return a.expiredCount > 0;
+        if (docAlertFilter === 'MISSING') return a.missingMandatoryCount > 0;
+        if (docAlertFilter === 'EXPIRING_SOON') return a.expiringSoonCount > 0;
+        if (docAlertFilter === 'PENDING_PORTAL') return a.pendingPortalCount > 0;
+        return true;
+      })
+      .map((c) => c.id);
+    where.id = { in: matchingIds };
   }
 
   const [employees, total] = await Promise.all([
@@ -132,14 +159,26 @@ export async function listEmployees(tenantPrisma, { page = 1, limit = 50, search
   ]);
 
   const hydratedEmployees = await hydrateEmployees(employees);
+  const alertMap = alertMapPrecomputed || (await computeEmployeeDocumentAlertMap(tenantPrisma, employees));
+  const enrichedEmployees = hydratedEmployees.map((emp) => ({
+    ...emp,
+    documentAlertSummary: alertMap.get(emp.id) || {
+      expiredCount: 0,
+      missingMandatoryCount: 0,
+      expiringSoonCount: 0,
+      pendingPortalCount: 0,
+      status: 'OK',
+      alerts: [],
+    },
+  }));
 
   return {
-    data: hydratedEmployees,
+    data: enrichedEmployees,
     meta: {
       total,
-      page: Number(page),
-      limit: Number(limit),
-      totalPages: Math.ceil(total / Number(limit)) || 1,
+      page: safePage,
+      limit: safeLimit,
+      totalPages: Math.max(1, Math.ceil(total / safeLimit)),
     },
   };
 }
@@ -762,6 +801,21 @@ export async function createEmployee(tenantPrisma, employeeData, actor = null) {
           actor,
         });
       }
+
+      if (created.unionId || created.mutualId) {
+        await syncAffiliationConcepts(tx, created.id, {
+          unionId: created.unionId,
+          mutualId: created.mutualId,
+        });
+        created.assignedConcepts = await tx.employeeConcept.findMany({
+          where: {
+            employeeId: created.id,
+            concept: { deletedAt: null },
+          },
+          include: { concept: true },
+          orderBy: { createdAt: 'asc' },
+        });
+      }
       return created;
     });
 
@@ -775,21 +829,6 @@ export async function createEmployee(tenantPrisma, employeeData, actor = null) {
     } else {
       throw err;
     }
-  }
-
-  if (employee.unionId || employee.mutualId) {
-    await syncAffiliationConcepts(tenantPrisma, employee.id, {
-      unionId: employee.unionId,
-      mutualId: employee.mutualId,
-    });
-    employee.assignedConcepts = await tenantPrisma.employeeConcept.findMany({
-      where: {
-        employeeId: employee.id,
-        concept: { deletedAt: null },
-      },
-      include: { concept: true },
-      orderBy: { createdAt: 'asc' },
-    });
   }
 
   const hydrated = await hydrateEmployee(employee);
@@ -1171,25 +1210,25 @@ export async function updateEmployee(tenantPrisma, employeeId, data, actor = nul
       }
     }
 
+    if (data.unionId !== undefined || data.mutualId !== undefined) {
+      await syncAffiliationConcepts(tx, employeeId, {
+        unionId: updatePayload.unionId !== undefined ? updatePayload.unionId : current.unionId,
+        mutualId: updatePayload.mutualId !== undefined ? updatePayload.mutualId : current.mutualId,
+        previousUnionId: current.unionId,
+        previousMutualId: current.mutualId,
+      });
+      updatedEmp.assignedConcepts = await tx.employeeConcept.findMany({
+        where: {
+          employeeId,
+          concept: { deletedAt: null },
+        },
+        include: { concept: true },
+        orderBy: { createdAt: 'asc' },
+      });
+    }
+
     return updatedEmp;
   });
-
-  if (data.unionId !== undefined || data.mutualId !== undefined) {
-    await syncAffiliationConcepts(tenantPrisma, employeeId, {
-      unionId: updatePayload.unionId !== undefined ? updatePayload.unionId : current.unionId,
-      mutualId: updatePayload.mutualId !== undefined ? updatePayload.mutualId : current.mutualId,
-      previousUnionId: current.unionId,
-      previousMutualId: current.mutualId,
-    });
-    employee.assignedConcepts = await tenantPrisma.employeeConcept.findMany({
-      where: {
-        employeeId,
-        concept: { deletedAt: null },
-      },
-      include: { concept: true },
-      orderBy: { createdAt: 'asc' },
-    });
-  }
 
   const hydrated = await hydrateEmployee(employee);
 
@@ -1199,6 +1238,19 @@ export async function updateEmployee(tenantPrisma, employeeId, data, actor = nul
       companyId: actor.companyId,
       employeeId: hydrated.id,
       newStatus: hydrated.status,
+    });
+  }
+
+  if (
+    actor?.companyId &&
+    ((data.email !== undefined && hydrated.email !== current.email) ||
+      (data.cuil !== undefined && hydrated.cuil !== current.cuil))
+  ) {
+    await syncPortalAccountIdentity({
+      companyId: actor.companyId,
+      employeeId: hydrated.id,
+      email: hydrated.email,
+      cuil: hydrated.cuil,
     });
   }
 
@@ -1220,7 +1272,7 @@ export async function deleteEmployee(tenantPrisma, employeeId, actor = null) {
   const prevSnapshot = await resolveCareerSnapshot(tenantPrisma, current);
   const terminationDate = new Date();
 
-  return tenantPrisma.$transaction(async (tx) => {
+  const result = await tenantPrisma.$transaction(async (tx) => {
     const updated = await tx.employee.update({
       where: { id: employeeId },
       data: {
@@ -1255,6 +1307,16 @@ export async function deleteEmployee(tenantPrisma, employeeId, actor = null) {
 
     return updated;
   });
+
+  // Opción 3A (CRIT-05): revocar inmediatamente cuenta y tokens del Portal ante baja lógica DELETE
+  if (actor?.companyId) {
+    await revokePortalAccountOnEmployeeDelete({
+      companyId: actor.companyId,
+      employeeId,
+    });
+  }
+
+  return result;
 }
 
 /**

@@ -1,4 +1,5 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.2';
+import { apiRequest, storage, showToast } from '../../api.js?v=2.3';
+import { ensureXlsx } from '../../utils/lazyVendor.js?v=lazy-1.0';
 import {
   isValidCuit,
   formatCuit,
@@ -3244,14 +3245,16 @@ class MixinMethods {
     }
   }
 
-  exportPeriodSummaryExcel() {
+  async exportPeriodSummaryExcel() {
     if (!this.activePeriodSummaryData || !this.activePeriodSummaryData.period) {
       showToast('No hay datos cargados de resumen para exportar', 'warning');
       return;
     }
 
-    if (!window.XLSX) {
-      showToast('La biblioteca Excel (SheetJS) no se encuentra disponible', 'danger');
+    try {
+      await ensureXlsx();
+    } catch (err) {
+      showToast(err.message || 'La biblioteca Excel (SheetJS) no se encuentra disponible', 'danger');
       return;
     }
 
@@ -3693,14 +3696,6 @@ class MixinMethods {
             <span style="font-size: 7.5pt; color: #666;">Gerencia RRHH / Finanzas</span>
           </div>
         </div>
-
-        <script>
-          window.onload = function() {
-            setTimeout(function() {
-              window.print();
-            }, 300);
-          };
-        </script>
       </body>
       </html>
     `;
@@ -3708,6 +3703,8 @@ class MixinMethods {
     printWindow.document.open();
     printWindow.document.write(printHtml);
     printWindow.document.close();
+    printWindow.focus();
+    setTimeout(() => { try { printWindow.print(); } catch {} }, 300);
   }
 
   canClosePayrollPeriods() {

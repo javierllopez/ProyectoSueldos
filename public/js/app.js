@@ -1,21 +1,21 @@
-import { apiRequest, bootstrapSession, storage, showToast, escapeHtml } from './api.js?v=2.2';
+import { apiRequest, bootstrapSession, storage, showToast, escapeHtml, setDefaultTenantSignalProvider } from './api.js?v=2.3';
 import { logout } from './auth.js?v=2.3';
 import { formatCuit, ARCA_T03_ACTIVITIES, getArcaActivityInfo } from './utils/helpers.js?v=helpers-2.1';
-import { initContextualHelp } from './utils/helpContext.js?v=help-2.3';
+import { initContextualHelp } from './utils/helpContext.js?v=help-2.4';
 
 // Submódulos desacoplados de vistas
-import { registerAdminMethods } from './modules/admin.view.js?v=admin-2.3';
+import { registerAdminMethods } from './modules/admin.view.js?v=admin-2.4';
 import { registerCompanyProfileMethods } from './modules/companyProfile.view.js?v=profile-2.2';
-import { registerPersonnelMethods } from './modules/personnel.view.js?v=personnel-3.9';
-import { registerDisciplinaryMethods } from './modules/disciplinary.view.js?v=disciplinary-1.5';
-import { registerPayrollMethods } from './modules/payroll.view.js?v=payroll-5.16';
+import { registerPersonnelMethods } from './modules/personnel.view.js?v=personnel-4.5';
+import { registerDisciplinaryMethods } from './modules/disciplinary.view.js?v=disciplinary-1.9';
+import { registerPayrollMethods } from './modules/payroll.view.js?v=payroll-5.18';
 import { registerSalaryScalesMethods } from './modules/salaryScales.view.js?v=scales-3.9';
 import { registerConceptsMethods } from './modules/concepts.view.js?v=concepts-2.9';
 import { registerMatricesAndSettingsMethods } from './modules/matricesAndSettings.view.js?v=matrices-2.8';
-import { registerEmbargoesMethods } from './modules/embargoes.view.js?v=embargoes-2.3';
-import { registerIncomeTaxMethods } from './modules/incomeTax.view.js?v=payroll-2.10';
-import { registerReportsMethods } from './modules/reports.view.js?v=reports-2.7';
-import { registerPortalMethods } from './modules/portal.view.js?v=portal-1.3';
+import { registerEmbargoesMethods } from './modules/embargoes.view.js?v=embargoes-2.4';
+import { registerIncomeTaxMethods, createDefaultIncomeTaxState } from './modules/incomeTax.view.js?v=payroll-2.13';
+import { registerReportsMethods } from './modules/reports.view.js?v=reports-2.9';
+import { registerPortalMethods } from './modules/portal.view.js?v=portal-1.5';
 
 export { ARCA_T03_ACTIVITIES, getArcaActivityInfo };
 
@@ -98,63 +98,144 @@ class AppController {
 
     this.payrollSettings = null;
     this.novedadesList = [];
+    this.incomeTaxState = createDefaultIncomeTaxState();
+    this._tenantResetHooks = [];
+    setDefaultTenantSignalProvider(() => this.getTenantSignal());
+  }
+
+  registerTenantResetHook(fn) {
+    if (typeof fn === 'function' && !this._tenantResetHooks.includes(fn)) {
+      this._tenantResetHooks.push(fn);
+    }
   }
 
   async loadAppPartials() {
     if (this._partialsLoaded) return;
-    if (this._partialsPromise) return this._partialsPromise;
+    this._loadedPartialFiles = this._loadedPartialFiles || new Set();
+    this._loadingPartialPromises = this._loadingPartialPromises || new Map();
+    this._initializedModuleSetups = this._initializedModuleSetups || new Set();
 
-    const PARTIALS_VERSION = 'partials-5.6';
-    const viewFiles = [
-      '/partials/core-views.html',
-      '/partials/personnel-view.html',
-      '/partials/payroll-view.html',
-      '/partials/portal-view.html',
-    ];
-    const modalFiles = [
-      '/partials/personnel-modals.html',
-      '/partials/payroll-modals.html',
-      '/partials/reports-disciplinary-modals.html',
-      '/partials/portal-modals.html',
-    ];
+    await this.ensurePartialFiles(['/partials/core-views.html'], []);
+    const loader = document.getElementById('app-bootstrap-loader');
+    if (loader) loader.remove();
+    this._partialsLoaded = true;
+  }
 
-    const fetchHtml = async (url) => {
-      const res = await fetch(`${url}?v=${PARTIALS_VERSION}`);
-      if (!res.ok) {
-        throw new Error(`No se pudo cargar ${url} (HTTP ${res.status})`);
+  async ensurePartialFiles(viewFiles = [], modalFiles = []) {
+    const PARTIALS_VERSION = 'partials-6.1';
+    this._loadedPartialFiles = this._loadedPartialFiles || new Set();
+    this._loadingPartialPromises = this._loadingPartialPromises || new Map();
+
+    const fetchOne = async (url, kind) => {
+      if (this._loadedPartialFiles.has(url)) return;
+      if (this._loadingPartialPromises.has(url)) {
+        await this._loadingPartialPromises.get(url);
+        return;
       }
-      return res.text();
+      const p = (async () => {
+        const res = await fetch(`${url}?v=${PARTIALS_VERSION}`);
+        if (!res.ok) {
+          throw new Error(`No se pudo cargar ${url} (HTTP ${res.status})`);
+        }
+        const html = await res.text();
+        if (kind === 'view') {
+          const viewsContainer = document.getElementById('app-views-container');
+          if (viewsContainer) viewsContainer.insertAdjacentHTML('beforeend', html);
+        } else {
+          const modalsAnchor = document.getElementById('app-modals-anchor');
+          if (modalsAnchor) {
+            modalsAnchor.insertAdjacentHTML('beforebegin', html);
+          } else {
+            document.body.insertAdjacentHTML('beforeend', html);
+          }
+        }
+        this._loadedPartialFiles.add(url);
+      })().finally(() => {
+        this._loadingPartialPromises.delete(url);
+      });
+      this._loadingPartialPromises.set(url, p);
+      await p;
     };
 
-    this._partialsPromise = (async () => {
-      const [viewsHtml, modalsHtml] = await Promise.all([
-        Promise.all(viewFiles.map(fetchHtml)),
-        Promise.all(modalFiles.map(fetchHtml)),
-      ]);
+    await Promise.all([
+      ...viewFiles.map((u) => fetchOne(u, 'view')),
+      ...modalFiles.map((u) => fetchOne(u, 'modal')),
+    ]);
+  }
 
-      const loader = document.getElementById('app-bootstrap-loader');
-      if (loader) loader.remove();
-
-      const viewsContainer = document.getElementById('app-views-container');
-      if (viewsContainer) {
-        viewsContainer.insertAdjacentHTML('beforeend', viewsHtml.join('\n'));
+  async ensureModuleLoaded(viewName) {
+    this._initializedModuleSetups = this._initializedModuleSetups || new Set();
+    if (viewName === 'employees') {
+      await this.ensurePartialFiles(
+        ['/partials/personnel-view.html'],
+        ['/partials/personnel-modals.html', '/partials/reports-disciplinary-modals.html']
+      );
+      if (!this._initializedModuleSetups.has('employees')) {
+        this._initializedModuleSetups.add('employees');
+        this.setupPersonnelModals();
+        this.setupDisciplinaryModals?.();
       }
-
-      const modalsAnchor = document.getElementById('app-modals-anchor');
-      if (modalsAnchor) {
-        modalsAnchor.insertAdjacentHTML('afterend', modalsHtml.join('\n'));
-        modalsAnchor.remove();
-      } else {
-        document.body.insertAdjacentHTML('beforeend', modalsHtml.join('\n'));
+    } else if (viewName === 'payroll') {
+      await this.ensurePartialFiles(
+        ['/partials/payroll-view.html'],
+        ['/partials/payroll-modals.html', '/partials/reports-disciplinary-modals.html']
+      );
+      if (!this._initializedModuleSetups.has('payroll')) {
+        this._initializedModuleSetups.add('payroll');
+        this.setupPayrollModals();
+        this.setupPayrollNavigation();
       }
+    } else if (viewName === 'portal') {
+      await this.ensurePartialFiles(
+        ['/partials/portal-view.html'],
+        ['/partials/portal-modals.html']
+      );
+      if (!this._initializedModuleSetups.has('portal')) {
+        this._initializedModuleSetups.add('portal');
+        this.setupPortalModals?.();
+      }
+    }
+    this.syncActiveCompanyLabels();
+  }
 
-      this._partialsLoaded = true;
-    })().catch((err) => {
-      this._partialsPromise = null;
-      throw err;
-    });
-
-    return this._partialsPromise;
+  syncActiveCompanyLabels() {
+    if (this.activeCompany) {
+      const name = this.activeCompany.name || '';
+      const dashActiveName = document.getElementById('dash-active-company-name');
+      const dashActiveCuit = document.getElementById('dash-active-company-cuit');
+      const dashActiveAvatar = document.getElementById('dash-active-company-avatar');
+      const statActiveComp = document.getElementById('stat-active-company');
+      if (dashActiveName) dashActiveName.textContent = name;
+      if (dashActiveCuit) dashActiveCuit.textContent = formatCuit(this.activeCompany.cuit);
+      if (dashActiveAvatar) dashActiveAvatar.textContent = (name || 'PS').substring(0, 2).toUpperCase();
+      if (statActiveComp) statActiveComp.textContent = name;
+      const admTenantIndicator = document.getElementById('adm-active-tenant-indicator');
+      if (admTenantIndicator) admTenantIndicator.textContent = `Empresa Activa: ${name}`;
+      const admKpiActive = document.getElementById('adm-kpi-active-company');
+      if (admKpiActive) admKpiActive.textContent = name;
+      const persTenantName = document.getElementById('personnel-header-company-name');
+      if (persTenantName) persTenantName.textContent = name;
+      document.querySelectorAll('.personnel-active-company-name-sync').forEach((el) => {
+        el.textContent = name;
+      });
+      const payTenantName = document.getElementById('payroll-header-company-name');
+      if (payTenantName) payTenantName.textContent = name;
+      document.querySelectorAll('.payroll-active-company-name-sync').forEach((el) => {
+        el.textContent = name;
+      });
+      const portalTenantName = document.getElementById('portal-header-company-name');
+      if (portalTenantName) portalTenantName.textContent = name;
+    }
+    if (this.user) {
+      const isAdmin = this.user.role === 'OWNER' || this.user.role === 'ADMIN';
+      document.querySelectorAll('.admin-only').forEach((el) => {
+        el.classList.toggle('d-none', !isAdmin);
+      });
+      const isOwner = this.user.role === 'OWNER';
+      document.querySelectorAll('.owner-only').forEach((el) => {
+        el.classList.toggle('d-none', !isOwner);
+      });
+    }
   }
 
   async init() {
@@ -194,20 +275,15 @@ class AppController {
       // 3. Cargar empresas
       await this.loadCompanies();
 
-      // 4. Configurar eventos de navegación
+      // 4. Configurar eventos de navegación core (los modales de Personal/Sueldos/Portal se montan lazy al abrir el módulo)
       this.setupNavigation();
       this.setupCompanyModals();
       this.setupCompanyProfileForm();
       this.setupUserModals();
-      this.setupPersonnelModals();
-      this.setupDisciplinaryModals?.();
-      this.setupPayrollModals();
-      this.setupPayrollNavigation();
-      this.setupPortalModals?.();
       initContextualHelp();
 
       // 5. Cargar vista inicial
-      this.showView('dashboard');
+      await this.showView('dashboard');
     } catch (err) {
       console.error('Error al inicializar la aplicación:', err);
       if (err.status === 401) {
@@ -324,26 +400,8 @@ class AppController {
       </span>
     `;
 
-    // Actualizar Card lateral de Empresa Activa en Dashboard
-    const dashActiveName = document.getElementById('dash-active-company-name');
-    const dashActiveCuit = document.getElementById('dash-active-company-cuit');
-    const dashActiveAvatar = document.getElementById('dash-active-company-avatar');
-    const statActiveComp = document.getElementById('stat-active-company');
-    if (dashActiveName) dashActiveName.textContent = this.activeCompany.name;
-    if (dashActiveCuit) dashActiveCuit.textContent = formatCuit(this.activeCompany.cuit);
-    if (dashActiveAvatar) dashActiveAvatar.textContent = (this.activeCompany.name || 'PS').substring(0, 2).toUpperCase();
-    if (statActiveComp) statActiveComp.textContent = this.activeCompany.name;
-    const admTenantIndicator = document.getElementById('adm-active-tenant-indicator');
-    if (admTenantIndicator) admTenantIndicator.textContent = `Empresa Activa: ${this.activeCompany.name}`;
-    const admKpiActive = document.getElementById('adm-kpi-active-company');
-    if (admKpiActive) admKpiActive.textContent = this.activeCompany.name;
-    const payTenantName = document.getElementById('payroll-header-company-name');
-    if (payTenantName) payTenantName.textContent = this.activeCompany.name;
-    document.querySelectorAll('.payroll-active-company-name-sync').forEach((el) => {
-      el.textContent = this.activeCompany.name;
-    });
-    const portalTenantName = document.getElementById('portal-header-company-name');
-    if (portalTenantName) portalTenantName.textContent = this.activeCompany.name;
+    // Actualizar etiquetas de empresa activa y visibilidad por rol
+    this.syncActiveCompanyLabels();
 
     // Llenar dropdown
     this.companies.forEach((company) => {
@@ -407,9 +465,86 @@ class AppController {
     this.payrollSalaryScales = [];
     this.activeFiscalPeriod = null;
     this.fiscalPeriodsList = [];
-    if (this.incomeTaxState) {
-      this.incomeTaxState.userChangedPeriod = false;
-      this.incomeTaxState.currentSettlement = null;
+    this.allPayrollConcepts = [];
+    this.payrollConcepts = [];
+    this._cachedActiveEmployees = null;
+    this._cachedActiveEmployeesTime = 0;
+    this.cachedEmployees = [];
+    this.employees = [];
+    this.payrollPeriods = [];
+    this.selectedPeriodId = null;
+    this.payrollSlips = [];
+    this.documentTypes = [];
+    this._selectedJobPositionReqDocs = [];
+    this._lastDocReport = null;
+    this.incomeTaxState = createDefaultIncomeTaxState();
+
+    // Limpieza integral de catálogos, borradores y controladores por módulo (ALT-20)
+    this.departments = [];
+    this.jobPositions = [];
+    this.workShifts = [];
+    this.currentWorkShiftDetails = [];
+    this.healthInsurances = [];
+    this.unions = [];
+    this.mutuals = [];
+    this.kinships = [];
+    this.currentEmployeeRelatives = [];
+    this.currentEmployeeConcepts = [];
+    this.currentMassIncreasePreview = [];
+    this.pendingImportEmployees = [];
+    this.pendingImportDepartments = [];
+    this.pendingImportJobPositions = [];
+    this.payrollSettlementTypes = [];
+    this.payrollMatrices = [];
+    this.matrixFormRows = [];
+    this.payrollFixedValues = [];
+    this.payrollSettings = null;
+    this.novedadesList = [];
+    this.currentScaleMassIncreasePreview = [];
+    this.discIncidentTypes = [];
+    this.discSanctionTypes = [];
+    this.discIncidents = [];
+    this.discSanctions = [];
+    this.currentDisciplinaryReportData = null;
+    this.currentEmployeeDisciplinaryHistory = null;
+    if (typeof this.destroyDisciplinaryApexCharts === 'function') {
+      try { this.destroyDisciplinaryApexCharts(); } catch {}
+    }
+    this.currentEmbargoesList = [];
+    this.cachedEmbargoConcepts = [];
+    this._bankAccData = null;
+    this._bankAccLastDownloadedBatch = null;
+    this._pendingCloseContext = null;
+    this.currentLsdAuditErrors = [];
+    this.currentLsdAuditPeriodKey = null;
+    this.currentPayslipAuditData = null;
+    this._retroLastPreview = null;
+    this._retroSelectedEmpIds = null;
+    this._finalWizardState = null;
+
+    for (const ctrl of [this._periodsAbortCtrl, this._closePreviewAbortCtrl, this._bankAccAbortController]) {
+      if (ctrl && typeof ctrl.abort === 'function') {
+        try { ctrl.abort(); } catch {}
+      }
+    }
+    this._periodsAbortCtrl = null;
+    this._closePreviewAbortCtrl = null;
+    this._bankAccAbortController = null;
+
+    if (this._brandingLogoBlobUrl) {
+      try { URL.revokeObjectURL(this._brandingLogoBlobUrl); } catch {}
+      this._brandingLogoBlobUrl = null;
+    }
+    if (Array.isArray(this._previewBlobUrls)) {
+      for (const u of this._previewBlobUrls) {
+        try { URL.revokeObjectURL(u); } catch {}
+      }
+      this._previewBlobUrls = [];
+    }
+    if (Array.isArray(this._tenantResetHooks)) {
+      for (const hook of this._tenantResetHooks) {
+        try { hook(); } catch {}
+      }
     }
   }
 
@@ -450,7 +585,19 @@ class AppController {
     });
   }
 
-  showView(viewName) {
+  async showView(viewName) {
+    this._viewSeq = (this._viewSeq || 0) + 1;
+    const seq = this._viewSeq;
+
+    try {
+      await this.ensureModuleLoaded(viewName);
+    } catch (err) {
+      console.error(`Error cargando módulo ${viewName}:`, err);
+      this.showToast?.(`No se pudo cargar el módulo solicitado: ${err.message}`, 'danger');
+      return;
+    }
+    if (seq !== this._viewSeq) return;
+
     this.currentView = viewName;
 
     const DARK_VIEWS = new Set(['dashboard', 'companies', 'users', 'account', 'company-profile']);

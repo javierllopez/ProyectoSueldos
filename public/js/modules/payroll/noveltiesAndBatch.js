@@ -1,4 +1,5 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.2';
+import { apiRequest, storage, showToast } from '../../api.js?v=2.3';
+import { ensureXlsx } from '../../utils/lazyVendor.js?v=lazy-1.0';
 import {
   isValidCuit,
   formatCuit,
@@ -495,9 +496,12 @@ class MixinMethods {
     getBootstrapModal(document.getElementById('modal-import-pers-concept-excel'))?.show();
   }
 
-  downloadPersConceptExcelTemplate() {
-    if (!window.XLSX) {
-      showToast('La librería SheetJS (XLSX) no está disponible en este momento', 'warning');
+  async downloadPersConceptExcelTemplate() {
+    let XLSX;
+    try {
+      XLSX = await ensureXlsx();
+    } catch (err) {
+      showToast(err.message || 'La librería SheetJS (XLSX) no está disponible en este momento', 'warning');
       return;
     }
     const c = this.novPersConSelectedConcept || { code: 'CONCEPTO', name: 'Novedad' };
@@ -510,14 +514,14 @@ class MixinMethods {
       ['L-1003', sampleVal, '2026-06-01', '2026-12-31'],
     ];
 
-    const wb = window.XLSX.utils.book_new();
-    const ws = window.XLSX.utils.aoa_to_sheet(rows);
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet(rows);
 
     ws['!cols'] = [{ wch: 15 }, { wch: 15 }, { wch: 18 }, { wch: 18 }];
 
-    window.XLSX.utils.book_append_sheet(wb, ws, 'Novedades');
+    XLSX.utils.book_append_sheet(wb, ws, 'Novedades');
     const filename = `Plantilla_Novedad_${c.code}.xlsx`;
-    window.XLSX.writeFile(wb, filename);
+    XLSX.writeFile(wb, filename);
   }
 
   async handlePersConceptExcelFileSelect(e) {
@@ -533,11 +537,11 @@ class MixinMethods {
     const submitBtn = document.getElementById('btn-pers-excel-submit');
 
     try {
-      if (!window.XLSX) throw new Error('La librería SheetJS no está cargada');
+      const XLSX = await ensureXlsx();
       const data = await file.arrayBuffer();
-      const workbook = window.XLSX.read(data, { type: 'array' });
+      const workbook = XLSX.read(data, { type: 'array' });
       const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-      const rawRows = window.XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+      const rawRows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
 
       if (!rawRows || rawRows.length < 2) {
         throw new Error('El archivo debe contener al menos una fila de encabezados y una fila con datos.');
@@ -2165,15 +2169,16 @@ class MixinMethods {
     const headers = ['Legajo', ...compatibleConcepts.map((c) => c.code)];
     const aoa = [headers, ...activeEmployees.map((e) => [String(e.fileNumber || ''), ...compatibleConcepts.map(() => '')])];
 
-    if (window.XLSX?.utils?.aoa_to_sheet) {
-      const wb = window.XLSX.utils.book_new();
-      const ws = window.XLSX.utils.aoa_to_sheet(aoa);
-      window.XLSX.utils.book_append_sheet(wb, ws, 'Novedades');
-      window.XLSX.writeFile(wb, `plantilla_novedades_${String(targetType).toLowerCase()}.xlsx`);
+    try {
+      const XLSX = await ensureXlsx();
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      XLSX.utils.book_append_sheet(wb, ws, 'Novedades');
+      XLSX.writeFile(wb, `plantilla_novedades_${String(targetType).toLowerCase()}.xlsx`);
       return;
+    } catch (err) {
+      showToast(err.message || 'La librería XLSX no está disponible en el navegador', 'danger');
     }
-
-    showToast('La librería XLSX no está disponible en el navegador', 'danger');
   }
 
   async handleMatrixExcelFileChange(e) {
@@ -2197,14 +2202,12 @@ class MixinMethods {
     if (skipChk) skipChk.checked = false;
 
     try {
-      if (!window.XLSX) {
-        throw new Error('No se encontró la librería de lectura Excel (XLSX).');
-      }
+      const XLSX = await ensureXlsx();
       const buffer = await file.arrayBuffer();
-      const workbook = window.XLSX.read(buffer, { type: 'array' });
+      const workbook = XLSX.read(buffer, { type: 'array' });
       const sheetName = workbook.SheetNames[0];
       const sheet = workbook.Sheets[sheetName];
-      const rawRows = window.XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
+      const rawRows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
 
       const targetType = st.periodObj?.periodType || 'MONTHLY';
       const parsed = parseMultiConceptExcelMatrix(rawRows, {

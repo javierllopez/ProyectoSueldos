@@ -1,8 +1,8 @@
-import { apiRequestBlob, showToast } from '../api.js?v=2.2';
+import { apiRequestBlob, showToast } from '../api.js?v=2.3';
 import { getBootstrapModal } from '../utils/helpers.js?v=helpers-2.1';
 import { registerPortalDashboardAndAccounts } from './portal/portalDashboardAndAccounts.js?v=portal-1.0';
-import { registerPortalPayslipsAndNotifs } from './portal/portalPayslipsAndNotifs.js?v=portal-1.1';
-import { registerPortalDocumentsAndSettings } from './portal/portalDocumentsAndSettings.js?v=portal-1.0';
+import { registerPortalPayslipsAndNotifs } from './portal/portalPayslipsAndNotifs.js?v=portal-1.2';
+import { registerPortalDocumentsAndSettings } from './portal/portalDocumentsAndSettings.js?v=portal-1.1';
 import { registerPortalBranding } from './portal/portalBranding.js?v=portal-1.3';
 
 function debounce(fn, delayMs = 280) {

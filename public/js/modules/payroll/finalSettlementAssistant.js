@@ -1,4 +1,4 @@
-import { apiRequest, showToast } from '../../api.js?v=2.2';
+import { apiRequest, showToast } from '../../api.js?v=2.3';
 import {
   formatNumber,
   escapeHtml,

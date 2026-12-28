@@ -4,6 +4,7 @@ import { validate } from '../../middlewares/validate.js';
 import { authenticate } from '../../middlewares/auth.middleware.js';
 import { resolveTenant } from '../../middlewares/tenant.middleware.js';
 import { requireCompanyRole } from '../../middlewares/rbac.middleware.js';
+import { largeJsonParser } from '../../middlewares/largeBodyParser.js';
 import {
   createDepartmentSchema,
   updateDepartmentSchema,
@@ -41,6 +42,7 @@ router.get('/departments', organizationController.listDepartments);
 router.post(
   '/departments/import',
   requireCompanyRole('ADMIN', 'OPERATOR'),
+  largeJsonParser,
   validate(importDepartmentsSchema),
   organizationController.importDepartments
 );
@@ -68,6 +70,7 @@ router.get('/job-positions', organizationController.listJobPositions);
 router.post(
   '/job-positions/import',
   requireCompanyRole('ADMIN', 'OPERATOR'),
+  largeJsonParser,
   validate(importJobPositionsSchema),
   organizationController.importJobPositions
 );

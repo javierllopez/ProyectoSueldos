@@ -100,7 +100,7 @@ export async function ensureTenantIncomeTaxSchema(tenantClient, { force = false 
         \`union_contrib\` DECIMAL(12, 2) NULL DEFAULT 0.00,
         \`withheld_tax\` DECIMAL(12, 2) NULL DEFAULT 0.00,
         \`apply_social_security_cap\` TINYINT(1) NOT NULL DEFAULT 0,
-        \`source\` VARCHAR(20) NOT NULL DEFAULT 'SIRADIG',
+        \`source\` VARCHAR(20) NOT NULL DEFAULT 'MANUAL',
         \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
         \`updated_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
         INDEX \`employee_other_incomes_employee_id_fiscal_year_idx\` (\`employee_id\`, \`fiscal_year\`),

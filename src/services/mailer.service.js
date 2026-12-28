@@ -16,6 +16,12 @@ function getTransporter() {
     host: env.SMTP_HOST,
     port: Number(env.SMTP_PORT) || 587,
     secure: Boolean(env.SMTP_SECURE),
+    pool: true,
+    maxConnections: 5,
+    maxMessages: 100,
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
   };
   if (env.SMTP_USER) {
     opts.auth = {
@@ -39,6 +45,11 @@ function escapeMailHtml(str) {
 export function resolvePublicBaseUrl(req = null) {
   if (env.APP_PUBLIC_URL) {
     return env.APP_PUBLIC_URL.replace(/\/+$/, '');
+  }
+  if (env.NODE_ENV === 'production') {
+    const err = new Error('APP_PUBLIC_URL es obligatoria en producción para generar enlaces seguros.');
+    err.status = 500;
+    throw err;
   }
   if (req && typeof req.get === 'function') {
     const host = req.get('host');
@@ -199,6 +210,38 @@ export function buildDocumentReviewedEmail({ companyName, employeeName, tracking
   return { subject, html, text };
 }
 
+export function buildRequiredDocumentReminderEmail({
+  companyName,
+  employeeName,
+  expiredCount = 0,
+  missingCount = 0,
+  expiringCount = 0,
+  portalUrl,
+}) {
+  const parts = [];
+  if (expiredCount > 0) parts.push(`${expiredCount} documento(s) vencido(s)`);
+  if (missingCount > 0) parts.push(`${missingCount} documento(s) obligatorio(s) pendiente(s) de presentación`);
+  if (expiringCount > 0) parts.push(`${expiringCount} documento(s) próximo(s) a vencer`);
+  const summary = parts.length > 0 ? parts.join(', ') : 'documentación pendiente de revisión';
+
+  const subject = `Recordatorio de documentación requerida — ${companyName}`;
+  const html = wrapEmailLayout({
+    companyName,
+    heading: 'Tenés documentación requerida para regularizar',
+    bodyHtml: `
+      <p>Hola <strong>${escapeMailHtml(employeeName)}</strong>,</p>
+      <p>Te informamos que en tu legajo digital se registra: <strong>${escapeMailHtml(summary)}</strong>.</p>
+      <p>Ingresá al Portal del Personal para consultar qué documentación corresponde presentar o renovar y enviarla de manera fehaciente.</p>
+    `,
+    ctaLabel: 'Ir a Documentación en el Portal',
+    ctaUrl: portalUrl,
+    footerNote:
+      'Aviso preventivo de actualización de legajo (Art. 63 LCT). Por protección de datos personales y sensibles (Ley N° 25.326), el detalle completo solo está visible dentro del portal autenticado.',
+  });
+  const text = `Hola ${employeeName}, se registra ${summary} en ${companyName}. Ingresá al Portal del Personal para regularizarla: ${portalUrl}`;
+  return { subject, html, text };
+}
+
 export async function recordPortalEmailLog(tenantPrisma, { employeeId = null, recipientEmail, template, subject = null, status, errorMessage = null }) {
   if (!tenantPrisma?.portalEmailLog) return null;
   try {
@@ -217,6 +260,65 @@ export async function recordPortalEmailLog(tenantPrisma, { employeeId = null, re
     console.warn('No se pudo registrar PortalEmailLog:', err.message);
     return null;
   }
+}
+
+export async function recordPortalEmailLogsBatch(tenantPrisma, logs = []) {
+  if (!tenantPrisma?.portalEmailLog || !Array.isArray(logs) || logs.length === 0) return 0;
+  const rows = logs.map((l) => ({
+    id: crypto.randomUUID(),
+    employeeId: l.employeeId || null,
+    recipientEmail: String(l.recipientEmail || '').slice(0, 191),
+    template: String(l.template || 'GENERIC').slice(0, 40),
+    subject: l.subject ? String(l.subject).slice(0, 255) : null,
+    status: String(l.status || 'FAILED').slice(0, 20),
+    errorMessage: l.errorMessage ? String(l.errorMessage).slice(0, 1000) : null,
+  }));
+  const CHUNK = 200;
+  let total = 0;
+  for (let i = 0; i < rows.length; i += CHUNK) {
+    const slice = rows.slice(i, i + CHUNK);
+    try {
+      if (typeof tenantPrisma.portalEmailLog.createMany === 'function') {
+        const res = await tenantPrisma.portalEmailLog.createMany({ data: slice });
+        total += Number(res?.count ?? slice.length);
+      } else {
+        for (const r of slice) {
+          await tenantPrisma.portalEmailLog.create({ data: r });
+          total += 1;
+        }
+      }
+    } catch (err) {
+      console.warn('No se pudo registrar lote PortalEmailLog:', err?.message || err);
+    }
+  }
+  return total;
+}
+
+/**
+ * Ejecuta un conjunto de tareas SMTP/async con concurrencia acotada (workers).
+ * Nunca aborta todo el lote si una tarea individual falla.
+ */
+export async function sendMailBatch(tasks = [], { concurrency = 5 } = {}) {
+  const list = Array.isArray(tasks) ? tasks : [];
+  if (list.length === 0) return [];
+  const limit = Math.max(1, Math.min(Number(concurrency) || 5, list.length));
+  const results = new Array(list.length);
+  let cursor = 0;
+
+  const worker = async () => {
+    while (cursor < list.length) {
+      const idx = cursor;
+      cursor += 1;
+      try {
+        results[idx] = await list[idx]();
+      } catch (err) {
+        results[idx] = { status: 'FAILED', errorMessage: err?.message || 'Error inesperado en envío' };
+      }
+    }
+  };
+
+  await Promise.all(Array.from({ length: limit }, () => worker()));
+  return results;
 }
 
 /**

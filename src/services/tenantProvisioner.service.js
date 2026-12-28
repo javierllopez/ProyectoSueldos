@@ -10,6 +10,8 @@ import {
   verifiedProfileClients,
   verifiedIncomeTaxClients,
   verifiedPortalClients,
+  verifiedReportsClients,
+  verifiedDisciplinaryClients,
 } from './provisioner/schemaMutex.js';
 import {
   DEFAULT_KINSHIPS,
@@ -197,6 +199,8 @@ export async function provisionTenantDatabase({ cuit, name, activityCode = null,
         verifiedProfileClients.add(tenantClient);
         verifiedIncomeTaxClients.add(tenantClient);
         verifiedPortalClients.add(tenantClient);
+        verifiedReportsClients.add(tenantClient);
+        verifiedDisciplinaryClients.add(tenantClient);
 
         return { dbName, dbHost, dbPort };
       }

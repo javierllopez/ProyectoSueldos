@@ -11,7 +11,11 @@ Modela regímenes semanales fijos, turnos rotativos por ciclo o jornadas parcial
 - **Buscador:** Filtra por denominación o código interno.
 - **Contador:** Cantidad de jornadas configuradas.
 - ![Botón Nueva Jornada](/img/buttons/pers-new-work-shift.png) **Nueva Jornada**: Abre [ventana de Jornada y Turno](#modal-work-shift-form).
-- **Columnas de tabla:** `Jornada / Denominación` (incluye código interno, nombre, régimen semanal/rotativo/franquero y descripción), `% Jorn.`, `Carga Horaria` (horas por día, semana, mes y días/mes), `Personal` (botón ![Botón Filtrar Empleados](/img/buttons/pers-row-filter-users.png)) y `Acciones` (![Botón Editar](/img/buttons/pers-row-edit.png) **Editar Jornada**, ![Botón Eliminar](/img/buttons/pers-row-delete.png) **Eliminar Jornada**). Paginación `5 / 8 / 12 / 20`.
+- **Columnas de tabla:** `Jornada / Denominación` (incluye código interno, nombre, régimen semanal/rotativo/franquero y descripción), `% Jorn.`, `Carga Horaria` (horas por día, semana, mes y días/mes), `Personal` (botón ![Botón Filtrar Empleados](/img/buttons/pers-row-filter-users.png)) y `Acciones` (![Botón Editar](/img/buttons/pers-row-edit.png) **Editar Jornada**, ![Botón Eliminar](/img/buttons/pers-row-delete.png) **Eliminar Jornada**). Paginación `5 / 8 / 12 / 20` (con tope operativo de seguridad en consultas paginadas).
+
+::: note Protección de Jornadas Asignadas
+El sistema impide eliminar una jornada laboral mientras exista al menos un colaborador en estado **Activo** o **En licencia** asignado a ella. Reasignalos primero a otra jornada desde el legajo para poder darla de baja.
+:::
 
 ---
 

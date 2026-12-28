@@ -74,7 +74,7 @@ export async function portalRequest(path, options = {}, retry = true) {
   return data;
 }
 
-export async function portalRequestBlob(path) {
+export async function portalRequestBlob(path, retry = true) {
   const headers = {};
   if (_portalAccessToken) headers.Authorization = `Bearer ${_portalAccessToken}`;
   const res = await fetch(`${API_BASE}${path}`, {
@@ -82,18 +82,35 @@ export async function portalRequestBlob(path) {
     headers,
     credentials: 'same-origin',
   });
+  if (res.status === 401 && retry && !path.startsWith('/auth/')) {
+    const refreshed = await bootstrapPortalSession();
+    if (refreshed) return portalRequestBlob(path, false);
+  }
   if (!res.ok) {
     let msg = `Error HTTP ${res.status}`;
     try {
       const json = await res.json();
       if (json?.error?.message) msg = json.error.message;
     } catch {}
-    throw new Error(msg);
+    const err = new Error(msg);
+    err.status = res.status;
+    throw err;
   }
   const disp = res.headers.get('content-disposition') || '';
-  const match = disp.match(/filename="?([^";]+)"?/i);
+  const utf8Match = disp.match(/filename\*=UTF-8''([^;]+)/i);
+  const asciiMatch = disp.match(/filename="?([^";]+)"?/i);
+  let filename = 'archivo.pdf';
+  if (utf8Match) {
+    try {
+      filename = decodeURIComponent(utf8Match[1]);
+    } catch {
+      filename = utf8Match[1];
+    }
+  } else if (asciiMatch) {
+    filename = asciiMatch[1];
+  }
   return {
     blob: await res.blob(),
-    filename: match ? match[1] : 'archivo.pdf',
+    filename,
   };
 }

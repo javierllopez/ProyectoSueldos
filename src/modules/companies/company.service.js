@@ -2,6 +2,7 @@ import prisma from '../../config/prisma.js';
 import { provisionTenantDatabase, ensureTenantProfileSchema } from '../../services/tenantProvisioner.service.js';
 import tenantConnectionManager from '../../services/tenantConnectionManager.js';
 import { invalidateTenantCache, invalidateUserTenantCache } from '../../middlewares/tenant.middleware.js';
+import { recordAuditLog } from '../../utils/auditLog.js';
 import crypto from 'crypto';
 
 /**
@@ -172,7 +173,8 @@ export async function createCompany({ accountId, userId, name, tradeName, cuit, 
     activityDescription = clae.description;
   }
 
-  // 2. Verificar que no exista otra empresa con el mismo CUIT en la cuenta (y rechazar soft-deleted previo si bloquea @@unique)
+  // 2. Limpiar registros PROVISIONING huérfanos (> 5 min) y verificar CUIT en la cuenta
+  const staleCutoff = new Date(Date.now() - 5 * 60 * 1000);
   const existing = await prisma.companyRegistry.findUnique({
     where: {
       accountId_cuit: {
@@ -182,12 +184,21 @@ export async function createCompany({ accountId, userId, name, tradeName, cuit, 
     },
   });
 
-  if (existing && !existing.deletedAt) {
+  if (existing && !existing.deletedAt && existing.status === 'PROVISIONING' && new Date(existing.updatedAt) < staleCutoff) {
+    await prisma.companyRegistry.delete({ where: { id: existing.id } }).catch(() => {});
+    await recordAuditLog(prisma, {
+      accountId,
+      userId,
+      action: 'COMPANY_STALE_PROVISIONING_CLEANED',
+      entity: 'CompanyRegistry',
+      entityId: existing.id,
+      details: { cuit: cleanCuit, dbName: existing.dbName },
+    });
+  } else if (existing && !existing.deletedAt) {
     const error = new Error(`Ya existe una empresa registrada con el CUIT ${cleanCuit} en tu cuenta`);
     error.status = 409;
     throw error;
-  }
-  if (existing && existing.deletedAt) {
+  } else if (existing && existing.deletedAt) {
     const error = new Error(
       `Ya existía una empresa archivada con el CUIT ${cleanCuit} en tu cuenta. Contactá soporte para reactivarla.`
     );
@@ -208,6 +219,24 @@ export async function createCompany({ accountId, userId, name, tradeName, cuit, 
       const error = new Error('Cuenta no encontrada');
       error.status = 404;
       throw error;
+    }
+
+    const staleRows = await tx.companyRegistry.deleteMany({
+      where: {
+        accountId,
+        status: 'PROVISIONING',
+        deletedAt: null,
+        updatedAt: { lt: staleCutoff },
+      },
+    });
+    if (staleRows.count > 0) {
+      await recordAuditLog(tx, {
+        accountId,
+        userId,
+        action: 'COMPANY_STALE_PROVISIONING_CLEANED',
+        entity: 'CompanyRegistry',
+        details: { cleanedCount: staleRows.count },
+      });
     }
 
     const currentCount = await tx.companyRegistry.count({
@@ -294,8 +323,23 @@ export async function createCompany({ accountId, userId, name, tradeName, cuit, 
 /**
  * Actualiza la información básica de una empresa.
  */
-export async function updateCompany(accountId, companyId, { name, tradeName, activityCode }) {
+export async function updateCompany(accountId, companyId, { name, tradeName, activityCode }, actorUserId = null) {
   const company = await assertCompanyInAccount(accountId, companyId);
+
+  let resolvedClaeDescription = undefined;
+  if (activityCode !== undefined) {
+    if (activityCode) {
+      const clae = await prisma.claeActivity.findUnique({ where: { code: activityCode } });
+      if (!clae) {
+        const error = new Error(`El código de actividad CLAE '${activityCode}' no existe en el catálogo.`);
+        error.status = 400;
+        throw error;
+      }
+      resolvedClaeDescription = clae.description;
+    } else {
+      resolvedClaeDescription = null;
+    }
+  }
 
   const updated = await prisma.companyRegistry.update({
     where: { id: companyId },
@@ -317,12 +361,7 @@ export async function updateCompany(accountId, companyId, { name, tradeName, act
 
       if (activityCode !== undefined) {
         updateData.activityCode = activityCode || null;
-        if (activityCode) {
-          const clae = await prisma.claeActivity.findUnique({ where: { code: activityCode } });
-          updateData.activityDescription = clae ? clae.description : null;
-        } else {
-          updateData.activityDescription = null;
-        }
+        updateData.activityDescription = resolvedClaeDescription ?? null;
       }
 
       if (Object.keys(updateData).length > 0) {
@@ -334,6 +373,15 @@ export async function updateCompany(accountId, companyId, { name, tradeName, act
   } catch (err) {
     console.warn(`No se pudo sincronizar los datos en la base física de ${company.dbName}:`, err.message);
   }
+
+  await recordAuditLog(prisma, {
+    accountId,
+    userId: actorUserId,
+    action: 'COMPANY_UPDATED',
+    entity: 'CompanyRegistry',
+    entityId: companyId,
+    details: { name, tradeName, activityCode },
+  });
 
   invalidateTenantCache(companyId);
   return updated;
@@ -369,7 +417,12 @@ export async function deleteCompany(accountId, companyId, userId) {
 }
 
 async function assertCanManageCompanyAccess(actor, companyId) {
-  if (!actor || actor.role === 'OWNER') return;
+  if (!actor) {
+    const error = new Error('No autenticado');
+    error.status = 401;
+    throw error;
+  }
+  if (actor.role === 'OWNER') return;
   const actorAccess = await prisma.userCompanyAccess.findUnique({
     where: {
       userId_companyId: {
@@ -385,15 +438,35 @@ async function assertCanManageCompanyAccess(actor, companyId) {
   }
 }
 
+function assertTargetUserMutableByActor(actor, targetUser, requestedCompanyRole = null) {
+  if (actor.role === 'OWNER') return;
+  if (targetUser.role === 'OWNER' || targetUser.role === 'ADMIN') {
+    const error = new Error('Solo el Propietario (OWNER) puede modificar accesos de usuarios OWNER o ADMIN');
+    error.status = 403;
+    throw error;
+  }
+  if (targetUser.id === actor.id) {
+    const error = new Error('No podés modificar ni revocar tu propio acceso a esta empresa');
+    error.status = 403;
+    throw error;
+  }
+  if (requestedCompanyRole === 'ADMIN') {
+    const error = new Error('Solo el Propietario (OWNER) puede otorgar rol ADMIN sobre una empresa');
+    error.status = 403;
+    throw error;
+  }
+}
+
 /**
  * Asigna o actualiza el rol de un usuario en una empresa.
  */
 export async function assignUserToCompany({ accountId, actor = null, companyId, targetUserId, role }) {
   await assertCanManageCompanyAccess(actor, companyId);
-  await Promise.all([
+  const [, targetUser] = await Promise.all([
     assertCompanyInAccount(accountId, companyId),
     assertUserInAccount(accountId, targetUserId),
   ]);
+  assertTargetUserMutableByActor(actor, targetUser, role);
 
   const access = await prisma.userCompanyAccess.upsert({
     where: {
@@ -412,6 +485,15 @@ export async function assignUserToCompany({ accountId, actor = null, companyId, 
     },
   });
 
+  await recordAuditLog(prisma, {
+    accountId,
+    userId: actor?.id || null,
+    action: 'COMPANY_USER_ACCESS_ASSIGNED',
+    entity: 'UserCompanyAccess',
+    entityId: `${targetUserId}:${companyId}`,
+    details: { targetUserId, companyId, role },
+  });
+
   invalidateTenantCache(companyId);
   invalidateUserTenantCache(targetUserId);
   return access;
@@ -422,16 +504,26 @@ export async function assignUserToCompany({ accountId, actor = null, companyId, 
  */
 export async function removeUserFromCompany({ accountId, actor = null, companyId, targetUserId }) {
   await assertCanManageCompanyAccess(actor, companyId);
-  await Promise.all([
+  const [, targetUser] = await Promise.all([
     assertCompanyInAccount(accountId, companyId),
     assertUserInAccount(accountId, targetUserId),
   ]);
+  assertTargetUserMutableByActor(actor, targetUser);
 
   await prisma.userCompanyAccess.deleteMany({
     where: {
       userId: targetUserId,
       companyId,
     },
+  });
+
+  await recordAuditLog(prisma, {
+    accountId,
+    userId: actor?.id || null,
+    action: 'COMPANY_USER_ACCESS_REMOVED',
+    entity: 'UserCompanyAccess',
+    entityId: `${targetUserId}:${companyId}`,
+    details: { targetUserId, companyId },
   });
 
   invalidateTenantCache(companyId);
@@ -470,7 +562,7 @@ export async function getCompanyProfile(tenantPrisma, company) {
 /**
  * Actualiza los datos fiscales, de domicilio y laborales de la empresa en su base de datos física.
  */
-export async function updateCompanyProfile(tenantPrisma, accountId, company, data) {
+export async function updateCompanyProfile(tenantPrisma, accountId, company, data, actorUserId = null) {
   await ensureTenantProfileSchema(tenantPrisma);
 
   let profile = await tenantPrisma.companyProfile.findFirst({
@@ -489,11 +581,18 @@ export async function updateCompanyProfile(tenantPrisma, accountId, company, dat
     });
   }
 
-  // Si se envió activityCode y no se envió activityDescription, buscarla en la base MASTER
+  // Validar activityCode en MASTER ANTES de mutar tenantPrisma para evitar divergencia entre bases
   let activityDescription = data.activityDescription;
-  if (data.activityCode && activityDescription === undefined) {
+  if (data.activityCode !== undefined && data.activityCode !== null && data.activityCode !== '') {
     const clae = await prisma.claeActivity.findUnique({ where: { code: data.activityCode } });
-    if (clae) activityDescription = clae.description;
+    if (!clae) {
+      const err = new Error(`Código de actividad CLAE/ARCA inválido: ${data.activityCode}`);
+      err.status = 400;
+      throw err;
+    }
+    if (activityDescription === undefined) {
+      activityDescription = clae.description;
+    }
   } else if (data.activityCode === null || data.activityCode === '') {
     activityDescription = null;
   }
@@ -520,6 +619,15 @@ export async function updateCompanyProfile(tenantPrisma, accountId, company, dat
     });
     invalidateTenantCache(company.id);
   }
+
+  await recordAuditLog(prisma, {
+    accountId,
+    userId: actorUserId,
+    action: 'COMPANY_PROFILE_UPDATED',
+    entity: 'CompanyProfile',
+    entityId: company.id,
+    details: { changedFields: Object.keys(data || {}) },
+  });
 
   return updatedProfile;
 }

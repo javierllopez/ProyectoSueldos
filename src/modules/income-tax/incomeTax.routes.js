@@ -5,6 +5,7 @@ import { validate } from '../../middlewares/validate.js';
 import { authenticate } from '../../middlewares/auth.middleware.js';
 import { resolveTenant } from '../../middlewares/tenant.middleware.js';
 import { requireCompanyRole } from '../../middlewares/rbac.middleware.js';
+import { largeJsonParser } from '../../middlewares/largeBodyParser.js';
 import {
   calculateSettlementSchema,
   exportToPayrollSchema,
@@ -126,12 +127,14 @@ router.delete(
 router.post(
   '/siradig/preview',
   requireCompanyRole('ADMIN', 'OPERATOR'),
+  largeJsonParser,
   validate(importSiradigSchema),
   incomeTaxController.previewSiradig
 );
 router.post(
   '/siradig/import',
   requireCompanyRole('ADMIN', 'OPERATOR'),
+  largeJsonParser,
   validate(importSiradigSchema),
   incomeTaxController.importSiradig
 );

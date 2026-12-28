@@ -456,7 +456,7 @@ export async function ensureTenantPersonnelSchema(tenantClient, { force = false 
       { name: 'termination_reason', def: 'VARCHAR(255) NULL' },
       { name: 'payroll_group', def: "VARCHAR(50) NOT NULL DEFAULT 'MENSUAL'" },
       { name: 'is_part_time', def: 'BOOLEAN NOT NULL DEFAULT FALSE' },
-      { name: 'weekly_working_hours', def: 'DECIMAL(6, 2) NOT NULL DEFAULT 48.00' },
+      { name: 'weekly_working_hours', def: 'DECIMAL(5, 2) NOT NULL DEFAULT 48.00' },
       { name: 'monthly_working_hours', def: 'DECIMAL(6, 2) NOT NULL DEFAULT 200.00' },
       { name: 'part_time_percentage', def: 'DECIMAL(5, 2) NOT NULL DEFAULT 100.00' },
       { name: 'basic_salary', def: 'DECIMAL(12, 2) NOT NULL DEFAULT 0.00' },
@@ -466,7 +466,7 @@ export async function ensureTenantPersonnelSchema(tenantClient, { force = false 
     ];
 
     const existingEmpCols = await tenantClient.$queryRawUnsafe(
-      `SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'employees'`
+      `SELECT COLUMN_NAME, IS_NULLABLE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'employees'`
     );
     const existingEmpSet = new Set(existingEmpCols.map((c) => (c.COLUMN_NAME || c.column_name || '').toLowerCase()));
 
@@ -538,15 +538,22 @@ export async function ensureTenantPersonnelSchema(tenantClient, { force = false 
       `);
     } catch (_) {}
 
-    // 4. Relajar cualquier columna legacy que pudiera tener restricción NOT NULL en bases antiguas
+    // 4. Relajar cualquier columna legacy que pudiera tener restricción NOT NULL en bases antiguas (sin MDL innecesario)
     const legacyNullableCols = [
       { name: 'base_salary', def: 'DECIMAL(12, 2) NULL DEFAULT 0.00' },
       { name: 'gross_salary', def: 'DECIMAL(12, 2) NULL DEFAULT 0.00' },
       { name: 'net_salary', def: 'DECIMAL(12, 2) NULL DEFAULT 0.00' },
     ];
+    const existingEmpNullMap = new Map(
+      existingEmpCols.map((c) => [
+        String(c.COLUMN_NAME || c.column_name || '').toLowerCase(),
+        String(c.IS_NULLABLE || c.is_nullable || '').toUpperCase(),
+      ])
+    );
 
     for (const legacyCol of legacyNullableCols) {
-      if (existingEmpSet.has(legacyCol.name.toLowerCase())) {
+      const colKey = legacyCol.name.toLowerCase();
+      if (existingEmpSet.has(colKey) && existingEmpNullMap.get(colKey) === 'NO') {
         try {
           await tenantClient.$executeRawUnsafe(
             `ALTER TABLE \`employees\` MODIFY COLUMN \`${legacyCol.name}\` ${legacyCol.def};`
@@ -849,6 +856,68 @@ export async function ensureTenantPersonnelSchema(tenantClient, { force = false 
     } catch (backfillErr) {
       console.warn('Aviso al inicializar historial laboral de legajos existentes:', backfillErr.message);
     }
+
+    // Tablas aditivas de Documentación Requerida por Puesto de Trabajo
+    await tenantClient.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS \`required_document_types\` (
+        \`id\` VARCHAR(191) NOT NULL PRIMARY KEY,
+        \`code\` VARCHAR(30) NULL,
+        \`name\` VARCHAR(150) NOT NULL,
+        \`description\` TEXT NULL,
+        \`is_mandatory\` BOOLEAN NOT NULL DEFAULT TRUE,
+        \`applies_to_all_positions\` BOOLEAN NOT NULL DEFAULT FALSE,
+        \`requires_issue_date\` BOOLEAN NOT NULL DEFAULT TRUE,
+        \`has_expiration\` BOOLEAN NOT NULL DEFAULT FALSE,
+        \`requires_digital_copy\` BOOLEAN NOT NULL DEFAULT FALSE,
+        \`is_sensitive_health_data\` BOOLEAN NOT NULL DEFAULT FALSE,
+        \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+        \`updated_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+        \`deleted_at\` DATETIME(3) NULL,
+        INDEX \`idx_req_doc_type_active_global\` (\`deleted_at\`, \`applies_to_all_positions\`)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    await tenantClient.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS \`job_position_document_requirements\` (
+        \`id\` VARCHAR(191) NOT NULL PRIMARY KEY,
+        \`job_position_id\` VARCHAR(191) NOT NULL,
+        \`document_type_id\` VARCHAR(191) NOT NULL,
+        \`is_mandatory_override\` BOOLEAN NULL,
+        \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+        UNIQUE KEY \`uniq_job_pos_req_doc\` (\`job_position_id\`, \`document_type_id\`),
+        INDEX \`idx_jp_req_doc_pos\` (\`job_position_id\`),
+        INDEX \`idx_jp_req_doc_type\` (\`document_type_id\`),
+        CONSTRAINT \`fk_jp_req_doc_pos\` FOREIGN KEY (\`job_position_id\`) REFERENCES \`job_positions\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE,
+        CONSTRAINT \`fk_jp_req_doc_type\` FOREIGN KEY (\`document_type_id\`) REFERENCES \`required_document_types\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    await tenantClient.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS \`employee_document_records\` (
+        \`id\` VARCHAR(191) NOT NULL PRIMARY KEY,
+        \`employee_id\` VARCHAR(191) NOT NULL,
+        \`document_type_id\` VARCHAR(191) NOT NULL,
+        \`issue_date\` DATETIME(3) NULL,
+        \`expiration_date\` DATETIME(3) NULL,
+        \`document_number\` VARCHAR(100) NULL,
+        \`notes\` TEXT NULL,
+        \`original_file_name\` VARCHAR(255) NULL,
+        \`stored_path\` VARCHAR(500) NULL,
+        \`mime_type\` VARCHAR(100) NULL,
+        \`size_bytes\` INT NULL,
+        \`file_hash_sha256\` VARCHAR(64) NULL,
+        \`source_submission_id\` VARCHAR(191) NULL,
+        \`uploaded_by_user_id\` VARCHAR(191) NULL,
+        \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+        \`updated_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+        \`deleted_at\` DATETIME(3) NULL,
+        UNIQUE KEY \`uniq_emp_req_doc\` (\`employee_id\`, \`document_type_id\`),
+        INDEX \`idx_emp_doc_emp_active\` (\`employee_id\`, \`deleted_at\`),
+        INDEX \`idx_emp_doc_type_exp\` (\`document_type_id\`, \`expiration_date\`),
+        CONSTRAINT \`fk_emp_doc_emp\` FOREIGN KEY (\`employee_id\`) REFERENCES \`employees\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE,
+        CONSTRAINT \`fk_emp_doc_type\` FOREIGN KEY (\`document_type_id\`) REFERENCES \`required_document_types\`(\`id\`) ON DELETE RESTRICT ON UPDATE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
 
     return true;
   } catch (err) {

@@ -3,7 +3,7 @@ import tenantConnectionManager from '../services/tenantConnectionManager.js';
 
 const companyCache = new Map();
 const accessCache = new Map();
-const CACHE_TTL_MS = 30 * 1000;
+const CACHE_TTL_MS = 10 * 1000;
 const MAX_CACHE_ENTRIES = 500;
 
 function getCached(map, key) {
@@ -147,7 +147,7 @@ export async function resolveTenant(req, res, next) {
     const onDone = () => {
       if (!released) {
         released = true;
-        tenantConnectionManager.releaseClient(company.dbName);
+        tenantConnectionManager.releaseClient(company.dbName, tenantPrisma);
       }
     };
     res.once('finish', onDone);

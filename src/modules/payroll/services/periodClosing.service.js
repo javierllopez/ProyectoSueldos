@@ -755,10 +755,19 @@ async function executeClosingTransaction(tenantPrisma, { fiscalPeriodId = null, 
 
   return tenantPrisma.$transaction(
     async (tx) => {
-      // Adquirir lock pesimista FOR UPDATE antes de evaluar para evitar carrera TOCTOU en cierres paralelos
+      // Adquirir locks pesimistas en orden canónico (padre payroll_fiscal_periods -> hijo payroll_periods ORDER BY id ASC)
       if (typeof tx.$queryRaw === 'function') {
-        if (fiscalPeriodId) {
-          await tx.$queryRaw`SELECT id, status FROM payroll_fiscal_periods WHERE id = ${fiscalPeriodId} FOR UPDATE`;
+        let effectiveFiscalPeriodId = fiscalPeriodId || null;
+        if (!effectiveFiscalPeriodId && periodId) {
+          const pMeta = await tx.payrollPeriod.findUnique({
+            where: { id: periodId },
+            select: { fiscalPeriodId: true },
+          });
+          effectiveFiscalPeriodId = pMeta?.fiscalPeriodId || null;
+        }
+        if (effectiveFiscalPeriodId) {
+          await tx.$queryRaw`SELECT id, status FROM payroll_fiscal_periods WHERE id = ${effectiveFiscalPeriodId} FOR UPDATE`;
+          await tx.$queryRaw`SELECT id, status FROM payroll_periods WHERE fiscal_period_id = ${effectiveFiscalPeriodId} ORDER BY id ASC FOR UPDATE`;
         } else if (periodId) {
           await tx.$queryRaw`SELECT id, status FROM payroll_periods WHERE id = ${periodId} FOR UPDATE`;
         }
@@ -854,6 +863,82 @@ async function executeClosingTransaction(tenantPrisma, { fiscalPeriodId = null, 
           await tx.paySlipItem.deleteMany({ where: { paySlipId: { in: ghostIds } } });
           await tx.paySlipBasis.deleteMany({ where: { paySlipId: { in: ghostIds } } });
           await tx.paySlip.deleteMany({ where: { id: { in: ghostIds } } });
+        }
+
+        // CRIT-07: Consolidar cierre de embargos judiciales con monto tope SOLO al cerrar definitivamente el período
+        const closedSlipsInBatch = await tx.paySlip.findMany({
+          where: { payrollPeriodId: { in: closingPeriodIds }, deletedAt: null },
+          select: { employeeId: true },
+        });
+        const settledEmpIds = [...new Set(closedSlipsInBatch.map((s) => s.employeeId))];
+        if (settledEmpIds.length > 0 && tx.employeeEmbargo?.findMany) {
+          const activeCappedEmbargoes = await tx.employeeEmbargo.findMany({
+            where: {
+              employeeId: { in: settledEmpIds },
+              status: 'ACTIVE',
+              hasCap: true,
+              totalAmount: { not: null },
+            },
+            include: { concepts: { select: { conceptId: true } } },
+          });
+          if (activeCappedEmbargoes.length > 0) {
+            const embConceptIds = [
+              ...new Set(activeCappedEmbargoes.flatMap((e) => (e.concepts || []).map((c) => c.conceptId))),
+            ];
+            const closedItems = embConceptIds.length > 0
+              ? await tx.paySlipItem.findMany({
+                  where: {
+                    conceptId: { in: embConceptIds },
+                    paySlip: {
+                      employeeId: { in: settledEmpIds },
+                      status: 'CLOSED',
+                      deletedAt: null,
+                    },
+                  },
+                  select: {
+                    conceptId: true,
+                    amount: true,
+                    paySlip: { select: { employeeId: true } },
+                  },
+                })
+              : [];
+            const accByEmpConcept = new Map();
+            for (const it of closedItems) {
+              const key = `${it.paySlip.employeeId}::${it.conceptId}`;
+              accByEmpConcept.set(key, (accByEmpConcept.get(key) || 0) + Number(it.amount || 0));
+            }
+            const completedEmbargoIds = [];
+            const conceptsToDeactivate = new Map();
+            for (const emb of activeCappedEmbargoes) {
+              let accumulated = 0;
+              for (const c of emb.concepts || []) {
+                accumulated += accByEmpConcept.get(`${emb.employeeId}::${c.conceptId}`) || 0;
+              }
+              if (Number(emb.totalAmount) - accumulated <= 0.01) {
+                completedEmbargoIds.push(emb.id);
+                const cIds = (emb.concepts || []).map((c) => c.conceptId);
+                if (cIds.length > 0) {
+                  if (!conceptsToDeactivate.has(emb.employeeId)) {
+                    conceptsToDeactivate.set(emb.employeeId, new Set());
+                  }
+                  const set = conceptsToDeactivate.get(emb.employeeId);
+                  cIds.forEach((cid) => set.add(cid));
+                }
+              }
+            }
+            if (completedEmbargoIds.length > 0) {
+              await tx.employeeEmbargo.updateMany({
+                where: { id: { in: completedEmbargoIds } },
+                data: { status: 'COMPLETED', endDate: periodEndDate || now },
+              });
+            }
+            for (const [empId, cIdSet] of conceptsToDeactivate.entries()) {
+              await tx.employeeConcept.updateMany({
+                where: { employeeId: empId, conceptId: { in: Array.from(cIdSet) } },
+                data: { isActive: false },
+              });
+            }
+          }
         }
       }
 

@@ -1,4 +1,4 @@
-import { apiRequest, bootstrapSession, storage } from './api.js?v=2.2';
+import { apiRequest, bootstrapSession, storage } from './api.js?v=2.3';
 
 // Si el usuario ya está autenticado y accede a login o register, redirigir a app.html
 export async function checkAlreadyAuthenticated() {
@@ -58,9 +58,28 @@ export function initLoginForm() {
 }
 
 // Inicializar página de Registro
-export function initRegisterForm() {
+export async function initRegisterForm() {
   const form = document.getElementById('register-form');
   const alertBox = document.getElementById('register-alert');
+  const disabledPanel = document.getElementById('register-disabled-panel');
+
+  // Consultar si el auto-registro público está habilitado en el servidor
+  try {
+    const statusRes = await apiRequest('/auth/registration-status', { method: 'GET' });
+    const enabled = Boolean(statusRes?.data?.publicRegistrationEnabled);
+    if (!enabled) {
+      if (form) form.classList.add('d-none');
+      if (disabledPanel) disabledPanel.classList.remove('d-none');
+      return;
+    }
+    if (disabledPanel) disabledPanel.classList.add('d-none');
+    if (form) form.classList.remove('d-none');
+  } catch {
+    // Si no se puede verificar, mostrar aviso controlado por seguridad
+    if (form) form.classList.add('d-none');
+    if (disabledPanel) disabledPanel.classList.remove('d-none');
+    return;
+  }
 
   if (form) {
     form.addEventListener('submit', async (e) => {

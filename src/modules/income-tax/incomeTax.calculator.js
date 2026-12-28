@@ -142,19 +142,46 @@ export function calculateEmployeeIncomeTax({
     bucket.items.push({ d, amount });
   }
 
-  for (const [type, bucket] of groupedGeneral.entries()) {
+  // MED-12 (RG 4003 Anexo II Ap. D incs. c y g / Art. 85 LIG / F.1359 V.2.0):
+  // Evaluar en 2 pasadas: primero todas las deducciones generales NO sujetas al 5%;
+  // luego aplicar el tope del 5% sobre la ganancia neta acumulada restante (antes de Art. 30 y de los propios conceptos del 5%).
+  const FIVE_PERCENT_TYPES = new Set(['HONORARIOS_MEDICOS', 'PREPAGA', 'DONACIONES']);
+  const firstPassEntries = [];
+  const secondPassEntries = [];
+  for (const entry of groupedGeneral.entries()) {
+    if (FIVE_PERCENT_TYPES.has(entry[0])) {
+      secondPassEntries.push(entry);
+    } else {
+      firstPassEntries.push(entry);
+    }
+  }
+
+  const pushProratedDeduction = (type, bucket, declaredTotal, allowedTotal) => {
+    totalGeneralDeductions += allowedTotal;
+    let distributed = 0;
+    bucket.items.forEach(({ d, amount }, idx) => {
+      let itemAllowed = 0;
+      if (idx === bucket.items.length - 1) {
+        itemAllowed = Math.max(0, Math.round((allowedTotal - distributed) * 100) / 100);
+      } else if (declaredTotal > 0) {
+        itemAllowed = Math.round((allowedTotal * (amount / declaredTotal)) * 100) / 100;
+        distributed += itemAllowed;
+      }
+      appliedGeneralDeductions.push({
+        deductionType: type,
+        declaredAmount: amount,
+        allowedAmount: itemAllowed,
+        providerName: d.providerName,
+        notes: d.notes,
+      });
+    });
+  };
+
+  for (const [type, bucket] of firstPassEntries) {
     const declaredTotal = Math.round(bucket.totalDeclared * 100) / 100;
     let allowedTotal = declaredTotal;
 
-    if (type === 'HONORARIOS_MEDICOS') {
-      // Cómputo legal: 40% del monto facturado y tope global del 5% de la ganancia neta acumulada (Art. 85 inc. g LIG)
-      const baseComputable = Math.round(declaredTotal * 0.40 * 100) / 100;
-      const cap = Math.round(netIncomeBeforeDeductions * 0.05 * 100) / 100;
-      allowedTotal = Math.min(baseComputable, cap);
-    } else if (type === 'PREPAGA' || type === 'DONACIONES') {
-      const cap = Math.round(netIncomeBeforeDeductions * 0.05 * 100) / 100;
-      allowedTotal = Math.min(declaredTotal, cap);
-    } else if (type === 'CAJA_PREVISIONAL' || type === 'INDUMENTARIA') {
+    if (type === 'CAJA_PREVISIONAL' || type === 'INDUMENTARIA') {
       allowedTotal = declaredTotal;
     } else if (type === 'VIATICOS' || type === 'GASTOS_EDUCATIVOS') {
       const cap = Math.round(mniAccumulated * 0.40 * 100) / 100;
@@ -180,26 +207,22 @@ export function calculateEmployeeIncomeTax({
       allowedTotal = Math.min(declaredTotal, monthlyCap);
     }
 
-    totalGeneralDeductions += allowedTotal;
+    pushProratedDeduction(type, bucket, declaredTotal, allowedTotal);
+  }
 
-    // Prorratear el monto admitido entre los comprobantes del tipo para mantener trazabilidad exacta
-    let distributed = 0;
-    bucket.items.forEach(({ d, amount }, idx) => {
-      let itemAllowed = 0;
-      if (idx === bucket.items.length - 1) {
-        itemAllowed = Math.max(0, Math.round((allowedTotal - distributed) * 100) / 100);
-      } else if (declaredTotal > 0) {
-        itemAllowed = Math.round((allowedTotal * (amount / declaredTotal)) * 100) / 100;
-        distributed += itemAllowed;
-      }
-      appliedGeneralDeductions.push({
-        deductionType: type,
-        declaredAmount: amount,
-        allowedAmount: itemAllowed,
-        providerName: d.providerName,
-        notes: d.notes,
-      });
-    });
+  const netBaseFor5Pct = Math.max(0, netIncomeBeforeDeductions - totalGeneralDeductions);
+  const fivePercentCap = Math.round(netBaseFor5Pct * 0.05 * 100) / 100;
+
+  for (const [type, bucket] of secondPassEntries) {
+    const declaredTotal = Math.round(bucket.totalDeclared * 100) / 100;
+    let allowedTotal = declaredTotal;
+    if (type === 'HONORARIOS_MEDICOS') {
+      const baseComputable = Math.round(declaredTotal * 0.40 * 100) / 100;
+      allowedTotal = Math.min(baseComputable, fivePercentCap);
+    } else if (type === 'PREPAGA' || type === 'DONACIONES') {
+      allowedTotal = Math.min(declaredTotal, fivePercentCap);
+    }
+    pushProratedDeduction(type, bucket, declaredTotal, allowedTotal);
   }
 
   // 5. Cargas de Familia y Deducciones Personales del Art. 30

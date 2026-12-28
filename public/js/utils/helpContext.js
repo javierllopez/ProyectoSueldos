@@ -137,6 +137,14 @@ const MODAL_HELP_MAP = {
     path: '03-personal/incidentes-y-sanciones#modal-disc-attachments',
     label: 'Visor de Adjuntos Disciplinarios',
   },
+  'modal-doc-type-form': {
+    path: '03-personal/documentacion-requerida#modal-doc-type-form',
+    label: 'Modal: Tipo de Documentación',
+  },
+  'modal-employee-doc-form': {
+    path: '03-personal/documentacion-requerida#modal-employee-doc-form',
+    label: 'Modal: Cargar / Renovar Documentación',
+  },
 
   // === PORTAL DEL PERSONAL ===
   'modal-portal-publish-payslips': {
@@ -433,6 +441,8 @@ const PANE_HELP_MAP = {
   'pane-personnel-disc-tables': { path: '03-personal/tablas-disciplinarias', label: 'Tablas Disciplinarias' },
   'pane-personnel-disc-records': { path: '03-personal/incidentes-y-sanciones', label: 'Incidentes y Sanciones' },
   'pane-personnel-disc-reports': { path: '03-personal/reportes-disciplinarios', label: 'Informes Disciplinarios' },
+  'pane-personnel-doc-types': { path: '03-personal/documentacion-requerida', label: 'Tipos de Documentación Requerida' },
+  'pane-personnel-doc-reports': { path: '03-personal/informe-documentacion', label: 'Informes y Vencimientos Documentales' },
 
   // Sueldos y Reportes (18 panes)
   'pane-payroll-salary-scales': { path: '04-novedades/escalas-salariales', label: 'Escalas Salariales y Básicos' },

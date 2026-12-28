@@ -6,6 +6,11 @@ import {
 } from './schemaMutex.js';
 import { DEFAULT_CONCEPTS } from './defaultCatalogs.js';
 import { ensureTenantIncomeTaxSchema } from './incomeTax.ensurer.js';
+import {
+  withTenantMigrationLock,
+  runOnceMigration,
+  getColumnMeta,
+} from './migrationLock.js';
 
 export const DEFAULT_SETTLEMENT_TYPES = [
   {
@@ -181,7 +186,7 @@ export async function ensureTenantPayrollSchema(tenantClient, { force = false } 
         \`detraction_base\` DECIMAL(10, 2) NOT NULL DEFAULT 7003.68,
         \`anses_min_cap\` DECIMAL(12, 2) NOT NULL DEFAULT 82287.12,
         \`anses_max_cap\` DECIMAL(12, 2) NOT NULL DEFAULT 2674292.72,
-        \`standard_weekly_hours\` DECIMAL(6, 2) NOT NULL DEFAULT 48.00,
+        \`standard_weekly_hours\` DECIMAL(5, 2) NOT NULL DEFAULT 48.00,
         \`standard_monthly_hours\` DECIMAL(6, 2) NOT NULL DEFAULT 200.00,
         \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
         \`updated_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)
@@ -194,17 +199,18 @@ export async function ensureTenantPayrollSchema(tenantClient, { force = false } 
         \`employee_id\` VARCHAR(191) NOT NULL,
         \`concept_id\` VARCHAR(191) NOT NULL,
         \`amount\` DECIMAL(12, 2) NULL,
-        \`units\` DECIMAL(8, 2) NULL,
+        \`units\` DECIMAL(12, 2) NULL,
         \`notes\` VARCHAR(255) NULL,
         \`valid_from\` DATETIME(3) NULL,
         \`valid_to\` DATETIME(3) NULL,
         \`is_active\` BOOLEAN NOT NULL DEFAULT TRUE,
         \`created_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
         \`updated_at\` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+        UNIQUE KEY \`uniq_emp_concept\` (\`employee_id\`, \`concept_id\`),
         INDEX \`employee_concepts_employee_id_idx\` (\`employee_id\`),
         INDEX \`employee_concepts_concept_id_idx\` (\`concept_id\`),
         CONSTRAINT \`employee_concepts_employee_id_fkey\` FOREIGN KEY (\`employee_id\`) REFERENCES \`employees\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE,
-        CONSTRAINT \`employee_concepts_concept_id_fkey\` FOREIGN KEY (\`concept_id\`) REFERENCES \`concepts\`(\`id\`) ON DELETE RESTRICT ON UPDATE CASCADE
+        CONSTRAINT \`employee_concepts_concept_id_fkey\` FOREIGN KEY (\`concept_id\`) REFERENCES \`concepts\`(\`id\`) ON DELETE CASCADE ON UPDATE CASCADE
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     `);
 
@@ -397,7 +403,7 @@ export async function ensureTenantPayrollSchema(tenantClient, { force = false } 
 
     // 2. Columnas en concepts
     const conceptCols = [
-      { name: 'period_type', def: "VARCHAR(50) NOT NULL DEFAULT 'ALL'" },
+      { name: 'period_type', def: "VARCHAR(50) NULL DEFAULT 'MONTHLY'" },
       { name: 'scope', def: "VARCHAR(20) NOT NULL DEFAULT 'GENERAL'" },
       { name: 'is_persistent', def: 'BOOLEAN NOT NULL DEFAULT TRUE' },
       { name: 'novelty_data_type', def: "VARCHAR(20) NOT NULL DEFAULT 'CANTIDAD'" },
@@ -465,12 +471,81 @@ export async function ensureTenantPayrollSchema(tenantClient, { force = false } 
         END
       `);
     }
-    // Asegurar que quantity_source tenga capacidad de hasta 255 caracteres para fórmulas
+    // Asegurar que quantity_source tenga capacidad de hasta 255 caracteres (sin MDL lock innecesario)
     try {
-      await tenantClient.$executeRawUnsafe(
-        "ALTER TABLE `concepts` MODIFY COLUMN `quantity_source` VARCHAR(255) NULL DEFAULT 'AUTO'"
-      );
+      const qsMeta = await getColumnMeta(tenantClient, 'concepts', 'quantity_source');
+      const maxLen = Number(qsMeta?.charMaxLen ?? qsMeta?.CHAR_MAX_LEN ?? 0);
+      const isNullable = String(qsMeta?.isNullable || '').toUpperCase() === 'YES';
+      if (qsMeta && (maxLen < 255 || !isNullable)) {
+        await tenantClient.$executeRawUnsafe(
+          "ALTER TABLE `concepts` MODIFY COLUMN `quantity_source` VARCHAR(255) NULL DEFAULT 'AUTO'"
+        );
+      }
     } catch (_) {}
+
+    // Alineación idempotente DDL↔Prisma protegida por GET_LOCK + tenant_schema_migrations (ALT-05)
+    try {
+      await withTenantMigrationLock(tenantClient, async () => {
+        await runOnceMigration(tenantClient, 's1_align_payroll_ddl_v1', async () => {
+          // 1. concepts.period_type nullable default 'MONTHLY'
+          const ptMeta = await getColumnMeta(tenantClient, 'concepts', 'period_type');
+          if (ptMeta && String(ptMeta.isNullable || '').toUpperCase() !== 'YES') {
+            await tenantClient.$executeRawUnsafe(
+              "ALTER TABLE `concepts` MODIFY COLUMN `period_type` VARCHAR(50) NULL DEFAULT 'MONTHLY'"
+            );
+          }
+
+          // 2. pay_slips.payment_method nullable default 'CBU'
+          const pmMeta = await getColumnMeta(tenantClient, 'pay_slips', 'payment_method');
+          if (pmMeta && String(pmMeta.isNullable || '').toUpperCase() !== 'YES') {
+            await tenantClient.$executeRawUnsafe(
+              "ALTER TABLE `pay_slips` MODIFY COLUMN `payment_method` VARCHAR(20) NULL DEFAULT 'CBU'"
+            );
+          }
+
+          // 3. payroll_settings.standard_weekly_hours & employees.weekly_working_hours -> DECIMAL(5,2)
+          const swhMeta = await getColumnMeta(tenantClient, 'payroll_settings', 'standard_weekly_hours');
+          if (swhMeta && Number(swhMeta.numPrecision) !== 5) {
+            await tenantClient.$executeRawUnsafe(
+              'ALTER TABLE `payroll_settings` MODIFY COLUMN `standard_weekly_hours` DECIMAL(5, 2) NOT NULL DEFAULT 48.00'
+            );
+          }
+          const ewhMeta = await getColumnMeta(tenantClient, 'employees', 'weekly_working_hours');
+          if (ewhMeta && Number(ewhMeta.numPrecision) !== 5) {
+            await tenantClient.$executeRawUnsafe(
+              'ALTER TABLE `employees` MODIFY COLUMN `weekly_working_hours` DECIMAL(5, 2) NOT NULL DEFAULT 48.00'
+            );
+          }
+
+          // 4. employee_concepts.units -> DECIMAL(12,2) + UNIQUE KEY uniq_emp_concept (deduplicando previos)
+          const ecUnitsMeta = await getColumnMeta(tenantClient, 'employee_concepts', 'units');
+          if (ecUnitsMeta && Number(ecUnitsMeta.numPrecision) < 12) {
+            await tenantClient.$executeRawUnsafe(
+              'ALTER TABLE `employee_concepts` MODIFY COLUMN `units` DECIMAL(12, 2) NULL'
+            );
+          }
+          const uniqIdxRows = await tenantClient.$queryRawUnsafe(`
+            SELECT INDEX_NAME FROM information_schema.STATISTICS
+            WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'employee_concepts' AND INDEX_NAME = 'uniq_emp_concept'
+            LIMIT 1
+          `);
+          if (!Array.isArray(uniqIdxRows) || uniqIdxRows.length === 0) {
+            await tenantClient.$executeRawUnsafe(`
+              DELETE ec1 FROM \`employee_concepts\` ec1
+              INNER JOIN \`employee_concepts\` ec2
+                ON ec1.\`employee_id\` = ec2.\`employee_id\`
+               AND ec1.\`concept_id\` = ec2.\`concept_id\`
+               AND (ec1.\`updated_at\` < ec2.\`updated_at\` OR (ec1.\`updated_at\` = ec2.\`updated_at\` AND ec1.\`id\` < ec2.\`id\`))
+            `);
+            await tenantClient.$executeRawUnsafe(
+              'ALTER TABLE `employee_concepts` ADD UNIQUE INDEX `uniq_emp_concept` (`employee_id`, `concept_id`)'
+            );
+          }
+        });
+      });
+    } catch (migErr) {
+      console.warn('Aviso en migración s1_align_payroll_ddl_v1:', migErr?.message || migErr);
+    }
 
     // 3. Columnas en payroll_periods
     const periodCols = [
@@ -576,7 +651,7 @@ export async function ensureTenantPayrollSchema(tenantClient, { force = false } 
     const slipCols = [
       { name: 'remunerative_salary', def: 'DECIMAL(12, 2) NOT NULL DEFAULT 0.00' },
       { name: 'net_salary_words', def: 'VARCHAR(500) NULL' },
-      { name: 'payment_method', def: "VARCHAR(20) NOT NULL DEFAULT 'CBU'" },
+      { name: 'payment_method', def: "VARCHAR(20) NULL DEFAULT 'CBU'" },
       { name: 'bank_name', def: 'VARCHAR(100) NULL' },
       { name: 'cbu', def: 'VARCHAR(30) NULL' },
       { name: 'worked_days', def: 'INT NOT NULL DEFAULT 30' },
@@ -653,7 +728,7 @@ export async function ensureTenantPayrollSchema(tenantClient, { force = false } 
     const empCols = [
       { name: 'payroll_group', def: "VARCHAR(50) NOT NULL DEFAULT 'MENSUAL'" },
       { name: 'is_part_time', def: 'BOOLEAN NOT NULL DEFAULT FALSE' },
-      { name: 'weekly_working_hours', def: 'DECIMAL(6, 2) NOT NULL DEFAULT 48.00' },
+      { name: 'weekly_working_hours', def: 'DECIMAL(5, 2) NOT NULL DEFAULT 48.00' },
       { name: 'monthly_working_hours', def: 'DECIMAL(6, 2) NOT NULL DEFAULT 200.00' },
       { name: 'part_time_percentage', def: 'DECIMAL(5, 2) NOT NULL DEFAULT 100.00' },
       { name: 'basic_salary', def: 'DECIMAL(12, 2) NOT NULL DEFAULT 0.00' },
@@ -671,7 +746,7 @@ export async function ensureTenantPayrollSchema(tenantClient, { force = false } 
 
     // 7. Verificar columnas de horas estándar en payroll_settings
     const settingCols = [
-      { name: 'standard_weekly_hours', def: 'DECIMAL(6, 2) NOT NULL DEFAULT 48.00' },
+      { name: 'standard_weekly_hours', def: 'DECIMAL(5, 2) NOT NULL DEFAULT 48.00' },
       { name: 'standard_monthly_hours', def: 'DECIMAL(6, 2) NOT NULL DEFAULT 200.00' },
     ];
     const existingSettingCols = await tenantClient.$queryRawUnsafe(
@@ -708,32 +783,15 @@ export async function ensureTenantPayrollSchema(tenantClient, { force = false } 
       });
     }
 
-    // 9. Precargar o asegurar Conceptos Estándar si faltan en el tenant
-    for (const concept of DEFAULT_CONCEPTS) {
-      const existing = await tenantClient.concept.findUnique({
-        where: { code: concept.code },
+    // 9. Precargar Conceptos Estándar en lote (sin N+1) si faltan en el tenant
+    if (Array.isArray(DEFAULT_CONCEPTS) && DEFAULT_CONCEPTS.length > 0) {
+      await tenantClient.concept.createMany({
+        data: DEFAULT_CONCEPTS.map((concept) => ({
+          id: crypto.randomUUID(),
+          ...concept,
+        })),
+        skipDuplicates: true,
       });
-      if (!existing) {
-        await tenantClient.concept.create({
-          data: {
-            id: crypto.randomUUID(),
-            ...concept,
-          },
-        });
-      } else if (existing.deletedAt !== null && concept.code === '1001' && existing.name !== concept.name) {
-        // Si el concepto 1001 preexistente estaba eliminado y era un concepto previo ajeno,
-        // actualizar el código del concepto legacy para que no colisione y dar de alta el concepto oficial de pasantías
-        await tenantClient.concept.update({
-          where: { id: existing.id },
-          data: { code: `1001_LEGACY_${existing.id.substring(0, 8)}` },
-        });
-        await tenantClient.concept.create({
-          data: {
-            id: crypto.randomUUID(),
-            ...concept,
-          },
-        });
-      }
     }
     // 10. Asegurar Esquema y Conceptos de Impuesto a las Ganancias
     await ensureTenantIncomeTaxSchema(tenantClient, { force });

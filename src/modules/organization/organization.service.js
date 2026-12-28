@@ -248,6 +248,25 @@ const JOB_POSITION_INCLUDE = {
     },
     orderBy: { createdAt: 'asc' },
   },
+  requiredDocuments: {
+    where: { documentType: { deletedAt: null } },
+    include: {
+      documentType: {
+        select: {
+          id: true,
+          code: true,
+          name: true,
+          isMandatory: true,
+          appliesToAllPositions: true,
+          requiresIssueDate: true,
+          hasExpiration: true,
+          requiresDigitalCopy: true,
+          isSensitiveHealthData: true,
+        },
+      },
+    },
+    orderBy: { createdAt: 'asc' },
+  },
 };
 
 function dedupeStrings(arr) {
@@ -339,6 +358,17 @@ function serializeJobPosition(p) {
     category: p.category ? { code: p.category.code, name: p.category.name, cct: p.category.cct } : null,
     salaryScaleIds: p.salaryScaleIds || [],
     salaryScales: p.salaryScales || [],
+    requiredDocumentTypeIds: Array.isArray(p.requiredDocuments)
+      ? p.requiredDocuments.map((rd) => rd.documentType?.id || rd.documentTypeId).filter(Boolean)
+      : [],
+    requiredDocuments: Array.isArray(p.requiredDocuments)
+      ? p.requiredDocuments
+          .filter((rd) => rd.documentType)
+          .map((rd) => ({
+            ...rd.documentType,
+            isMandatoryOverride: rd.isMandatoryOverride,
+          }))
+      : [],
     positionCode: p.positionCode,
     arcaPosition: p.arcaPosition ? { code: p.arcaPosition.code, name: p.arcaPosition.name, groupName: p.arcaPosition.groupName } : null,
     serviceTypeCode: p.serviceTypeCode,
@@ -386,10 +416,23 @@ export async function createJobPosition(tenantPrisma, data) {
 
   const rawCats = resolveCategoryCodesPayload(data) || [];
   const rawScales = resolveSalaryScaleIdsPayload(data) || [];
+  const reqDocTypeIds = data.requiredDocumentTypeIds !== undefined ? dedupeStrings(data.requiredDocumentTypeIds) : undefined;
   const { categoryCodes, salaryScaleIds } = await validateJobPositionAssignments(tenantPrisma, {
     categoryCodes: rawCats,
     salaryScaleIds: rawScales,
   });
+
+  if (Array.isArray(reqDocTypeIds) && reqDocTypeIds.length > 0) {
+    const validDocs = await tenantPrisma.requiredDocumentType.findMany({
+      where: { id: { in: reqDocTypeIds }, deletedAt: null },
+      select: { id: true },
+    });
+    if (validDocs.length !== reqDocTypeIds.length) {
+      const err = new Error('Uno o más tipos de documentación seleccionados no existen o fueron dados de baja.');
+      err.status = 400;
+      throw err;
+    }
+  }
 
   const created = await tenantPrisma.$transaction(async (tx) => {
     const jp = await tx.jobPosition.create({
@@ -422,6 +465,26 @@ export async function createJobPosition(tenantPrisma, data) {
           id: crypto.randomUUID(),
           jobPositionId: jp.id,
           salaryScaleId: scaleId,
+        })),
+        skipDuplicates: true,
+      });
+    }
+
+    // Si el cliente no envía explícitamente la lista, precargar los tipos globales
+    let docsToAssign = reqDocTypeIds;
+    if (docsToAssign === undefined) {
+      const globals = await tx.requiredDocumentType.findMany({
+        where: { deletedAt: null, appliesToAllPositions: true },
+        select: { id: true },
+      });
+      docsToAssign = globals.map((g) => g.id);
+    }
+    if (docsToAssign.length > 0) {
+      await tx.jobPositionDocumentRequirement.createMany({
+        data: docsToAssign.map((docTypeId) => ({
+          id: crypto.randomUUID(),
+          jobPositionId: jp.id,
+          documentTypeId: docTypeId,
         })),
         skipDuplicates: true,
       });
@@ -506,12 +569,12 @@ export async function importJobPositions(tenantPrisma, jobPositions) {
   const batchCodesSet = new Set();
 
   for (const item of jobPositions) {
-    const code = (item.code || '').trim();
-    const name = (item.name || '').trim();
-    const rawCct = (item.cctCode || '').trim() || null;
-    const rawCat = (item.categoryCode || '').trim() || null;
-    const rawPos = (item.positionCode || '').trim() || null;
-    const rawServ = (item.serviceTypeCode || '').trim() || null;
+    const code = String(item.code ?? '').trim();
+    const name = String(item.name ?? '').trim();
+    const rawCct = String(item.cctCode ?? '').trim() || null;
+    const rawCat = String(item.categoryCode ?? '').trim() || null;
+    const rawPos = String(item.positionCode ?? '').trim() || null;
+    const rawServ = String(item.serviceTypeCode ?? '').trim() || null;
 
     // Validación: Código obligatorio
     if (!code) {
@@ -649,36 +712,61 @@ export async function importJobPositions(tenantPrisma, jobPositions) {
       categoryCodes: finalCats,
       positionCode: finalPos,
       serviceTypeCode: finalServ,
-      activityCode: item.activityCode ? item.activityCode.trim() : '049',
+      activityCode: item.activityCode !== undefined && item.activityCode !== null && String(item.activityCode).trim()
+        ? String(item.activityCode).trim()
+        : '049',
     });
   }
 
-  // 3. Insertar los nuevos puestos en una transacción
+  // 3. Insertar nuevos puestos, categorías y documentos globales obligatorios en lote (MED-10)
   if (toCreate.length > 0) {
+    const globalDocTypes = tenantPrisma.requiredDocumentType?.findMany
+      ? await tenantPrisma.requiredDocumentType.findMany({
+          where: { deletedAt: null, appliesToAllPositions: true },
+          select: { id: true },
+        })
+      : [];
+
     await tenantPrisma.$transaction(async (tx) => {
+      await tx.jobPosition.createMany({
+        data: toCreate.map((p) => ({
+          id: p.id,
+          code: p.code,
+          name: p.name,
+          cctCode: p.cctCode,
+          categoryCode: p.categoryCode,
+          positionCode: p.positionCode,
+          serviceTypeCode: p.serviceTypeCode,
+          activityCode: p.activityCode || '049',
+        })),
+      });
+
+      const catRows = [];
       for (const p of toCreate) {
-        await tx.jobPosition.create({
-          data: {
-            id: p.id,
-            code: p.code,
-            name: p.name,
-            cctCode: p.cctCode,
-            categoryCode: p.categoryCode,
-            positionCode: p.positionCode,
-            serviceTypeCode: p.serviceTypeCode,
-            activityCode: p.activityCode || '049',
-          },
-        });
-        if (p.categoryCodes.length > 0) {
-          await tx.jobPositionCategory.createMany({
-            data: p.categoryCodes.map((catCode) => ({
-              id: crypto.randomUUID(),
-              jobPositionId: p.id,
-              categoryCode: catCode,
-            })),
-            skipDuplicates: true,
+        for (const catCode of p.categoryCodes) {
+          catRows.push({
+            id: crypto.randomUUID(),
+            jobPositionId: p.id,
+            categoryCode: catCode,
           });
         }
+      }
+      if (catRows.length > 0) {
+        await tx.jobPositionCategory.createMany({ data: catRows, skipDuplicates: true });
+      }
+
+      if (globalDocTypes.length > 0 && tx.jobPositionDocumentRequirement?.createMany) {
+        const docReqRows = [];
+        for (const p of toCreate) {
+          for (const dt of globalDocTypes) {
+            docReqRows.push({
+              id: crypto.randomUUID(),
+              jobPositionId: p.id,
+              documentTypeId: dt.id,
+            });
+          }
+        }
+        await tx.jobPositionDocumentRequirement.createMany({ data: docReqRows, skipDuplicates: true });
       }
     });
   }
@@ -811,6 +899,32 @@ export async function updateJobPosition(tenantPrisma, id, data, actor = null) {
             id: crypto.randomUUID(),
             jobPositionId: id,
             salaryScaleId: scaleId,
+          })),
+          skipDuplicates: true,
+        });
+      }
+    }
+
+    if (data.requiredDocumentTypeIds !== undefined) {
+      const nextReqDocs = dedupeStrings(data.requiredDocumentTypeIds);
+      if (nextReqDocs.length > 0) {
+        const validDocs = await tx.requiredDocumentType.findMany({
+          where: { id: { in: nextReqDocs }, deletedAt: null },
+          select: { id: true },
+        });
+        if (validDocs.length !== nextReqDocs.length) {
+          const err = new Error('Uno o más tipos de documentación seleccionados no existen o fueron dados de baja.');
+          err.status = 400;
+          throw err;
+        }
+      }
+      await tx.jobPositionDocumentRequirement.deleteMany({ where: { jobPositionId: id } });
+      if (nextReqDocs.length > 0) {
+        await tx.jobPositionDocumentRequirement.createMany({
+          data: nextReqDocs.map((docTypeId) => ({
+            id: crypto.randomUUID(),
+            jobPositionId: id,
+            documentTypeId: docTypeId,
           })),
           skipDuplicates: true,
         });

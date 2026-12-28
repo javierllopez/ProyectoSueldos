@@ -1,4 +1,4 @@
-import { apiRequest, showToast, escapeHtml } from '../api.js?v=2.2';
+import { apiRequest, showToast, escapeHtml } from '../api.js?v=2.3';
 
 function formatNumber(num) {
   if (num === null || num === undefined || isNaN(num)) return '0,00';
@@ -1021,14 +1021,6 @@ class EmbargoesMethods {
             <span style="font-size: 7.5pt; font-weight: normal; color: #555;">Responsable de Liquidación de Haberes</span>
           </div>
         </div>
-
-        <script>
-          window.onload = function() {
-            setTimeout(function() {
-              window.print();
-            }, 300);
-          };
-        </script>
       </body>
       </html>
     `;
@@ -1036,6 +1028,8 @@ class EmbargoesMethods {
     printWindow.document.open();
     printWindow.document.write(printHtml);
     printWindow.document.close();
+    printWindow.focus();
+    setTimeout(() => { try { printWindow.print(); } catch {} }, 300);
   }
 
   async handleEmbargoStatusToggle(id, targetStatus) {

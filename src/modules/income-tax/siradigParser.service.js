@@ -708,7 +708,7 @@ export async function importSiradigPresentation(
 
   const uniqueCuils = [...new Set(presentations.map((p) => p.cleanCuil).filter(Boolean))];
   const [kinships, employees] = await Promise.all([
-    tenantPrisma.kinship.findMany({ where: { deletedAt: null } }),
+    tenantPrisma.kinship.findMany(),
     uniqueCuils.length > 0
       ? tenantPrisma.employee.findMany({
           where: { cuil: { in: uniqueCuils }, deletedAt: null },
@@ -721,6 +721,7 @@ export async function importSiradigPresentation(
   const cleanupPairsByYear = new Map();
   const relativeUpdates = [];
   const newKinships = [];
+  const kinshipsToRestore = new Set();
   const relativesToCreate = [];
   const deductionsToCreate = [];
   const otherIncomesToCreate = [];
@@ -773,11 +774,27 @@ export async function importSiradigPresentation(
           return k.code === 'HIJO_MENOR_21' || k.code === 'HIJO' || /hijo/i.test(k.name);
         });
 
+        if (targetKinship && targetKinship.deletedAt) {
+          kinshipsToRestore.add(targetKinship.id);
+        }
+
         if (!targetKinship) {
+          const newCode =
+            fc.deductionType === 'SPOUSE'
+              ? 'CONYUGE'
+              : fc.deductionType === 'DISABLED_CHILD'
+                ? 'HIJO_INCAPACITADO'
+                : 'HIJO_MENOR_21';
+          const newName =
+            fc.deductionType === 'SPOUSE'
+              ? 'Cónyuge'
+              : fc.deductionType === 'DISABLED_CHILD'
+                ? 'Hijo/a incapacitado/a para el trabajo'
+                : 'Hijo/a menor de 21 años';
           targetKinship = {
             id: crypto.randomUUID(),
-            code: fc.deductionType === 'SPOUSE' ? 'CONYUGE' : 'HIJO_MENOR_21',
-            name: fc.deductionType === 'SPOUSE' ? 'Cónyuge' : 'Hijo/a menor de 21 años',
+            code: newCode,
+            name: newName,
           };
           kinships.push(targetKinship);
           newKinships.push(targetKinship);
@@ -896,9 +913,20 @@ export async function importSiradigPresentation(
 
   const importRecord = await tenantPrisma.$transaction(
     async (tx) => {
+      // MED-12: preservar applySocialSecurityCap al re-importar otros ingresos SiRADIG
+      const preservedCapMap = new Map();
       for (const [fy, empSet] of cleanupPairsByYear.entries()) {
         const empIds = [...empSet];
         if (empIds.length === 0) continue;
+        const prevOtherIncomes = await tx.employeeOtherIncome.findMany({
+          where: { employeeId: { in: empIds }, fiscalYear: fy, source: 'SIRADIG' },
+          select: { employeeId: true, fiscalYear: true, month: true, employerCuit: true, applySocialSecurityCap: true },
+        });
+        for (const prevOi of prevOtherIncomes || []) {
+          if (prevOi.applySocialSecurityCap) {
+            preservedCapMap.set(`${prevOi.employeeId}::${prevOi.fiscalYear}::${prevOi.month}::${prevOi.employerCuit}`, true);
+          }
+        }
         await tx.employeeIncomeTaxDeduction.deleteMany({
           where: { employeeId: { in: empIds }, fiscalYear: fy, source: 'SIRADIG' },
         });
@@ -910,6 +938,12 @@ export async function importSiradigPresentation(
         });
       }
 
+      if (kinshipsToRestore.size > 0) {
+        await tx.kinship.updateMany({
+          where: { id: { in: [...kinshipsToRestore] } },
+          data: { deletedAt: null },
+        });
+      }
       if (newKinships.length > 0) {
         await tx.kinship.createMany({ data: newKinships, skipDuplicates: true });
       }
@@ -922,8 +956,12 @@ export async function importSiradigPresentation(
       for (let i = 0; i < deductionsToCreate.length; i += 500) {
         await tx.employeeIncomeTaxDeduction.createMany({ data: deductionsToCreate.slice(i, i + 500) });
       }
-      for (let i = 0; i < otherIncomesToCreate.length; i += 500) {
-        await tx.employeeOtherIncome.createMany({ data: otherIncomesToCreate.slice(i, i + 500) });
+      const mergedOtherIncomes = otherIncomesToCreate.map((oi) => {
+        const capKey = `${oi.employeeId}::${oi.fiscalYear}::${oi.month}::${oi.employerCuit}`;
+        return preservedCapMap.has(capKey) ? { ...oi, applySocialSecurityCap: true } : oi;
+      });
+      for (let i = 0; i < mergedOtherIncomes.length; i += 500) {
+        await tx.employeeOtherIncome.createMany({ data: mergedOtherIncomes.slice(i, i + 500) });
       }
       for (let i = 0; i < paymentsToCreate.length; i += 500) {
         await tx.employeeIncomeTaxPaymentOnAccount.createMany({ data: paymentsToCreate.slice(i, i + 500) });

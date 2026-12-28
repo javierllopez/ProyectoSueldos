@@ -57,5 +57,5 @@ Ajusta importes individuales filtrando por área o grupo:
 - Hacé clic en ![Botón Previsualizar Impacto](/img/buttons/pay-preview-mass-increase.png) **Previsualizar Impacto** para revisar columnas `Legajo`, `Colaborador`, `Sector`, `Nómina`, `Básico Actual`, `Básico Nuevo`, `Valor Hora Act.`, `Valor Hora Nvo.`, y confirmá con ![Botón Confirmar y Aplicar Aumento Masivo](/img/buttons/pay-apply-mass-increase.png) **Confirmar y Aplicar Aumento Masivo**.
 
 ::: info Nota Paritaria
-Las escalas y porcentajes ingresados deben respetar el mínimo del Convenio Colectivo de Trabajo aplicable y las actas paritarias homologadas vigentes al período liquidado.
+Las escalas y porcentajes ingresados deben respetar el mínimo del Convenio Colectivo de Trabajo aplicable y las actas paritarias homologadas vigentes al período liquidado. Al aplicar un aumento masivo sobre tramos abiertos parcialmente superpuestos, el sistema **recorta y preserva** las vigencias previas y posteriores no solapadas en lugar de eliminarlas, y bloquea cualquier intento de modificar meses ya cerrados (Art. 143 LCT). En los retroactivos multi-mes, cada sub-tramo se recalcula sobre su escala original vigente tomando el historial real de recibos previos.
 :::

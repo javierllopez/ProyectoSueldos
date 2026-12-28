@@ -622,3 +622,78 @@ body.ep-body {
   max-height: 78vh;
   object-fit: contain;
 }
+
+/* ==========================================================================
+   ALERTAS Y DOCUMENTACIÓN REQUERIDA POR PUESTO (AUTOGESTIÓN + VALIDACIÓN)
+   ========================================================================== */
+.ep-docs-alert-banner {
+  border-radius: var(--ep-radius-card);
+  padding: 12px 16px;
+  border: 1px solid #fdba74;
+  border-left: 4px solid #c2410c;
+  background: #fff7ed;
+  color: #7c2d12;
+}
+
+.ep-docs-alert-banner--critical {
+  border-color: #fca5a5;
+  border-left-color: #dc2626;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.ep-btn-alert-cta {
+  background: #ffffff;
+  border: 1px solid currentColor;
+  color: inherit;
+  font-weight: 600;
+  border-radius: var(--ep-radius-btn);
+  min-height: 32px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.ep-btn-alert-cta:hover,
+.ep-btn-alert-cta:focus-visible {
+  background: rgba(15, 23, 42, 0.06);
+  color: inherit;
+}
+
+.ep-reqdoc-item {
+  border: 1px solid var(--ep-slate-200);
+  border-radius: 10px;
+  padding: 12px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ep-reqdoc-item--expired,
+.ep-reqdoc-item--missing {
+  border-left: 4px solid #dc2626;
+  background: #fffbfb;
+}
+
+.ep-reqdoc-item--expiring {
+  border-left: 4px solid #0284c7;
+  background: #f8fcff;
+}
+
+.ep-reqdoc-item--pending {
+  border-left: 4px solid #d97706;
+  background: #fffcf5;
+}
+
+.ep-reqdoc-item--valid {
+  border-left: 4px solid #16a34a;
+}
+
+.ep-reqdoc-feedback {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #991b1b;
+}

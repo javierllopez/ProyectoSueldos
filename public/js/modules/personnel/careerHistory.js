@@ -1,4 +1,4 @@
-import { apiRequest, showToast } from '../../api.js?v=2.2';
+import { apiRequest, showToast } from '../../api.js?v=2.3';
 import {
   isValidCuit,
   formatCuit,
@@ -661,6 +661,11 @@ class MixinMethods {
     const items = [];
 
     for (const item of rawItems) {
+      // Ley 25.326 / Res. SRT 37/2010: documentación sensible de salud SIEMPRE se excluye del Certificado Art. 80
+      if (item.isSensitive && String(item.eventType || '').startsWith('DOCUMENTACION_')) {
+        omittedSensitiveCount += 1;
+        continue;
+      }
       if (!includeAffiliations && (item.eventType === 'AFILIACION_SINDICAL' || item.eventType === 'AFILIACION_MUTUAL')) {
         omittedSensitiveCount += 1;
         continue;
@@ -767,7 +772,6 @@ class MixinMethods {
     <span>Registro cronológico de calificaciones profesionales y remuneraciones (Arts. 52 y 80 L.C.T. — Ley 20.744)</span>
     <span>Total de movimientos vigentes: ${items.length}</span>
   </div>
-  <script>window.onload = function() { window.focus(); window.print(); };</script>
 </body>
 </html>`;
 
@@ -779,6 +783,8 @@ class MixinMethods {
     win.document.open();
     win.document.write(html);
     win.document.close();
+    win.focus();
+    setTimeout(() => { try { win.print(); } catch {} }, 250);
     if (isPdfMode) {
       showToast('En el diálogo A4 abierto, elegí "Guardar como PDF" para descargar el soporte Art. 80 LCT.', 'info');
     }

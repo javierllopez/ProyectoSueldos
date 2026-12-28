@@ -1,11 +1,12 @@
 import * as employeeService from './employee.service.js';
+import { resolveEffectiveCompanyRole } from '../../utils/roleAccess.js';
 
 export async function list(req, res) {
   const rawPage = parseInt(req.query.page, 10);
   const rawLimit = parseInt(req.query.limit, 10);
   const page = Number.isFinite(rawPage) && rawPage >= 1 ? rawPage : 1;
   const limit = Number.isFinite(rawLimit) && rawLimit >= 1 ? Math.min(rawLimit, 200) : 50;
-  const { search, departmentId, status, includePhoto } = req.query;
+  const { search, departmentId, status, includePhoto, docAlertFilter } = req.query;
 
   const result = await employeeService.listEmployees(req.tenantPrisma, {
     page,
@@ -14,6 +15,7 @@ export async function list(req, res) {
     departmentId,
     status,
     includePhoto: includePhoto === 'true',
+    docAlertFilter: docAlertFilter || 'ALL',
   });
   return res.status(200).json(result);
 }
@@ -79,6 +81,7 @@ export async function listCareerHistory(req, res) {
     includeVoided: req.query.includeVoided === 'true',
     limit: req.query.limit,
     offset: req.query.offset,
+    companyRole: resolveEffectiveCompanyRole(req),
   });
   return res.status(200).json({ data: result });
 }
@@ -113,7 +116,11 @@ export async function voidCareerHistory(req, res) {
 }
 
 export async function remove(req, res) {
-  const actor = { userId: req.user?.id || null, email: req.user?.email || null };
+  const actor = {
+    userId: req.user?.id || null,
+    email: req.user?.email || null,
+    companyId: req.company?.id || null,
+  };
   await employeeService.deleteEmployee(req.tenantPrisma, req.params.id, actor);
   return res.status(200).json({ message: 'Empleado dado de baja exitosamente' });
 }

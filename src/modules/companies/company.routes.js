@@ -3,7 +3,7 @@ import * as companyController from './company.controller.js';
 import { validate } from '../../middlewares/validate.js';
 import { authenticate } from '../../middlewares/auth.middleware.js';
 import { resolveTenant } from '../../middlewares/tenant.middleware.js';
-import { requireAccountRole, requireCompanyRole } from '../../middlewares/rbac.middleware.js';
+import { requireAccountRole } from '../../middlewares/rbac.middleware.js';
 import {
   createCompanySchema,
   updateCompanySchema,

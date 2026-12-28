@@ -44,5 +44,5 @@ Exhibe la planilla papel de trabajo completa del trabajador hasta el mes analiza
 - Incluye botones ![Botón Imprimir PDF A4](/img/buttons/it-detail-pdf.png) **Imprimir PDF (A4)** y ![Botón Cerrar](/img/buttons/generic-close.png) **Cerrar**.
 
 ::: info Alcance Normativo
-La determinación respeta la tipificación impositiva asignada a cada concepto (criterio frente al impuesto: Habitual, No Habitual 20%, SAC, Exento, Indemnización Art. 245, etc.). Verificá la correcta tipificación de tus conceptos en [Conceptos y Depurador](/07-configuracion-y-reportes/conceptos-y-depurador).
+La determinación respeta la tipificación impositiva asignada a cada concepto (criterio frente al impuesto: Habitual, No Habitual 20%, SAC, Exento, Indemnización Art. 245, etc.). Verificá la correcta tipificación de tus conceptos en [Conceptos y Depurador](/07-configuracion-y-reportes/conceptos-y-depurador). Los ex-empleados en estado **Inactivo** sin pagos ni egreso dentro del año fiscal consultado se excluyen automáticamente del cálculo (no se les imputa sueldo básico ficticio). Además, el tope del **5%** para medicina prepaga, donaciones y honorarios médicos (40% facturado, Art. 85 LIG / RG 4003) se calcula sobre la ganancia neta acumulada **después** de restar todas las demás deducciones generales admitidas y **antes** de detraer las deducciones personales del Art. 30.
 :::

@@ -1,16 +1,27 @@
 import crypto from 'crypto';
 import prismaMaster from '../../config/prisma.js';
+import {
+  canAccessSensitiveHealthData,
+  PORTAL_SENSITIVE_EXCLUSION_WHERE,
+} from '../../utils/roleAccess.js';
 import { ensureTenantPortalSchema, DEFAULT_LEGAL_NOTICE_TEXT } from '../../services/provisioner/portal.ensurer.js';
-import { issuePortalOnboardingInvite, issuePortalPasswordReset } from './portalAuth.service.js';
+import {
+  issuePortalOnboardingInvite,
+  issuePortalPasswordReset,
+  invalidatePublicBrandingCache,
+} from './portalAuth.service.js';
 import {
   buildNotificationEmail,
   buildPayslipPublishedEmail,
   buildDocumentReviewedEmail,
   recordPortalEmailLog,
+  recordPortalEmailLogsBatch,
   resolvePublicBaseUrl,
   sendMail,
+  sendMailBatch,
 } from '../../services/mailer.service.js';
 import {
+  openPortalStoredFileStream,
   readPortalStoredFile,
   removeStoredPortalFile,
   validateAndPersistBrandingLogo,
@@ -23,6 +34,10 @@ import {
 } from './portalBranding.utils.js';
 import { generateDocumentReceiptPdf, generatePortalPayslipPdf } from './portalPdf.service.js';
 import { sortOfficialPayslipItems } from './portalPayslipOrder.utils.js';
+import { normalizeUtcNoonDate } from '../../utils/dateFormat.js';
+import { recordDocumentCareerEvent } from '../employees/services/employeeCareerHistory.service.js';
+import { validateDocumentFieldsByType } from '../employee-documents/employeeDocuments.service.js';
+import { formatDateOnlyIso } from '../employee-documents/employeeDocuments.utils.js';
 import {
   extractMediaIdsFromHtml,
   htmlToPlainTextSummary,
@@ -94,8 +109,10 @@ export async function updatePortalConfig(tenantPrisma, data, actor = null) {
   });
 }
 
-export async function getPortalDashboard(tenantPrisma, company) {
+export async function getPortalDashboard(tenantPrisma, company, { companyRole = null } = {}) {
   await ensureTenantPortalSchema(tenantPrisma);
+  const allowSensitive = canAccessSensitiveHealthData(companyRole);
+  const docSensitiveWhere = !allowSensitive ? PORTAL_SENSITIVE_EXCLUSION_WHERE : {};
 
   const [
     portalAccountsGrouped,
@@ -117,9 +134,13 @@ export async function getPortalDashboard(tenantPrisma, company) {
       _count: { _all: true },
     }),
     tenantPrisma.portalDocumentSubmission.count({
-      where: { status: { in: ['SUBMITTED', 'IN_REVIEW'] } },
+      where: {
+        status: { in: ['SUBMITTED', 'IN_REVIEW'] },
+        ...docSensitiveWhere,
+      },
     }),
     tenantPrisma.portalDocumentSubmission.findMany({
+      where: docSensitiveWhere,
       take: 5,
       orderBy: { submittedAt: 'desc' },
       include: {
@@ -178,28 +199,89 @@ export async function listPortalAccounts(tenantPrisma, company, { page = 1, limi
     ];
   }
 
-  const [employees, portalAccounts] = await Promise.all([
-    tenantPrisma.employee.findMany({
-      where: empWhere,
-      orderBy: [{ lastName: 'asc' }, { firstName: 'asc' }],
-      select: {
-        id: true,
-        fileNumber: true,
-        firstName: true,
-        lastName: true,
-        cuil: true,
-        email: true,
-        status: true,
-        department: { select: { id: true, name: true } },
-      },
-    }),
-    prismaMaster.employeePortalAccount.findMany({
-      where: { companyId: company.id },
-    }),
-  ]);
+  const safeLimit = Math.max(1, Math.min(Number(limit) || 20, 100));
+  const safePage = Math.max(1, Number(page) || 1);
+  const skip = (safePage - 1) * safeLimit;
+  const normalizedStatus = status && String(status).trim().toUpperCase() !== 'ALL'
+    ? String(status).trim().toUpperCase()
+    : '';
+  const empSelect = {
+    id: true,
+    fileNumber: true,
+    firstName: true,
+    lastName: true,
+    cuil: true,
+    email: true,
+    status: true,
+    department: { select: { id: true, name: true } },
+  };
 
-  const accMap = new Map(portalAccounts.map((a) => [a.employeeId, a]));
-  let rows = employees.map((emp) => {
+  let employees = [];
+  let total = 0;
+  let accMap = new Map();
+
+  if (normalizedStatus === 'NOT_INVITED') {
+    const invitedAccounts = await prismaMaster.employeePortalAccount.findMany({
+      where: { companyId: company.id },
+      select: { employeeId: true },
+    });
+    const invitedIds = invitedAccounts.map((a) => a.employeeId);
+    if (invitedIds.length > 0) {
+      empWhere.id = { notIn: invitedIds };
+    }
+    [total, employees] = await Promise.all([
+      tenantPrisma.employee.count({ where: empWhere }),
+      tenantPrisma.employee.findMany({
+        where: empWhere,
+        skip,
+        take: safeLimit,
+        orderBy: [{ lastName: 'asc' }, { firstName: 'asc' }],
+        select: empSelect,
+      }),
+    ]);
+  } else if (normalizedStatus) {
+    const matchingAccounts = await prismaMaster.employeePortalAccount.findMany({
+      where: { companyId: company.id, status: normalizedStatus },
+    });
+    if (matchingAccounts.length === 0) {
+      return {
+        data: [],
+        meta: { total: 0, page: safePage, limit: safeLimit, totalPages: 1 },
+      };
+    }
+    accMap = new Map(matchingAccounts.map((a) => [a.employeeId, a]));
+    empWhere.id = { in: matchingAccounts.map((a) => a.employeeId) };
+    [total, employees] = await Promise.all([
+      tenantPrisma.employee.count({ where: empWhere }),
+      tenantPrisma.employee.findMany({
+        where: empWhere,
+        skip,
+        take: safeLimit,
+        orderBy: [{ lastName: 'asc' }, { firstName: 'asc' }],
+        select: empSelect,
+      }),
+    ]);
+  } else {
+    [total, employees] = await Promise.all([
+      tenantPrisma.employee.count({ where: empWhere }),
+      tenantPrisma.employee.findMany({
+        where: empWhere,
+        skip,
+        take: safeLimit,
+        orderBy: [{ lastName: 'asc' }, { firstName: 'asc' }],
+        select: empSelect,
+      }),
+    ]);
+    const pageEmpIds = employees.map((e) => e.id);
+    if (pageEmpIds.length > 0) {
+      const pageAccounts = await prismaMaster.employeePortalAccount.findMany({
+        where: { companyId: company.id, employeeId: { in: pageEmpIds } },
+      });
+      accMap = new Map(pageAccounts.map((a) => [a.employeeId, a]));
+    }
+  }
+
+  const rows = employees.map((emp) => {
     const acc = accMap.get(emp.id) || null;
     return {
       employeeId: emp.id,
@@ -220,17 +302,8 @@ export async function listPortalAccounts(tenantPrisma, company, { page = 1, limi
     };
   });
 
-  if (status) {
-    rows = rows.filter((r) => r.portalStatus === status);
-  }
-
-  const total = rows.length;
-  const safeLimit = Math.max(1, Math.min(Number(limit) || 20, 100));
-  const safePage = Math.max(1, Number(page) || 1);
-  const start = (safePage - 1) * safeLimit;
-
   return {
-    data: rows.slice(start, start + safeLimit),
+    data: rows,
     meta: { total, page: safePage, limit: safeLimit, totalPages: Math.max(1, Math.ceil(total / safeLimit)) },
   };
 }
@@ -284,24 +357,35 @@ export async function bulkInviteEmployees(tenantPrisma, company, actor, req = nu
   let skipped = 0;
   let failed = 0;
 
+  const eligible = [];
   for (const emp of employees) {
     if (!emp.email || !emp.email.includes('@') || activeSet.has(emp.id)) {
       skipped += 1;
       continue;
     }
-    const res = await issuePortalOnboardingInvite({
-      tenantPrisma,
-      accountId: company.accountId,
-      companyId: company.id,
-      companyName: company.name,
-      employee: emp,
-      actorUserId: actor?.userId || null,
-      req,
-      welcomeNote: cfg.portalWelcomeNote || '',
-      replyTo: cfg.replyToEmail || null,
-    });
-    if (res.skipped) skipped += 1;
-    else if (res.emailStatus === 'FAILED') failed += 1;
+    eligible.push(emp);
+  }
+
+  const results = await sendMailBatch(
+    eligible.map((emp) => () =>
+      issuePortalOnboardingInvite({
+        tenantPrisma,
+        accountId: company.accountId,
+        companyId: company.id,
+        companyName: company.name,
+        employee: emp,
+        actorUserId: actor?.userId || null,
+        req,
+        welcomeNote: cfg.portalWelcomeNote || '',
+        replyTo: cfg.replyToEmail || null,
+      })
+    ),
+    { concurrency: 5 }
+  );
+
+  for (const res of results) {
+    if (res?.skipped) skipped += 1;
+    else if (!res || res.emailStatus === 'FAILED' || res.status === 'FAILED') failed += 1;
     else invited += 1;
   }
 
@@ -324,12 +408,18 @@ export async function updatePortalAccountStatus(company, employeeId, status) {
       data: {
         status,
         ...(status === 'ACTIVE' ? { failedLoginAttempts: 0, lockedUntil: null } : {}),
+        ...(status === 'SUSPENDED' || status === 'REVOKED' ? { tokenVersion: { increment: 1 } } : {}),
       },
     });
     if (status === 'SUSPENDED' || status === 'REVOKED') {
+      const now = new Date();
       await tx.employeePortalRefreshToken.updateMany({
         where: { portalAccountId: acc.id, revokedAt: null },
-        data: { revokedAt: new Date() },
+        data: { revokedAt: now },
+      });
+      await tx.employeePortalToken.updateMany({
+        where: { portalAccountId: acc.id, usedAt: null },
+        data: { usedAt: now },
       });
     }
     return upd;
@@ -508,18 +598,19 @@ export async function publishPayslipsForPeriod(tenantPrisma, company, { payrollP
 
   let publishedCount = 0;
   const toNotify = [];
+  const CHUNK_SIZE = 50;
 
-  for (const slip of toPublish) {
-    const snapshot = buildPayslipSnapshot({
-      companyProfile,
-      period,
-      slip,
-      legalNotice: cfg.legalNoticeText || DEFAULT_LEGAL_NOTICE_TEXT,
-    });
-    const documentHashSha256 = crypto.createHash('sha256').update(JSON.stringify(snapshot)).digest('hex');
-
-    await tenantPrisma.portalPayslipPublication.create({
-      data: {
+  for (let i = 0; i < toPublish.length; i += CHUNK_SIZE) {
+    const chunkSlips = toPublish.slice(i, i + CHUNK_SIZE);
+    const chunkRows = chunkSlips.map((slip) => {
+      const snapshot = buildPayslipSnapshot({
+        companyProfile,
+        period,
+        slip,
+        legalNotice: cfg.legalNoticeText || DEFAULT_LEGAL_NOTICE_TEXT,
+      });
+      const documentHashSha256 = crypto.createHash('sha256').update(JSON.stringify(snapshot)).digest('hex');
+      return {
         id: crypto.randomUUID(),
         paySlipId: slip.id,
         payrollPeriodId: period.id,
@@ -528,45 +619,68 @@ export async function publishPayslipsForPeriod(tenantPrisma, company, { payrollP
         snapshotJson: snapshot,
         documentHashSha256,
         publishedByUserId: actor?.userId || null,
-      },
+      };
     });
-    publishedCount += 1;
-    if (notifyByEmail && slip.employee?.email) {
-      toNotify.push({ employee: slip.employee, periodLabel: snapshot.period.label });
+
+    const batchRes = await tenantPrisma.portalPayslipPublication.createMany({
+      data: chunkRows,
+      skipDuplicates: true,
+    });
+    const insertedCount = Number(batchRes?.count || 0);
+    publishedCount += insertedCount;
+
+    if (notifyByEmail && insertedCount > 0) {
+      const batchIds = chunkRows.map((r) => r.id);
+      const inserted = await tenantPrisma.portalPayslipPublication.findMany({
+        where: { id: { in: batchIds } },
+        select: { paySlipId: true },
+      });
+      const insertedSlipIds = new Set(inserted.map((r) => r.paySlipId));
+      chunkSlips.forEach((slip, idx) => {
+        if (insertedSlipIds.has(slip.id) && slip.employee?.email) {
+          toNotify.push({ employee: slip.employee, periodLabel: chunkRows[idx].snapshotJson.period.label });
+        }
+      });
     }
   }
 
-  // Envío de correos no bloqueante
+  // Envío de correos concurrente acotado (pool SMTP) + logs en lote
   const portalUrl = `${resolvePublicBaseUrl(req)}/portal.html?c=${encodeURIComponent(company.id)}`;
   let emailedCount = 0;
-  for (const n of toNotify) {
-    const mail = buildPayslipPublishedEmail({
-      companyName: company.name,
-      employeeName: `${n.employee.firstName} ${n.employee.lastName}`,
-      periodLabel: n.periodLabel,
-      portalUrl,
-    });
-    const res = await sendMail({
-      to: n.employee.email,
-      subject: mail.subject,
-      html: mail.html,
-      text: mail.text,
-      replyTo: cfg.replyToEmail || null,
-    });
-    await recordPortalEmailLog(tenantPrisma, {
-      employeeId: n.employee.id,
-      recipientEmail: n.employee.email,
-      template: 'PAYSLIP_PUBLISHED',
-      subject: mail.subject,
-      status: res.status,
-      errorMessage: res.errorMessage,
-    });
-    if (res.status === 'SENT' || res.status === 'DEV_LOGGED') emailedCount += 1;
-  }
+  const emailLogs = [];
+  await sendMailBatch(
+    toNotify.map((n) => async () => {
+      const mail = buildPayslipPublishedEmail({
+        companyName: company.name,
+        employeeName: `${n.employee.firstName} ${n.employee.lastName}`,
+        periodLabel: n.periodLabel,
+        portalUrl,
+      });
+      const res = await sendMail({
+        to: n.employee.email,
+        subject: mail.subject,
+        html: mail.html,
+        text: mail.text,
+        replyTo: cfg.replyToEmail || null,
+      });
+      emailLogs.push({
+        employeeId: n.employee.id,
+        recipientEmail: n.employee.email,
+        template: 'PAYSLIP_PUBLISHED',
+        subject: mail.subject,
+        status: res.status,
+        errorMessage: res.errorMessage,
+      });
+      if (res.status === 'SENT' || res.status === 'DEV_LOGGED') emailedCount += 1;
+      return res;
+    }),
+    { concurrency: 5 }
+  );
+  await recordPortalEmailLogsBatch(tenantPrisma, emailLogs);
 
   return {
     publishedCount,
-    skippedCount: slips.length - toPublish.length,
+    skippedCount: Math.max(0, slips.length - publishedCount),
     emailedCount,
   };
 }
@@ -611,7 +725,7 @@ export async function listPublishedPayslips(tenantPrisma, { payrollPeriodId = ''
         signatureConformity: true,
         employeeObservation: true,
         signatureHashSha256: true,
-        snapshotJson: true,
+        paySlip: { select: { netSalary: true } },
         employee: { select: { fileNumber: true, firstName: true, lastName: true, cuil: true } },
         payrollPeriod: { select: { year: true, month: true, periodType: true, settlementName: true } },
       },
@@ -628,7 +742,7 @@ export async function listPublishedPayslips(tenantPrisma, { payrollPeriodId = ''
       fileNumber: it.employee.fileNumber,
       cuil: it.employee.cuil,
       periodLabel: formatPeriodLabel(it.payrollPeriod),
-      netSalary: Number(it.snapshotJson?.totals?.netSalary || 0),
+      netSalary: Number(it.paySlip?.netSalary || 0),
       status: it.status,
       publishedAt: it.publishedAt,
       firstViewedAt: it.firstViewedAt,
@@ -676,31 +790,37 @@ export async function remindUnsignedPayslips(tenantPrisma, company, payrollPerio
 
   const portalUrl = `${resolvePublicBaseUrl(req)}/portal.html?c=${encodeURIComponent(company.id)}`;
   let sentCount = 0;
-  for (const pub of pubs) {
-    if (!pub.employee?.email) continue;
-    const mail = buildPayslipPublishedEmail({
-      companyName: company.name,
-      employeeName: `${pub.employee.firstName} ${pub.employee.lastName}`,
-      periodLabel: formatPeriodLabel(pub.payrollPeriod),
-      portalUrl,
-    });
-    const res = await sendMail({
-      to: pub.employee.email,
-      subject: `[Recordatorio] ${mail.subject}`,
-      html: mail.html,
-      text: mail.text,
-      replyTo: cfg.replyToEmail || null,
-    });
-    await recordPortalEmailLog(tenantPrisma, {
-      employeeId: pub.employee.id,
-      recipientEmail: pub.employee.email,
-      template: 'PAYSLIP_PUBLISHED',
-      subject: `[Recordatorio] ${mail.subject}`,
-      status: res.status,
-      errorMessage: res.errorMessage,
-    });
-    if (res.status === 'SENT' || res.status === 'DEV_LOGGED') sentCount += 1;
-  }
+  const emailLogs = [];
+  const targets = pubs.filter((p) => Boolean(p.employee?.email));
+  await sendMailBatch(
+    targets.map((pub) => async () => {
+      const mail = buildPayslipPublishedEmail({
+        companyName: company.name,
+        employeeName: `${pub.employee.firstName} ${pub.employee.lastName}`,
+        periodLabel: formatPeriodLabel(pub.payrollPeriod),
+        portalUrl,
+      });
+      const res = await sendMail({
+        to: pub.employee.email,
+        subject: `[Recordatorio] ${mail.subject}`,
+        html: mail.html,
+        text: mail.text,
+        replyTo: cfg.replyToEmail || null,
+      });
+      emailLogs.push({
+        employeeId: pub.employee.id,
+        recipientEmail: pub.employee.email,
+        template: 'PAYSLIP_PUBLISHED',
+        subject: `[Recordatorio] ${mail.subject}`,
+        status: res.status,
+        errorMessage: res.errorMessage,
+      });
+      if (res.status === 'SENT' || res.status === 'DEV_LOGGED') sentCount += 1;
+      return res;
+    }),
+    { concurrency: 5 }
+  );
+  await recordPortalEmailLogsBatch(tenantPrisma, emailLogs);
   return { pendingCount: pubs.length, sentCount };
 }
 
@@ -720,15 +840,38 @@ export async function listNotificationsAdmin(tenantPrisma, { page = 1, limit = 2
       take: safeLimit,
       orderBy: { publishedAt: 'desc' },
       include: {
-        recipients: { select: { readAt: true, acknowledgedAt: true } },
         media: { select: { id: true, fileHashSha256: true } },
       },
     }),
   ]);
 
+  const metricsMap = new Map();
+  const notifIds = items.map((n) => n.id);
+  if (notifIds.length > 0) {
+    const placeholders = notifIds.map(() => '?').join(',');
+    const aggRows = await tenantPrisma.$queryRawUnsafe(
+      `SELECT notification_id AS notificationId,
+              COUNT(*) AS total,
+              COUNT(read_at) AS readCount,
+              COUNT(acknowledged_at) AS ackCount
+       FROM portal_notification_recipients
+       WHERE notification_id IN (${placeholders})
+       GROUP BY notification_id`,
+      ...notifIds
+    );
+    for (const row of aggRows || []) {
+      metricsMap.set(String(row.notificationId), {
+        total: Number(row.total || 0),
+        read: Number(row.readCount || 0),
+        acknowledged: Number(row.ackCount || 0),
+      });
+    }
+  }
+
   return {
     data: items.map((n) => {
       const bannerMedia = n.bannerMediaId ? n.media.find((m) => m.id === n.bannerMediaId) : null;
+      const metrics = metricsMap.get(n.id) || { total: 0, read: 0, acknowledged: 0 };
       return {
         id: n.id,
         title: n.title,
@@ -747,11 +890,7 @@ export async function listNotificationsAdmin(tenantPrisma, { page = 1, limit = 2
         publishedAt: n.publishedAt,
         expiresAt: n.expiresAt,
         createdByName: n.createdByName,
-        metrics: {
-          total: n.recipients.length,
-          read: n.recipients.filter((r) => Boolean(r.readAt)).length,
-          acknowledged: n.recipients.filter((r) => Boolean(r.acknowledgedAt)).length,
-        },
+        metrics,
       };
     }),
     meta: { total, page: safePage, limit: safeLimit, totalPages: Math.max(1, Math.ceil(total / safeLimit)) },
@@ -761,26 +900,31 @@ export async function listNotificationsAdmin(tenantPrisma, { page = 1, limit = 2
 export async function uploadNotificationMediaAdmin(tenantPrisma, company, file, actor = null) {
   await ensureTenantPortalSchema(tenantPrisma);
   const persisted = await validateAndPersistNotificationImage({ dbName: company.dbName, file });
-  const record = await tenantPrisma.portalNotificationMedia.create({
-    data: {
-      id: crypto.randomUUID(),
-      originalFileName: persisted.originalFileName,
-      storedPath: persisted.storedPath,
-      mimeType: persisted.mimeType,
-      sizeBytes: persisted.sizeBytes,
-      fileHashSha256: persisted.fileHashSha256,
-      createdByUserId: actor?.userId || null,
-    },
-    select: {
-      id: true,
-      originalFileName: true,
-      mimeType: true,
-      sizeBytes: true,
-      fileHashSha256: true,
-      createdAt: true,
-    },
-  });
-  return record;
+  try {
+    const record = await tenantPrisma.portalNotificationMedia.create({
+      data: {
+        id: crypto.randomUUID(),
+        originalFileName: persisted.originalFileName,
+        storedPath: persisted.storedPath,
+        mimeType: persisted.mimeType,
+        sizeBytes: persisted.sizeBytes,
+        fileHashSha256: persisted.fileHashSha256,
+        createdByUserId: actor?.userId || null,
+      },
+      select: {
+        id: true,
+        originalFileName: true,
+        mimeType: true,
+        sizeBytes: true,
+        fileHashSha256: true,
+        createdAt: true,
+      },
+    });
+    return record;
+  } catch (err) {
+    await removeStoredPortalFile(persisted.storedPath);
+    throw err;
+  }
 }
 
 export async function getNotificationMediaAdmin(tenantPrisma, mediaId) {
@@ -852,11 +996,11 @@ export async function createPortalNotification(tenantPrisma, company, data, acto
 
   if (mediaIdsToLink.size > 0) {
     const foundMedia = await tenantPrisma.portalNotificationMedia.findMany({
-      where: { id: { in: [...mediaIdsToLink] } },
+      where: { id: { in: [...mediaIdsToLink] }, notificationId: null },
       select: { id: true },
     });
     if (foundMedia.length !== mediaIdsToLink.size) {
-      throw Object.assign(new Error('Una o más imágenes adjuntas no existen o pertenecen a otra empresa.'), { status: 400 });
+      throw Object.assign(new Error('Una o más imágenes adjuntas no existen, ya fueron utilizadas o pertenecen a otra empresa.'), { status: 400 });
     }
   }
 
@@ -885,10 +1029,13 @@ export async function createPortalNotification(tenantPrisma, company, data, acto
     });
 
     if (mediaIdsToLink.size > 0) {
-      await tx.portalNotificationMedia.updateMany({
-        where: { id: { in: [...mediaIdsToLink] } },
+      const linked = await tx.portalNotificationMedia.updateMany({
+        where: { id: { in: [...mediaIdsToLink] }, notificationId: null },
         data: { notificationId: notif.id },
       });
+      if (linked.count !== mediaIdsToLink.size) {
+        throw Object.assign(new Error('Una o más imágenes adjuntas ya fueron vinculadas a otro comunicado.'), { status: 409 });
+      }
     }
 
     const CHUNK = 200;
@@ -909,30 +1056,36 @@ export async function createPortalNotification(tenantPrisma, company, data, acto
   if (data.notifyByEmail) {
     const cfg = await getPortalConfig(tenantPrisma);
     const portalUrl = `${resolvePublicBaseUrl(req)}/portal.html?c=${encodeURIComponent(company.id)}`;
-    for (const t of targets) {
-      if (!t.email) continue;
-      const mail = buildNotificationEmail({
-        companyName: company.name,
-        employeeName: `${t.firstName} ${t.lastName}`,
-        title: created.title,
-        portalUrl,
-      });
-      const res = await sendMail({
-        to: t.email,
-        subject: mail.subject,
-        html: mail.html,
-        text: mail.text,
-        replyTo: cfg.replyToEmail || null,
-      });
-      await recordPortalEmailLog(tenantPrisma, {
-        employeeId: t.id,
-        recipientEmail: t.email,
-        template: 'NOTIFICATION',
-        subject: mail.subject,
-        status: res.status,
-        errorMessage: res.errorMessage,
-      });
-    }
+    const emailTargets = targets.filter((t) => Boolean(t.email));
+    const emailLogs = [];
+    await sendMailBatch(
+      emailTargets.map((t) => async () => {
+        const mail = buildNotificationEmail({
+          companyName: company.name,
+          employeeName: `${t.firstName} ${t.lastName}`,
+          title: created.title,
+          portalUrl,
+        });
+        const res = await sendMail({
+          to: t.email,
+          subject: mail.subject,
+          html: mail.html,
+          text: mail.text,
+          replyTo: cfg.replyToEmail || null,
+        });
+        emailLogs.push({
+          employeeId: t.id,
+          recipientEmail: t.email,
+          template: 'NOTIFICATION',
+          subject: mail.subject,
+          status: res.status,
+          errorMessage: res.errorMessage,
+        });
+        return res;
+      }),
+      { concurrency: 5 }
+    );
+    await recordPortalEmailLogsBatch(tenantPrisma, emailLogs);
   }
 
   return { ...created, recipientCount: targets.length };
@@ -985,23 +1138,33 @@ export async function deletePortalNotification(tenantPrisma, notificationId) {
   return { deleted: true };
 }
 
-export async function listDocumentsAdmin(tenantPrisma, { status = '', documentType = '', search = '', page = 1, limit = 20 } = {}) {
+export async function listDocumentsAdmin(
+  tenantPrisma,
+  { status = '', documentType = '', search = '', page = 1, limit = 20 } = {},
+  { companyRole = null } = {}
+) {
   await ensureTenantPortalSchema(tenantPrisma);
-  const where = {};
-  if (status) where.status = status;
-  if (documentType) where.documentType = documentType;
+  const andConditions = [];
+  if (status) andConditions.push({ status });
+  if (documentType) andConditions.push({ documentType });
+  if (!canAccessSensitiveHealthData(companyRole)) {
+    andConditions.push(PORTAL_SENSITIVE_EXCLUSION_WHERE);
+  }
   if (search && search.trim()) {
     const q = search.trim();
-    where.OR = [
-      { trackingCode: { contains: q } },
-      { title: { contains: q } },
-      {
-        employee: {
-          OR: [{ firstName: { contains: q } }, { lastName: { contains: q } }, { fileNumber: { contains: q } }],
+    andConditions.push({
+      OR: [
+        { trackingCode: { contains: q } },
+        { title: { contains: q } },
+        {
+          employee: {
+            OR: [{ firstName: { contains: q } }, { lastName: { contains: q } }, { fileNumber: { contains: q } }],
+          },
         },
-      },
-    ];
+      ],
+    });
   }
+  const where = andConditions.length > 0 ? { AND: andConditions } : {};
 
   const safeLimit = Math.max(1, Math.min(Number(limit) || 20, 100));
   const safePage = Math.max(1, Number(page) || 1);
@@ -1015,6 +1178,7 @@ export async function listDocumentsAdmin(tenantPrisma, { status = '', documentTy
       orderBy: { submittedAt: 'desc' },
       include: {
         employee: { select: { fileNumber: true, firstName: true, lastName: true, cuil: true } },
+        requiredDocumentType: { select: { id: true, code: true, name: true, isSensitiveHealthData: true } },
         files: { select: { id: true, originalFileName: true, mimeType: true, sizeBytes: true } },
       },
     }),
@@ -1028,6 +1192,8 @@ export async function listDocumentsAdmin(tenantPrisma, { status = '', documentTy
       employeeName: `${s.employee.lastName}, ${s.employee.firstName}`,
       fileNumber: s.employee.fileNumber,
       documentType: s.documentType,
+      requiredDocumentTypeId: s.requiredDocumentTypeId || null,
+      requiredDocumentTypeName: s.requiredDocumentType?.name || null,
       title: s.title,
       status: s.status,
       submittedAt: s.submittedAt,
@@ -1038,12 +1204,26 @@ export async function listDocumentsAdmin(tenantPrisma, { status = '', documentTy
   };
 }
 
-export async function getDocumentDetailAdmin(tenantPrisma, submissionId) {
+function assertSensitiveDocumentAccess(submission, companyRole) {
+  const isSensitive =
+    submission?.documentType === 'MEDICAL_CERTIFICATE' ||
+    Boolean(submission?.requiredDocumentType?.isSensitiveHealthData);
+  if (isSensitive && !canAccessSensitiveHealthData(companyRole)) {
+    const err = new Error(
+      'Acceso denegado: la documentación médica y los datos sensibles de salud están restringidos para el rol Lector (Ley 25.326).'
+    );
+    err.status = 403;
+    throw err;
+  }
+}
+
+export async function getDocumentDetailAdmin(tenantPrisma, submissionId, { companyRole = null } = {}) {
   await ensureTenantPortalSchema(tenantPrisma);
   const sub = await tenantPrisma.portalDocumentSubmission.findUnique({
     where: { id: submissionId },
     include: {
       employee: { select: { id: true, fileNumber: true, firstName: true, lastName: true, cuil: true, email: true } },
+      requiredDocumentType: true,
       files: true,
       events: { orderBy: { createdAt: 'asc' } },
     },
@@ -1053,14 +1233,52 @@ export async function getDocumentDetailAdmin(tenantPrisma, submissionId) {
     err.status = 404;
     throw err;
   }
-  return sub;
+
+  assertSensitiveDocumentAccess(sub, companyRole);
+
+  let currentLegajoRecord = null;
+  if (sub.documentType === 'JOB_REQUIRED_DOCUMENT' && sub.requiredDocumentTypeId) {
+    const rec = await tenantPrisma.employeeDocumentRecord.findUnique({
+      where: {
+        employeeId_documentTypeId: {
+          employeeId: sub.employeeId,
+          documentTypeId: sub.requiredDocumentTypeId,
+        },
+      },
+    });
+    if (rec && !rec.deletedAt) {
+      currentLegajoRecord = {
+        id: rec.id,
+        issueDate: formatDateOnlyIso(rec.issueDate),
+        expirationDate: formatDateOnlyIso(rec.expirationDate),
+        documentNumber: rec.documentNumber,
+        originalFileName: rec.originalFileName,
+      };
+    }
+  }
+
+  return {
+    ...sub,
+    currentLegajoRecord,
+  };
 }
 
-export async function reviewDocumentSubmission(tenantPrisma, company, submissionId, { status, reviewNotes = '' }, actor = null, req = null) {
+export async function reviewDocumentSubmission(
+  tenantPrisma,
+  company,
+  submissionId,
+  { status, reviewNotes = '', issueDate = null, expirationDate = null, documentNumber = null },
+  actor = null,
+  req = null
+) {
   await ensureTenantPortalSchema(tenantPrisma);
   const current = await tenantPrisma.portalDocumentSubmission.findUnique({
     where: { id: submissionId },
-    include: { employee: { select: { id: true, firstName: true, lastName: true, email: true } } },
+    include: {
+      employee: true,
+      requiredDocumentType: true,
+      files: { orderBy: { uploadedAt: 'asc' } },
+    },
   });
   if (!current) {
     const err = new Error('Trámite de documentación no encontrado.');
@@ -1068,17 +1286,124 @@ export async function reviewDocumentSubmission(tenantPrisma, company, submission
     throw err;
   }
 
+  const isReqDoc = current.documentType === 'JOB_REQUIRED_DOCUMENT' && Boolean(current.requiredDocumentTypeId && current.requiredDocumentType);
+  const meta = current.metadataJson && typeof current.metadataJson === 'object' ? current.metadataJson : {};
+
+  // Opción 5A: cuando RRHH aprueba un documento requerido de puesto, puede verificar/corregir fechas y número
+  const finalIssueDate = issueDate !== undefined && issueDate !== null ? issueDate : meta.issueDate || null;
+  const finalExpirationDate = expirationDate !== undefined && expirationDate !== null ? expirationDate : meta.expirationDate || null;
+  const finalDocNumber =
+    documentNumber !== undefined && documentNumber !== null && String(documentNumber).trim()
+      ? String(documentNumber).trim().slice(0, 100)
+      : meta.documentNumber || null;
+
+  if (isReqDoc && status === 'APPROVED') {
+    validateDocumentFieldsByType({
+      docType: current.requiredDocumentType,
+      issueDate: finalIssueDate,
+      expirationDate: finalExpirationDate,
+      hasFile: current.files.length > 0,
+    });
+  }
+
   const updated = await tenantPrisma.$transaction(async (tx) => {
-    const upd = await tx.portalDocumentSubmission.update({
-      where: { id: submissionId },
+    const updatedMeta = isReqDoc
+      ? {
+          ...meta,
+          verifiedIssueDate: finalIssueDate,
+          verifiedExpirationDate: finalExpirationDate,
+          verifiedDocumentNumber: finalDocNumber,
+        }
+      : current.metadataJson;
+
+    const casResult = await tx.portalDocumentSubmission.updateMany({
+      where: {
+        id: submissionId,
+        status: { in: ['SUBMITTED', 'IN_REVIEW'] },
+      },
       data: {
         status,
         reviewNotes: reviewNotes || null,
+        metadataJson: updatedMeta,
         reviewedAt: new Date(),
         reviewedByUserId: actor?.userId || null,
         reviewedByName: actor?.fullName || actor?.email || null,
       },
     });
+    if (!casResult || casResult.count === 0) {
+      const conflictErr = new Error(
+        'Este trámite ya fue resuelto o modificado por otro usuario. Actualizá la pantalla para ver su estado vigente.'
+      );
+      conflictErr.status = 409;
+      throw conflictErr;
+    }
+    const upd = await tx.portalDocumentSubmission.findUnique({ where: { id: submissionId } });
+
+    let eventNote = reviewNotes || null;
+    if (isReqDoc && status === 'APPROVED') {
+      const existingRec = await tx.employeeDocumentRecord.findUnique({
+        where: {
+          employeeId_documentTypeId: {
+            employeeId: current.employeeId,
+            documentTypeId: current.requiredDocumentTypeId,
+          },
+        },
+      });
+      const activePrev = existingRec && !existingRec.deletedAt ? existingRec : null;
+      const primaryFile = current.files[0] || null;
+
+      const dataToWrite = {
+        issueDate: finalIssueDate ? normalizeUtcNoonDate(finalIssueDate) : null,
+        expirationDate: finalExpirationDate ? normalizeUtcNoonDate(finalExpirationDate) : null,
+        documentNumber: finalDocNumber,
+        notes: reviewNotes || null,
+        sourceSubmissionId: current.id,
+        uploadedByUserId: actor?.userId || null,
+        deletedAt: null,
+        ...(primaryFile
+          ? {
+              originalFileName: primaryFile.originalFileName,
+              storedPath: primaryFile.storedPath,
+              mimeType: primaryFile.mimeType,
+              sizeBytes: primaryFile.sizeBytes,
+              fileHashSha256: primaryFile.fileHashSha256,
+            }
+          : {}),
+      };
+
+      const savedRec = existingRec
+        ? await tx.employeeDocumentRecord.update({
+            where: { id: existingRec.id },
+            data: dataToWrite,
+          })
+        : await tx.employeeDocumentRecord.create({
+            data: {
+              id: crypto.randomUUID(),
+              employeeId: current.employeeId,
+              documentTypeId: current.requiredDocumentTypeId,
+              ...dataToWrite,
+            },
+          });
+
+      await recordDocumentCareerEvent(tx, {
+        employee: current.employee,
+        docType: current.requiredDocumentType,
+        action: activePrev ? 'RENOVACION' : 'ALTA',
+        previousRecord: activePrev,
+        nextRecord: savedRec,
+        source: 'PORTAL_VALIDATION',
+        referenceId: current.id,
+        reason: `Validado e incorporado desde Portal del Personal (trámite ${current.trackingCode})`,
+        actor,
+      });
+
+      const changedDates = [];
+      if (meta.issueDate !== finalIssueDate) changedDates.push(`emisión ajustada (${meta.issueDate || '—'} → ${finalIssueDate || '—'})`);
+      if (meta.expirationDate !== finalExpirationDate) changedDates.push(`vto. ajustado (${meta.expirationDate || '—'} → ${finalExpirationDate || '—'})`);
+      const suffix = changedDates.length ? ` [${changedDates.join('; ')}]` : '';
+      eventNote = `${reviewNotes ? `${reviewNotes} — ` : ''}Incorporado al legajo${suffix}.`;
+    }
+
     await tx.portalDocumentEvent.create({
       data: {
         id: crypto.randomUUID(),
@@ -1089,7 +1414,7 @@ export async function reviewDocumentSubmission(tenantPrisma, company, submission
         actorType: 'USER',
         actorId: actor?.userId || null,
         actorName: actor?.fullName || actor?.email || 'RR.HH.',
-        notes: reviewNotes || null,
+        notes: eventNote,
       },
     });
     return upd;
@@ -1124,27 +1449,33 @@ export async function reviewDocumentSubmission(tenantPrisma, company, submission
   return updated;
 }
 
-export async function downloadDocumentFileAdmin(tenantPrisma, submissionId, fileId) {
+export async function downloadDocumentFileAdmin(tenantPrisma, submissionId, fileId, { companyRole = null } = {}) {
   await ensureTenantPortalSchema(tenantPrisma);
   const file = await tenantPrisma.portalDocumentFile.findFirst({
     where: { id: fileId, submissionId },
+    include: {
+      submission: {
+        include: { requiredDocumentType: true },
+      },
+    },
   });
   if (!file) {
     const err = new Error('Archivo no encontrado.');
     err.status = 404;
     throw err;
   }
-  const buffer = await readPortalStoredFile(file.storedPath);
-  return { buffer, fileName: file.originalFileName, mimeType: file.mimeType };
+  assertSensitiveDocumentAccess(file.submission, companyRole);
+  const { stream, sizeBytes } = await openPortalStoredFileStream(file.storedPath);
+  return { stream, sizeBytes, fileName: file.originalFileName, mimeType: file.mimeType };
 }
 
-export async function getDocumentReceiptPdfAdmin(tenantPrisma, submissionId) {
+export async function getDocumentReceiptPdfAdmin(tenantPrisma, submissionId, { companyRole = null } = {}) {
   await ensureTenantPortalSchema(tenantPrisma);
   const [companyProfile, sub] = await Promise.all([
     tenantPrisma.companyProfile.findFirst({ where: { deletedAt: null } }),
     tenantPrisma.portalDocumentSubmission.findUnique({
       where: { id: submissionId },
-      include: { employee: true, files: true },
+      include: { employee: true, files: true, requiredDocumentType: true },
     }),
   ]);
   if (!sub) {
@@ -1152,6 +1483,7 @@ export async function getDocumentReceiptPdfAdmin(tenantPrisma, submissionId) {
     err.status = 404;
     throw err;
   }
+  assertSensitiveDocumentAccess(sub, companyRole);
   const buffer = await generateDocumentReceiptPdf({
     companyProfile,
     employee: sub.employee,
@@ -1221,6 +1553,7 @@ export async function updatePortalBranding(tenantPrisma, company, data, actor = 
       updatedByUserId: actor?.userId || null,
     },
   });
+  invalidatePublicBrandingCache(company?.id);
   return formatBrandingResponse(updated, company?.name);
 }
 
@@ -1229,19 +1562,26 @@ export async function uploadPortalBrandingLogo(tenantPrisma, company, file, acto
   const persisted = await validateAndPersistBrandingLogo({ dbName: company.dbName, file });
   const prevPath = cfg.logoStoredPath || null;
 
-  const updated = await tenantPrisma.portalConfig.update({
-    where: { id: cfg.id },
-    data: {
-      logoStoredPath: persisted.storedPath,
-      logoMimeType: persisted.mimeType,
-      logoHashSha256: persisted.fileHashSha256,
-      updatedByUserId: actor?.userId || null,
-    },
-  });
+  let updated;
+  try {
+    updated = await tenantPrisma.portalConfig.update({
+      where: { id: cfg.id },
+      data: {
+        logoStoredPath: persisted.storedPath,
+        logoMimeType: persisted.mimeType,
+        logoHashSha256: persisted.fileHashSha256,
+        updatedByUserId: actor?.userId || null,
+      },
+    });
+  } catch (err) {
+    await removeStoredPortalFile(persisted.storedPath);
+    throw err;
+  }
 
   if (prevPath && prevPath !== persisted.storedPath) {
     await removeStoredPortalFile(prevPath);
   }
+  invalidatePublicBrandingCache(company?.id);
   return formatBrandingResponse(updated, company?.name);
 }
 
@@ -1269,6 +1609,7 @@ export async function deletePortalBrandingLogo(tenantPrisma, company, actor = nu
     },
   });
   if (prevPath) await removeStoredPortalFile(prevPath);
+  invalidatePublicBrandingCache(company?.id);
   return formatBrandingResponse(updated, company?.name);
 }
 
@@ -1284,5 +1625,6 @@ export async function resetPortalBranding(tenantPrisma, company, { removeLogo = 
     },
   });
   if (prevPath) await removeStoredPortalFile(prevPath);
+  invalidatePublicBrandingCache(company?.id);
   return formatBrandingResponse(updated, company?.name);
 }

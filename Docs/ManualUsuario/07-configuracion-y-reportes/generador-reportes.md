@@ -32,3 +32,7 @@ Se abre automáticamente al ingresar al módulo o al pulsar **Configurar / Emiti
 4. **4. Rango de Legajos (a):** Acotá un tramo de legajos o restaurá todos con **Incluir Todos los Legajos**.
 
 - Botones: ![Botón Cancelar](/img/buttons/generic-cancel.png) **Cancelar** · ![Botón Emitir Informe](/img/buttons/rr-execute.png) **Emitir Informe**.
+
+::: info Precisión en Fechas, Días Trabajados y Gráficos
+Los filtros comparativos y rangos sobre campos de fecha (como fecha de ingreso) se evalúan en orden cronológico real. En liquidaciones sin días ordinarios (ej. SAC, vacaciones o ajustes con **0** días trabajados), el informe conserva el valor `0` exacto sin reemplazarlo por `30`. Los gráficos comparativos se calculan siempre sobre los importes originales, incluso cuando la tabla muestra columnas en porcentaje del grupo o del total.
+:::

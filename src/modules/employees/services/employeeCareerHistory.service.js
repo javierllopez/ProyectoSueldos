@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { ensureTenantPersonnelSchema } from '../../../services/tenantProvisioner.service.js';
 import { fetchArcaLookups } from '../../../services/arcaCatalog.service.js';
 import { decimalToHours } from '../../../utils/timeFormat.js';
+import { canAccessSensitiveHealthData } from '../../../utils/roleAccess.js';
 
 export const CAREER_EVENT_LABELS = {
   INGRESO: 'Ingreso / Alta',
@@ -19,12 +20,16 @@ export const CAREER_EVENT_LABELS = {
   BAJA: 'Baja / Egreso Laboral',
   REINGRESO: 'Reingreso / Reactivación',
   CAPACITACION: 'Capacitación / Certificación',
+  DOCUMENTACION_ALTA: 'Presentación de Documentación',
+  DOCUMENTACION_RENOVACION: 'Renovación / Actualización Documental',
+  DOCUMENTACION_BAJA: 'Baja de Documentación del Legajo',
   REGISTRO_HISTORICO: 'Hito Histórico Manual',
 };
 
 export const CAREER_SOURCE_LABELS = {
   HIRE: 'Alta de Legajo',
   MANUAL_EDIT: 'Edición de Legajo',
+  PORTAL_VALIDATION: 'Validación Portal del Personal',
   MASS_IMPORT: 'Importación Masiva',
   SALARY_SCALE_UPDATE: 'Actualización de Nómina',
   MASS_PARITARIA: 'Aumento Masivo Paritario',
@@ -40,6 +45,92 @@ export const CAREER_SOURCE_LABELS = {
 
 export const SENSITIVE_CAREER_EVENTS = new Set(['AFILIACION_SINDICAL', 'AFILIACION_MUTUAL']);
 export const SENSITIVE_CAREER_FIELDS = new Set(['unionId', 'mutualId']);
+
+function fmtDateShort(d) {
+  if (!d) return '—';
+  const dt = d instanceof Date ? d : new Date(d);
+  if (Number.isNaN(dt.getTime())) return '—';
+  const iso = dt.toISOString().slice(0, 10);
+  const [y, m, day] = iso.split('-');
+  return `${day}/${m}/${y}`;
+}
+
+/**
+ * Registra un movimiento documental (alta, renovación, baja o validación desde Portal)
+ * dentro del Historial Laboral del empleado, marcando `sensitive: true` cuando el tipo
+ * de documento contiene datos sensibles de salud (Ley 25.326 / exclusión Art. 80).
+ */
+export async function recordDocumentCareerEvent(
+  tx,
+  {
+    employee,
+    docType,
+    action, // 'ALTA' | 'RENOVACION' | 'BAJA'
+    previousRecord = null,
+    nextRecord = null,
+    source = 'MANUAL_EDIT',
+    referenceId = null,
+    reason = null,
+    actor = null,
+  }
+) {
+  if (!tx?.employeeCareerHistory?.create || !employee?.id || !docType) return null;
+
+  const eventType =
+    action === 'BAJA'
+      ? 'DOCUMENTACION_BAJA'
+      : action === 'RENOVACION'
+        ? 'DOCUMENTACION_RENOVACION'
+        : 'DOCUMENTACION_ALTA';
+
+  const sensitive = Boolean(docType.isSensitiveHealthData);
+  const snapshot = await resolveCareerSnapshot(tx, employee);
+
+  const summarize = (rec) => {
+    if (!rec) return 'Sin presentar';
+    const parts = [];
+    if (rec.documentNumber) parts.push(`N° ${rec.documentNumber}`);
+    if (rec.issueDate) parts.push(`Emisión: ${fmtDateShort(rec.issueDate)}`);
+    if (rec.expirationDate) parts.push(`Vto.: ${fmtDateShort(rec.expirationDate)}`);
+    if (rec.fileHashSha256) parts.push(`SHA256: ${String(rec.fileHashSha256).slice(0, 10)}…`);
+    if (rec.originalFileName) parts.push(`Adj.: ${rec.originalFileName}`);
+    return parts.length ? parts.join(' | ') : 'Presentado';
+  };
+
+  const docLabel = docType.code ? `[${docType.code}] ${docType.name}` : docType.name;
+  const changes = [
+    {
+      field: `document:${docType.id}`,
+      label: `Documentación: ${docLabel}`,
+      prevId: previousRecord?.id || null,
+      prevLabel: summarize(previousRecord),
+      newId: action === 'BAJA' ? null : nextRecord?.id || null,
+      newLabel: action === 'BAJA' ? 'Baja lógica' : summarize(nextRecord),
+      sensitive,
+      documentTypeId: docType.id,
+      fileHashSha256: action === 'BAJA' ? null : nextRecord?.fileHashSha256 || null,
+    },
+  ];
+
+  const defaultReason =
+    action === 'BAJA'
+      ? `Baja de documentación requerida: ${docLabel}`
+      : action === 'RENOVACION'
+        ? `Renovación / actualización de documentación: ${docLabel}`
+        : `Alta / presentación de documentación: ${docLabel}`;
+
+  return recordCareerEvent(tx, {
+    employeeId: employee.id,
+    eventType,
+    source,
+    effectiveDate: new Date(),
+    reason: reason || defaultReason,
+    changes,
+    snapshot,
+    referenceId: referenceId || nextRecord?.id || previousRecord?.id || null,
+    actor,
+  });
+}
 
 const STATUS_LABELS = {
   ACTIVE: 'Activo',
@@ -929,7 +1020,7 @@ function formatHistoryRow(row, modalityMap = null) {
 export async function listEmployeeCareerHistory(
   tenantPrisma,
   employeeId,
-  { eventType, includeVoided = false, limit = 100, offset = 0 } = {}
+  { eventType, includeVoided = false, limit = 100, offset = 0, companyRole = null } = {}
 ) {
   await ensureTenantPersonnelSchema(tenantPrisma);
 
@@ -1012,6 +1103,9 @@ export async function listEmployeeCareerHistory(
   const modalityMap = arcaLookups?.modalityMap || null;
 
   let items = rows.map((row) => formatHistoryRow(row, modalityMap));
+  if (!canAccessSensitiveHealthData(companyRole)) {
+    items = items.filter((it) => !it.isSensitive);
+  }
   if (eventType && STATUS_EVENT_TARGET_MAP[eventType]) {
     const targetSt = STATUS_EVENT_TARGET_MAP[eventType];
     items = items.filter(

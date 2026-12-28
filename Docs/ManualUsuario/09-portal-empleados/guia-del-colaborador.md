@@ -39,9 +39,18 @@ En **Notificaciones** ves los comunicados internos enviados por la empresa, ya s
 - Si el comunicado incluye un botón de enlace externo (por ejemplo, a una encuesta o instructivo), se abrirá en una nueva pestaña segura.
 - Cuando un mensaje lo solicita, presioná **Acusar recibo** para dejar constancia de tu lectura. Recordá que este canal no reemplaza cartas documento ni telegramas laborales.
 
-## 5. Enviar Documentación Fehaciente
+## 5. Documentación Requerida de tu Puesto y Envíos Fehacientes
 
-Desde **Enviar Documentación** podés presentar certificados médicos (Art. 209/210 LCT), constancias familiares, CBU, comprobantes de domicilio o respaldos impositivos:
+Si tu puesto tiene documentación obligatoria vencida, faltante o próxima a vencer, el Portal te muestra un **banner de alerta superior** con el botón **Regularizar ahora** y un contador numérico en la pestaña **Documentación**.
+
+Dentro de la tarjeta **Documentación Requerida de mi Puesto**:
+
+1. Revisá el semáforo de cada documento (`Vigente`, `Por vencer`, `Vencida`, `No presentada` o `En revisión por RR.HH.`).
+2. Presioná **Presentar**, **Renovar** o **Volver a presentar** (si RR.HH. observó o rechazó un trámite anterior, verás el motivo exacto debajo del documento).
+3. Completá las fechas de emisión/vencimiento solicitadas, el número o matrícula si corresponde, y adjuntá el archivo digital en formato **PDF, PNG, JPG o WebP** (máximo 10 MB).
+4. Al enviar se genera una constancia con código de seguimiento y el documento queda **En revisión por RR.HH.** (mientras está en revisión no permite duplicar un segundo envío del mismo documento).
+
+Desde **Presentar Documentación Fehaciente** también podés enviar certificados médicos (Art. 209/210 LCT), constancias familiares, CBU, comprobantes de domicilio o respaldos impositivos:
 
 1. Elegí el tipo de documento y escribí un título descriptivo.
 2. Si se trata de un certificado médico, indicá el período de reposo y si corresponde a contingencia en soporte papel.
@@ -50,4 +59,4 @@ Desde **Enviar Documentación** podés presentar certificados médicos (Art. 209
 
 ## 6. Mi Perfil y Acceso Post-Egreso
 
-En **Mi Perfil** podés verificar tus datos registrados, cambiar tu contraseña y, si trabajás para más de una empresa dentro de la plataforma, alternar entre ellas desde el selector superior. Luego de un egreso laboral, podrás acceder en modo solo lectura durante la ventana configurada por la empresa para descargar tus comprobantes históricos.
+En **Mi Perfil** podés verificar tus datos registrados, cambiar tu contraseña y, si trabajás para más de una empresa activa dentro de la misma cuenta con el mismo CUIL y correo electrónico verificado, alternar entre ellas desde el selector superior. Al cambiar de empresa, la sesión anterior se renueva automáticamente por seguridad. Luego de un egreso laboral, la cuenta opera en **modo solo lectura** durante la ventana configurada por la empresa: podrás consultar y descargar tus comprobantes históricos, pero no presentar nueva documentación ni modificar tu contraseña.

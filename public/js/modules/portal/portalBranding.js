@@ -1,4 +1,4 @@
-import { apiRequest, apiRequestBlob, showToast } from '../../api.js?v=2.2';
+import { apiRequest, apiRequestBlob, showToast } from '../../api.js?v=2.3';
 import { escapeHtml } from '../../utils/sanitize.js?v=sanitize-1.0';
 import { withSubmitLock } from '../../utils/helpers.js?v=helpers-2.1';
 

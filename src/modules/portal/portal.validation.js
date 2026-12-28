@@ -118,7 +118,14 @@ export const portalCreateNotificationSchema = {
       targetScope: z.enum(['ALL_ACTIVE', 'DEPARTMENT', 'JOB_POSITION', 'UNION', 'INDIVIDUAL']).default('ALL_ACTIVE'),
       targetRefIds: z.array(z.string().min(1)).max(500).optional().default([]),
       requiresAcknowledgement: z.boolean().optional().default(false),
-      expiresAt: z.string().trim().nullable().optional(),
+      expiresAt: z
+        .string()
+        .trim()
+        .nullable()
+        .optional()
+        .refine((val) => !val || !Number.isNaN(Date.parse(val)), {
+          message: 'La fecha de vencimiento de la notificación no es válida.',
+        }),
       notifyByEmail: z.boolean().optional().default(false),
     })
     .superRefine((data, ctx) => {
@@ -159,11 +166,36 @@ export const portalCreateNotificationSchema = {
     }),
 };
 
+const isoDateOpt = z
+  .union([z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato de fecha inválido (AAAA-MM-DD)'), z.literal(''), z.null()])
+  .optional()
+  .transform((v) => (v && String(v).trim() ? String(v).trim() : null));
+
 export const portalReviewDocumentSchema = {
-  body: z.object({
-    status: z.enum(['IN_REVIEW', 'APPROVED', 'OBSERVED', 'REJECTED']),
-    reviewNotes: z.string().trim().max(1500).optional().default(''),
-  }),
+  body: z
+    .object({
+      status: z.enum(['IN_REVIEW', 'APPROVED', 'OBSERVED', 'REJECTED']),
+      reviewNotes: z.string().trim().max(1500).optional().default(''),
+      issueDate: isoDateOpt,
+      expirationDate: isoDateOpt,
+      documentNumber: z.string().trim().max(100).optional().nullable().or(z.literal('')),
+    })
+    .superRefine((data, ctx) => {
+      if ((data.status === 'REJECTED' || data.status === 'OBSERVED') && (!data.reviewNotes || data.reviewNotes.trim().length < 5)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['reviewNotes'],
+          message: 'Al rechazar u observar un trámite debés indicar el motivo (mínimo 5 caracteres).',
+        });
+      }
+      if (data.issueDate && data.expirationDate && data.expirationDate < data.issueDate) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['expirationDate'],
+          message: 'La fecha de vencimiento no puede ser anterior a la fecha de emisión.',
+        });
+      }
+    }),
 };
 
 export const portalUpdateConfigSchema = {
@@ -216,5 +248,6 @@ export const PORTAL_DOC_TYPES = [
   'BANK_CBU',
   'SIRADIG_SUPPORT',
   'UNION_AFFILIATION',
+  'JOB_REQUIRED_DOCUMENT',
   'OTHER',
 ];

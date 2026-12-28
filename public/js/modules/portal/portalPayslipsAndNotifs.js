@@ -1,6 +1,7 @@
-import { apiRequest, apiRequestBlob, showToast } from '../../api.js?v=2.2';
-import { escapeHtml } from '../../utils/sanitize.js?v=sanitize-1.0';
+import { apiRequest, apiRequestBlob, showToast } from '../../api.js?v=2.3';
+import { escapeHtml, sanitizeRichHtml } from '../../utils/sanitize.js?v=sanitize-1.1';
 import { getBootstrapModal, withSubmitLock } from '../../utils/helpers.js?v=helpers-2.1';
+import { ensureQuill } from '../../utils/lazyVendor.js?v=lazy-1.0';
 import { renderSimplePagination } from './portalDashboardAndAccounts.js?v=portal-1.0';
 
 const SIGN_BADGES = {
@@ -97,49 +98,48 @@ function triggerBlobDownload(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function sanitizePreviewHtml(rawHtml) {
-  // La sanitización definitiva la realiza sanitize-html en backend; para vista previa local limpiamos tags peligrosos
-  const tmpl = document.createElement('template');
-  tmpl.innerHTML = String(rawHtml || '');
-  tmpl.content.querySelectorAll('script,iframe,object,embed,svg,style,link').forEach((el) => el.remove());
-  tmpl.content.querySelectorAll('*').forEach((el) => {
-    for (const attr of Array.from(el.attributes)) {
-      const name = attr.name.toLowerCase();
-      if (name.startsWith('on')) el.removeAttribute(attr.name);
-      if (name === 'href' && !/^(https?:|mailto:)/i.test(attr.value)) el.removeAttribute(attr.name);
-    }
-  });
-  return tmpl.innerHTML;
-}
-
 export function registerPortalPayslipsAndNotifs(proto) {
-  proto.ensurePortalQuillEditor = function () {
+  let _quillInitPromise = null;
+  proto.ensurePortalQuillEditor = async function () {
     const host = document.getElementById('portal-notif-quill-editor');
-    if (!host || !window.Quill) return null;
+    if (!host) return null;
     if (_quillInstance) return _quillInstance;
+    if (_quillInitPromise) return _quillInitPromise;
 
-    registerPortalImageBlot();
-    _quillInstance = new window.Quill(host, {
-      theme: 'snow',
-      placeholder: 'Redactá tu comunicado con títulos, tamaños, colores, enlaces e imágenes...',
-      modules: {
-        toolbar: {
-          container: [
-            [{ header: [1, 2, 3, false] }, { size: ['small', false, 'large', 'huge'] }],
-            ['bold', 'italic', 'underline', 'strike'],
-            [{ color: [] }, { background: [] }],
-            [{ align: [] }, { list: 'ordered' }, { list: 'bullet' }, 'blockquote'],
-            ['link', 'image', 'clean'],
-          ],
-          handlers: {
-            image: () => {
-              document.getElementById('portal-notif-inline-image-input')?.click();
+    _quillInitPromise = (async () => {
+      const Quill = await ensureQuill();
+      registerPortalImageBlot();
+      _quillInstance = new Quill(host, {
+        theme: 'snow',
+        placeholder: 'Redactá tu comunicado con títulos, tamaños, colores, enlaces e imágenes...',
+        modules: {
+          toolbar: {
+            container: [
+              [{ header: [1, 2, 3, false] }, { size: ['small', false, 'large', 'huge'] }],
+              ['bold', 'italic', 'underline', 'strike'],
+              [{ color: [] }, { background: [] }],
+              [{ align: [] }, { list: 'ordered' }, { list: 'bullet' }, 'blockquote'],
+              ['link', 'image', 'clean'],
+            ],
+            handlers: {
+              image: () => {
+                document.getElementById('portal-notif-inline-image-input')?.click();
+              },
             },
           },
         },
-      },
-    });
-    return _quillInstance;
+      });
+      return _quillInstance;
+    })();
+
+    try {
+      return await _quillInitPromise;
+    } catch (err) {
+      showToast(err.message || 'No se pudo cargar el editor enriquecido', 'danger');
+      return null;
+    } finally {
+      _quillInitPromise = null;
+    }
   };
 
   proto.setPortalNotificationMode = function (mode) {
@@ -151,7 +151,7 @@ export function registerPortalPayslipsAndNotifs(proto) {
     document.getElementById('btn-portal-mode-banner')?.classList.toggle('active', targetMode === 'BANNER_IMAGE');
     document.getElementById('portal-notif-rich-wrap')?.classList.toggle('d-none', targetMode !== 'RICH_TEXT');
     document.getElementById('portal-notif-banner-wrap')?.classList.toggle('d-none', targetMode !== 'BANNER_IMAGE');
-    if (targetMode === 'RICH_TEXT') this.ensurePortalQuillEditor();
+    if (targetMode === 'RICH_TEXT') void this.ensurePortalQuillEditor();
   };
 
   proto.setPortalNotificationPreviewTab = function (showPreview) {
@@ -187,7 +187,7 @@ export function registerPortalPayslipsAndNotifs(proto) {
           : '<div class="text-muted py-3 text-center">Todavía no subiste una imagen banner.</div>';
       } else {
         const quillHtml = _quillInstance ? _quillInstance.root.innerHTML : '';
-        prevBody.innerHTML = sanitizePreviewHtml(quillHtml) || '<div class="text-muted">Sin contenido aún.</div>';
+        prevBody.innerHTML = sanitizeRichHtml(quillHtml) || '<div class="text-muted">Sin contenido aún.</div>';
       }
     }
 
@@ -220,7 +220,7 @@ export function registerPortalPayslipsAndNotifs(proto) {
 
   proto.handlePortalInlineImageSelected = async function (file) {
     if (!file) return;
-    const q = this.ensurePortalQuillEditor();
+    const q = await this.ensurePortalQuillEditor();
     if (!q) return;
     try {
       showToast('Subiendo imagen al comunicado...', 'info');
@@ -274,8 +274,11 @@ export function registerPortalPayslipsAndNotifs(proto) {
     document.getElementById('portal-banner-upload-status').innerHTML = '';
     this.setPortalNotificationMode('RICH_TEXT');
     this.setPortalNotificationPreviewTab(false);
-    const q = this.ensurePortalQuillEditor();
-    if (q) q.setText('');
+    if (_quillInstance) {
+      _quillInstance.setText('');
+    } else {
+      void this.ensurePortalQuillEditor().then((q) => { if (q) q.setText(''); });
+    }
   };
 
   proto.bindPortalNotificationComposerEvents = function () {

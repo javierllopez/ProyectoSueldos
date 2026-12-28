@@ -1,4 +1,4 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.2';
+import { apiRequest, storage, showToast } from '../../api.js?v=2.3';
 import {
   isValidCuit,
   formatCuit,
@@ -48,6 +48,7 @@ class MixinMethods {
       await this.loadPersonnelAuxiliaryData();
       await this.loadEmployees();
       this.loadDisciplinaryCatalogs?.();
+      this.loadDocumentTypesCatalog?.();
     } catch (err) {
       console.error('Error al cargar datos del módulo de personal:', err);
       showToast(err.message || 'Error al cargar personal', 'danger');
@@ -307,10 +308,15 @@ class MixinMethods {
       this.loadDisciplinaryRecordsView?.();
     } else if (targetSelector === '#pane-personnel-disc-reports') {
       this.loadDisciplinaryCatalogs?.();
+    } else if (targetSelector === '#pane-personnel-doc-types') {
+      this.loadDocumentTypesCatalog?.();
+    } else if (targetSelector === '#pane-personnel-doc-reports') {
+      this.ensureDocumentTypesLoaded?.().then(() => this.populateDocReportFilters?.());
     }
   }
 
   setupPersonnelModals() {
+    this.setupDocumentModals?.();
     // Manejador de navegación de la barra lateral izquierda del módulo (ítems principales y submenúes)
     const sidebarNav = document.getElementById('personnel-sidebar-nav');
     if (sidebarNav) {
@@ -384,6 +390,10 @@ class MixinMethods {
       this.loadEmployees();
     });
     document.getElementById('employee-filter-status')?.addEventListener('change', () => {
+      this.employeesPage = 1;
+      this.loadEmployees();
+    });
+    document.getElementById('employee-filter-doc-alerts')?.addEventListener('change', () => {
       this.employeesPage = 1;
       this.loadEmployees();
     });
@@ -1105,6 +1115,7 @@ class MixinMethods {
       const categoryCodes = (this._selectedJobPositionCategories || []).map((c) => c.code).filter(Boolean);
       const categoryCode = categoryCodes[0] || document.getElementById('job-position-input-category')?.value || null;
       const salaryScaleIds = (this._selectedJobPositionScales || []).map((s) => s.id).filter(Boolean);
+      const requiredDocumentTypeIds = (this._selectedJobPositionReqDocs || []).map((d) => d.id).filter(Boolean);
       const positionCode = document.getElementById('job-position-input-arca-position')?.value || null;
       const serviceTypeCode = document.getElementById('job-position-input-service-type')?.value || null;
       const activityCode = document.getElementById('job-position-input-activity')?.value || '049';
@@ -1116,6 +1127,7 @@ class MixinMethods {
         categoryCode: categoryCode || null,
         categoryCodes,
         salaryScaleIds,
+        requiredDocumentTypeIds,
         positionCode: positionCode || null,
         serviceTypeCode: serviceTypeCode || null,
         activityCode: activityCode || '049',
@@ -1136,6 +1148,7 @@ class MixinMethods {
         }
         getBootstrapModal(document.getElementById('modal-job-position-form'))?.hide();
         await this.loadPersonnelAuxiliaryData();
+        this.loadDocumentTypesCatalog?.();
       } catch (err) {
         if (alertBox) {
           alertBox.textContent = err.message || 'Error al guardar puesto';

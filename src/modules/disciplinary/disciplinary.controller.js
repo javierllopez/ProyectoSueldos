@@ -126,7 +126,7 @@ export async function deleteSanctionType(req, res, next) {
 
 export async function getIncidents(req, res, next) {
   try {
-    const { employeeId, incidentTypeId, dateFrom, dateTo, sanctionedStatus, search } = req.query;
+    const { employeeId, incidentTypeId, dateFrom, dateTo, sanctionedStatus, search, includeAttachments } = req.query;
     const data = await disciplinaryService.listIncidents(req.tenantPrisma, {
       employeeId,
       incidentTypeId,
@@ -134,7 +134,17 @@ export async function getIncidents(req, res, next) {
       dateTo,
       sanctionedStatus: sanctionedStatus || 'ALL',
       search: search || '',
+      includeAttachments: includeAttachments === 'true',
     });
+    res.json({ data });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function getIncidentById(req, res, next) {
+  try {
+    const data = await disciplinaryService.getIncidentById(req.tenantPrisma, req.params.id);
     res.json({ data });
   } catch (err) {
     next(err);
@@ -178,14 +188,24 @@ export async function deleteIncident(req, res, next) {
 
 export async function getSanctions(req, res, next) {
   try {
-    const { employeeId, sanctionTypeId, dateFrom, dateTo, search } = req.query;
+    const { employeeId, sanctionTypeId, dateFrom, dateTo, search, includeAttachments } = req.query;
     const data = await disciplinaryService.listSanctions(req.tenantPrisma, {
       employeeId,
       sanctionTypeId,
       dateFrom,
       dateTo,
       search: search || '',
+      includeAttachments: includeAttachments === 'true',
     });
+    res.json({ data });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function getSanctionById(req, res, next) {
+  try {
+    const data = await disciplinaryService.getSanctionById(req.tenantPrisma, req.params.id);
     res.json({ data });
   } catch (err) {
     next(err);

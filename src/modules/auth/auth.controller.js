@@ -12,6 +12,14 @@ function getRefreshCookieMaxAgeMs() {
   return parseDurationMs(env.JWT_REFRESH_EXPIRES_IN, 7 * 24 * 60 * 60 * 1000);
 }
 
+export async function registrationStatus(_req, res) {
+  return res.status(200).json({
+    data: {
+      publicRegistrationEnabled: Boolean(env.ALLOW_PUBLIC_REGISTRATION),
+    },
+  });
+}
+
 export async function register(req, res) {
   const result = await authService.register(req.body);
   const { refreshToken, ...publicData } = result;

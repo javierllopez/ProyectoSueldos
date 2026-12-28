@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { authenticate } from '../../middlewares/auth.middleware.js';
 import { resolveTenant } from '../../middlewares/tenant.middleware.js';
 import { requireCompanyRole } from '../../middlewares/rbac.middleware.js';
+import { disciplinaryJsonParser } from '../../middlewares/largeBodyParser.js';
 import * as disciplinaryController from './disciplinary.controller.js';
 
 const router = Router();
@@ -26,16 +27,18 @@ router.delete('/sanction-types/:id', canOperate, disciplinaryController.deleteSa
 
 // 3. Novedades: Registro de Incidentes
 router.get('/incidents', disciplinaryController.getIncidents);
-router.post('/incidents', canOperate, disciplinaryController.createIncident);
-router.put('/incidents/:id', canOperate, disciplinaryController.updateIncident);
-router.patch('/incidents/:id', canOperate, disciplinaryController.updateIncident);
+router.get('/incidents/:id', disciplinaryController.getIncidentById);
+router.post('/incidents', canOperate, disciplinaryJsonParser, disciplinaryController.createIncident);
+router.put('/incidents/:id', canOperate, disciplinaryJsonParser, disciplinaryController.updateIncident);
+router.patch('/incidents/:id', canOperate, disciplinaryJsonParser, disciplinaryController.updateIncident);
 router.delete('/incidents/:id', canOperate, disciplinaryController.deleteIncident);
 
 // 4. Novedades: Registro de Sanciones
 router.get('/sanctions', disciplinaryController.getSanctions);
-router.post('/sanctions', canOperate, disciplinaryController.createSanction);
-router.put('/sanctions/:id', canOperate, disciplinaryController.updateSanction);
-router.patch('/sanctions/:id', canOperate, disciplinaryController.updateSanction);
+router.get('/sanctions/:id', disciplinaryController.getSanctionById);
+router.post('/sanctions', canOperate, disciplinaryJsonParser, disciplinaryController.createSanction);
+router.put('/sanctions/:id', canOperate, disciplinaryJsonParser, disciplinaryController.updateSanction);
+router.patch('/sanctions/:id', canOperate, disciplinaryJsonParser, disciplinaryController.updateSanction);
 router.delete('/sanctions/:id', canOperate, disciplinaryController.deleteSanction);
 
 // 5. Historial por Empleado y PDF A4

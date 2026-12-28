@@ -29,11 +29,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-cert
 
 COPY package*.json ./
 
-# Excluye devDependencies pesadas (playwright, nodemon), pero conserva prisma CLI
-# para ejecutar migraciones en Cloud Run Jobs sin descargas en tiempo de ejecución.
-RUN npm ci --omit=dev && npm install --no-save prisma@6.19.3 && npm cache clean --force
+# Excluye devDependencies pesadas (playwright, nodemon).
+# Conserva prisma CLI exacto desde el builder (alineado a package-lock.json)
+# para migraciones en Cloud Run Jobs sin descargas ni versiones sueltas.
+RUN npm ci --omit=dev && npm cache clean --force
 
 COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
+COPY --from=builder /app/node_modules/@prisma ./node_modules/@prisma
+COPY --from=builder /app/node_modules/prisma ./node_modules/prisma
 COPY --from=builder /app/src ./src
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
@@ -41,8 +44,9 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/Docs/ManualUsuario/.vitepress/dist ./Docs/ManualUsuario/.vitepress/dist
 
 # Punto de montaje por defecto para Cloud Storage FUSE (PORTAL_STORAGE_DIR)
-RUN mkdir -p /app/storage/portal && chown -R node:node /app
+# Solo storage es escribible por el usuario node (código inmutable).
+RUN mkdir -p /app/storage/portal && chown -R node:node /app/storage
 USER node
 
 EXPOSE 8080
-CMD ["npm", "start"]
+CMD ["node", "src/server.js"]

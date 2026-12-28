@@ -147,14 +147,19 @@ export async function calculateMonthlyIncomeTax(
         tenantPrisma.incomeTaxSettlementDetail.findMany({
           where: {
             employeeId: { in: empIds },
-            OR: [
-              { isExportedToPayroll: true },
-              { settlement: { status: { in: ['EXPORTED_TO_PAYROLL', 'CLOSED'] } } },
-            ],
-            settlement: {
-              fiscalYear: year,
-              month: { lt: targetMonth },
-            },
+            isExportedToPayroll: true,
+            settlementId: { not: settlementId },
+            settlement:
+              settlementType === 'ANNUAL'
+                ? {
+                    fiscalYear: year,
+                    month: { lte: targetMonth },
+                    settlementType: 'MONTHLY',
+                  }
+                : {
+                    fiscalYear: year,
+                    month: { lt: targetMonth },
+                  },
           },
           include: { settlement: { select: { month: true, settlementType: true } } },
           orderBy: { settlement: { month: 'asc' } },
@@ -237,8 +242,19 @@ export async function calculateMonthlyIncomeTax(
     let sacProjectedAccumulatedOverride = agg.sacProjectedAccumulated;
     let sacProjectedLegalDeductionsOverride = agg.sacProjectedLegalDeductions;
 
-    // Si aún no se corrió ningún recibo en el año, estimar con el sueldo básico del legajo
-    if (currentMonthGross === 0 && agg.eligibleSlipsCount === 0) {
+    // ALT-17 (RG 4003 Anexo II y Art. 21 inc. b): excluir ex-empleados INACTIVE sin pagos ni egreso en el año fiscal
+    const terminatedThisYear = Boolean(termDate && !isNaN(termDate.getTime()) && termDate.getUTCFullYear() === year);
+    const hasYearActivity =
+      agg.eligibleSlipsCount > 0 ||
+      (otherIncomesByEmp.get(emp.id)?.length || 0) > 0 ||
+      (priorDetailsByEmp.get(emp.id)?.length || 0) > 0 ||
+      terminatedThisYear;
+    if (emp.status === 'INACTIVE' && !hasYearActivity) {
+      continue;
+    }
+
+    // Si aún no se corrió ningún recibo en el año, estimar con el sueldo básico SOLO para empleados ACTIVOS
+    if (currentMonthGross === 0 && agg.eligibleSlipsCount === 0 && emp.status === 'ACTIVE') {
       const basic = Number(emp.basicSalary || emp.salaryScale?.amount || 0);
       currentMonthGross = basic;
       currentMonthLegalDeductions = Math.round(basic * 0.17 * 100) / 100;
@@ -265,6 +281,13 @@ export async function calculateMonthlyIncomeTax(
 
     const generalDeductions = [];
     const empRelatives = [...(emp.relatives || [])];
+    // CRIT-09: Deduplicar cargas de familia Art. 30 por DNI/CUIL entre Personal y SiRADIG
+    const seenFamilyDocs = new Set(
+      empRelatives
+        .filter((r) => !r.deletedAt && r.appliesIncomeTax)
+        .map((r) => String(r.documentNumber || r.cuil || '').replace(/\D/g, ''))
+        .filter(Boolean)
+    );
 
     for (const d of allDeductions) {
       if (d.deductionType && d.deductionType.startsWith('CARGA_FAMILIA_')) {
@@ -273,13 +296,18 @@ export async function calculateMonthlyIncomeTax(
           meta = JSON.parse(d.notes || '{}');
         } catch (e) {}
 
+        const cleanDoc = String(d.voucherNumber || meta.documentNumber || '').replace(/\D/g, '');
+        if (cleanDoc && seenFamilyDocs.has(cleanDoc)) continue;
+        if (cleanDoc) seenFamilyDocs.add(cleanDoc);
+
         const rawTaxType = d.deductionType.replace('CARGA_FAMILIA_', '');
         empRelatives.push({
           id: d.id,
           lastName: meta.lastName || d.providerName || 'Familiar Declarado SiRADIG',
           firstName: meta.firstName || '',
-          documentNumber: d.voucherNumber || meta.documentNumber || '',
-          birthDate: meta.birthDate ? new Date(meta.birthDate) : new Date(year - 5, 0, 1),
+          documentNumber: cleanDoc,
+          // NO fabricar edad ficticia si falta birthDate (Art. 31 LIG)
+          birthDate: meta.birthDate ? new Date(meta.birthDate) : null,
           appliesIncomeTax: true,
           incomeTaxDeductionType: rawTaxType,
           deductionPercentage: Number(meta.deductionPercentage || 100),
@@ -385,7 +413,9 @@ export async function calculateMonthlyIncomeTax(
   const roundedWithheld = Math.round(totalWithheldAmount * 100) / 100;
   const roundedRefund = Math.round(totalRefundAmount * 100) / 100;
 
-  // 4. Persistir cabecera y detalles atómicamente dentro de una única transacción
+  const isPartialRecalc = Array.isArray(employeeIds) && employeeIds.length > 0;
+
+  // 4. Persistir cabecera y detalles atómicamente dentro de una única transacción (CRIT-08)
   const updatedSettlement = await tenantPrisma.$transaction(async (tx) => {
     if (isNewSettlement) {
       await tx.incomeTaxSettlement.create({
@@ -399,8 +429,21 @@ export async function calculateMonthlyIncomeTax(
         },
       });
     } else {
+      if (typeof tx.$queryRaw === 'function') {
+        const lockedRows = await tx.$queryRaw`
+          SELECT status FROM income_tax_settlements WHERE id = ${settlementId} FOR UPDATE
+        `;
+        const locked = Array.isArray(lockedRows) ? lockedRows[0] : null;
+        if (locked?.status === 'CLOSED') {
+          const err = new Error('La liquidación de Ganancias fue cerrada concurrentemente.');
+          err.status = 409;
+          throw err;
+        }
+      }
       await tx.incomeTaxSettlementDetail.deleteMany({
-        where: { settlementId },
+        where: isPartialRecalc
+          ? { settlementId, employeeId: { in: empIds } }
+          : { settlementId },
       });
     }
 
@@ -410,13 +453,31 @@ export async function calculateMonthlyIncomeTax(
       });
     }
 
+    // Recalcular totales de cabecera sobre TODOS los detalles persistidos del settlement
+    const allPersistedDetails = await tx.incomeTaxSettlementDetail.findMany({
+      where: { settlementId },
+      select: { netMonthlyWithholding: true },
+    });
+    let sumWithheld = 0;
+    let sumRefund = 0;
+    let countWithheld = 0;
+    for (const d of allPersistedDetails) {
+      const val = Number(d.netMonthlyWithholding || 0);
+      if (val > 0) {
+        sumWithheld += val;
+        countWithheld += 1;
+      } else if (val < 0) {
+        sumRefund += Math.abs(val);
+      }
+    }
+
     return tx.incomeTaxSettlement.update({
       where: { id: settlementId },
       data: {
-        totalEmployeesEvaluated: employees.length,
-        totalEmployeesWithheld,
-        totalWithheldAmount: roundedWithheld,
-        totalRefundAmount: roundedRefund,
+        totalEmployeesEvaluated: allPersistedDetails.length,
+        totalEmployeesWithheld: countWithheld,
+        totalWithheldAmount: Math.round(sumWithheld * 100) / 100,
+        totalRefundAmount: Math.round(sumRefund * 100) / 100,
         status: 'CALCULATED',
         exportedPayrollPeriodId: null,
         exportedAt: null,

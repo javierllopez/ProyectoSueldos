@@ -976,12 +976,12 @@ body {
   }
 
   /* --- MODO 2: IMPRESIÓN INDIVIDUAL DESDE MODAL --- */
-  body:not(.batch-printing):not(.audit-printing):not(.report-printing):not(.disciplinary-printing) * {
+  body:not(.batch-printing):not(.audit-printing):not(.report-printing):not(.disciplinary-printing):not(.doc-report-printing) * {
     visibility: hidden;
   }
 
-  body:not(.batch-printing):not(.audit-printing):not(.report-printing):not(.disciplinary-printing) #modal-view-payslip,
-  body:not(.batch-printing):not(.audit-printing):not(.report-printing):not(.disciplinary-printing) #modal-view-payslip * {
+  body:not(.batch-printing):not(.audit-printing):not(.report-printing):not(.disciplinary-printing):not(.doc-report-printing) #modal-view-payslip,
+  body:not(.batch-printing):not(.audit-printing):not(.report-printing):not(.disciplinary-printing):not(.doc-report-printing) #modal-view-payslip * {
     visibility: visible;
   }
 

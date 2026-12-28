@@ -31,7 +31,7 @@ export function getConceptAmount(row, conceptCode) {
     case 'payslip.netSalary':
       return Number(row.payslip?.netSalary || 0);
     case 'payslip.workedDays':
-      return Number(row.payslip?.workedDays || 30);
+      return Number(row.payslip?.workedDays ?? 30);
     case 'payslip.costEmployer': {
       const gross = Number(row.payslip?.grossSalary || 0);
       const contrib =

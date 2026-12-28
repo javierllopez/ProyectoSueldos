@@ -32,7 +32,8 @@ export async function update(req, res) {
   const company = await companyService.updateCompany(
     req.user.accountId,
     req.params.id,
-    req.body
+    req.body,
+    req.user.id
   );
 
   return res.status(200).json({
@@ -82,7 +83,8 @@ export async function updateProfile(req, res) {
     req.tenantPrisma,
     req.user.accountId,
     req.company,
-    req.body
+    req.body,
+    req.user.id
   );
 
   return res.status(200).json({

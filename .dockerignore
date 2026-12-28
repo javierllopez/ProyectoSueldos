@@ -9,6 +9,7 @@ Docs/ManualUsuario/.vitepress/dist
 .github
 .agents
 CLAUDE.md
+Docs/brand
 
 # Variables de entorno y secretos (nunca incluir en la imagen)
 .env

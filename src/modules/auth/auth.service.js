@@ -3,6 +3,24 @@ import env from '../../config/env.js';
 import { hashPassword, comparePassword, generateRandomToken, hashToken } from '../../utils/crypto.js';
 import { generateAccessToken } from '../../utils/jwt.js';
 import { parseDurationMs } from '../../utils/cookies.js';
+import { maybePruneAuthTokens } from '../../utils/tokenPruner.js';
+
+const LOGIN_LOCKOUT_THRESHOLD = 5;
+const LOGIN_LOCKOUT_MS = 15 * 60 * 1000;
+const DUMMY_BCRYPT_HASH = '$2b$10$CwTycUXWue0Thq9StjUM0uJ8uY1kA0pG9z1nR5l8b0gN4V3Z2x1y.';
+
+async function recordFailedLoginAttempt(user) {
+  const now = Date.now();
+  const lockExpired = user.lockedUntil && new Date(user.lockedUntil).getTime() <= now;
+  const nextAttempts = lockExpired ? 1 : (user.failedLoginAttempts || 0) + 1;
+  await prisma.user.update({
+    where: { id: user.id },
+    data: {
+      failedLoginAttempts: lockExpired ? 1 : { increment: 1 },
+      lockedUntil: nextAttempts >= LOGIN_LOCKOUT_THRESHOLD ? new Date(now + LOGIN_LOCKOUT_MS) : null,
+    },
+  });
+}
 
 function getRefreshExpiresAt() {
   const ms = parseDurationMs(env.JWT_REFRESH_EXPIRES_IN, 7 * 24 * 60 * 60 * 1000);
@@ -75,6 +93,7 @@ export async function register({ accountName, email, password, firstName, lastNa
     userId: result.user.id,
     accountId: result.account.id,
     role: result.user.role,
+    tv: result.user.tokenVersion ?? 0,
   });
 
   const { passwordHash: _, ...safeUser } = result.user;
@@ -113,13 +132,21 @@ export async function login({ email, password, ipAddress, userAgent }) {
   });
 
   if (!user || user.deletedAt) {
+    await comparePassword(password, DUMMY_BCRYPT_HASH);
     const error = new Error('Credenciales inválidas');
     error.status = 401;
     throw error;
   }
 
+  if (user.lockedUntil && new Date(user.lockedUntil).getTime() > Date.now()) {
+    const error = new Error('Cuenta bloqueada temporalmente por múltiples intentos fallidos. Intentá nuevamente en unos minutos.');
+    error.status = 423;
+    throw error;
+  }
+
   const isValidPassword = await comparePassword(password, user.passwordHash);
   if (!isValidPassword) {
+    await recordFailedLoginAttempt(user);
     const error = new Error('Credenciales inválidas');
     error.status = 401;
     throw error;
@@ -143,6 +170,7 @@ export async function login({ email, password, ipAddress, userAgent }) {
     userId: user.id,
     accountId: user.accountId,
     role: user.role,
+    tv: user.tokenVersion ?? 0,
   });
 
   const refreshTokenString = generateRandomToken(40);
@@ -158,7 +186,11 @@ export async function login({ email, password, ipAddress, userAgent }) {
     }),
     prisma.user.update({
       where: { id: user.id },
-      data: { lastLoginAt: new Date() },
+      data: {
+        lastLoginAt: new Date(),
+        failedLoginAttempts: 0,
+        lockedUntil: null,
+      },
     }),
     prisma.auditLog.create({
       data: {
@@ -172,6 +204,8 @@ export async function login({ email, password, ipAddress, userAgent }) {
       },
     }),
   ]);
+
+  maybePruneAuthTokens(prisma);
 
   // Si el usuario es OWNER, puede ver todas las empresas de la cuenta
   let companies = [];
@@ -242,10 +276,14 @@ export async function refreshAccessToken({ refreshTokenString }) {
     }
 
     if (tokenRecord.revokedAt) {
-      // Detección de replay/reuso: revocar toda la familia de tokens activos del usuario y confirmar commit
+      // Detección de replay/reuso: revocar toda la familia de tokens activos y los JWTs emitidos
       await tx.refreshToken.updateMany({
         where: { userId: tokenRecord.userId, revokedAt: null },
         data: { revokedAt: now },
+      });
+      await tx.user.update({
+        where: { id: tokenRecord.userId },
+        data: { tokenVersion: { increment: 1 } },
       });
       return {
         replayRevoked: true,
@@ -284,6 +322,10 @@ export async function refreshAccessToken({ refreshTokenString }) {
         where: { userId: tokenRecord.userId, revokedAt: null },
         data: { revokedAt: now },
       });
+      await tx.user.update({
+        where: { id: tokenRecord.userId },
+        data: { tokenVersion: { increment: 1 } },
+      });
       return {
         replayRevoked: true,
         message: 'Sesión revocada por rotación concurrente. Iniciá sesión nuevamente.',
@@ -312,7 +354,10 @@ export async function refreshAccessToken({ refreshTokenString }) {
     userId: safeUser.id,
     accountId: safeUser.accountId,
     role: safeUser.role,
+    tv: safeUser.tokenVersion ?? 0,
   });
+
+  maybePruneAuthTokens(prisma);
 
   return {
     user: safeUser,

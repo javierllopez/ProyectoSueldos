@@ -1,4 +1,4 @@
-import { apiRequest, showToast } from '../../api.js?v=2.2';
+import { apiRequest, showToast } from '../../api.js?v=2.3';
 import { escapeHtml } from '../../utils/sanitize.js?v=sanitize-1.0';
 import { formatCuit, getBootstrapModal, getBootstrapTab } from '../../utils/helpers.js?v=helpers-2.1';
 

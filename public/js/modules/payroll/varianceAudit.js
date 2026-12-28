@@ -1,4 +1,5 @@
-import { apiRequest, showToast } from '../../api.js?v=2.2';
+import { apiRequest, showToast } from '../../api.js?v=2.3';
+import { ensureXlsx } from '../../utils/lazyVendor.js?v=lazy-1.0';
 import { formatNumber, escapeHtml, getBootstrapModal, formatCuit } from '../../utils/helpers.js?v=helpers-2.1';
 
 function getVariancePrefsStorageKey(companyId) {
@@ -433,18 +434,21 @@ class MixinMethods {
     }
   }
 
-  exportVarianceAuditExcel() {
+  async exportVarianceAuditExcel() {
     const data = this._activeVarianceData;
     if (!data) {
       showToast('No hay datos de auditoría cargados para exportar', 'warning');
       return;
     }
-    if (!window.XLSX) {
-      showToast('La biblioteca Excel (SheetJS) no se encuentra disponible', 'danger');
+    let XLSX;
+    try {
+      XLSX = await ensureXlsx();
+    } catch (err) {
+      showToast(err.message || 'La biblioteca Excel (SheetJS) no se encuentra disponible', 'danger');
       return;
     }
 
-    const wb = window.XLSX.utils.book_new();
+    const wb = XLSX.utils.book_new();
     const { meta, kpis, criticalAnomalies = [], employeeDeviations = [], omittedAndLeaves = {}, conceptComparison = [] } = data;
 
     // Hoja 1: Resumen y Anomalías
@@ -538,7 +542,6 @@ class MixinMethods {
       <table><thead><tr><th>Legajo</th><th>Colaborador</th><th>Neto</th><th>Observación</th></tr></thead><tbody>${anomRows || '<tr><td colspan="4">Sin anomalías detectadas.</td></tr>'}</tbody></table>
       <h3>2. Principales Desvíos Intermensuales por Legajo</h3>
       <table><thead><tr><th>Legajo</th><th>Colaborador</th><th>Neto Ant.</th><th>Neto Act.</th><th>Diferencia</th></tr></thead><tbody>${devRows || '<tr><td colspan="5">Sin desvíos significativos.</td></tr>'}</tbody></table>
-      <script>window.onload=function(){window.focus();window.print();};</script>
     </body></html>`;
 
     const win = window.open('', '_blank', 'width=920,height=720');
@@ -549,6 +552,8 @@ class MixinMethods {
     win.document.open();
     win.document.write(html);
     win.document.close();
+    win.focus();
+    setTimeout(() => { try { win.print(); } catch {} }, 250);
   }
 }
 

@@ -1,4 +1,4 @@
-import { apiRequest, storage, showToast } from '../../api.js?v=2.2';
+import { apiRequest, storage, showToast } from '../../api.js?v=2.3';
 import { sanitizeImageUrl } from '../../utils/sanitize.js?v=sanitize-1.0';
 import {
   isValidCuit,
@@ -54,17 +54,44 @@ class MixinMethods {
     const search = document.getElementById('employee-search-input')?.value || '';
     const departmentId = document.getElementById('employee-filter-department')?.value || 'ALL';
     const status = document.getElementById('employee-filter-status')?.value || 'ALL';
+    const docAlertFilter = document.getElementById('employee-filter-doc-alerts')?.value || 'ALL';
 
     const params = new URLSearchParams();
-    params.append('limit', '5000');
+    params.append('limit', '50');
+    params.append('page', '1');
     params.append('includePhoto', 'true');
     if (search.trim()) params.append('search', search.trim());
     if (departmentId && departmentId !== 'ALL') params.append('departmentId', departmentId);
     if (status && status !== 'ALL') params.append('status', status);
+    if (docAlertFilter && docAlertFilter !== 'ALL') params.append('docAlertFilter', docAlertFilter);
 
     try {
       const res = await apiRequest(`/employees?${params.toString()}`);
-      this.employees = res.data || [];
+      let allRows = Array.isArray(res.data) ? [...res.data] : [];
+      const total = Number(res.meta?.total || allRows.length);
+      if (total > allRows.length) {
+        const extraParams = new URLSearchParams(params);
+        extraParams.set('limit', '200');
+        extraParams.set('includePhoto', 'false');
+        const maxExtraPages = Math.min(Math.ceil(total / 200), 10);
+        const fetchedIds = new Set(allRows.map((r) => r.id));
+        const pagePromises = [];
+        for (let p = 1; p <= maxExtraPages; p += 1) {
+          const pParams = new URLSearchParams(extraParams);
+          pParams.set('page', String(p));
+          pagePromises.push(apiRequest(`/employees?${pParams.toString()}`));
+        }
+        const extraResults = await Promise.all(pagePromises);
+        for (const extraRes of extraResults) {
+          for (const row of extraRes.data || []) {
+            if (!fetchedIds.has(row.id)) {
+              fetchedIds.add(row.id);
+              allRows.push(row);
+            }
+          }
+        }
+      }
+      this.employees = allRows;
     } catch (err) {
       console.error('Error al cargar empleados:', err);
       this.employees = [];
@@ -144,7 +171,8 @@ class MixinMethods {
       const searchVal = document.getElementById('employee-search-input')?.value?.trim();
       const isFiltered = searchVal ||
         (document.getElementById('employee-filter-department')?.value !== 'ALL') ||
-        (document.getElementById('employee-filter-status')?.value !== 'ALL');
+        (document.getElementById('employee-filter-status')?.value !== 'ALL') ||
+        ((document.getElementById('employee-filter-doc-alerts')?.value || 'ALL') !== 'ALL');
 
       paginationInfo.innerHTML = `Mostrando <strong>${startIndex + 1}</strong> a <strong>${endIndex}</strong> de <strong>${this.employees.length}</strong> colaboradores` +
         (isFiltered ? ' (filtrados)' : '');
@@ -183,14 +211,63 @@ class MixinMethods {
           ? `<span class="avatar avatar-md rounded-circle me-2 border border-2 border-teal shadow-xs emp-table-photo-avatar cursor-pointer" data-emp-id="${emp.id}" style="background-image: url('${escapeHtml(safePhotoUrl)}'); background-size: cover; background-position: center;"></span>`
           : `<span class="avatar avatar-md bg-teal-lt text-teal rounded-circle me-2 fw-bold border border-teal-lt">${initials}</span>`;
 
+        const docSum = emp.documentAlertSummary || null;
+        let docAlertIconsHtml = '';
+        if (docSum) {
+          const alertsList = Array.isArray(docSum.alerts) ? docSum.alerts : [];
+          const icons = [];
+          if (Number(docSum.expiredCount || 0) > 0) {
+            const names = alertsList
+              .filter((a) => a.type === 'EXPIRED')
+              .map((a) => `${a.documentName}${a.expirationDate ? ` (vto. ${a.expirationDate})` : ''}`)
+              .join(', ');
+            const tip = `Documentación vencida (${docSum.expiredCount}): ${names || 'Revisar legajo'}. Requiere renovación.`;
+            icons.push(
+              `<span class="emp-doc-alert-icon emp-doc-alert-icon--expired" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}"><i class="ti ti-alert-triangle"></i></span>`
+            );
+          }
+          if (Number(docSum.missingMandatoryCount || 0) > 0) {
+            const names = alertsList
+              .filter((a) => a.type === 'MISSING')
+              .map((a) => a.documentName)
+              .join(', ');
+            const tip = `Documentación obligatoria no presentada (${docSum.missingMandatoryCount}): ${names || 'Revisar legajo'}.`;
+            icons.push(
+              `<span class="emp-doc-alert-icon emp-doc-alert-icon--missing" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}"><i class="ti ti-file-alert"></i></span>`
+            );
+          }
+          if (Number(docSum.expiringSoonCount || 0) > 0) {
+            const names = alertsList
+              .filter((a) => a.type === 'EXPIRING_SOON')
+              .map((a) => `${a.documentName}${a.expirationDate ? ` (vto. ${a.expirationDate})` : ''}`)
+              .join(', ');
+            const tip = `Documentación próxima a vencer (${docSum.expiringSoonCount}): ${names || 'Revisar legajo'}.`;
+            icons.push(
+              `<span class="emp-doc-alert-icon emp-doc-alert-icon--expiring" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}"><i class="ti ti-clock-exclamation"></i></span>`
+            );
+          }
+          if (Number(docSum.pendingPortalCount || 0) > 0) {
+            const tip = `${docSum.pendingPortalCount} documento(s) presentado(s) en el Portal pendientes de validación por RR.HH.`;
+            icons.push(
+              `<span class="emp-doc-alert-icon emp-doc-alert-icon--portal" data-bs-toggle="tooltip" data-bs-placement="top" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}"><i class="ti ti-mail-forward"></i></span>`
+            );
+          }
+          if (icons.length > 0) {
+            docAlertIconsHtml = `<span class="d-inline-flex align-items-center gap-1 ms-1 flex-shrink-0">${icons.join('')}</span>`;
+          }
+        }
+
         return `
           <tr>
             <td class="pers-legajo-cell">${escapeHtml(emp.fileNumber || '-')}</td>
             <td>
               <div class="d-flex align-items-center">
                 ${photoAvatarHtml}
-                <div class="pers-text-truncate" style="max-width: 220px;">
-                  <div class="fw-bold text-dark text-truncate" title="${escapeHtml(emp.lastName)}, ${escapeHtml(emp.firstName)}">${escapeHtml(emp.lastName)}, ${escapeHtml(emp.firstName)}</div>
+                <div class="pers-text-truncate" style="max-width: 240px;">
+                  <div class="d-flex align-items-center">
+                    <span class="fw-bold text-dark text-truncate" title="${escapeHtml(emp.lastName)}, ${escapeHtml(emp.firstName)}">${escapeHtml(emp.lastName)}, ${escapeHtml(emp.firstName)}</span>
+                    ${docAlertIconsHtml}
+                  </div>
                   <small class="text-muted text-truncate d-block" title="${escapeHtml(emp.email || emp.phone || 'Sin contacto')}">${escapeHtml(emp.email || emp.phone || 'Sin contacto')}</small>
                 </div>
               </div>
@@ -269,13 +346,14 @@ class MixinMethods {
   }
 
   showEmployeePhotoZoom(photoSrc, captionText, anchorRect) {
-    if (!photoSrc) return;
+    const safePhoto = sanitizeImageUrl(photoSrc);
+    if (!safePhoto) return;
     const popover = document.getElementById('employee-photo-zoom-popover');
     const imgEl = document.getElementById('employee-photo-zoom-img');
     const capEl = document.getElementById('employee-photo-zoom-caption');
     if (!popover || !imgEl) return;
 
-    imgEl.src = photoSrc;
+    imgEl.src = safePhoto;
     if (capEl) {
       capEl.textContent = captionText || 'Foto del colaborador';
     }
@@ -1715,6 +1793,7 @@ class MixinMethods {
     this.updateEmployeeEncuadrePreview('', '');
     this.updateEmployeeMapPreview();
     this.resetEmployeeDisciplinaryHistoryTab?.();
+    this.resetEmployeeRequiredDocumentsPanel?.();
     this.captureInitialCareerSnapshot?.(null);
     this.resetCareerHistoryTab?.();
     this._refreshEmpIdentityUI?.({ triggerAutoFill: false });
@@ -1874,6 +1953,7 @@ class MixinMethods {
     this.updateEmployeeEncuadrePreview(fullEmp.jobPositionId, empCategoryCode);
     this.updateEmployeeMapPreview();
     this.loadEmployeeDisciplinaryHistoryTab?.(fullEmp.id);
+    this.loadEmployeeRequiredDocuments?.(fullEmp.id);
     this.captureInitialCareerSnapshot?.(fullEmp);
     this.invalidateCareerHistoryCache?.(fullEmp.id);
     this._refreshEmpIdentityUI?.({ triggerAutoFill: false });

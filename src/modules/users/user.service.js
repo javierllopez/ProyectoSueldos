@@ -1,6 +1,7 @@
 import prisma from '../../config/prisma.js';
 import { hashPassword } from '../../utils/crypto.js';
 import { invalidateUserTenantCache } from '../../middlewares/tenant.middleware.js';
+import { recordAuditLog } from '../../utils/auditLog.js';
 
 const USER_SELECT_FIELDS = {
   id: true,
@@ -29,20 +30,45 @@ const USER_SELECT_FIELDS = {
 /**
  * Lista los usuarios pertenecientes a la cuenta con sus datos y empresas asignadas.
  */
-export async function listUsers(accountId, { page = 1, limit = 50 } = {}) {
+export async function listUsers(accountId, { page = 1, limit = 50, actor = null } = {}) {
   const skip = (page - 1) * limit;
+  const managedCompanyIds = actor && actor.role !== 'OWNER'
+    ? await getActorManagedCompanyIds(accountId, actor)
+    : null;
+
+  const where = {
+    accountId,
+    deletedAt: null,
+    ...(managedCompanyIds !== null
+      ? {
+          OR: [
+            { id: actor.id },
+            { role: 'MEMBER', companyAccesses: { some: { companyId: { in: [...managedCompanyIds] } } } },
+            { role: 'MEMBER', companyAccesses: { none: {} } },
+          ],
+        }
+      : {}),
+  };
+
+  const selectFields = managedCompanyIds !== null
+    ? {
+        ...USER_SELECT_FIELDS,
+        companyAccesses: {
+          where: { companyId: { in: [...managedCompanyIds] } },
+          select: USER_SELECT_FIELDS.companyAccesses.select,
+        },
+      }
+    : USER_SELECT_FIELDS;
 
   const [users, total] = await Promise.all([
     prisma.user.findMany({
-      where: { accountId, deletedAt: null },
+      where,
       skip,
       take: limit,
       orderBy: { createdAt: 'asc' },
-      select: USER_SELECT_FIELDS,
+      select: selectFields,
     }),
-    prisma.user.count({
-      where: { accountId, deletedAt: null },
-    }),
+    prisma.user.count({ where }),
   ]);
 
   return {
@@ -59,7 +85,11 @@ export async function listUsers(accountId, { page = 1, limit = 50 } = {}) {
 /**
  * Obtiene un usuario específico por ID dentro de la cuenta.
  */
-export async function getUserById(accountId, userId) {
+export async function getUserById(accountId, userId, actor = null) {
+  const managedCompanyIds = actor && actor.role !== 'OWNER'
+    ? await getActorManagedCompanyIds(accountId, actor)
+    : null;
+
   const user = await prisma.user.findFirst({
     where: { id: userId, accountId, deletedAt: null },
     select: USER_SELECT_FIELDS,
@@ -71,7 +101,43 @@ export async function getUserById(accountId, userId) {
     throw error;
   }
 
+  if (managedCompanyIds !== null && user.id !== actor.id) {
+    const sharesCompany = user.companyAccesses.some((acc) => managedCompanyIds.has(acc.companyId));
+    const hasNoCompanies = user.companyAccesses.length === 0;
+    if (user.role !== 'MEMBER' || (!sharesCompany && !hasNoCompanies)) {
+      const error = new Error('No tenés permisos para ver este usuario');
+      error.status = 403;
+      throw error;
+    }
+    user.companyAccesses = user.companyAccesses.filter((acc) => managedCompanyIds.has(acc.companyId));
+  }
+
   return user;
+}
+
+async function getActorManagedCompanyIds(accountId, actor) {
+  if (!actor) {
+    const error = new Error('No autenticado');
+    error.status = 401;
+    throw error;
+  }
+  if (actor.role === 'OWNER') {
+    return null; // Acceso irrestricto dentro de la cuenta
+  }
+  if (actor.role === 'ADMIN') {
+    const rows = await prisma.userCompanyAccess.findMany({
+      where: {
+        userId: actor.id,
+        role: 'ADMIN',
+        company: { accountId, deletedAt: null },
+      },
+      select: { companyId: true },
+    });
+    return new Set(rows.map((r) => r.companyId));
+  }
+  const error = new Error('No posees los permisos necesarios para gestionar usuarios');
+  error.status = 403;
+  throw error;
 }
 
 /**
@@ -90,8 +156,10 @@ export async function createUser({
   role = 'MEMBER',
   companyAccesses = [],
 }) {
-  if (role === 'OWNER' && actor?.role !== 'OWNER') {
-    const error = new Error('Solo el Propietario puede crear o asignar el rol OWNER');
+  const managedCompanyIds = await getActorManagedCompanyIds(accountId, actor);
+
+  if (actor?.role !== 'OWNER' && (role === 'OWNER' || role === 'ADMIN')) {
+    const error = new Error('Solo el Propietario (OWNER) puede crear o asignar los roles OWNER o ADMIN');
     error.status = 403;
     throw error;
   }
@@ -110,7 +178,7 @@ export async function createUser({
     ? [...new Map(companyAccesses.map((a) => [a.companyId, a])).values()]
     : [];
 
-  // Si se pasaron empresas asignadas, validar que pertenezcan a la cuenta
+  // Si se pasaron empresas asignadas, validar que pertenezcan a la cuenta y al alcance del actor
   if (uniqueAccesses.length > 0) {
     const companyIds = uniqueAccesses.map((a) => a.companyId);
     const validCount = await prisma.companyRegistry.count({
@@ -125,6 +193,15 @@ export async function createUser({
       const error = new Error('Una o más empresas seleccionadas no pertenecen a tu cuenta');
       error.status = 400;
       throw error;
+    }
+
+    if (managedCompanyIds !== null) {
+      const unauthorized = companyIds.some((id) => !managedCompanyIds.has(id));
+      if (unauthorized) {
+        const error = new Error('Solo podés asignar empresas donde tenés rol ADMIN');
+        error.status = 403;
+        throw error;
+      }
     }
   }
 
@@ -158,6 +235,15 @@ export async function createUser({
     select: USER_SELECT_FIELDS,
   });
 
+  await recordAuditLog(prisma, {
+    accountId,
+    userId: actor?.id || null,
+    action: 'USER_CREATED',
+    entity: 'User',
+    entityId: newUser.id,
+    details: { email: newUser.email, role: newUser.role, companyAccesses: uniqueAccesses },
+  });
+
   return newUser;
 }
 
@@ -165,8 +251,13 @@ export async function createUser({
  * Actualiza los datos de un usuario de la cuenta (personales, clave, rol y empresas).
  */
 export async function updateUser(accountId, targetUserId, data, actor = null) {
+  const managedCompanyIds = await getActorManagedCompanyIds(accountId, actor);
+
   const user = await prisma.user.findFirst({
     where: { id: targetUserId, accountId, deletedAt: null },
+    include: {
+      companyAccesses: { select: { companyId: true, role: true } },
+    },
   });
 
   if (!user) {
@@ -188,10 +279,45 @@ export async function updateUser(accountId, targetUserId, data, actor = null) {
     throw error;
   }
 
-  if (data.role === 'OWNER' && actor?.role !== 'OWNER') {
-    const error = new Error('No autorizado para asignar el rol de Propietario');
-    error.status = 403;
-    throw error;
+  if (actor?.role !== 'OWNER') {
+    const isSelf = actor?.id === user.id;
+    if (user.role === 'ADMIN' && !isSelf) {
+      const error = new Error('Solo el Propietario (OWNER) puede modificar a otros usuarios ADMIN');
+      error.status = 403;
+      throw error;
+    }
+    if (isSelf && (data.role !== undefined || data.companyAccesses !== undefined || data.isActive === false)) {
+      const error = new Error('No podés modificar tu propio rol, estado ni tus permisos de empresa');
+      error.status = 403;
+      throw error;
+    }
+    if (data.role === 'OWNER' || data.role === 'ADMIN') {
+      const error = new Error('Solo el Propietario (OWNER) puede asignar los roles OWNER o ADMIN');
+      error.status = 403;
+      throw error;
+    }
+    if (!isSelf) {
+      const hasUnmanagedAccess = user.companyAccesses.some(
+        (acc) => !managedCompanyIds.has(acc.companyId)
+      );
+      const mutatesIdentityOrStatus =
+        data.email !== undefined ||
+        data.password !== undefined ||
+        data.isActive !== undefined ||
+        data.firstName !== undefined ||
+        data.lastName !== undefined ||
+        data.cuil !== undefined ||
+        data.phone !== undefined ||
+        data.position !== undefined ||
+        data.role !== undefined;
+      if (hasUnmanagedAccess && mutatesIdentityOrStatus) {
+        const error = new Error(
+          'No podés modificar credenciales, estado ni datos personales de un usuario con acceso a empresas que no administrás'
+        );
+        error.status = 403;
+        throw error;
+      }
+    }
   }
 
   // Si se modifica el email, verificar disponibilidad
@@ -243,37 +369,97 @@ export async function updateUser(accountId, targetUserId, data, actor = null) {
         throw error;
       }
     }
+
+    if (managedCompanyIds !== null) {
+      // Un ADMIN solo puede modificar accesos sobre las empresas donde es ADMIN (preservando empresas ajenas)
+      const unmanagedExisting = user.companyAccesses.filter(
+        (acc) => !managedCompanyIds.has(acc.companyId)
+      );
+      const unmanagedIncoming = uniqueAccesses.filter((a) => !managedCompanyIds.has(a.companyId));
+      const managedIncoming = uniqueAccesses.filter((a) => managedCompanyIds.has(a.companyId));
+
+      if (unmanagedIncoming.length > 0) {
+        const unmanagedMatchesExisting =
+          unmanagedIncoming.length === unmanagedExisting.length &&
+          unmanagedIncoming.every((inc) => {
+            const prev = unmanagedExisting.find((p) => p.companyId === inc.companyId);
+            return prev && prev.role === inc.role;
+          });
+        if (!unmanagedMatchesExisting) {
+          const error = new Error('Solo podés modificar permisos en empresas donde tenés rol ADMIN');
+          error.status = 403;
+          throw error;
+        }
+      }
+      if (managedIncoming.some((a) => a.role === 'ADMIN')) {
+        const error = new Error('Solo el Propietario (OWNER) puede otorgar rol ADMIN sobre una empresa');
+        error.status = 403;
+        throw error;
+      }
+    }
   }
 
   const updated = await prisma.$transaction(async (tx) => {
     if (uniqueAccesses !== null) {
-      await tx.userCompanyAccess.deleteMany({
-        where: { userId: targetUserId },
-      });
-
-      if (uniqueAccesses.length > 0) {
-        await tx.userCompanyAccess.createMany({
-          data: uniqueAccesses.map((a) => ({
-            userId: targetUserId,
-            companyId: a.companyId,
-            role: a.role,
-          })),
+      if (managedCompanyIds !== null) {
+        const managedIncoming = uniqueAccesses.filter((a) => managedCompanyIds.has(a.companyId));
+        await tx.userCompanyAccess.deleteMany({
+          where: { userId: targetUserId, companyId: { in: [...managedCompanyIds] } },
         });
+        if (managedIncoming.length > 0) {
+          await tx.userCompanyAccess.createMany({
+            data: managedIncoming.map((a) => ({
+              userId: targetUserId,
+              companyId: a.companyId,
+              role: a.role,
+            })),
+          });
+        }
+      } else {
+        await tx.userCompanyAccess.deleteMany({
+          where: { userId: targetUserId },
+        });
+        if (uniqueAccesses.length > 0) {
+          await tx.userCompanyAccess.createMany({
+            data: uniqueAccesses.map((a) => ({
+              userId: targetUserId,
+              companyId: a.companyId,
+              role: a.role,
+            })),
+          });
+        }
       }
     }
 
     if (shouldRevokeTokens) {
+      updatePayload.tokenVersion = { increment: 1 };
       await tx.refreshToken.updateMany({
         where: { userId: targetUserId, revokedAt: null },
         data: { revokedAt: new Date() },
       });
     }
 
-    return tx.user.update({
+    const saved = await tx.user.update({
       where: { id: targetUserId },
       data: updatePayload,
       select: USER_SELECT_FIELDS,
     });
+
+    await recordAuditLog(tx, {
+      accountId,
+      userId: actor?.id || null,
+      action: 'USER_UPDATED',
+      entity: 'User',
+      entityId: targetUserId,
+      details: {
+        changedFields: Object.keys(updatePayload).filter((k) => k !== 'passwordHash'),
+        passwordChanged: Boolean(updatePayload.passwordHash),
+        revokedTokens: shouldRevokeTokens,
+        updatedCompanyAccesses: uniqueAccesses !== null,
+      },
+    });
+
+    return saved;
   });
 
   invalidateUserTenantCache(targetUserId);
@@ -283,16 +469,26 @@ export async function updateUser(accountId, targetUserId, data, actor = null) {
 /**
  * Deshabilita y borra lógicamente a un usuario.
  */
-export async function deleteUser(accountId, targetUserId, actorOrUserId) {
-  const actorId = typeof actorOrUserId === 'string' ? actorOrUserId : actorOrUserId?.id;
+export async function deleteUser(accountId, targetUserId, actor) {
+  if (!actor || typeof actor !== 'object' || !actor.id || !actor.role) {
+    const error = new Error('No autenticado');
+    error.status = 401;
+    throw error;
+  }
+  const actorId = actor.id;
   if (targetUserId === actorId) {
     const error = new Error('No puedes eliminar tu propia cuenta de usuario');
     error.status = 400;
     throw error;
   }
 
+  const managedCompanyIds = await getActorManagedCompanyIds(accountId, actor);
+
   const user = await prisma.user.findFirst({
     where: { id: targetUserId, accountId, deletedAt: null },
+    include: {
+      companyAccesses: { select: { companyId: true } },
+    },
   });
 
   if (!user) {
@@ -307,12 +503,31 @@ export async function deleteUser(accountId, targetUserId, actorOrUserId) {
     throw error;
   }
 
+  if (actor && actor.role !== 'OWNER') {
+    if (user.role === 'ADMIN') {
+      const error = new Error('Solo el Propietario (OWNER) puede eliminar usuarios ADMIN');
+      error.status = 403;
+      throw error;
+    }
+    if (managedCompanyIds !== null) {
+      const hasUnmanagedAccess = user.companyAccesses.some(
+        (acc) => !managedCompanyIds.has(acc.companyId)
+      );
+      if (hasUnmanagedAccess) {
+        const error = new Error('No podés eliminar usuarios con acceso a empresas que no administrás');
+        error.status = 403;
+        throw error;
+      }
+    }
+  }
+
   await prisma.$transaction([
     prisma.user.update({
       where: { id: targetUserId },
       data: {
         deletedAt: new Date(),
         isActive: false,
+        tokenVersion: { increment: 1 },
       },
     }),
     prisma.refreshToken.updateMany({
@@ -320,6 +535,15 @@ export async function deleteUser(accountId, targetUserId, actorOrUserId) {
       data: { revokedAt: new Date() },
     }),
   ]);
+
+  await recordAuditLog(prisma, {
+    accountId,
+    userId: actorId,
+    action: 'USER_DELETED',
+    entity: 'User',
+    entityId: targetUserId,
+    details: { email: user.email, role: user.role },
+  });
 
   invalidateUserTenantCache(targetUserId);
 }

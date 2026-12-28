@@ -110,6 +110,7 @@ export const PORTAL_TABLE_DEFINITIONS = [
     \`id\` VARCHAR(191) NOT NULL PRIMARY KEY,
     \`tracking_code\` VARCHAR(32) NOT NULL,
     \`employee_id\` VARCHAR(191) NOT NULL,
+    \`required_document_type_id\` VARCHAR(191) NULL,
     \`document_type\` VARCHAR(40) NOT NULL,
     \`title\` VARCHAR(200) NOT NULL,
     \`notes\` TEXT NULL,
@@ -128,6 +129,7 @@ export const PORTAL_TABLE_DEFINITIONS = [
     UNIQUE KEY \`portal_document_submissions_tracking_code_key\` (\`tracking_code\`),
     INDEX \`idx_portal_doc_emp_date\` (\`employee_id\`, \`submitted_at\`),
     INDEX \`idx_portal_doc_status_type\` (\`status\`, \`document_type\`),
+    INDEX \`idx_portal_doc_emp_req_status\` (\`employee_id\`, \`required_document_type_id\`, \`status\`),
     CONSTRAINT \`fk_portal_doc_emp\` FOREIGN KEY (\`employee_id\`) REFERENCES \`employees\`(\`id\`) ON DELETE RESTRICT ON UPDATE CASCADE
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;`,
 
@@ -232,6 +234,69 @@ export async function ensureTenantPortalSchema(tenantClient, { force = false } =
           await tenantClient.$executeRawUnsafe(alterSql);
         }
       }
+
+      // Migración idempotente de required_document_type_id en portal_document_submissions
+      const existingSubColsRows = await tenantClient.$queryRawUnsafe(`
+        SELECT COLUMN_NAME
+        FROM INFORMATION_SCHEMA.COLUMNS
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME = 'portal_document_submissions'
+      `);
+      const existingSubCols = new Set(
+        (existingSubColsRows || []).map((r) => String(r.COLUMN_NAME || r.column_name || '').toLowerCase())
+      );
+      if (!existingSubCols.has('required_document_type_id')) {
+        await tenantClient.$executeRawUnsafe(
+          `ALTER TABLE \`portal_document_submissions\` ADD COLUMN \`required_document_type_id\` VARCHAR(191) NULL AFTER \`employee_id\``
+        );
+      }
+      try {
+        const existingSubIdx = await tenantClient.$queryRawUnsafe(`
+          SELECT INDEX_NAME
+          FROM INFORMATION_SCHEMA.STATISTICS
+          WHERE TABLE_SCHEMA = DATABASE()
+            AND TABLE_NAME = 'portal_document_submissions'
+            AND INDEX_NAME = 'idx_portal_doc_emp_req_status'
+        `);
+        if (!Array.isArray(existingSubIdx) || existingSubIdx.length === 0) {
+          await tenantClient.$executeRawUnsafe(
+            `CREATE INDEX \`idx_portal_doc_emp_req_status\` ON \`portal_document_submissions\` (\`employee_id\`, \`required_document_type_id\`, \`status\`)`
+          );
+        }
+      } catch (_) {}
+
+      // FK idempotente required_document_type_id -> required_document_types(id) ON DELETE SET NULL (ALT-05)
+      try {
+        const reqTableRows = await tenantClient.$queryRawUnsafe(`
+          SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES
+          WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'required_document_types'
+          LIMIT 1
+        `);
+        if (Array.isArray(reqTableRows) && reqTableRows.length > 0) {
+          const fkRows = await tenantClient.$queryRawUnsafe(`
+            SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS
+            WHERE TABLE_SCHEMA = DATABASE()
+              AND TABLE_NAME = 'portal_document_submissions'
+              AND CONSTRAINT_TYPE = 'FOREIGN KEY'
+              AND CONSTRAINT_NAME = 'fk_portal_doc_req_type'
+            LIMIT 1
+          `);
+          if (!Array.isArray(fkRows) || fkRows.length === 0) {
+            await tenantClient.$executeRawUnsafe(`
+              UPDATE \`portal_document_submissions\`
+              SET \`required_document_type_id\` = NULL
+              WHERE \`required_document_type_id\` IS NOT NULL
+                AND \`required_document_type_id\` NOT IN (SELECT \`id\` FROM \`required_document_types\`)
+            `);
+            await tenantClient.$executeRawUnsafe(`
+              ALTER TABLE \`portal_document_submissions\`
+              ADD CONSTRAINT \`fk_portal_doc_req_type\`
+              FOREIGN KEY (\`required_document_type_id\`) REFERENCES \`required_document_types\`(\`id\`)
+              ON DELETE SET NULL ON UPDATE CASCADE
+            `);
+          }
+        }
+      } catch (_) {}
 
       const existingCfg = await tenantClient.portalConfig.findFirst();
       if (!existingCfg) {

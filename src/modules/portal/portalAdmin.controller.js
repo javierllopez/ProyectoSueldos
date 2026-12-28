@@ -1,4 +1,7 @@
+import { pipeline } from 'stream/promises';
 import * as service from './portalAdmin.service.js';
+import { resolveEffectiveCompanyRole } from '../../utils/roleAccess.js';
+import { buildContentDisposition } from '../../utils/httpHeaders.js';
 
 function getActor(req) {
   return {
@@ -8,16 +11,24 @@ function getActor(req) {
   };
 }
 
-function sendBinaryAttachment(res, { buffer, fileName, mimeType }) {
-  const safeName = String(fileName || 'archivo').replace(/[\r\n"]/g, '_');
+async function sendBinaryAttachment(res, { buffer, stream, sizeBytes, fileName, mimeType }) {
   res.setHeader('Content-Type', mimeType || 'application/octet-stream');
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
+  res.setHeader('Content-Disposition', buildContentDisposition('attachment', fileName, mimeType));
+  if (stream) {
+    if (Number.isFinite(sizeBytes) && sizeBytes >= 0) {
+      res.setHeader('Content-Length', String(sizeBytes));
+    }
+    await pipeline(stream, res);
+    return;
+  }
   return res.status(200).send(buffer);
 }
 
 export async function dashboard(req, res) {
-  const data = await service.getPortalDashboard(req.tenantPrisma, req.company);
+  const data = await service.getPortalDashboard(req.tenantPrisma, req.company, {
+    companyRole: resolveEffectiveCompanyRole(req),
+  });
   return res.status(200).json({ data });
 }
 
@@ -119,12 +130,16 @@ export async function deleteNotification(req, res) {
 }
 
 export async function listDocuments(req, res) {
-  const result = await service.listDocumentsAdmin(req.tenantPrisma, req.query);
+  const result = await service.listDocumentsAdmin(req.tenantPrisma, req.query, {
+    companyRole: resolveEffectiveCompanyRole(req),
+  });
   return res.status(200).json(result);
 }
 
 export async function getDocument(req, res) {
-  const data = await service.getDocumentDetailAdmin(req.tenantPrisma, req.params.id);
+  const data = await service.getDocumentDetailAdmin(req.tenantPrisma, req.params.id, {
+    companyRole: resolveEffectiveCompanyRole(req),
+  });
   return res.status(200).json({ data });
 }
 
@@ -141,12 +156,16 @@ export async function reviewDocument(req, res) {
 }
 
 export async function downloadDocumentFile(req, res) {
-  const file = await service.downloadDocumentFileAdmin(req.tenantPrisma, req.params.id, req.params.fileId);
+  const file = await service.downloadDocumentFileAdmin(req.tenantPrisma, req.params.id, req.params.fileId, {
+    companyRole: resolveEffectiveCompanyRole(req),
+  });
   return sendBinaryAttachment(res, file);
 }
 
 export async function downloadDocumentReceipt(req, res) {
-  const file = await service.getDocumentReceiptPdfAdmin(req.tenantPrisma, req.params.id);
+  const file = await service.getDocumentReceiptPdfAdmin(req.tenantPrisma, req.params.id, {
+    companyRole: resolveEffectiveCompanyRole(req),
+  });
   return sendBinaryAttachment(res, { ...file, mimeType: 'application/pdf' });
 }
 

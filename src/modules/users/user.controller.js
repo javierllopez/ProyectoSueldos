@@ -6,12 +6,12 @@ export async function list(req, res) {
   const page = Number.isFinite(rawPage) && rawPage >= 1 ? rawPage : 1;
   const limit = Number.isFinite(rawLimit) && rawLimit >= 1 ? Math.min(rawLimit, 200) : 20;
 
-  const result = await userService.listUsers(req.user.accountId, { page, limit });
+  const result = await userService.listUsers(req.user.accountId, { page, limit, actor: req.user });
   return res.status(200).json(result);
 }
 
 export async function getById(req, res) {
-  const user = await userService.getUserById(req.user.accountId, req.params.id);
+  const user = await userService.getUserById(req.user.accountId, req.params.id, req.user);
   return res.status(200).json({ data: user });
 }
 

@@ -1,6 +1,26 @@
 import { z } from 'zod';
 import { isValidCuit, validateCbu } from '../../utils/argentinaValidators.js';
 
+const MAX_EMPLOYEE_PHOTO_BYTES = 512 * 1024;
+const EMPLOYEE_PHOTO_DATA_URL_RE = /^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=]+)$/i;
+
+const employeePhotoSchema = z
+  .string()
+  .nullable()
+  .optional()
+  .refine(
+    (val) => {
+      if (val === undefined || val === null || val === '') return true;
+      const m = EMPLOYEE_PHOTO_DATA_URL_RE.exec(val);
+      if (!m) return false;
+      const decodedBytes = Buffer.from(m[2], 'base64').length;
+      return decodedBytes > 0 && decodedBytes <= MAX_EMPLOYEE_PHOTO_BYTES;
+    },
+    {
+      message: 'La foto debe ser una imagen JPG, PNG o WebP en formato válido y no superar 512 KB.',
+    }
+  );
+
 export const createEmployeeBaseSchema = z.object({
   fileNumber: z.string({ required_error: 'El número de legajo es obligatorio' })
     .trim()
@@ -17,7 +37,7 @@ export const createEmployeeBaseSchema = z.object({
     .min(2, 'El nombre debe tener al menos 2 caracteres')
     .max(191),
 
-  photo: z.string().nullable().optional().or(z.literal('')),
+  photo: employeePhotoSchema,
 
   documentType: z.string().trim().default('DNI'),
 
@@ -207,6 +227,7 @@ export const importEmployeesSchema = z.object({
         hireDate: z.any().optional(),
         department: z.any().optional(),
         jobPosition: z.any().optional(),
+        categoryCode: z.any().optional(),
         healthInsurance: z.any().optional(),
         union: z.any().optional(),
         mutual: z.any().optional(),
@@ -288,16 +309,22 @@ export const assignEmployeesToConceptSchema = z.object({
   isActive: z.boolean().optional(),
 });
 
-export const assignConceptByCctSchema = z.object({
-  cctCode: z.string().trim().min(1, 'El código de CCT es obligatorio'),
-  amount: z.coerce.number().min(0).optional().nullable(),
-  units: z.coerce.number().min(0).optional().nullable(),
-  value: z.coerce.number().min(0).optional().nullable(),
-  notes: z.string().trim().max(255).optional().nullable(),
-  validFrom: z.coerce.date().optional().nullable().or(z.literal('')),
-  validTo: z.coerce.date().optional().nullable().or(z.literal('')),
-  isActive: z.boolean().optional(),
-});
+export const assignConceptByCctSchema = z
+  .object({
+    cctCode: z.string().trim().min(1).optional(),
+    cctOption: z.string().trim().min(1).optional(),
+    amount: z.coerce.number().min(0).optional().nullable(),
+    units: z.coerce.number().min(0).optional().nullable(),
+    value: z.coerce.number().min(0).optional().nullable(),
+    notes: z.string().trim().max(255).optional().nullable(),
+    validFrom: z.coerce.date().optional().nullable().or(z.literal('')),
+    validTo: z.coerce.date().optional().nullable().or(z.literal('')),
+    isActive: z.boolean().optional(),
+  })
+  .refine((d) => Boolean(d.cctOption || d.cctCode), {
+    message: 'El código de CCT es obligatorio',
+    path: ['cctOption'],
+  });
 
 export const batchImportNoveltiesSchema = z.object({
   rows: z

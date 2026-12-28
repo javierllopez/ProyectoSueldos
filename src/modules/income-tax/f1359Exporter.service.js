@@ -36,12 +36,15 @@ export async function generateF1359File(tenantPrisma, { fiscalYear, settlementTy
   const agentCuit = (companyProfile?.cuit || '30000000007').replace(/\D/g, '').padStart(11, '0');
   const agentName = (companyProfile?.legalName || 'EMPRESA SA').padEnd(50, ' ').substring(0, 50);
 
-  // 2. Buscar liquidación anual o mensual de diciembre
+  // 2. Buscar liquidación anual/final determinista (CRIT-10)
+  const preferredType = String(settlementType) === '2' ? 'FINAL' : 'ANNUAL';
   let settlement = await tenantPrisma.incomeTaxSettlement.findFirst({
     where: {
       fiscalYear: year,
       month: 12,
+      settlementType: preferredType,
     },
+    orderBy: { updatedAt: 'desc' },
     include: {
       details: {
         include: {
@@ -105,13 +108,36 @@ export async function generateF1359File(tenantPrisma, { fiscalYear, settlementTy
     const cleanCuil = (emp.cuil || '20000000001').replace(/\D/g, '').padStart(11, '0');
     const empName = `${emp.lastName} ${emp.firstName}`.padEnd(40, ' ').substring(0, 40);
 
+    // Calcular meses reales trabajados dentro del año fiscal (Registro 2 Campo 5 F.1359 V.2.0)
+    const hireDate = emp.hireDate ? new Date(emp.hireDate) : null;
+    const termDate = emp.terminationDate ? new Date(emp.terminationDate) : null;
+    let startMonth = 1;
+    let endMonth = 12;
+    if (hireDate && !Number.isNaN(hireDate.getTime())) {
+      const hy = hireDate.getUTCFullYear();
+      if (hy > year) {
+        startMonth = 13;
+      } else if (hy === year) {
+        startMonth = hireDate.getUTCMonth() + 1;
+      }
+    }
+    if (termDate && !Number.isNaN(termDate.getTime())) {
+      const ty = termDate.getUTCFullYear();
+      if (ty < year) {
+        endMonth = 0;
+      } else if (ty === year) {
+        endMonth = termDate.getUTCMonth() + 1;
+      }
+    }
+    const workedMonths = Math.max(0, Math.min(12, endMonth - startMonth + 1));
+
     // REGISTRO 02: Datos del Empleado
     // Formato: 02 + CUIL (11) + APELLIDO_NOMBRE (40) + MESES_TRABAJADOS (2)
     const empRecord = [
       '02',
       cleanCuil,
       empName,
-      '12',
+      String(workedMonths).padStart(2, '0'),
     ].join('');
     lines.push(empRecord);
 
@@ -131,8 +157,9 @@ export async function generateF1359File(tenantPrisma, { fiscalYear, settlementTy
       sac1 + sac2 > 0
         ? sac1 + sac2
         : Number(detail.actualSacAccumulated || detail.sacProjectedAccumulated || 0);
-    const sac1Out = sac1 > 0 ? sac1 : Math.round((totalSacF1359 / 2) * 100) / 100;
-    const sac2Out = sac2 > 0 ? sac2 : Math.round((totalSacF1359 - sac1Out) * 100) / 100;
+    const hasRealBreakdown = sac1 > 0 || sac2 > 0;
+    const sac1Out = hasRealBreakdown ? sac1 : Math.round((totalSacF1359 / 2) * 100) / 100;
+    const sac2Out = hasRealBreakdown ? sac2 : Math.round((totalSacF1359 - sac1Out) * 100) / 100;
     const otrosEmpleos = Number(detail.otherEmployersGross || 0);
     const totalGravadoF1359 =
       Math.round((brutoHabitual + brutoNoHabitual + totalSacF1359 + otrosEmpleos) * 100) / 100;

@@ -8,7 +8,6 @@ export const updateCompanyProfileSchema = z.object({
     .enum(['RESPONSABLE_INSCRIPTO', 'MONOTRIBUTO', 'EXENTO'], {
       message: 'Condición de IVA inválida',
     })
-    .default('RESPONSABLE_INSCRIPTO')
     .optional(),
   grossIncomeNumber: z.string().trim().optional().nullable(),
   address: z.string().trim().optional().nullable(),
@@ -16,13 +15,10 @@ export const updateCompanyProfileSchema = z.object({
   province: z.string().trim().optional().nullable(),
   postalCode: z.string().trim().optional().nullable(),
   phone: z.string().trim().optional().nullable(),
-  email: z
-    .string()
-    .trim()
-    .email('Formato de correo electrónico inválido')
-    .optional()
-    .or(z.literal(''))
-    .nullable(),
+  email: z.preprocess(
+    (v) => (v === '' ? null : v),
+    z.string().trim().email('Formato de correo electrónico inválido').nullable().optional()
+  ),
   activityStart: z.coerce.date().optional().nullable(),
   activityCode: z.string().trim().optional().nullable(),
   activityDescription: z.string().trim().optional().nullable(),
@@ -39,12 +35,19 @@ export const updateCompanyProfileSchema = z.object({
     .nullable()
     .superRefine((val, ctx) => {
       if (!val) return;
-      const res = validateCbu(val);
+      const digits = String(val).replace(/\D/g, '');
+      if (!digits) return;
+      const res = validateCbu(digits);
       if (!res.valid) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: res.errorMessage || 'El CBU bancario no es válido según el algoritmo Módulo 10 del B.C.R.A.',
         });
       }
+    })
+    .transform((val) => {
+      if (val === undefined) return undefined;
+      const digits = String(val || '').replace(/\D/g, '');
+      return digits || null;
     }),
 });
