@@ -105,10 +105,10 @@ export default function errorHandler(err, req, res, next) {
     });
   }
 
-  // Errores de negocio personalizados (con status explícito < 500) o internos
+  // Errores de negocio personalizados (con status explícito < 500 o expose=true) o internos
   const status = err.status || (res.statusCode >= 400 ? res.statusCode : 500);
   const message =
-    status >= 500 && env.NODE_ENV !== 'development'
+    status >= 500 && env.NODE_ENV !== 'development' && !err.expose
       ? 'Error interno del servidor'
       : (err.message || 'Error interno del servidor');
 

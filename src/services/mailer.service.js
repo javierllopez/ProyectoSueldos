@@ -325,7 +325,7 @@ export async function sendMailBatch(tasks = [], { concurrency = 5 } = {}) {
  * Envía un correo electrónico vía SMTP (nodemailer) o aplica fallback seguro DEV_LOGGED fuera de producción.
  * Nunca lanza excepciones si falla SMTP: devuelve { status: 'SENT' | 'DEV_LOGGED' | 'FAILED', errorMessage }.
  */
-export async function sendMail({ to, subject, html, text, replyTo = null }) {
+export async function sendMail({ to, subject, html, text, replyTo = null, bcc = null }) {
   if (!to || !String(to).includes('@')) {
     return { status: 'FAILED', errorMessage: 'Dirección de correo destinatario inválida' };
   }
@@ -347,6 +347,7 @@ export async function sendMail({ to, subject, html, text, replyTo = null }) {
       html,
       text,
       ...(replyTo ? { replyTo } : {}),
+      ...(bcc ? { bcc } : {}),
     });
     return { status: 'SENT', errorMessage: null };
   } catch (err) {
